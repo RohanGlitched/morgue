@@ -16,3 +16,10 @@ shots/
 gold/labels-*.csv
 gold/ai-rater-*.jsonl
 *.keypair.json
+
+# infra: secrets, keypairs, local deploy links
+.env*
+!.env.example
+*keypair*.json
+.keys/
+.vercel
