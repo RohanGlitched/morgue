@@ -1,0 +1,219 @@
+/**
+ * Solana helpers shared by the API routes and the devnet test script:
+ *  - scanTokenAccounts: getTokenAccountsByOwner for SPL Token and Token-2022 (jsonParsed), read-only
+ *  - buildBurial: unsigned v0 transactions of BurnChecked + CloseAccount (8 accounts per tx), memo,
+ *    the burial-register address as a read-only key on the first CloseAccount, simulated before return
+ * The server never holds keys. No Approve / delegate instructions are ever built.
+ */
+import {
+  AccountRole,
+  address,
+  appendTransactionMessageInstructions,
+  compileTransaction,
+  createSolanaRpc,
+  createTransactionMessage,
+  getBase64EncodedWireTransaction,
+  pipe,
+  setTransactionMessageFeePayer,
+  setTransactionMessageLifetimeUsingBlockhash,
+  type Address,
+  type Instruction,
+} from "@solana/kit";
+import { getSetComputeUnitLimitInstruction, getSetComputeUnitPriceInstruction } from "@solana-program/compute-budget";
+import { getAddMemoInstruction } from "@solana-program/memo";
+import { getBurnCheckedInstruction, getCloseAccountInstruction, TOKEN_PROGRAM_ADDRESS } from "@solana-program/token";
+import {
+  getBurnCheckedInstruction as getBurnChecked2022,
+  getCloseAccountInstruction as getClose2022,
+  getHarvestWithheldTokensToMintInstruction,
+  TOKEN_2022_PROGRAM_ADDRESS,
+} from "@solana-program/token-2022";
+
+export type Cluster = "devnet" | "mainnet-beta";
+
+export function rpcUrl(cluster: Cluster) {
+  if (cluster === "mainnet-beta") return process.env.SOLANA_RPC_URL || "https://api.mainnet-beta.solana.com";
+  return process.env.SOLANA_DEVNET_RPC_URL || "https://api.devnet.solana.com";
+}
+export const rpcFor = (cluster: Cluster) => createSolanaRpc(rpcUrl(cluster));
+
+export const WSOL = "So11111111111111111111111111111111111111112";
+export const STABLES = new Set(["EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v", "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB", "2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo"]);
+
+export interface TokenAccount {
+  pubkey: string;
+  program: "spl" | "token-2022";
+  mint: string;
+  owner: string;
+  lamports: number;
+  amountRaw: string;
+  decimals: number;
+  uiAmount: number;
+  state: string;
+  closeAuthority: string | null;
+  delegate: string | null;
+  withheld: string | null;
+  confidential: boolean;
+}
+
+export const BASE58 = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
+
+export async function scanTokenAccounts(owner: string, cluster: Cluster): Promise<TokenAccount[]> {
+  const rpc = rpcFor(cluster);
+  const out: TokenAccount[] = [];
+  for (const [program, pid] of [
+    ["spl", TOKEN_PROGRAM_ADDRESS],
+    ["token-2022", TOKEN_2022_PROGRAM_ADDRESS],
+  ] as const) {
+    const r: any = await rpc.getTokenAccountsByOwner(address(owner), { programId: pid }, { encoding: "jsonParsed", commitment: "confirmed" }).send();
+    for (const a of r.value) {
+      const info = a.account.data?.parsed?.info;
+      if (!info) continue;
+      const ext: any[] = info.extensions ?? [];
+      const fee = ext.find((e) => e.extension === "transferFeeAmount");
+      out.push({
+        pubkey: a.pubkey,
+        program,
+        mint: info.mint,
+        owner: info.owner,
+        lamports: Number(a.account.lamports),
+        amountRaw: info.tokenAmount.amount,
+        decimals: info.tokenAmount.decimals,
+        uiAmount: Number(info.tokenAmount.uiAmountString ?? info.tokenAmount.uiAmount ?? 0),
+        state: info.state,
+        closeAuthority: info.closeAuthority ?? null,
+        delegate: info.delegate ?? null,
+        withheld: fee?.state?.withheldAmount && fee.state.withheldAmount !== "0" ? String(fee.state.withheldAmount) : null,
+        confidential: ext.some((e) => String(e.extension).toLowerCase().includes("confidential")),
+      });
+    }
+  }
+  return out;
+}
+
+export interface BurialStep {
+  account: string;
+  mint: string;
+  label: string;
+  words: string[];
+  lamports: number;
+}
+export interface BuiltBurial {
+  cluster: Cluster;
+  transactions: string[]; // base64 wire, unsigned
+  steps: BurialStep[][];
+  lamportsReturned: number;
+  feeLamportsEstimate: number;
+  simulation: { ok: boolean; err: string | null; logs: string[] }[];
+  memo: string[];
+}
+
+export const ACCOUNTS_PER_TX = 8;
+export const CU_LIMIT = 200_000;
+
+/** Eligibility rules (SPEC §5.2). Returns a reason string if the account cannot be buried. */
+export function ineligible(a: TokenAccount, owner: string): string | null {
+  if (a.owner !== owner) return "Not owned by this wallet";
+  if (a.state === "frozen") return "Frozen by the token's freeze authority: cannot be burned";
+  if (a.closeAuthority && a.closeAuthority !== owner) return "Another address holds the close authority";
+  if (a.confidential) return "Confidential-transfer balance: not supported";
+  if (a.mint === WSOL) return "Wrapped SOL: unwrap it instead";
+  if (STABLES.has(a.mint)) return "Stablecoin: not eligible";
+  return null;
+}
+
+export async function buildBurial(opts: {
+  owner: string;
+  cluster: Cluster;
+  accounts: TokenAccount[];
+  labels?: Record<string, string>;
+  register?: string | null;
+  memoCases?: string[];
+  priorityMicroLamports?: number;
+}): Promise<BuiltBurial> {
+  const rpc = rpcFor(opts.cluster);
+  const owner = address(opts.owner);
+  const { value: bh } = await rpc.getLatestBlockhash({ commitment: "confirmed" }).send();
+  let micro = opts.priorityMicroLamports;
+  if (micro == null) {
+    try {
+      const fees: any[] = (await rpc.getRecentPrioritizationFees().send()) as any;
+      const xs = fees.map((f) => Number(f.prioritizationFee)).filter((x) => x > 0).sort((a, b) => a - b);
+      micro = Math.min(50_000, xs.length ? xs[Math.floor(xs.length * 0.5)] : 1_000);
+    } catch {
+      micro = 1_000;
+    }
+  }
+  const chunks: TokenAccount[][] = [];
+  for (let i = 0; i < opts.accounts.length; i += ACCOUNTS_PER_TX) chunks.push(opts.accounts.slice(i, i + ACCOUNTS_PER_TX));
+  const txs: string[] = [];
+  const steps: BurialStep[][] = [];
+  const sims: BuiltBurial["simulation"] = [];
+  const memos: string[] = [];
+  let lamports = 0;
+  for (const [ci, chunk] of chunks.entries()) {
+    const ixs: Instruction[] = [getSetComputeUnitLimitInstruction({ units: CU_LIMIT }), getSetComputeUnitPriceInstruction({ microLamports: BigInt(micro) })];
+    const st: BurialStep[] = [];
+    let registerAdded = false;
+    for (const a of chunk) {
+      const acct = address(a.pubkey);
+      const mint = address(a.mint);
+      const is22 = a.program === "token-2022";
+      const label = opts.labels?.[a.mint] ?? a.mint.slice(0, 4) + "…";
+      const words: string[] = [];
+      if (is22 && a.withheld) {
+        ixs.push(getHarvestWithheldTokensToMintInstruction({ mint, sources: [acct] }));
+        words.push(`Move ${a.withheld} withheld fee units from the account to the mint (permissionless)`);
+      }
+      if (BigInt(a.amountRaw) > 0n) {
+        const burn = is22
+          ? getBurnChecked2022({ account: acct, mint, authority: owner, amount: BigInt(a.amountRaw), decimals: a.decimals })
+          : getBurnCheckedInstruction({ account: acct, mint, authority: owner, amount: BigInt(a.amountRaw), decimals: a.decimals });
+        ixs.push(burn as Instruction);
+        words.push(`Burn ${a.uiAmount.toLocaleString("en-US")} ${label} (the whole balance)`);
+      }
+      let close = (is22 ? getClose2022({ account: acct, destination: owner, owner }) : getCloseAccountInstruction({ account: acct, destination: owner, owner })) as Instruction;
+      if (opts.register && !registerAdded) {
+        // burial register: a read-only, non-signer key so getSignaturesForAddress(register) lists every burial
+        close = { ...close, accounts: [...(close.accounts ?? []), { address: address(opts.register), role: AccountRole.READONLY }] } as Instruction;
+        registerAdded = true;
+      }
+      ixs.push(close);
+      words.push(`Close the ${label} account and return ${(a.lamports / 1e9).toFixed(6)} SOL of rent to your wallet`);
+      lamports += a.lamports;
+      st.push({ account: a.pubkey, mint: a.mint, label, words, lamports: a.lamports });
+    }
+    const memo = `morgue bury v1${opts.memoCases?.length ? ` cases=${opts.memoCases.slice(ci * ACCOUNTS_PER_TX, ci * ACCOUNTS_PER_TX + ACCOUNTS_PER_TX).join(",")}` : ""} n=${chunk.length}`;
+    ixs.push(getAddMemoInstruction({ memo }));
+    memos.push(memo);
+    const msg = pipe(
+      createTransactionMessage({ version: 0 }),
+      (m) => setTransactionMessageFeePayer(owner, m),
+      (m) => setTransactionMessageLifetimeUsingBlockhash(bh, m),
+      (m) => appendTransactionMessageInstructions(ixs, m),
+    );
+    const tx = compileTransaction(msg);
+    const wire = getBase64EncodedWireTransaction(tx);
+    const sim: any = await rpc.simulateTransaction(wire, { encoding: "base64", sigVerify: false, replaceRecentBlockhash: true, commitment: "confirmed" }).send();
+    sims.push({ ok: !sim.value.err, err: sim.value.err ? JSON.stringify(sim.value.err, (_, v) => (typeof v === "bigint" ? v.toString() : v)) : null, logs: (sim.value.logs ?? []).slice(-6) });
+    txs.push(wire);
+    steps.push(st);
+  }
+  const feeLamportsEstimate = chunks.length * (5000 + Math.ceil((CU_LIMIT * (micro ?? 0)) / 1e6));
+  return { cluster: opts.cluster, transactions: txs, steps, lamportsReturned: lamports, feeLamportsEstimate, simulation: sims, memo: memos };
+}
+
+export async function sendSigned(cluster: Cluster, base64: string) {
+  const rpc = rpcFor(cluster);
+  const sig = await rpc.sendTransaction(base64 as any, { encoding: "base64", preflightCommitment: "confirmed", skipPreflight: false }).send();
+  for (let i = 0; i < 40; i++) {
+    const st: any = await rpc.getSignatureStatuses([sig]).send();
+    const s = st.value[0];
+    if (s?.err) return { signature: sig, ok: false, err: JSON.stringify(s.err) };
+    if (s && (s.confirmationStatus === "confirmed" || s.confirmationStatus === "finalized")) return { signature: sig, ok: true, err: null };
+    await new Promise((r) => setTimeout(r, 1000));
+  }
+  return { signature: sig, ok: false, err: "Not confirmed within 40 seconds. Check the transaction link before retrying." };
+}
+
+export type { Address };

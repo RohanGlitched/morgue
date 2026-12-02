@@ -1,0 +1,194 @@
+/**
+ * Rules v1 over every examined evidence bundle -> public derived dataset:
+ *   data/public/v1/index.json         one row per admitted death (drawer wall, report)
+ *   data/public/v1/cases/{mint}.json  case file + certificate fields
+ *   data/public/v1/funnel.json        cohort funnel and "not admitted" counts
+ * No network calls.
+ */
+import { RULES_VERSION } from "../src/core/causes";
+import { certificateHash } from "../src/core/certificate";
+import { classify } from "../src/core/rules/classify";
+import { extract, isNotable, T } from "../src/core/rules/features";
+import { getJSON, putJSON } from "../src/core/storage";
+import type { CaseFile, Evidence, IndexEntry, Trader, WalletRow } from "../src/core/types";
+import { storage } from "./lib";
+import { withhold } from "../src/core/display";
+
+function down<T>(xs: T[], n: number): T[] {
+  if (xs.length <= n) return xs;
+  const step = xs.length / n;
+  const out: T[] = [];
+  for (let i = 0; i < n; i++) out.push(xs[Math.floor(i * step)]);
+  out.push(xs[xs.length - 1]);
+  return out;
+}
+
+function tagsFor(t: Trader, dev: string | null, peakDayClose: number | null, windowSellers: Set<string>): string[] {
+  const tags: string[] = [];
+  if (dev && t.address === dev) tags.push("Listed by Coingecko as this token's developer address");
+  if (t.buyCount === 0) tags.push("No purchase recorded");
+  else if (t.avgBuy != null && peakDayClose != null && t.avgBuy <= T.earlyBuyFraction * peakDayClose) tags.push("Average buy under a tenth of the peak price");
+  if (windowSellers.has(t.address)) tags.push("Sold in the collapse window");
+  if (t.label) tags.push(`Coingecko label: ${t.label}`);
+  return tags;
+}
+
+async function main() {
+  const files = await storage.list("private/evidence");
+  const all: Evidence[] = [];
+  for (const f of files) {
+    const e = await getJSON<Evidence & { _stage: string }>(storage, f);
+    if (e) all.push(e);
+  }
+  const funnel = (await getJSON<any>(storage, "private/work/funnel.json")) ?? {};
+  await putJSON(storage, "private/work/sol.json", all.find((e) => Object.keys(e.solDaily ?? {}).length)?.solDaily ?? {});
+  const devCount = new Map<string, number>();
+  for (const e of all) {
+    const d = (e as any).info?.developer;
+    if (d) devCount.set(d, (devCount.get(d) ?? 0) + 1);
+  }
+  const notAdmitted: Record<string, number> = { ...(funnel.notAdmitted ?? {}) };
+  const bump = (k: string) => (notAdmitted[k] = (notAdmitted[k] ?? 0) + 1);
+  const rows: { e: Evidence; f: ReturnType<typeof extract>; v: ReturnType<typeof classify> }[] = [];
+  for (const e of all) {
+    if ((e as any)._stage !== "examined") {
+      bump("Holders never reached 100 (holders chart)");
+      continue;
+    }
+    e.developerTokenCount = e.info?.developer ? devCount.get(e.info.developer) ?? 0 : 0;
+    const f = extract(e);
+    if (!f.dead) {
+      bump("Not dead at token level after full examination");
+      continue;
+    }
+    if (!isNotable(f)) {
+      bump("Below notability (money in or holders)");
+      continue;
+    }
+    if (f.excluded) {
+      bump(f.excluded);
+      continue;
+    }
+    rows.push({ e, f, v: classify(f) });
+  }
+  rows.sort((a, b) => a.f.timeOfDeathAt - b.f.timeOfDeathAt || a.e.mint.localeCompare(b.e.mint));
+  const index: IndexEntry[] = [];
+  let n = 0;
+  for (const { e, f, v } of rows) {
+    n++;
+    const caseNo = `26-${String(n).padStart(4, "0")}`;
+    const dev = e.info?.developer ?? null;
+    const peakDayClose = e.day.length ? Math.max(...e.day.map((d) => d[4])) : null;
+    const ws = new Set((e.windowTrades?.trades ?? []).filter((t) => t.kind === "sell" && t.usd >= T.windowSellMinUsd).map((t) => t.from));
+    const tr = [...(e.traders ?? [])].sort((a, b) => b.realized - a.realized);
+    const wallets: WalletRow[] = tr.map((t) => ({
+      address: t.address,
+      label: t.label,
+      realized: Math.round(t.realized),
+      buyUsd: Math.round(t.buyUsd),
+      sellUsd: Math.round(t.sellUsd),
+      buyCount: t.buyCount,
+      sellCount: t.sellCount,
+      avgBuy: t.avgBuy,
+      tags: tagsFor(t, dev, peakDayClose, ws),
+    }));
+    const minute = e.minute && f.peakAt ? e.minute.filter((c) => c[0] >= f.peakAt! - 3 * 3600 && c[0] <= (f.collapseAt ?? f.peakAt!) + 6 * 3600) : null;
+    const cert = {
+      mint: e.mint,
+      rules: RULES_VERSION,
+      mechanism: f.mechanism,
+      posterior: v.posterior,
+      code: v.code,
+      status: v.status,
+      conditions: f.conditions,
+      bornAt: e.poolCreatedAt,
+      diedAt: f.timeOfDeathAt,
+      evidence: (e.liq?.events ?? []).filter((x) => x.kind === "remove").map((x) => x.tx).slice(0, 20),
+      snapshot: e.snapshotAt,
+    };
+    const c: CaseFile = {
+      caseNo,
+      mint: e.mint,
+      symbol: withhold(e.symbol),
+      name: withhold(e.name),
+      imageUrl: e.isNsfw === false ? e.imageUrl : null,
+      pool: e.pool,
+      poolName: withhold(e.poolName),
+      dex: e.dex,
+      origin: f.origin,
+      bornAt: e.poolCreatedAt,
+      diedAt: f.timeOfDeathAt,
+      diedBasis: f.timeOfDeathBasis,
+      lastBreathAt: f.lastBreathAt,
+      lastTradeAt: e.lastTradeAt,
+      ageAtDeathHours: f.ageAtDeathHours,
+      graduatedAt: e.launchpad?.completedAt ?? null,
+      mechanism: f.mechanism,
+      t90Min: f.t90Min,
+      verdict: { code: v.code, status: v.status, top: v.top, posterior: v.posterior, possible: v.possible, reason: v.reason },
+      indicators: v.indicators,
+      conditions: f.conditions,
+      money: { in: Math.round(f.moneyIn), out: Math.round(f.moneyOut), profit: Math.round(f.profitTaken), loss: Math.round(f.lossTaken), traders: f.traderCount },
+      shares: { zeroBuy: f.zeroBuyShare, early: f.earlyShare, developer: f.devShare },
+      wallets,
+      removals: { count: f.removals, usd: Math.round(f.removedUsd), share: f.removalShare, role: f.removerRole, events: (e.liq?.events ?? []).slice(0, 60) },
+      window: e.windowTrades ? { from: e.windowTrades.from, to: e.windowTrades.to, sellers: f.windowSellers, topShare: f.topWindowSellerShare, sellUsd: f.windowSellUsd } : null,
+      holders: { peak: f.holdersPeak, atDeath: f.holdersAtDeath, now: e.info?.holdersNow ?? null, series: e.holders ?? [] },
+      developer: { address: dev, pctNow: e.info?.developerPct ?? null, sharedCount: e.developerTokenCount },
+      chart: {
+        day: e.day.map((d) => [d[0], d[4], Math.round(d[5])] as [number, number, number]),
+        minute: minute ? down(minute, 360).map((d) => [d[0], d[4], Math.round(d[5])] as [number, number, number]) : null,
+      },
+      peakAt: f.peakAt,
+      collapseAt: f.collapseAt,
+      peakClose: f.peakClose,
+      sol7d: f.sol7d,
+      pending: f.pending,
+      missing: f.missing,
+      retrievedAt: e.snapshotAt,
+      hash: certificateHash(cert),
+    };
+    await putJSON(storage, `public/v1/cases/${e.mint}.json`, c);
+    const top = wallets[0];
+    index.push({
+      caseNo,
+      mint: e.mint,
+      symbol: withhold(e.symbol),
+      name: withhold(e.name),
+      origin: f.origin,
+      dex: e.dex,
+      bornAt: e.poolCreatedAt,
+      diedAt: f.timeOfDeathAt,
+      ageAtDeathHours: Math.round(f.ageAtDeathHours * 10) / 10,
+      mechanism: f.mechanism,
+      code: v.code,
+      status: v.status,
+      p: v.top ? v.posterior[v.top] ?? null : null,
+      moneyIn: Math.round(f.moneyIn),
+      profit: Math.round(f.profitTaken),
+      topWallet: top && top.realized > 0 ? top.address : null,
+      topRealized: top && top.realized > 0 ? top.realized : null,
+      pending: f.pending,
+      posterior: v.posterior,
+    });
+  }
+  await putJSON(storage, "public/v1/index.json", { rules: RULES_VERSION, snapshotAt: all[0]?.snapshotAt ?? null, generatedAt: Math.floor(Date.now() / 1000), cases: index });
+  const publicFunnel = { ...funnel, notAdmitted, admitted: index.length };
+  delete (publicFunnel as any).sliceCounts;
+  await putJSON(storage, "public/v1/funnel.json", publicFunnel, true);
+  const tally: Record<string, number> = {};
+  for (const r of index) tally[`${r.code}/${r.status}`] = (tally[`${r.code}/${r.status}`] ?? 0) + 1;
+  console.log(`Admitted ${index.length} deaths.`, tally);
+  console.log("Not admitted:", notAdmitted);
+  for (const r of index.slice(0, 400)) {
+    const c = rows.find((x) => x.e.mint === r.mint)!;
+    console.log(
+      [r.caseNo, r.symbol.slice(0, 10).padEnd(10), r.origin.padEnd(15), c.f.mechanism.padEnd(7), (c.f.t90Min == null ? "-" : Math.round(c.f.t90Min)).toString().padStart(6), r.code.padEnd(2), r.status.padEnd(12), JSON.stringify(r.posterior), `$${r.moneyIn}`, c.f.missing.join("|")].join(" "),
+    );
+  }
+}
+
+main().catch((e) => {
+  console.error(e);
+  process.exit(1);
+});

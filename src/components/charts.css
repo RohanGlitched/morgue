@@ -1,0 +1,223 @@
+.fig {
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+  padding: 24px;
+}
+@media (max-width: 600px) {
+  .fig {
+    padding: 16px 12px;
+  }
+}
+.fig-title {
+  font-size: var(--s-1);
+  font-weight: 600;
+  margin: 0 0 14px;
+}
+.hbars {
+  display: grid;
+  grid-template-columns: minmax(0, 210px) minmax(0, 1fr) minmax(0, 150px);
+  gap: 10px 14px;
+  align-items: center;
+}
+.hbars .lab {
+  font-size: 15px;
+  line-height: 1.25;
+}
+.hbars .lab b {
+  font-weight: 700;
+  margin-right: 6px;
+}
+.hbars .val {
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+.hbars .val small {
+  color: var(--ink-2);
+  font-size: 13px;
+}
+.track {
+  position: relative;
+  height: 18px;
+  background: color-mix(in srgb, var(--steel) 22%, transparent);
+  border-radius: 0 2px 2px 0;
+}
+.track .bar {
+  position: absolute;
+  left: 0;
+  top: 2px;
+  bottom: 2px;
+  border-radius: 0 4px 4px 0;
+}
+.track .ci {
+  position: absolute;
+  top: 50%;
+  height: 2px;
+  margin-top: -1px;
+  background: var(--ink);
+}
+.track .ci::before,
+.track .ci::after {
+  content: "";
+  position: absolute;
+  top: -5px;
+  width: 2px;
+  height: 12px;
+  background: var(--ink);
+}
+.track .ci::before {
+  left: 0;
+}
+.track .ci::after {
+  right: 0;
+}
+@media (max-width: 700px) {
+  .hbars {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .hbars .lab {
+    grid-column: 1 / -1;
+    margin-bottom: -6px;
+  }
+}
+.stack-row {
+  display: grid;
+  grid-template-columns: minmax(0, 230px) minmax(0, 1fr);
+  gap: 8px 16px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.stack {
+  display: flex;
+  gap: 2px;
+  height: 26px;
+}
+.stack > span {
+  display: block;
+  height: 100%;
+  min-width: 0;
+}
+.stack > span:first-child {
+  border-radius: 0;
+}
+.stack > span:last-child {
+  border-radius: 0 4px 4px 0;
+}
+@media (max-width: 700px) {
+  .stack-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+}
+.cols-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 160px;
+  position: relative;
+  border-bottom: 1px solid var(--ink-2);
+}
+.cols-chart > .col {
+  flex: 1 1 0;
+  min-width: 0;
+  background: var(--ink-2);
+  border-radius: 4px 4px 0 0;
+  position: relative;
+}
+.cols-chart > .col.stacked {
+  background: transparent;
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 2px;
+}
+.cols-chart > .col.stacked > i {
+  display: block;
+  width: 100%;
+}
+.cols-chart > .col.stacked > i:last-child {
+  border-radius: 4px 4px 0 0;
+}
+.cols-chart .base {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 2px dashed var(--ink);
+  opacity: 0.7;
+}
+.axis-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--ink-2);
+  margin-top: 6px;
+  font-variant-numeric: tabular-nums;
+}
+.lexis {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.lexis text {
+  font-family: var(--f-sans);
+  fill: var(--ink-2);
+}
+.lexis .life {
+  stroke-width: 1.2;
+  opacity: 0.75;
+}
+.lexis g.case:hover .life,
+.lexis g.case:focus .life {
+  stroke-width: 3;
+  opacity: 1;
+}
+.lexis g.case:focus {
+  outline: none;
+}
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  border: 1px solid var(--rule);
+  background: var(--sheet);
+}
+.stat-grid > div {
+  padding: 18px 20px;
+  border-right: 1px solid var(--rule);
+}
+.stat-grid > div:last-child {
+  border-right: 0;
+}
+.stat-grid .k {
+  font-size: var(--s-1);
+  color: var(--ink-2);
+  font-weight: 600;
+}
+.stat-grid .v {
+  font-size: var(--s3);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  margin: 4px 0;
+}
+.stat-grid .n {
+  font-size: 14px;
+  color: var(--ink-2);
+}
+@media (max-width: 700px) {
+  .stat-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .stat-grid > div {
+    border-right: 0;
+    border-bottom: 1px solid var(--rule);
+  }
+}

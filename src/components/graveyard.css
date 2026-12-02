@@ -1,0 +1,188 @@
+.gy {
+  display: grid;
+  gap: 20px;
+  padding-bottom: 96px;
+}
+.gy-form {
+  display: grid;
+  gap: 18px;
+}
+.gy-opts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 32px;
+}
+.gy-err {
+  color: var(--warn);
+  margin: 0;
+}
+.gy-note {
+  border-left: 4px solid var(--stamp);
+  padding: 8px 12px;
+  background: color-mix(in srgb, var(--stamp) 8%, var(--sheet));
+}
+.linkish {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font: inherit;
+  cursor: pointer;
+  min-height: 0;
+}
+.gy-tally h2 {
+  font-size: var(--s2);
+  margin-bottom: 10px;
+}
+.gy-group-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 16px;
+  margin: 12px 0 10px;
+}
+.gy-group-head p {
+  margin: 0;
+  flex: 1 1 260px;
+}
+.gy-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 6px;
+}
+.gy-row {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1.6fr) repeat(4, minmax(0, 1fr)) minmax(0, 0.9fr);
+  gap: 0 14px;
+  align-items: center;
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+  border-left: 6px solid var(--cause);
+  min-height: 56px;
+  padding: 6px 12px 6px 6px;
+}
+.gy-row.skeleton {
+  border-left-color: var(--steel);
+  background: linear-gradient(90deg, var(--sheet), color-mix(in srgb, var(--steel) 18%, var(--sheet)), var(--sheet));
+  background-size: 200% 100%;
+  animation: shimmer 1.2s linear infinite;
+}
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+.gy-check {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+}
+.gy-check input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--stamp);
+}
+.gy-tag {
+  display: grid;
+  min-width: 0;
+}
+.gy-tk {
+  font-weight: 700;
+  font-size: var(--s1);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.gy-cell {
+  display: grid;
+  min-width: 0;
+  font-size: 15px;
+}
+.gy-cell .fl {
+  font-size: 12px;
+  color: var(--ink-2);
+  font-weight: 600;
+}
+.gy-why {
+  grid-column: 2 / -1;
+  color: var(--ink-2);
+  padding: 2px 0 4px;
+}
+.bury-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 30;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  justify-content: space-between;
+  background: var(--sheet);
+  border: 1px solid var(--ink);
+  padding: 8px 12px;
+  min-height: 60px;
+  box-shadow: 0 -8px 20px -12px rgb(0 0 0 / 0.5);
+}
+.bury-dialog {
+  max-width: 620px;
+  width: calc(100% - 32px);
+  border: 1px solid var(--ink);
+  background: var(--sheet);
+  color: var(--ink);
+  padding: 28px;
+}
+.bury-dialog::backdrop {
+  background: rgb(10 16 18 / 0.55);
+}
+.bury-dialog h2 {
+  font-size: var(--s2);
+  margin-bottom: 12px;
+}
+.gy-understand {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+  margin-top: 12px;
+}
+.gy-understand input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--stamp);
+}
+.gy-result.done {
+  border-left: 6px solid var(--ok);
+}
+.gy-result.error {
+  border-left: 6px solid var(--warn);
+}
+@media (max-width: 900px) {
+  .gy-row {
+    grid-template-columns: 44px minmax(0, 1fr) minmax(0, 1fr);
+    gap: 4px 10px;
+    padding: 8px 10px 8px 4px;
+  }
+  .gy-row .gy-tag {
+    grid-column: 2 / -1;
+  }
+  .gy-row .gy-cell {
+    grid-column: auto;
+  }
+  .gy-row > .gy-cell:nth-of-type(odd) {
+    grid-column: 2;
+  }
+  .gy-why {
+    grid-column: 1 / -1;
+  }
+  .bury-bar .btn {
+    width: 100%;
+  }
+}
+

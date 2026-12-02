@@ -1,0 +1,18 @@
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+.env
+.env.local
+.env*.local
+# raw Coingecko responses and call ledger: never public
+data/private/
+spikes/raw/
+spikes/raw_pro/
+spikes/raw_rpc/
+spikes/*.log
+shots/
+gold/labels-*.csv
+gold/ai-rater-*.jsonl
+*.keypair.json

@@ -1,0 +1,72 @@
+symbol	dex	dead	tok_reserve	last_breath	collapse	t90_min	mechanism	n_remove	rem_share	rem_role	rem_usd	pnl_pos	n_zero_buy	zero_buy_share	early_share	dev_share	top_wallet	top_pnl	holders_now	sol7d	probs	verdict
+MIKA	pumpswap (pump.fun gra	True	672.7573550378582	2026-11-02	None	None	slow	0	None	None	0	308770	7	0.01	0.06	0.0	94ZE…5468	34428	102	-0.078	{'A': 1.0}	A
+1B	pumpswap (pump.fun gra	False	172.05736721554538	2026-11-22	2026-11-22 22:30	23.0	rapid	0	None	None	0	34038	4	0.02	0.0	0.0	BHbn…8n7b	18065	12	-0.121	{}	U
+WLM	pumpswap (pump.fun gra	True	186.20201394939195	2026-11-09	2026-11-09 22:23	5.0	sudden	0	None	None	0	32027	2	0.68	0.0	0.0	G6uF…mEyw	20162	36	-0.085	{'P': 1.0}	P
+Milly	pumpswap (pump.fun gra	True	304.2103008718698	2026-11-10	None	None	slow	0	None	None	0	31638	20	0.53	0.0	0.24	yHCx…6PRe	7656	12	-0.085	{'A': 1.0}	A
+CLAUDIO	pumpswap (pump.fun gra	False	246.429638644949	2026-11-23	2026-11-23 20:01	6.0	sudden	0	None	None	0	116847	4	0.89	0.0	0.0	9Ax1…2PTN	28240	17	-0.121	{'P': 1.0}	P
+Retard	pumpswap (pump.fun gra	True	459.1229187356248	2026-11-15	None	None	slow	0	None	None	0	81064	6	0.1	0.26	0.26	95TW…oKep	21333	154	-0.217	{'D': 0.53, 'M': 0.47}	U
+Retard	pumpswap (pump.fun gra	True	332.1358959100018	2026-11-15	2026-10-27 23:23	19.0	rapid	0	None	None	0	55903	3	0.05	0.0	0.52	yHCx…6PRe	29020	40	-0.217	{'D': 1.0}	D
+SOL2	pumpswap (pump.fun gra	False	561.6158553901508	2026-11-25	2026-11-25 17:56	9.0	sudden	0	None	None	0	90131	9	0.96	0.0	0.0	CqhE…G2DG	23948	119	-0.073	{'P': 1.0}	P
+whitepaper	pumpswap (pump.fun gra	True	365.0318587437421	2026-10-31	2026-10-31 15:27	4.0	sudden	0	None	None	0	59195	0	0.0	0.0	0.0	J5Ug…9AUf	6464	None	-0.078	{}	U
+THRONG	pumpswap (pump.fun gra	True	728.5089984073527	2026-11-13	2026-11-13 06:00	310.0	rapid	0	None	None	0	141338	2	0.01	0.0	0.01	7YG1…tdbg	9825	104	-0.128	{}	U
+RFC	pumpswap (pump.fun gra	True	355.4885251642909	2026-11-15	None	None	slow	0	None	None	0	52273	23	0.18	0.0	0.57	yHCx…6PRe	30052	50	-0.217	{'D': 0.63, 'M': 0.37}	D
+SCAM	pumpswap (pump.fun gra	True	652.2677547296121	2026-10-29	2026-10-29 21:23	3.0	sudden	1	0.99	deployer	38812	217610	4	0.85	0.0	0.0	3XeK…n2yC	96290	381	-0.049	{'L': 0.51, 'P': 0.49}	U
+MOCHI	pumpswap (pump.fun gra	True	936.668218160697	2026-10-21	None	None	slow	0	None	None	0	81221	38	0.81	0.0	0.0	C9Rv…Qi2r	3854	57	-0.065	{'A': 1.0}	A
+ALON	pumpswap (pump.fun gra	True	0.0	2026-11-26	None	None	slow	0	None	None	0	4	1	1.0	0.0	0.0	FT2j…5MeX	4	9	-0.073	{'A': 1.0}	A
+ICG	pumpswap (pump.fun gra	True	945.8617436437179	2026-10-29	2026-10-29 22:33	20.0	rapid	1	0.98	deployer	16944	110005	5	0.66	0.0	0.0	AWH6…h6xt	46491	421	-0.049	{'L': 0.56, 'P': 0.44}	U
+SLOPINU	pumpswap (pump.fun gra	True	82.03642141457081	2026-10-30	None	None	slow	0	None	None	0	26737	8	0.15	0.0	0.0	BPDy…3dEK	2475	133	-0.078	{'A': 1.0}	A
+MMGA	pumpswap (pump.fun gra	True	123.2361012140821	2026-10-28	2026-10-27 15:29	206.0	rapid	0	None	None	0	30157	5	0.1	0.0	0.0	9qz7…hWpw	1895	273	-0.049	{}	U
+EMBER	pumpswap (pump.fun gra	False	1.553071059806543e-06	2026-12-01	None	None	drained	6	1.0	deployer	334743	1	0	0.0	0.0	0.0	5WB4…bp2P	0	23	0.0	{'L': 1.0}	L
+HODL / ANSEM	meteora-damm-v2	False	120389.64728557835	2026-07-05	None	None	drained	2	0.0	pool's first liquidity	0	1939169	12	0.2	0.13	0.0	AgmL…zN51	419264	6139	0.0	{}	U
+TripleT / ANSEM	meteora-damm-v2	False	175495.2640564508	2026-07-23	None	None	drained	4	0.96	other wallet	148	4934607	13	0.19	0.16	0.0	FHpc…7wCT	570391	25119	-0.007	{'L': 1.0}	L
+NORMIE / ANSEM	meteora-damm-v2	False	6854.6707270213365	2026-07-23	None	None	drained	7	0.97	other wallet	17	897308	7	0.13	0.37	0.01	DaqS…2p8U	151781	7199	-0.007	{'L': 1.0}	L
+SCAM / ANSEM	meteora-damm-v2	False	36964.475659113436	2026-08-29	None	None	drained	5	0.89	other wallet	61	2805194	12	0.16	0.0	0.0	AgmL…zN51	822498	7562	0.0	{'L': 1.0}	L
+CSR / ZERO	meteora-damm-v2	False	8349.426220607853	2026-07-05	None	None	slow	0	None	None	0	6509	4	0.64	0.04	0.0	BxhK…xsgC	2526	260	0.0	{'A': 1.0}	A
+DADDY / ANSEM	meteora-damm-v2	False	324340.8902224145	2026-07-06	None	None	drained	6	0.97	pool's first liquidity	500	46751240	14	0.12	0.01	0.0	6jvY…6QPV	14175055	63807	0.0	{'L': 1.0}	L
+RTM / ANSEM	meteora-damm-v2	False	26163.80571086155	2026-07-04	None	None	drained	3	0.88	other wallet	66	750855	16	0.36	0.19	0.0	Asqt…RVTT	49557	2988	0.0	{'L': 1.0}	L
+COBRA / ANSEM	meteora-damm-v2	False	26070.88389076871	2026-07-06	None	None	drained	3	0.89	other wallet	75	313448	7	0.12	0.11	0.04	5Ukb…tHBJ	29606	1162	0.0	{'L': 1.0}	L
+CSR / MOTHER	meteora-damm-v2	False	8349.426220607853	2026-07-04	None	None	slow	0	None	None	0	6509	4	0.64	0.04	0.0	BxhK…xsgC	2526	260	0.0	{'A': 1.0}	A
+CSR / Shiro	meteora-damm-v2	False	8349.426220607853	2026-07-04	None	None	slow	0	None	None	0	6509	4	0.64	0.04	0.0	BxhK…xsgC	2526	260	0.0	{'A': 1.0}	A
+CSR / MOMO	meteora-damm-v2	False	8349.426220607853	2026-07-04	None	None	slow	0	None	None	0	6509	4	0.64	0.04	0.0	BxhK…xsgC	2526	260	0.0	{'A': 1.0}	A
+WORTHLESS / ANSEM	meteora-damm-v2	False	27645.95724022471	2026-07-04	None	None	drained	3	0.82	other wallet	4	2498091	9	0.13	0.0	0.0	gasT…RpnB	209550	11404	0.0	{'L': 1.0}	L
+GYAT / ANSEM	meteora-damm-v2	False	100968.63435726098	2026-07-04	None	None	drained	3	0.55	other wallet	10	4733219	11	0.17	0.0	0.0	HzuK…kVQU	855915	8550	0.0	{'L': 1.0}	L
+CSR / bullpen	meteora-damm-v2	False	8349.426220607853	2026-07-04	None	None	slow	0	None	None	0	6509	4	0.64	0.04	0.0	BxhK…xsgC	2526	260	0.0	{'A': 1.0}	A
+SOLT / bullpen	meteora-damm-v2	True	3329.0384702325855	2026-07-04	None	None	drained	4	1.0	other wallet	190	8490	8	0.52	0.0	0.0	FMLt…sPwi	3747	636	0.0	{'L': 1.0}	L
+MEME / SOL	meteora-damm-v2	True	0.3207214058303253	2026-11-02	2026-11-02 05:48	7.0	sudden	1	1.0	deployer	4060	5987	1	0.04	0.0	0.04	FFBH…4kRz	333	7	-0.078	{'L': 1.0}	L
+V2EX / SOL	meteora-damm-v2	False	90420.14503786639	2026-11-02	None	None	slow	0	None	None	0	988575	7	0.12	0.06	0.0	GnFD…MTG8	52304	5864	-0.078	{'A': 1.0}	A
+AI / SOL	meteora-damm-v2	True	0.3361865396884926	2026-11-02	2026-11-02 04:48	1.0	sudden	1	1.0	deployer	2014	784	37	0.61	0.0	0.0	aJNo…wrtP	41	None	-0.078	{'L': 0.58, 'P': 0.42}	U
+HOPE / SOL	meteora-damm-v2	True	8.626768663684174e-05	2026-11-02	2026-11-02 23:57	1229.0	rapid	1	0.18	deployer	0	0	0	0.0	1.0	0.0	HNHG…QLor	0	12	-0.078	{'E': 1.0}	E
+STEALTH / SOL	meteora-damm-v2	True	0.3323624379731146	2026-11-02	2026-11-02 03:26	1.0	sudden	1	1.0	deployer	2034	951	6	0.21	0.0	0.13	D86X…yFM8	127	None	-0.078	{'L': 1.0}	L
+STEALTH / SOL	meteora-damm-v2	True	0.33688351329838767	2026-11-02	2026-11-02 03:20	1.0	sudden	1	1.0	deployer	935	892	20	0.44	0.0	0.13	D86X…yFM8	115	6	-0.078	{'L': 1.0}	L
+STONK / BLK	meteora-damm-v2	False	2432557.6029019696	2026-11-02	None	None	slow	0	None	None	0	56409886	1	0.03	0.11	0.0	AgmL…zN51	9615836	112457	-0.078	{'A': 1.0}	A
+Anakinius / SOL	meteora-damm-v2	True	0.3187546755490748	2026-11-02	2026-11-02 02:38	7.0	sudden	1	1.0	deployer	2733	13071	0	0.0	0.0	0.0	3pxs…Nd1M	743	None	-0.078	{'L': 1.0}	L
+STEALTH / SOL	meteora-damm-v2	False	33078.604574424426	2026-11-02	2026-11-02 02:17	2.0	sudden	1	1.0	deployer	7176	4250	0	0.0	0.0	0.0	9NkA…QWnh	269	7	-0.078	{'L': 1.0}	L
+Mincho / SOL	meteora-damm-v2	True	0.4063953023723857	2026-11-01	2026-11-01 22:43	19.0	rapid	1	1.0	deployer	610	5934	0	0.0	0.0	0.0	6hGc…DNTa	365	11	-0.078	{'L': 1.0}	L
+Maxxmas / USDT	meteora-damm-v2	False	7727.3856043854685	2026-11-01	None	None	slow	0	None	None	0	57872	17	0.32	0.11	0.0	CkPF…u7xD	3724	551	-0.078	{'A': 1.0}	A
+HACKERTUBE / SOL	meteora-damm-v2	True	0.4592844758832397	2026-11-01	2026-11-01 18:45	15.0	rapid	1	1.0	deployer	1178	5311	0	0.0	0.0	0.0	ENhh…eHyN	263	5	-0.078	{'L': 1.0}	L
+MUSA / SOL	meteora-damm-v2	True	0.45907436256408196	2026-11-01	2026-11-01 17:26	1.0	sudden	2	1.0	deployer	712	2909	0	0.0	0.0	0.0	CbhS…47mw	154	5	-0.078	{'L': 1.0}	L
+57651 / SOL	meteora-damm-v2	True	399.7204324252829	2026-11-01	None	None	slow	0	None	None	0	1878	4	0.05	0.0	0.07	7dGr…uuUu	294	1042	-0.078	{'A': 1.0}	A
+VICE / SOL	meteora-damm-v2	True	1086.0825437628982	2026-11-02	None	None	slow	0	None	None	0	55961	14	0.28	0.19	0.0	3WoX…SpMn	3215	505	-0.078	{'A': 1.0}	A
+IMT / USDC	pumpswap	False	7059.373747252764	2026-07-05	None	None	slow	0	None	None	0	93305	4	0.29	0.0	0.27	H87H…8wBY	25608	2016	0.0	{'D': 1.0}	D
+IMT / USDC	pumpswap	False	7059.373747252764	2026-07-05	None	None	slow	0	None	None	0	93305	4	0.29	0.0	0.27	H87H…8wBY	25608	2016	0.0	{'D': 1.0}	D
+shitcoin / SOL	pumpswap	True	3.95920498802602e-10	2026-07-05	None	None	drained	1	1.0	deployer	23177	999	1	0.0	1.0	0.0	Cnj8…axr5	126	None	0.0	{'L': 1.0}	L
+Pussy / SOL	pumpswap	True	5.108743377913071e-10	2026-07-05	None	None	drained	1	1.0	deployer	35378	1366	0	0.0	1.0	0.0	5HtF…5Tjc	406	None	0.0	{'L': 1.0}	L
+nsmb / SOL	pumpswap	True	5.925956794813308e-10	2026-07-05	None	None	drained	1	1.0	deployer	20839	14464	1	0.94	0.06	0.0	6cNj…zWhX	13593	None	0.0	{'L': 1.0}	L
+shitcoin / SOL	pumpswap	True	1.0557558410118497e-05	2026-07-05	2026-07-05 05:12	1.0	sudden	1	1.0	deployer	37136	28482	1	0.82	0.16	0.0	9geE…knLP	23323	None	0.0	{'L': 0.52, 'P': 0.48}	U
+world / SOL	pumpswap	False	22112.537224928677	2026-07-04	None	None	drained	1	1.0	other wallet	14	1624360	23	0.4	0.04	0.0	Kv7w…7jWZ	68617	5931	0.0	{'L': 1.0}	L
+Tate / SOL	pumpswap	True	5.395905052700521e-07	2026-07-05	None	None	drained	1	1.0	deployer	22123	280	0	0.0	1.0	0.0	6He1…yvG5	28	None	0.0	{'L': 1.0}	L
+TATE / SOL	pumpswap	True	2.440492156004394e-10	2026-07-04	None	None	drained	1	1.0	deployer	18441	1041	1	0.0	1.0	0.0	Dcma…iejj	261	None	0.0	{'L': 1.0}	L
+pussy / SOL	pumpswap	True	8.673218412162382e-10	2026-07-04	None	None	drained	1	1.0	deployer	31146	869	0	0.0	1.0	0.0	A3xK…kg8D	73	None	0.0	{'L': 1.0}	L
+pussy / SOL	pumpswap	True	2.7161892558306425e-07	2026-07-04	None	None	drained	1	1.0	deployer	42337	44911	0	0.0	1.0	0.0	CQPD…5jyF	20017	None	0.0	{'L': 1.0}	L
+ANSEM / IMT	pumpswap	False	638395.9749861417	2026-07-04	None	None	slow	0	None	None	0	32612480	5	0.1	0.18	0.0	8Zga…S817	1887100	153704	0.0	{'A': 1.0}	A
+shitcoin / SOL	pumpswap	True	8.049251272656208e-08	2026-07-04	None	None	drained	1	1.0	deployer	19578	550	0	0.0	1.0	0.0	7hR9…Reiw	51	None	0.0	{'L': 1.0}	L
+Tate / SOL	pumpswap	True	1.7339558464500628e-05	2026-07-04	2026-07-04 18:12	6.0	sudden	1	1.0	deployer	195497	3387	1	0.0	1.0	0.0	Hr1F…paEU	1326	None	0.0	{'L': 0.63, 'E': 0.37}	L
+Tate / SOL	pumpswap	True	1.254990932123828e-05	2026-07-04	None	None	drained	1	1.0	deployer	82964	77	0	0.0	1.0	0.0	5JyY…i3oB	75	None	0.0	{'L': 1.0}	L
+Tate / SOL	pumpswap	True	1.370674691649457e-08	2026-07-04	None	None	drained	1	1.0	deployer	139165	9489	0	0.0	1.0	0.0	3dHN…3YMy	2302	None	0.0	{'L': 1.0}	L
+NIGGA / SOL	pumpswap	True	0.03864876333834082	2026-07-04	None	None	drained	1	1.0	deployer	38092	2312	1	0.0	1.0	0.0	5V69…5acv	298	None	0.0	{'L': 1.0}	L
+MET / SOL	pumpswap	False	3190670.707454503	2026-07-04	None	None	drained	1	1.0	other wallet	21	93626093	14	0.18	0.05	0.0	4GQe…zVqS	20291464	44061	0.0	{'L': 1.0}	L
+Corruption / SOL	pumpswap	True	2590.6911875749543	2026-07-05	2026-07-04 22:23	379.0	rapid	1	1.0	other wallet	1077	114377	2	0.05	0.95	0.0	4xP2…CJPS	12225	514	0.0	{'L': 0.56, 'E': 0.44}	U
+NIGGA / SOL	pumpswap	True	0.012283024449873368	2026-07-04	None	None	drained	1	1.0	deployer	42960	4313	0	0.0	1.0	0.0	Gwam…9RwG	257	None	0.0	{'L': 1.0}	L
+ANTH / SOL	pumpswap	True	1.35090256717858e-07	2026-07-04	None	None	drained	1	1.0	deployer	33314	1159	0	0.0	1.0	0.0	65pH…w76B	307	None	0.0	{'L': 1.0}	L
+ALNR / SOL	pumpswap	True	1.2825656528788507e-08	2026-07-04	2026-07-04 15:30	45.0	rapid	1	1.0	other wallet	311	2673	0	0.0	1.0	0.0	Ap52…b8HN	1960	None	0.0	{'L': 0.56, 'E': 0.44}	U
+57651 / PUMP	pumpswap	True	399.7204324252829	2026-11-01	None	None	slow	0	None	None	0	1878	4	0.05	0.0	0.07	7dGr…uuUu	294	1042	-0.078	{'A': 1.0}	A
