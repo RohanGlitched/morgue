@@ -1,0 +1,39 @@
+{
+ "version": 1,
+ "rules": "1.1",
+ "frozenAt": "2026-12-03T20:26:29.488Z",
+ "files": [
+  {
+   "path": "docs/PREREGISTRATION.md",
+   "sha256": "c3ce762c3f40f3ef958e4c7b862f1bba362d4f12893b298d3da89ee10effbc4c"
+  },
+  {
+   "path": "docs/RULES-V1.1.md",
+   "sha256": "26c00bf1a31823f37506091e75e6817aa34f3245c1826af15d0b091bd3bef9a7"
+  },
+  {
+   "path": "src/core/causes.ts",
+   "sha256": "04bafd17d3bfa4722179bb0b6134426c0c7365cdc125adf01cf7f4cca3b541e0"
+  },
+  {
+   "path": "src/core/rules/features.ts",
+   "sha256": "184b3eefecb7c55ecaeb2d25d862b6cc55c7d3b27e354b8fe419433cdb809990"
+  },
+  {
+   "path": "src/core/rules/classify.ts",
+   "sha256": "e2b792a219a38500a4aa534f06d45456abd5be311fc8199e9f66ee39d9b15e09"
+  },
+  {
+   "path": "gold/public-cases.json",
+   "sha256": "7fa6d0d5ae9c52e9fb19f8a83c7ed077a0ff87c5ba2eef337469007f1f11fda9"
+  },
+  {
+   "path": "gold/public-eligibility.json",
+   "sha256": "6e21dedeb4d9436110ee0068ded9a5a7f93c928f2dce29e111b0a4191ab80ef8"
+  },
+  {
+   "path": "gold/split-public.json",
+   "sha256": "f6c6b5a3981ae4b4fa04df39e1099406bc55913b49ad70bb3bccf2069e72f765"
+  }
+ ]
+}

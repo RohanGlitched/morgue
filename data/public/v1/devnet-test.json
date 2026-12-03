@@ -1,0 +1,55 @@
+{
+ "ranAt": "2026-12-03T20:26:50.000Z",
+ "cluster": "devnet",
+ "wallet": "AbXKGHC3wmCUdiyqz2ax6EcCpr29M6N32HbEzEboAY5S",
+ "register": "DbRq8WMpwuviP1c424gkp5yKTUmsq2gbzQt3qK87LZ9L",
+ "accounts": [
+  {
+   "account": "ApxfP1kHzQFneDypBXoUvjcEYDc6smsPhLADyYvpbxyr",
+   "mint": "2PYf8FehDu362aBSCeAMsSvMpEdTSvHAEgyQUPBQM8Cj",
+   "program": "spl",
+   "amount": 1234.567,
+   "lamports": 754475,
+   "pubkey": "ApxfP1kHzQFneDypBXoUvjcEYDc6smsPhLADyYvpbxyr"
+  },
+  {
+   "account": "GrJm7aEHeTe4yvLjZgPeKezQW2oh7ivFoAuTZM6tbXNA",
+   "mint": "9jNw7dxLZXLWVLi7BG5Ph8nzfQytVmGqpYqb5u2qVFmp",
+   "program": "spl",
+   "amount": 0,
+   "lamports": 754475,
+   "pubkey": "GrJm7aEHeTe4yvLjZgPeKezQW2oh7ivFoAuTZM6tbXNA"
+  },
+  {
+   "account": "4bHbmun2WRx48uwYtKNK9cfmzYqwpjU6UbvDc7PiWZkT",
+   "mint": "HJw62b9ozFHM2PwoPpjds23PL71jnesQpnvHjPCNjefY",
+   "program": "token-2022",
+   "amount": 42,
+   "lamports": 767350,
+   "pubkey": "4bHbmun2WRx48uwYtKNK9cfmzYqwpjU6UbvDc7PiWZkT"
+  }
+ ],
+ "setupSignatures": [
+  "547MAPtyb7nFrUesAdjDvmxCXP7pTyRnqWvqtr4Lfas5rv6dZG8mZyMRqRYcQD3PT1jy6rCieeFXS3ofATyQevdw",
+  "4EZTd7pH9Hsaee9VcuuxANN2QV6PTGU3BZvV8FAQy8ZT3Wg7v57PCpMxufLyVwroARDvN34JQeRDb23jLYqdrYsj",
+  "4vGnpbbxwkVhxx2udnJSzug2yQEvpsn97FmzXQGwn4Dosa3PRuZYMHYvNrNxUGDESvRhgmctyatsGmWAYCXtiR5f"
+ ],
+ "burialSignatures": [
+  "3yWdYn5VgsmpKp9VEPhiseCdAKRm1HnLdJvwSX9U7RA1dv4tGDh14ACYgXUg5HjNuKW9T3bQXSkLEXMenE6zS2RW"
+ ],
+ "memo": [
+  "morgue bury v1 cases=devnet-test,devnet-test,devnet-test n=3"
+ ],
+ "allClosed": true,
+ "lamportsInAccounts": 2276300,
+ "balanceChangeLamports": 2271100,
+ "registerListsBurial": true,
+ "owner": "AbXKGHC3wmCUdiyqz2ax6EcCpr29M6N32HbEzEboAY5S",
+ "note": "Devnet only. Three throwaway test tokens (two SPL, one Token-2022; one with a zero balance) were minted to the Morgue devnet tester, then buried with the same builder the site uses: BurnChecked + CloseAccount, one v0 transaction, memo, register address attached as a read-only key. Lamports are the accounts' actual balances on devnet (devnet rent differs from mainnet). No mainnet transaction was signed.",
+ "explorer": {
+  "burial": [
+   "https://explorer.solana.com/tx/3yWdYn5VgsmpKp9VEPhiseCdAKRm1HnLdJvwSX9U7RA1dv4tGDh14ACYgXUg5HjNuKW9T3bQXSkLEXMenE6zS2RW?cluster=devnet"
+  ],
+  "register": "https://explorer.solana.com/address/DbRq8WMpwuviP1c424gkp5yKTUmsq2gbzQt3qK87LZ9L?cluster=devnet"
+ }
+}
