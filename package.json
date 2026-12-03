@@ -24,6 +24,7 @@
     "@solana-program/token": "^0.18.0",
     "@solana-program/token-2022": "^0.20.2",
     "@solana/kit": "^8.6.0",
+    "@vercel/oidc": "^3.8.10",
     "@wallet-standard/app": "^1.1.1",
     "@wallet-standard/base": "^1.1.1",
     "next": "^15.5.29",

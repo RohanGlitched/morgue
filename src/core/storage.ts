@@ -58,8 +58,17 @@ export class LocalStorage implements Storage {
   }
 }
 
-/** Placeholder for the GCS adapter (phase 2): same interface, bucket = GCS_BUCKET. */
+/**
+ * Local files by default (data/). STORE_DRIVER=gcs, or running on Vercel with GCS_BUCKET set, switches to the bucket
+ * (keyless: VM metadata token, Vercel OIDC to workload identity federation, or the gcloud login).
+ */
 export function storageFromEnv(root = path.join(process.cwd(), "data")): Storage {
+  const gcs = process.env.STORE_DRIVER === "gcs" || (!!process.env.VERCEL && !!process.env.GCS_BUCKET && process.env.STORE_DRIVER !== "local");
+  if (gcs && process.env.GCS_BUCKET) {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const { GcsStorage } = require("./gcs") as typeof import("./gcs");
+    return new GcsStorage(process.env.GCS_BUCKET, { cacheMs: 60_000 });
+  }
   return new LocalStorage(root);
 }
 
