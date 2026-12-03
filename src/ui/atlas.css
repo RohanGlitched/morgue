@@ -1,0 +1,43 @@
+.atlas-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin: clamp(10px, 1.6vw, 22px) 0 4px; flex-wrap: wrap; }
+.atlas-head h2 { font-size: clamp(17px, 1.5vw, 20px); font-weight: 600; letter-spacing: -0.01em; line-height: 1.25; max-width: 60ch; }
+.atlas { position: relative; min-height: 380px; }
+.atlas svg { display: block; width: 100%; height: auto; overflow: visible; touch-action: pan-y; }
+.atlas .band-label { cursor: pointer; outline: none; }
+.atlas .band-label:focus-visible .focus-box { stroke: var(--focus); stroke-width: 2; }
+.atlas text { font-family: var(--text); fill: var(--ink); }
+.atlas .t-name { font-size: 15px; font-weight: 600; }
+.atlas .t-count { font-size: 14px; fill: var(--ink2); font-weight: 500; }
+.atlas .t-plain { font-size: 12.5px; fill: var(--ink3); }
+.atlas .t-month { font-size: 12.5px; fill: var(--ink3); }
+.atlas .t-callout { font-size: 13.5px; fill: var(--ink2); }
+.atlas .t-link { font-size: 13.5px; font-weight: 600; fill: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.atlas .callout:focus-visible { outline: 2px solid var(--focus); }
+.atlas .grid { stroke: var(--line2); stroke-width: 1; }
+.atlas .rule { stroke: var(--line); stroke-width: 1; }
+.atlas .dot { transition: opacity 0.18s; cursor: pointer; }
+.atlas.dim .dot:not(.on) { opacity: 0.14 !important; }
+.atlas .ring { fill: none; stroke: var(--ink); stroke-width: 1.6; pointer-events: none; }
+.tip { position: absolute; pointer-events: none; z-index: 5; min-width: 210px; max-width: 272px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 11px 13px 12px; box-shadow: var(--shadow); font-size: 13.5px; line-height: 1.4; opacity: 0; transform: translateY(4px); transition: opacity 0.12s, transform 0.12s; }
+.tip.show { opacity: 1; transform: none; }
+.tip b { font: 600 16px/1.2 var(--display); letter-spacing: -0.01em; }
+.tip .k { display: flex; align-items: center; gap: 7px; margin-top: 5px; }
+.tip .k i { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+.tip .r { display: flex; justify-content: space-between; gap: 14px; margin-top: 4px; color: var(--ink2); }
+.tip .r span:last-child { color: var(--ink); font-weight: 500; }
+.atlas-foot { display: flex; flex-wrap: wrap; gap: 12px 36px; align-items: center; margin-top: 14px; font-size: 13.5px; color: var(--ink2); }
+.atlas-foot svg { display: inline-block; vertical-align: middle; }
+.legend-size { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.legend-size .ls { display: inline-flex; align-items: center; gap: 5px; }
+.atlas-table { margin-top: 12px; }
+.hero { padding: clamp(24px, 3.2vw, 44px) 0 0; }
+.hero-top { padding-top: 6px; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 80px); align-items: start; }
+.hero-top > * { min-width: 0; }
+.hero h1 { font-size: clamp(32px, 3.7vw, 52px); font-weight: 600; line-height: 1.05; letter-spacing: -0.026em; max-width: 15ch; }
+.hero .lede { font-size: clamp(16px, 1.2vw, 17.5px); color: var(--ink2); max-width: 50ch; margin-bottom: 14px; }
+.hero .sub-links { display: flex; gap: 6px 22px; flex-wrap: wrap; margin-top: 14px; font-size: 15px; }
+.hero .sub-links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink2); }
+.hero .sub-links a:hover { color: var(--ink); }
+.sl-m { display: none !important; }
+@media (max-width: 860px) { .hero-top { grid-template-columns: 1fr; gap: 14px; } .sl-d { display: none !important; } .sl-m { display: flex !important; margin-top: 0 !important; } .hero h1 { max-width: none; } }
+.hero ul { list-style: none; padding: 0; margin: 10px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.hero ul li::marker { content: ""; }

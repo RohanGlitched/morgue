@@ -1,0 +1,11 @@
+.hl-strip { margin-top: clamp(40px, 6vw, 80px); padding: clamp(22px, 3vw, 36px) 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.caselist { border-top: 1px solid var(--line); }
+.caselist a { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.5fr) auto; gap: 14px; align-items: center; min-height: 56px; padding: 6px 2px; border-bottom: 1px solid var(--line); text-decoration: none; }
+.caselist a:hover { background: var(--sunk); }
+.caselist .sym { font-weight: 600; font-size: 16px; }
+.caselist .sym small { display: block; font-weight: 400; color: var(--ink3); font-size: 12.5px; }
+.caselist .dt { font-size: 14px; color: var(--ink2); text-align: right; font-variant-numeric: tabular-nums; }
+@media (max-width: 520px) { .caselist a { grid-template-columns: 1fr auto; } .caselist .cause { grid-column: 1; grid-row: 2; font-size: 14px; } .caselist .dt { grid-row: 1; grid-column: 2; } }
+.originrow { margin-bottom: 20px; }
+.originrow .top { display: flex; justify-content: space-between; gap: 12px; font-size: 15px; flex-wrap: wrap; }
+.val-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }

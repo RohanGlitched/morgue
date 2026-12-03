@@ -11,8 +11,8 @@ export function Footer({ snapshot }: { snapshot?: string }) {
             <Link className="brand" href="/"><Logo />Morgue</Link>
             <p className="about">A public record of how notable Solana tokens died, built on Coingecko's onchain data. Free to read and free to use. No fee on wallet clean-ups.</p>
           </div>
-          <div><h3>Product</h3><ul><li><Link href="/report">Report</Link></li><li><Link href="/cases">Case files</Link></li><li><Link href="/graveyard">Wallet check</Link></li><li><Link href="/register">Burial register</Link></li></ul></div>
-          <div><h3>Developers</h3><ul><li><Link href="/docs">API reference</Link></li><li><Link href="/docs/api">Response specimen</Link></li><li><Link href="/pricing">Limits and pricing</Link></li></ul></div>
+          <div><h3>Product</h3><ul><li><Link href="/report">Report</Link></li><li><Link href="/cases">Case files</Link></li><li><Link href="/wallet">Wallet check</Link></li><li><Link href="/register">Burial register</Link></li></ul></div>
+          <div><h3>Developers</h3><ul><li><Link href="/api">API reference</Link></li><li><Link href="/api">Response specimen</Link></li><li><Link href="/pricing">Limits and pricing</Link></li></ul></div>
           <div><h3>Method</h3><ul><li><Link href="/method">How a cause is decided</Link></li><li><Link href="/method#causes">The seven causes</Link></li><li><Link href="/validation">Validation</Link></li><li><Link href="/method#limits">Limits</Link></li></ul></div>
           <div><h3>Data</h3><ul><li><a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">Coingecko API</a></li><li><a href="https://www.geckoterminal.com" target="_blank" rel="noopener">GeckoTerminal</a></li><li><Link href="/report#cite">Cite Morgue</Link></li><li><Link href="/method#cohort">Cohort definition</Link></li></ul></div>
         </div>

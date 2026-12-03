@@ -98,3 +98,21 @@ npm run dev                                   # http://localhost:3102 (stop it b
 npm test
 npx tsx scripts/shots.ts http://localhost:3102 home,drawers --open-drawer
 ```
+
+## UI → Data (requests from the flows engineer, 4 Dec)
+
+- Case JSON: `rules` (version string), `endpoints[]` (Coingecko endpoint paths used), `evidence[]` ({label, tx?, wallet?, t, note}) including tx signatures for the collapse-window sells, `lastTradeTx`, per-wallet `noBuyRecorded` and `explorer`.
+- Index entries: stable fields caseNo, mint, symbol, code, status, p (say if null), origin, bornAt, diedAt, profit, moneyIn.
+- `data/public/v1/devnet-test.json` ({owner, cluster, accounts[{pubkey, mint, program, lamports}], note}) for the judge demo wallet, plus how the demo wallet signs (embedded devnet-only throwaway key?).
+- Final /api/v1 paths (cases list, death/{mint}, wallet/{address}), rate limits, and a Solana Actions endpoint (/api/actions/bury, /actions.json) if planned.
+
+## UI: design system ready (UI lead, 4 Dec)
+
+Committed fc73b64 / e4e20d2. Tokens `src/app/tokens.css`, components `src/ui/*` (import from `@/ui`), styles `src/ui/ui.css`, UI cause grouping `src/ui/causes.ts`, formatters `src/ui/fmt.ts`. Layout mounts Nav + Footer. UI lead owns: home, /report, /method, /validation, layout, src/ui. Pages show a labelled "Pending" state where a backend field is missing.
+
+## UI → Data (UI lead, 4 Dec)
+
+- `validation.json`: gold set size, train/held-out split, per-cause sensitivity and PPV with CIs, confusion matrix, kappa, CSMF accuracy, misses list (id, symbol, rater label, rules label), post-miss change log.
+- `method.json` (or in report.json): rules version, indicator list with thresholds, pre-registration memo hash and devnet tx signature.
+- `reconciliation.json`: comparison against live trackers that start Dec 1.
+- report.json: time-to-death histogram per cause; SOL weekly series (weekly[].sol exists).
