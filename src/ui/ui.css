@@ -93,7 +93,7 @@ table.t th.n, .table th.r { text-align: right; }
 
 /* segmented toggle */
 .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); padding: 2px; }
-.seg button { min-height: 40px; min-width: 44px; padding: 0 14px; border: 0; border-radius: 8px; background: transparent; cursor: pointer; font-weight: 500; font-size: 14.5px; color: var(--ink2); }
+.seg button { min-height: 44px; min-width: 44px; padding: 0 14px; border: 0; border-radius: 8px; background: transparent; cursor: pointer; font-weight: 500; font-size: 14.5px; color: var(--ink2); }
 .seg button[aria-pressed="true"] { background: var(--btn); color: var(--btn-ink); }
 
 /* sections */
@@ -146,7 +146,7 @@ table.t th.n, .table th.r { text-align: right; }
 .f-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) repeat(4, minmax(0, 1fr)); gap: 40px 32px; padding: 56px 0 40px; }
 .f-grid h3 { font: 600 15px/1.2 var(--text); letter-spacing: 0; margin-bottom: 12px; }
 .f-grid ul { list-style: none; margin: 0; padding: 0; }
-.f-grid li a { display: inline-flex; align-items: center; min-height: 36px; color: var(--ink2); text-decoration: none; font-size: 15px; }
+.f-grid li a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; color: var(--ink2); text-decoration: none; font-size: 15px; }
 .f-grid li a:hover { color: var(--ink); text-decoration: underline; }
 .f-grid .about { color: var(--ink2); font-size: 15px; max-width: 34ch; margin-top: 14px; }
 .f-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 32px; padding: 22px 0 36px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--ink3); }

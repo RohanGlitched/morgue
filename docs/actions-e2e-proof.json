@@ -1,0 +1,76 @@
+{
+  "label": "Solana Actions end to end, external signer, devnet",
+  "at": "2026-12-03T20:41:42.047Z",
+  "site": "https://morgue-pi.vercel.app",
+  "cluster": "devnet",
+  "chain": "solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1",
+  "signer": "5YMVNkmbR1cdcggB9pGYymV4ZvUkNXLy4rx8W7ETJ5D4",
+  "signerNote": "A fresh keypair made for this run. It is not a treasury, funder or personal key.",
+  "actionsJson": {
+    "rules": [
+      {
+        "pathPattern": "/case/*",
+        "apiPath": "/api/actions/case/*"
+      },
+      {
+        "pathPattern": "/bury",
+        "apiPath": "/api/actions/bury"
+      },
+      {
+        "pathPattern": "/api/actions/**",
+        "apiPath": "/api/actions/**"
+      }
+    ]
+  },
+  "card": {
+    "endpoint": "https://morgue-pi.vercel.app/api/actions/bury",
+    "status": 200,
+    "headers": {
+      "x-action-version": "2.4",
+      "x-blockchain-ids": "solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1",
+      "cors": "*"
+    },
+    "type": "action",
+    "title": "Bury my dead tokens",
+    "label": "Bury",
+    "actions": [
+      {
+        "type": "transaction",
+        "label": "Bury up to 8 dead tokens",
+        "href": "https://morgue-pi.vercel.app/api/actions/bury"
+      },
+      {
+        "type": "external-link",
+        "label": "Choose which tokens in the graveyard",
+        "href": "https://morgue-pi.vercel.app/graveyard"
+      }
+    ]
+  },
+  "post": {
+    "status": 200,
+    "type": "transaction",
+    "message": "Burns and closes 3 accounts on devnet and returns 0.002276 SOL of rent to you. Burning cannot be undone."
+  },
+  "demoSetupSignature": "2cwXRsuu4Cs4wVKDZpb7UaDG7sYJDTrvTpya8PnmB7KDvrVNtyMg8YYz6ufy2658VvKjkQNuPn1aX1QyHZewn78G",
+  "accountsBefore": [
+    {
+      "account": "FbrmyDZ7HhBrwXZ9YyU3SDZUGZ674NZ7trxVPydv5eH4",
+      "program": "spl",
+      "lamports": 754475
+    },
+    {
+      "account": "FjE46KcxDU3JEXSL28Tgvd2rtCnLCTKXiHhyDBMWsjAc",
+      "program": "spl",
+      "lamports": 754475
+    },
+    {
+      "account": "DZtkgnKhfMCkaQCV6ErC2AY3C2SMTN54eD3cXPbvK1Ye",
+      "program": "token-2022",
+      "lamports": 767350
+    }
+  ],
+  "burialSignature": "5a6vrXrTw159Ng7nGbTrtjbp2RqKUZiXtdvr2drEa2snYKQ9yTzWjGnF4qxReDbDGKCSCA3RyUg51uQ5YySEPfBJ",
+  "explorer": "https://explorer.solana.com/tx/5a6vrXrTw159Ng7nGbTrtjbp2RqKUZiXtdvr2drEa2snYKQ9yTzWjGnF4qxReDbDGKCSCA3RyUg51uQ5YySEPfBJ?cluster=devnet",
+  "accountsAfter": 0,
+  "balanceChangeLamports": 2271100
+}

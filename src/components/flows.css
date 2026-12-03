@@ -57,3 +57,6 @@
 .prose a, .case-lead a, .note a { text-decoration: underline; text-underline-offset: 3px; }
 .fx-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .case-lead { max-width: 66ch; margin-bottom: 20px; }
+.fx-txlink { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 3px; }
+.fx-reg td, .fx-reg th { vertical-align: middle; }
+table.table a.mono { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 3px; }
