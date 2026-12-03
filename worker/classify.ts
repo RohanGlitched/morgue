@@ -13,6 +13,12 @@ import { getJSON, putJSON } from "../src/core/storage";
 import type { CaseFile, Evidence, IndexEntry, Trader, WalletRow } from "../src/core/types";
 import { storage } from "./lib";
 import { withhold } from "../src/core/display";
+import { caseCitation } from "../src/core/cite";
+import { isRoundTrip } from "../src/core/rules/features";
+import type { EvidenceItem } from "../src/core/types";
+import { promises as fsp } from "node:fs";
+import path from "node:path";
+import { ROOT } from "./lib";
 
 function down<T>(xs: T[], n: number): T[] {
   if (xs.length <= n) return xs;
@@ -34,7 +40,11 @@ function tagsFor(t: Trader, dev: string | null, peakDayClose: number | null, win
 }
 
 async function main() {
-  const files = await storage.list("private/evidence");
+  const manifest = await getJSON<{ stages: Record<string, string> }>(storage, "private/work/manifest-full.json");
+  let files = await storage.list("private/evidence");
+  if (manifest) files = files.filter((f) => manifest.stages[path.basename(f, ".json")] != null);
+  // start from a clean case directory so that mints no longer admitted do not linger
+  await fsp.rm(path.join(ROOT, "data", "public", "v1", "cases"), { recursive: true, force: true });
   const all: Evidence[] = [];
   for (const f of files) {
     const e = await getJSON<Evidence & { _stage: string }>(storage, f);
@@ -83,6 +93,10 @@ async function main() {
     const tr = [...(e.traders ?? [])].sort((a, b) => b.realized - a.realized);
     const wallets: WalletRow[] = tr.map((t) => ({
       address: t.address,
+      solscan: `https://solscan.io/account/${t.address}`,
+      explorer: t.explorer,
+      noBuyRecorded: t.buyCount === 0,
+      roundTrip: isRoundTrip(t),
       label: t.label,
       realized: Math.round(t.realized),
       buyUsd: Math.round(t.buyUsd),
@@ -90,8 +104,25 @@ async function main() {
       buyCount: t.buyCount,
       sellCount: t.sellCount,
       avgBuy: t.avgBuy,
-      tags: tagsFor(t, dev, peakDayClose, ws),
+      tags: [...tagsFor(t, dev, peakDayClose, ws), ...(isRoundTrip(t) ? ["Round-trip wallet (volume, excluded from the totals)"] : [])],
     }));
+    const evidence: EvidenceItem[] = [];
+    for (const x of (e.liq?.events ?? []).filter((y) => y.kind === "remove").sort((a, b) => b.usd - a.usd).slice(0, 8))
+      evidence.push({ label: "Liquidity removed", tx: x.tx, wallet: x.from, t: x.t, usd: Math.round(x.usd), note: "Removal recorded by Coingecko liquidity_events" });
+    const bigSells = (e.windowTrades?.trades ?? []).filter((x) => x.kind === "sell").sort((a, b) => b.usd - a.usd).slice(0, 8);
+    for (const x of bigSells) evidence.push({ label: "Large sell in the collapse window", tx: x.tx, wallet: x.from, t: x.t, usd: Math.round(x.usd), note: "Sell of $500 or more, Coingecko trades/range" });
+    const endpoints = [
+      "/onchain/networks/solana/tokens/multi/{mints}",
+      "/onchain/networks/solana/tokens/{mint}/top_traders",
+      "/onchain/networks/solana/pools/{pool}/ohlcv/day",
+      "/onchain/networks/solana/tokens/{mint}/info",
+      "/onchain/networks/solana/tokens/{mint}/holders_chart",
+      ...(e.minute ? ["/onchain/networks/solana/pools/{pool}/ohlcv/minute"] : []),
+      ...(e.liq?.tracked ? ["/onchain/networks/solana/pools/{pool}/liquidity_events"] : []),
+      ...(e.quoteBalanceNow != null ? ["/onchain/networks/solana/pools/{pool}?include_composition=true"] : []),
+      ...(e.windowTrades ? ["/onchain/networks/solana/tokens/{mint}/trades/range"] : []),
+      "/coins/solana/market_chart",
+    ];
     const minute = e.minute && f.peakAt ? e.minute.filter((c) => c[0] >= f.peakAt! - 3 * 3600 && c[0] <= (f.collapseAt ?? f.peakAt!) + 6 * 3600) : null;
     const cert = {
       mint: e.mint,
@@ -106,7 +137,15 @@ async function main() {
       evidence: (e.liq?.events ?? []).filter((x) => x.kind === "remove").map((x) => x.tx).slice(0, 20),
       snapshot: e.snapshotAt,
     };
+    const hash = certificateHash(cert);
+    const sym = withhold(e.symbol);
     const c: CaseFile = {
+      rules: RULES_VERSION,
+      endpoints,
+      evidence,
+      lastTradeTx: null,
+      citation: caseCitation({ caseNo, mint: e.mint, symbol: sym, diedAt: f.timeOfDeathAt, code: v.code, status: v.status, hash, retrievedAt: e.snapshotAt }),
+      ogImage: `/certificate/${e.mint}/opengraph-image`,
       caseNo,
       mint: e.mint,
       symbol: withhold(e.symbol),
@@ -146,7 +185,7 @@ async function main() {
       pending: f.pending,
       missing: f.missing,
       retrievedAt: e.snapshotAt,
-      hash: certificateHash(cert),
+      hash,
     };
     await putJSON(storage, `public/v1/cases/${e.mint}.json`, c);
     const top = wallets[0];
@@ -164,6 +203,8 @@ async function main() {
       code: v.code,
       status: v.status,
       p: v.top ? v.posterior[v.top] ?? null : null,
+      pBand: v.top ? ((p) => (p >= 0.8 ? "0.8-1" : p >= 0.6 ? "0.6-0.8" : p >= 0.4 ? "0.4-0.6" : "under 0.4"))(v.posterior[v.top] ?? 0) : null,
+      rules: RULES_VERSION,
       moneyIn: Math.round(f.moneyIn),
       profit: Math.round(f.profitTaken),
       topWallet: top && top.realized > 0 ? top.address : null,

@@ -13,10 +13,11 @@ import type { Evidence } from "../src/core/types";
 import { MAJORS, QUOTES, candles, iso, isoMin, liqEvents, makeClient, mintOf, nowSec, pool, storage, traders, windowTrades } from "./lib";
 
 const args = Object.fromEntries(process.argv.slice(2).map((a) => a.replace(/^--/, "").split("=")));
-const EVERY = Number(args.every ?? 7);
+const EVERY = Number(args.every ?? 1);
+const RUN = args.run ?? "full";
 const FROM = Date.parse((args.from ?? "2026-05-16") + "T00:00:00Z") / 1000;
 const TO = Date.parse((args.to ?? "2026-11-15") + "T00:00:00Z") / 1000;
-const PAGES = Number(args.pages ?? 5);
+const PAGES = Number(args.pages ?? 10);
 const HOLDERS = Number(args.holders ?? 300);
 const DEXES = ["pumpswap", "meteora-damm-v2"] as const;
 const DAY = 86400;
@@ -33,13 +34,30 @@ interface PoolRow {
 
 async function main() {
   // Snapshot time S is fixed on the first run so cached megafilter URLs (relative hours) stay identical.
-  let run = await getJSON<{ snapshotAt: number; startedAt: string }>(storage, "private/work/run.json");
+  // Full cohort (phase 2) has its own snapshot; the preliminary Dec 2 snapshot stays in run.json.
+  const runKey = RUN === "prelim" ? "private/work/run.json" : `private/work/run-${RUN}.json`;
+  let run = await getJSON<{ snapshotAt: number; startedAt: string }>(storage, runKey);
   if (!run) {
     run = { snapshotAt: nowSec(), startedAt: new Date().toISOString() };
-    await putJSON(storage, "private/work/run.json", run);
+    await putJSON(storage, runKey, run);
   }
   const S = run.snapshotAt;
-  const cg = makeClient("run-" + new Date().toISOString().slice(0, 16));
+  // Time-sensitive reads (vitals, top traders, day candles) older than one hour before the snapshot are refetched.
+  const fresh = () => nowSec() - (S - 3600);
+  const manifest: Record<string, string> = {};
+  let lastKeyCheck = 0;
+  const keyGuard = async () => {
+    if (cg.calls - lastKeyCheck < 500) return;
+    lastKeyCheck = cg.calls;
+    const k = (await cg.get("/key", { noCache: true })).body;
+    const rem = Number(k?.current_remaining_monthly_calls ?? 0);
+    console.log(`  [key] account used ${k?.current_total_monthly_calls}, remaining ${rem}; morgue calls this run ${cg.calls}`);
+    if (rem && rem < 100000) {
+      console.log("  [key] remaining under 20% of the month: stopping");
+      process.exit(3);
+    }
+  };
+  const cg = makeClient(`${RUN}-` + new Date().toISOString().slice(0, 16));
   console.log(`Snapshot S = ${iso(S)}; sampling every ${EVERY} days, ${iso(FROM).slice(0, 10)} to ${iso(TO).slice(0, 10)}`);
 
   const key0 = await cg.get("/key", { noCache: true });
@@ -107,7 +125,8 @@ async function main() {
   const batches: string[][] = [];
   for (let i = 0; i < mints.length; i += 30) batches.push(mints.slice(i, i + 30));
   await pool(batches, 4, async (b) => {
-    const r = await cg.get(`/onchain/networks/solana/tokens/multi/${b.join(",")}?include_inactive_source=true&include=top_pools`, { maxAgeSec: 3 * DAY });
+    const r = await cg.get(`/onchain/networks/solana/tokens/multi/${b.join(",")}?include_inactive_source=true&include=top_pools`, { maxAgeSec: fresh() });
+    await keyGuard();
     for (const t of r.body?.data ?? []) vitals.set(t.attributes.address, t.attributes);
   });
   const candidates = mints.filter((m) => {
@@ -122,7 +141,8 @@ async function main() {
   const tt = new Map<string, any>();
   let emptyTT = 0;
   await pool(candidates, 4, async (m) => {
-    const r = await cg.get(`/onchain/networks/solana/tokens/${m}/top_traders?traders=max&include_address_label=true`);
+    const r = await cg.get(`/onchain/networks/solana/tokens/${m}/top_traders?traders=max&include_address_label=true`, { maxAgeSec: fresh() });
+    await keyGuard();
     tt.set(m, r.body);
     const l = traders(r.body);
     if (!l || !l.length) emptyTT++;
@@ -146,9 +166,10 @@ async function main() {
     const p = byMint.get(m)!;
     const v = vitals.get(m);
     const P = `/onchain/networks/solana/pools/${p.pool}`;
-    let day = candles((await cg.get(`${P}/ohlcv/day?limit=1000&include_empty_intervals=false`)).body);
+    await keyGuard();
+    let day = candles((await cg.get(`${P}/ohlcv/day?limit=1000&include_empty_intervals=false`, { maxAgeSec: fresh() })).body);
     if (day.length && day[0][0] > p.createdAt + 2 * DAY && p.createdAt < S - 170 * DAY) {
-      const older = candles((await cg.get(`${P}/ohlcv/day?limit=1000&include_empty_intervals=false&before_timestamp=${day[0][0]}`)).body);
+      const older = candles((await cg.get(`${P}/ohlcv/day?limit=1000&include_empty_intervals=false&before_timestamp=${day[0][0]}`, { maxAgeSec: fresh() })).body);
       const seen = new Set(day.map((c) => c[0]));
       day = [...older.filter((c) => !seen.has(c[0])), ...day].sort((a, b) => a[0] - b[0]);
     }
@@ -183,6 +204,7 @@ async function main() {
     const f0 = extract(base);
     if (!f0.dead) {
       alive++;
+      manifest[m] = "alive";
       return;
     }
     funnel.deadConfirmed++;
@@ -209,6 +231,7 @@ async function main() {
     if (peakH < T.notableHoldersPeak) {
       // not notable: keep a small stub so the funnel is reproducible, skip the expensive calls
       await putJSON(storage, `private/evidence/${m}.json`, { ...base, solDaily, _stage: "not-notable-holders" });
+      manifest[m] = "not-notable-holders";
       return;
     }
     // minute candles over the 2 days starting at the peak-close day (up to 3 pages, newest first)
@@ -269,12 +292,14 @@ async function main() {
       base.windowTrades = { from, to, trades: windowTrades(all), truncated: trunc };
     }
     await putJSON(storage, `private/evidence/${m}.json`, { ...base, solDaily, _stage: "examined" });
+    manifest[m] = "examined";
     examined++;
     funnel.examined++;
     if (examined % 25 === 0) console.log(`  examined ${examined} (alive ${alive}) calls=${cg.calls}`);
   });
 
   const key1 = await cg.get("/key", { noCache: true });
+  await putJSON(storage, `private/work/manifest-${RUN}.json`, { snapshotAt: S, run: RUN, stages: manifest });
   await putJSON(storage, "private/work/funnel.json", { ...funnel, alive, sliceCounts, notAdmitted, days: days.map((d) => iso(d).slice(0, 10)), snapshotAt: S, holderMin: HOLDERS, pages: PAGES }, true);
   console.log(`E. dead ${funnel.deadConfirmed}, examined (notable) ${examined}, alive ${alive}`);
   console.log(`Calls this run: ${cg.calls} (cache hits ${cg.cacheHits}).`);

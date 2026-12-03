@@ -36,6 +36,9 @@ export const T = {
   holdMinHours: 72,
   notableMoneyInUsd: 25000,
   notableHoldersPeak: 100,
+  /** v1.1: a round-trip wallet has this many buys and sells with buy and sell totals within roundTripTolerance */
+  roundTripMinTrades: 20,
+  roundTripTolerance: 0.03,
 } as const;
 
 const DAY = 86400;
@@ -48,15 +51,28 @@ export function origin(e: Evidence): Origin {
   return e.launchpad?.completed ? "damm-launchpad" : "damm-other";
 }
 
+/** v1.1: a wallet that bought and sold nearly equal amounts many times is volume, not investment. */
+export function isRoundTrip(w: { buyCount: number; sellCount: number; buyUsd: number; sellUsd: number }) {
+  return (
+    w.buyCount >= T.roundTripMinTrades &&
+    w.sellCount >= T.roundTripMinTrades &&
+    Math.abs(w.buyUsd - w.sellUsd) <= T.roundTripTolerance * Math.max(w.buyUsd, w.sellUsd)
+  );
+}
+
 function sum(xs: number[]) {
   return xs.reduce((a, b) => a + b, 0);
 }
 
 /** Close-based collapse: first candle at or under 10% of the peak close after which no close exceeds 30% of it. */
-export function findCollapse(c: Candle[]): { peakIdx: number; idx: number } | null {
+export function findCollapse(c: Candle[], eligiblePeak?: (x: Candle) => boolean): { peakIdx: number; idx: number } | null {
   if (!c.length) return null;
-  let peakIdx = 0;
-  for (let i = 1; i < c.length; i++) if (c[i][4] > c[peakIdx][4]) peakIdx = i;
+  let peakIdx = -1;
+  for (let i = 0; i < c.length; i++) {
+    if (eligiblePeak && !eligiblePeak(c[i])) continue;
+    if (peakIdx < 0 || c[i][4] > c[peakIdx][4]) peakIdx = i;
+  }
+  if (peakIdx < 0) return null;
   const pk = c[peakIdx][4];
   if (!(pk > 0)) return null;
   // suffix max of closes
@@ -91,7 +107,13 @@ export function extract(e: Evidence): Features {
   }
 
   // ---- collapse: minute closes first, day closes as fallback ----
-  const peakDay = day.length ? day.reduce((a, b) => (b[4] > a[4] ? b : a)) : null;
+  // v1.1 daily-candle rules: the snapshot's own UTC day is still open, so its close is not a close; and a peak must sit on a
+  // day with real volume (a single dust trade can print a 1000x close in a thin pool).
+  const openDayStart = Math.floor(e.snapshotAt / DAY) * DAY;
+  const closedDay = day.filter((d) => d[0] < openDayStart);
+  const realDay = closedDay.filter((d) => d[5] >= volumeThreshold);
+  const peakPool = realDay.length ? realDay : closedDay.length ? closedDay : day;
+  const peakDay = peakPool.length ? peakPool.reduce((a, b) => (b[4] > a[4] ? b : a)) : null;
   let peakClose: number | null = peakDay ? peakDay[4] : null;
   let peakAt: number | null = peakDay ? peakDay[0] : null;
   let collapseAt: number | null = null;
@@ -117,15 +139,18 @@ export function extract(e: Evidence): Features {
       t90Min = (collapseAt - peakAt) / 60;
     }
   }
-  if (collapseAt == null && day.length) {
-    const r = findCollapse(day);
+  if (collapseAt == null && closedDay.length) {
+    const r = findCollapse(closedDay, (x) => x[5] >= volumeThreshold || !realDay.length);
     if (r) {
-      const pk = Math.max(peakClose ?? 0, day[r.peakIdx][4]);
-      const j = day.findIndex((d, i) => i >= r.peakIdx && d[4] <= T.collapseFraction * pk);
-      if (j >= 0 && day.slice(j).every((d) => d[4] <= T.recoveryCeiling * pk)) {
-        collapseAt = day[j][0];
-        const from = peakAt ?? day[r.peakIdx][0];
-        t90Min = Math.max((collapseAt - from) / 60, T.rapidMin + 1);
+      const pk = Math.max(peakClose ?? 0, closedDay[r.peakIdx][4]);
+      const j = closedDay.findIndex((d, i) => i >= r.peakIdx && d[4] <= T.collapseFraction * pk);
+      if (j >= 0 && closedDay.slice(j).every((d) => d[4] <= T.recoveryCeiling * pk)) {
+        collapseAt = closedDay[j][0];
+        const from = peakAt ?? closedDay[r.peakIdx][0];
+        const gapMin = (collapseAt - from) / 60;
+        // close-to-close on daily candles: one day apart is a fall within 24 hours (rapid); anything the minute window
+        // could not see is longer than the window, so it is slow.
+        t90Min = gapMin <= T.rapidMin ? Math.max(gapMin, 1) : Math.max(gapMin, T.rapidMin + 1);
       }
     }
   }
@@ -173,8 +198,12 @@ export function extract(e: Evidence): Features {
   }
 
   // ---- profits ----
-  const tr: Trader[] = e.traders ?? [];
+  const allTr: Trader[] = e.traders ?? [];
   if (!e.traders || !e.traders.length) missing.push("top traders");
+  // v1.1: round-trip wallets are removed from every money and profit figure and from the notability test
+  const rtWallets = allTr.filter(isRoundTrip);
+  const roundTripIn = sum(rtWallets.map((t) => t.buyUsd));
+  const tr: Trader[] = allTr.filter((t) => !isRoundTrip(t));
   const moneyIn = sum(tr.map((t) => t.buyUsd));
   const moneyOut = sum(tr.map((t) => t.sellUsd));
   const pos = tr.filter((t) => t.realized > 0);
@@ -182,7 +211,7 @@ export function extract(e: Evidence): Features {
   const lossTaken = -sum(tr.filter((t) => t.realized < 0).map((t) => t.realized));
   const share = (xs: Trader[]) => (profitTaken > 0 ? sum(xs.map((t) => t.realized)) / profitTaken : 0);
   const zb = pos.filter((t) => t.buyCount === 0);
-  const peakForEarly = peakDay ? peakDay[4] : null;
+  const peakForEarly = peakClose;
   const early = pos.filter((t) => t.buyCount > 0 && t.avgBuy != null && peakForEarly != null && t.avgBuy <= T.earlyBuyFraction * peakForEarly);
   const hasProfit = tr.length > 0 && profitTaken > 0;
   const zeroBuyShare = hasProfit ? share(zb) : tr.length ? 0 : null;
@@ -291,6 +320,8 @@ export function extract(e: Evidence): Features {
     profitTaken,
     lossTaken,
     traderCount: tr.length,
+    roundTripWallets: rtWallets.length,
+    roundTripIn,
     zeroBuyShare,
     zeroBuyCount: zb.length,
     earlyShare,

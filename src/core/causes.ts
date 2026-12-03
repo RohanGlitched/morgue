@@ -1,6 +1,6 @@
 /** Morgue cause codes, mechanisms and contributing conditions (rules v1). Shared by worker and web. */
 
-export const RULES_VERSION = "1.0";
+export const RULES_VERSION = "1.1";
 
 export type CauseCode = "W1" | "W2" | "P" | "D" | "E" | "S" | "F";
 export type VerdictCode = CauseCode | "U";

@@ -25,7 +25,7 @@ export function makeClient(runId: string) {
     apiKey: process.env.COINGECKO_API_KEY,
     plan: (process.env.COINGECKO_PLAN as any) || "pro",
     storage,
-    maxRpm: 100,
+    maxRpm: Number(process.env.MORGUE_RPM || 85),
     maxInFlight: 4,
     callCap: Number(process.env.MORGUE_CALL_CAP || 40000),
     runId,

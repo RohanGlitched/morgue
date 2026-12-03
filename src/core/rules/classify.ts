@@ -64,10 +64,25 @@ export function indicators(f: Features): Indicator[] {
   return INDICATORS.map((d) => ({ id: d.id, label: d.label, met: v[d.id].met, value: v[d.id].value, source: d.source }));
 }
 
+/**
+ * v1.1 gates (SPEC 3.2 always required these; v1.0 only wrote them into the indicator table):
+ * P, E and S need a fall of 90% within a day (sudden or rapid); F needs a slow decline.
+ */
+export function allowed(c: CauseCode, mechanism: Features["mechanism"]): boolean {
+  const fast = mechanism === "sudden" || mechanism === "rapid";
+  if (c === "P" || c === "E" || c === "S") return fast;
+  if (c === "F") return mechanism === "slow";
+  return true;
+}
+
 export function classify(f: Features): Verdict {
   const ind = indicators(f);
   const logp: Record<CauseCode, number> = {} as any;
   for (const c of CAUSE_KEYS) {
+    if (!allowed(c, f.mechanism)) {
+      logp[c] = -Infinity;
+      continue;
+    }
     let lp = Math.log(PRIOR[c]);
     for (const d of INDICATORS) {
       const m = ind.find((x) => x.id === d.id)!.met;
@@ -77,9 +92,9 @@ export function classify(f: Features): Verdict {
     logp[c] = lp;
   }
   const mx = Math.max(...CAUSE_KEYS.map((c) => logp[c]));
-  const z = CAUSE_KEYS.reduce((a, c) => a + Math.exp(logp[c] - mx), 0);
+  const z = CAUSE_KEYS.reduce((a, c) => a + (logp[c] === -Infinity ? 0 : Math.exp(logp[c] - mx)), 0);
   const post: Record<CauseCode, number> = {} as any;
-  for (const c of CAUSE_KEYS) post[c] = Math.exp(logp[c] - mx) / z;
+  for (const c of CAUSE_KEYS) post[c] = logp[c] === -Infinity ? 0 : Math.exp(logp[c] - mx) / z;
   const ranked = [...CAUSE_KEYS].sort((a, b) => post[b] - post[a]);
   const top = ranked[0];
   const rounded: Partial<Record<CauseCode, number>> = {};

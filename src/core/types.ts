@@ -97,6 +97,8 @@ export interface Features {
   profitTaken: number;
   lossTaken: number;
   traderCount: number;
+  roundTripWallets: number;
+  roundTripIn: number;
   zeroBuyShare: number | null;
   zeroBuyCount: number;
   earlyShare: number | null;
@@ -137,6 +139,14 @@ export interface Verdict {
 
 export interface WalletRow {
   address: string;
+  /** https://solscan.io/account/{address} */
+  solscan: string;
+  /** Coingecko's own explorer_url for the wallet, when present */
+  explorer: string | null;
+  /** "No purchase recorded by Coingecko": total_buy_count = 0 (never "insider") */
+  noBuyRecorded: boolean;
+  /** v1.1: 20+ buys and 20+ sells, totals within 3%. Shown, but excluded from money in and every share. */
+  roundTrip: boolean;
   label: string | null;
   realized: number;
   buyUsd: number;
@@ -147,7 +157,31 @@ export interface WalletRow {
   tags: string[];
 }
 
+export interface EvidenceItem {
+  label: string;
+  tx?: string;
+  wallet?: string;
+  t: number;
+  note: string;
+  usd?: number;
+}
+
+export interface Citation {
+  text: string;
+  markdown: string;
+  bibtex: string;
+}
+
 export interface CaseFile {
+  rules: string;
+  /** Coingecko endpoint paths used for this case (templates) */
+  endpoints: string[];
+  evidence: EvidenceItem[];
+  /** The last recorded trade's tx hash is not exposed by the endpoints we use; null unless known. */
+  lastTradeTx: string | null;
+  citation: Citation;
+  /** path of the 1200x630 share card route for this case */
+  ogImage: string;
   caseNo: string;
   mint: string;
   symbol: string;
@@ -201,6 +235,9 @@ export interface IndexEntry {
   code: VerdictCode;
   status: Verdict["status"];
   p: number | null;
+  /** "0.8-1", "0.6-0.8", "0.4-0.6" or "under 0.4"; null when no cause was ranked */
+  pBand: string | null;
+  rules: string;
   moneyIn: number;
   profit: number;
   topWallet: string | null;

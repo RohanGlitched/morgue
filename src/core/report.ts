@@ -145,7 +145,4 @@ export function family(code: VerdictCode) {
   return code === "W1" || code === "W2" ? "W" : code;
 }
 
-/** A wallet that bought and sold nearly equal amounts many times: volume, not investment. */
-export function isRoundTrip(w: { buyCount: number; sellCount: number; buyUsd: number; sellUsd: number }) {
-  return w.buyCount >= 20 && w.sellCount >= 20 && Math.abs(w.buyUsd - w.sellUsd) <= 0.03 * Math.max(w.buyUsd, w.sellUsd);
-}
+export { isRoundTrip } from "./rules/features";
