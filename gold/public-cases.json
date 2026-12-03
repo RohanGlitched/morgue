@@ -1,0 +1,364 @@
+[
+ {
+  "mint": "EMWtbpHaNqMbjUMZguuazhuZUVLWG3z4C5oZnGJPSqxS",
+  "symbol": "GOLD",
+  "name": "Trump Digital Gold",
+  "launch_venue": "Solana; Meteora pools (DYN2 and DLMM) per DexScreener API",
+  "pool_created_approx": "2026-08-29",
+  "source_cause": "Lookonchain said the developer held 600M GOLD and 15 newly created team-linked wallets bought 224.5M more, then sold all of it for about 3,178 SOL (~$330K) as the market cap fell from about $50M to $500K after the promoting X account deleted its posts.",
+  "source_urls": [
+   "https://cointelegraph.com/news/trump-linked-account-list-gold-token-crash",
+   "https://pro.edgex.exchange/en-US/news/article/trump-digital-gold-token-rug-pull-solana",
+   "https://finway.com.ua/en/wallets-made-312k-from-the/",
+   "https://crypto.news/gold-token-crashes-99-after-trump-linked-post-1m-dump/",
+   "https://coingape.com/trump-licensed-coin-brand-denies-authorizing-solana-gold-token-after-82-supply-dump/"
+  ],
+  "quote": "\"GOLD just rugged!\"",
+  "mint_verified_at": "https://api.dexscreener.com/latest/dex/search?q=Trump%20Digital%20Gold",
+  "public_code": "P",
+  "alternative_code": "D",
+  "mapping_note": "Source: developer plus 15 team-linked wallets held 82% of supply without public purchase history and sold it. D is the alternative reading.",
+  "confidence": "medium",
+  "found_by": []
+ },
+ {
+  "mint": "6b7KQsXqb6JR5Nmeer5zGRmo51dwDfttM5b5Nu2rpump",
+  "symbol": "kylie",
+  "name": "kylie (Pump.fun page handle cutekjenner)",
+  "launch_venue": "pump.fun / PumpSwap",
+  "pool_created_approx": "2026-08-24",
+  "source_cause": "Kylie Jenner's verified X account posted and then deleted this token's contract address (account likely compromised); the token peaked near $1.21M market cap then fell over 90% below $120K once the posts came down.",
+  "source_urls": [
+   "https://cryptobriefing.com/kylie-jenner-compromised-solana-token/",
+   "https://techtimes.com/articles/325433/20260825/kylie-jenners-x-account-was-hacked-crypto-x-never-confirmed-its-anti-scam-lock-deployed.htm",
+   "https://www.coinlive.com/news/kylie-jenner-x-hack-sends-solana-memecoin-to-1-21-million",
+   "https://cryptonews.net/news/security/33344037/"
+  ],
+  "quote": "\"crashed over 90% below $120,000\"",
+  "mint_verified_at": "https://cryptobriefing.com/kylie-jenner-compromised-solana-token/",
+  "public_code": null,
+  "alternative_code": null,
+  "mapping_note": "Source states a hijacked-account promotion and a 90% fall but names no seller or mechanism. Not mappable to a cause.",
+  "confidence": "low",
+  "found_by": []
+ },
+ {
+  "mint": "CSocnzcRpgSCr1naKcNTieWZUxb6rABe45j844m7pump",
+  "symbol": "Kimchi",
+  "name": "Aura Final Boss",
+  "launch_venue": "pump.fun (rugcheck: Pump.Fun); pools on PumpSwap and Meteora",
+  "pool_created_approx": "2026-10-20",
+  "source_cause": "Trader Kimchi posted a QR code leading to this new pump.fun token, Pump.fun cofounder Alon reposted then undid it, the post was deleted and price fell over 95% from ~$14M cap; Lookonchain says several wallets bought cheap and sold into the spike for >$385K and Kimchi received 500M tokens shortly before posting; hack and rug both unproven.",
+  "source_urls": [
+   "https://www.kucoin.com/news/flash/solana-memecoin-kimchi-crashes-95-after-promo-post-deleted",
+   "https://crypto.news/pump-fun-kimchi-token-crash-qr-code/"
+  ],
+  "quote": "briefly reached approximately $14 million",
+  "mint_verified_at": "https://www.kucoin.com/news/flash/solana-memecoin-kimchi-crashes-95-after-promo-post-deleted (trade link) ; https://api.rugcheck.xyz/v1/tokens/CSocnzcRpgSCr1naKcNTieWZUxb6rABe45j844m7pump/report (name Aura Final Boss, creator FResVamn1XTH66ST3CQnFgWNDsEDTcYbXaSyujwa1xS9, detectedAt 2026-10-20T23:00:24Z)",
+  "public_code": "P",
+  "alternative_code": null,
+  "mapping_note": "Wallets sold into a promo spike (Lookonchain); wrongdoing unproven.",
+  "confidence": "low",
+  "found_by": []
+ },
+ {
+  "mint": "ApZuxdpzMrbEYTGEzeY9afh5pj9d6qPRJCTgQYiipbKg",
+  "symbol": "CYBERLEEK",
+  "name": "CyberLeek",
+  "launch_venue": "pump.fun launch per Forklog; main pool on Raydium, later Meteora/Orca pools",
+  "pool_created_approx": "2026-08-15",
+  "source_cause": "Forklog reports a wallet linked to the GTA 6 leak group received about $154.7K wSOL plus 15.4M CYBERLEEK as 'royalties' on 2026-08-27, sold the tokens for ~$125K, and the price fell about 90% within days from a ~$25M peak market cap.",
+  "source_urls": [
+   "https://forklog.com/en/hackers-linked-to-gta-6-leaks-dump-their-meme-token/",
+   "https://www.tomshardware.com/video-games/console-gaming/gta-6-leaker-cyberleek-cashes-out-roughly-250000-hours-before-rockstars-official-reveal"
+  ],
+  "quote": null,
+  "mint_verified_at": "https://api.dexscreener.com/latest/dex/search?q=CYBERLEEK (baseToken address, symbol CYBERLEEK, pair created 2026-08-15) ; https://api.rugcheck.xyz/v1/tokens/ApZuxdpzMrbEYTGEzeY9afh5pj9d6qPRJCTgQYiipbKg/report",
+  "public_code": "D",
+  "alternative_code": null,
+  "mapping_note": "A wallet linked to the leak group sold its allocation (Forklog).",
+  "confidence": "low",
+  "found_by": []
+ },
+ {
+  "mint": "HM3Waj53kGVzW6eW3AzSH9gAPCzMy6t9qew6F6nDizjw",
+  "symbol": null,
+  "name": "Manlets",
+  "launch_venue": "PumpSwap (manual pool, curve skipped); pool HLERTWAJmWsVXpXjjHezWodi7iVvUGBivJ6JVrdacE3f",
+  "pool_created_approx": "2026-06-13",
+  "source_cause": "A wallet opened the PumpSwap pool with 64 SOL and a billion coins, traders bought for about 16 minutes, then the same wallet withdrew all SOL and coins and the coin never traded again.",
+  "source_urls": [
+   "https://bitquery.io/investigations/solana-launchpad-year"
+  ],
+  "quote": "\"Then the same wallet withdrew everything, SOL and coins alike\"",
+  "mint_verified_at": "https://bitquery.io/investigations/solana-launchpad-year",
+  "public_code": "W1",
+  "alternative_code": null,
+  "mapping_note": "Pool opener withdrew all SOL and coins after about 16 minutes (Bitquery).",
+  "confidence": "high",
+  "found_by": []
+ },
+ {
+  "mint": "7oE8o8kS6iyn5GyGhaBoi2HNz9M9m6n7VEdUWaxpump",
+  "symbol": null,
+  "name": null,
+  "launch_venue": "pump.fun, migrated to PumpSwap in the same second as launch (curve filled in a Jito bundle)",
+  "pool_created_approx": "2026-06-15",
+  "source_cause": "Dev plus four wallets bought 79% of supply for about $6,000 in one Jito bundle, then those early wallets sold everything for about $121,000 after 1,138 other wallets bought in over 18 minutes.",
+  "source_urls": [
+   "https://bitquery.io/investigations/pump-fun-snipers-bundles"
+  ],
+  "quote": "\"four other wallets bought 79% of all the tokens there were\"",
+  "mint_verified_at": "https://bitquery.io/investigations/pump-fun-snipers-bundles",
+  "public_code": "P",
+  "alternative_code": null,
+  "mapping_note": "Five wallets bought 79% in one bundle and sold (Bitquery).",
+  "confidence": "medium",
+  "found_by": []
+ },
+ {
+  "mint": "Am8iBffqgaedfdK5XhtorbcRrKzwH9nyL3ySikQfpump",
+  "symbol": "Kimchi",
+  "name": "Aura Final Boss (old KIMCHI)",
+  "launch_venue": "pump.fun, graduated to PumpSwap",
+  "pool_created_approx": "2026-07-27",
+  "source_cause": "Three linked wallets that bought 5.19M tokens on 18 Oct sold their whole position in one block on 20 Oct and rotated into a copycat token, taking the old token from about $5.35M to under $1M FDV in 15 minutes.",
+  "source_urls": [
+   "https://bitquery.io/investigations/kimchi-pumpfun-launch-snipers"
+  ],
+  "quote": "\"The old one fell from about five million to under one million in fifteen minutes.\"",
+  "mint_verified_at": "https://bitquery.io/investigations/kimchi-pumpfun-launch-snipers",
+  "public_code": "E",
+  "alternative_code": null,
+  "mapping_note": "Three linked wallets that bought two days earlier sold in one block (Bitquery).",
+  "confidence": "low",
+  "found_by": []
+ },
+ {
+  "mint": "B1Y2fJW8rtirrBuUcda14pSaeiASHaGqTxQdxU8Mpump",
+  "symbol": "kimchi",
+  "name": "project kimchi",
+  "launch_venue": "Pump.fun (pumpswap pool; also Meteora DLMM/DAMM v2 markets per rugcheck)",
+  "pool_created_approx": "2026-10-22",
+  "source_cause": "Token promoted via a QR code on trader Kimchi's X account peaked near $14M market cap, then fell over 95% after Pump.fun co-founder Alon undid his repost and the post was deleted; Lookonchain estimated over $385K suspected profits from wallets that bought low and sold into the rally.",
+  "source_urls": [
+   "https://crypto.news/pump-fun-kimchi-token-crash-qr-code/",
+   "https://protos.com/pump-funs-kimchi-partnership-has-turned-into-chaos/"
+  ],
+  "quote": "later undid his repost, and @kimchi1x deleted the post",
+  "mint_verified_at": "https://api.dexscreener.com/latest/dex/tokens/B1Y2fJW8rtirrBuUcda14pSaeiASHaGqTxQdxU8Mpump",
+  "public_code": "E",
+  "alternative_code": null,
+  "mapping_note": "Low-cost wallets sold into a promo spike (Lookonchain via crypto.news).",
+  "confidence": "low",
+  "found_by": []
+ },
+ {
+  "mint": "3dNW4MRMsiLbovbq7KKCy265JBqUPTmfintuxkfdjWMM",
+  "symbol": "LEVERAGE10",
+  "name": "10x leverage forever",
+  "launch_venue": "Meteora DAMM v2 (direct pool)",
+  "pool_created_approx": "2026-06-16",
+  "source_cause": "Bitquery says the pool opened with 85 SOL and the dev wallet drained 525 SOL less than half an hour later; none of the 36 biggest buyers had a money link to the dev (mostly trading bots).",
+  "source_urls": [
+   "https://bitquery.io/investigations/meteora-pools-emptied"
+  ],
+  "quote": "Not one of its 36 biggest buyers had a money link to the dev.",
+  "mint_verified_at": "geckoterminal pool API (base token address) and rugcheck report; the Bitquery page itself gives only the pool 7u1ryUQ29vtLJvNcqmqb8VMcptp8tTQQ9jKqH95jr5UY, opener/drainer Apqt5UbkjVW4JGfU8LHSuNkjETtRM1C8968yda3S9q9D (rugcheck creator matches)",
+  "public_code": "W1",
+  "alternative_code": null,
+  "mapping_note": "Dev wallet that opened the pool with 85 SOL drained 525 SOL (Bitquery).",
+  "confidence": "high",
+  "found_by": []
+ },
+ {
+  "mint": "c2kKkg8Rvk8aKACB4dXHejVbtVFaY6YwmssmyyWpump",
+  "symbol": "FAT",
+  "name": "Le Chaton Fat",
+  "launch_venue": "pump.fun",
+  "pool_created_approx": "2026-06-15",
+  "source_cause": "Bitquery says the creator bought 1.5 SOL in the launch transaction, sold 14 seconds after launch, the last seller exited within two minutes, and nobody has traded the coin since.",
+  "source_urls": [
+   "https://bitquery.io/investigations/solana-launchpad-year"
+  ],
+  "quote": "nobody has traded the coin since",
+  "mint_verified_at": "https://bitquery.io/investigations/solana-launchpad-year (explorer link target, per fetch summary); rugcheck and geckoterminal responses keyed on this mint confirm name Le Chaton Fat / FAT",
+  "public_code": "D",
+  "alternative_code": null,
+  "mapping_note": "Creator sold 14 seconds after launch; nobody traded since (Bitquery).",
+  "confidence": "medium",
+  "found_by": []
+ },
+ {
+  "mint": "3rF2NSivMQcHgKJfSQST2SHESmsHr6vHbzfkVgG2pump",
+  "symbol": "XTO",
+  "name": "XTO (copy of XTruth Oil)",
+  "launch_venue": "pump.fun then PumpSwap",
+  "pool_created_approx": "2026-10-16",
+  "source_cause": "Bitquery says this XTO copy hit about $1.03B fully diluted value on 18 Oct, fell to about $14.8M within an hour and then collapsed further, because a copy whose creator holds almost all supply can set almost any price with a small pool and a few bot wallets.",
+  "source_urls": [
+   "https://bitquery.io/investigations/xtruth-oil-xto-swarm"
+  ],
+  "quote": "A copy whose creator holds almost all the supply can set almost any price",
+  "mint_verified_at": "https://bitquery.io/investigations/xtruth-oil-xto-swarm",
+  "public_code": null,
+  "alternative_code": null,
+  "mapping_note": "Source says the creator held almost all supply and the price was manufactured; no sale or pull described.",
+  "confidence": "medium",
+  "found_by": []
+ },
+ {
+  "mint": "TbX69Z9YEbBF647xRQSEKkdM5z99aAM8zyfXuUapump",
+  "symbol": "XTO",
+  "name": "XTO (copy of XTruth Oil)",
+  "launch_venue": "pump.fun then PumpSwap",
+  "pool_created_approx": "2026-10-20",
+  "source_cause": "Bitquery says about 99.5% of supply was held by the creator and a wallet funded with 3,500 SOL six minutes before launch, and that its $740M value, volume and wallet count were manufactured.",
+  "source_urls": [
+   "https://bitquery.io/investigations/xtruth-oil-xto-swarm"
+  ],
+  "quote": "All three numbers were manufactured, and the chain shows how.",
+  "mint_verified_at": "https://bitquery.io/investigations/xtruth-oil-xto-swarm",
+  "public_code": null,
+  "alternative_code": null,
+  "mapping_note": "Source says the price was manufactured; it describes no death.",
+  "confidence": "low",
+  "found_by": []
+ },
+ {
+  "mint": "8f5m7Y8po64WviteV1LKnN43M8Z8gUvDnNWRkDK1aSXo",
+  "symbol": "LLAMA",
+  "name": "LLAMA",
+  "launch_venue": "Raydium LaunchLab (SUI pair)",
+  "pool_created_approx": "2026-10-02",
+  "source_cause": "Bitquery says the LaunchLab dev wallet bought 518,129,547 tokens (51.8% of supply) in the launch transaction and sold within 20 minutes, and a bundle group swept its SOL out about 7 October.",
+  "source_urls": [
+   "https://bitquery.io/investigations/solstice-memecoin-bundling"
+  ],
+  "quote": null,
+  "mint_verified_at": "https://bitquery.io/investigations/solstice-memecoin-bundling (table)",
+  "public_code": "D",
+  "alternative_code": null,
+  "mapping_note": "Dev wallet bought 51.8% at launch and sold within 20 to 27 minutes (Bitquery). LaunchLab pool.",
+  "confidence": "low",
+  "found_by": []
+ },
+ {
+  "mint": "2pA25N1kJdFMo5YApiykmsHWydXRnbb62cTXsr1NiZ5f",
+  "symbol": "PERCY",
+  "name": "PERCY",
+  "launch_venue": "Raydium LaunchLab (SPCXx pair)",
+  "pool_created_approx": "2026-10-04",
+  "source_cause": "Bitquery says the LaunchLab dev wallet bought 51.8% of supply in the launch transaction and sold within 22 minutes, and the bundle group cashed out the same day as launch.",
+  "source_urls": [
+   "https://bitquery.io/investigations/solstice-memecoin-bundling"
+  ],
+  "quote": null,
+  "mint_verified_at": "https://bitquery.io/investigations/solstice-memecoin-bundling (table)",
+  "public_code": "D",
+  "alternative_code": null,
+  "mapping_note": "Same pattern as above (Bitquery). LaunchLab pool.",
+  "confidence": "low",
+  "found_by": []
+ },
+ {
+  "mint": "4tkupXEGfbYPCVN37CagviJd3tgWnudT9avKZvouT3Dm",
+  "symbol": "HEV",
+  "name": "HEV",
+  "launch_venue": "Raydium CLMM (HEV/LIT); later Meteora DAMM v2/DLMM pools",
+  "pool_created_approx": "2026-09-11",
+  "source_cause": "A group of 160 bundle wallets bought early (half within 60 seconds) with no dev opening buy, and swept their SOL into a collection wallet 17 days after launch.",
+  "source_urls": [
+   "https://bitquery.io/investigations/solstice-memecoin-bundling"
+  ],
+  "quote": "Bundling means one group buys a big share of a new coin",
+  "mint_verified_at": "https://bitquery.io/investigations/solstice-memecoin-bundling and https://api.geckoterminal.com/api/v2/networks/solana/tokens/4tkupXEGfbYPCVN37CagviJd3tgWnudT9avKZvouT3Dm/pools",
+  "public_code": "P",
+  "alternative_code": null,
+  "mapping_note": "Bundled wallets held supply bought without a dev-linked purchase and cashed out in a sweep; the page does not say liquidity was pulled.",
+  "confidence": "medium",
+  "found_by": [
+   "G"
+  ]
+ },
+ {
+  "mint": "4UHmZGe6X4DZ5dxYGiGXMhi3Sp34uPWtHB7qDMyvRbYB",
+  "symbol": "QUEEF",
+  "name": "Queefcoin",
+  "launch_venue": "Raydium LaunchLab (paired with Fartcoin)",
+  "pool_created_approx": "2026-09-20",
+  "source_cause": "The coin's bundle group of 121 wallets swept about 2,520 SOL on 1 October; the dev wallet had no opening buy.",
+  "source_urls": [
+   "https://bitquery.io/investigations/solstice-memecoin-bundling"
+  ],
+  "quote": "Bundling means one group buys a big share of a new coin",
+  "mint_verified_at": "https://bitquery.io/investigations/solstice-memecoin-bundling and https://api.rugcheck.xyz/v1/tokens/4UHmZGe6X4DZ5dxYGiGXMhi3Sp34uPWtHB7qDMyvRbYB/report",
+  "public_code": "P",
+  "alternative_code": null,
+  "mapping_note": "Pool address is the Raydium CPMM pool listed by rugcheck, not stated on the page; launch date from page, pool_created_at not retrieved (Gecko rate-limited). Not a PumpSwap/DAMM v2 case.",
+  "confidence": "medium",
+  "found_by": [
+   "G"
+  ]
+ },
+ {
+  "mint": "527PdUTGwcFxVEMXt8tyRJA1nYbVedgSiSfh4s2LWTWz",
+  "symbol": "BOP",
+  "name": "Bop",
+  "launch_venue": "Raydium LaunchLab (paired with Bonk)",
+  "pool_created_approx": "2026-09-22",
+  "source_cause": "The dev bought 51.8% of supply at launch and sold it within 26 minutes, for about $30K back on $3.3K paid.",
+  "source_urls": [
+   "https://bitquery.io/investigations/solstice-memecoin-bundling"
+  ],
+  "quote": null,
+  "mint_verified_at": "https://bitquery.io/investigations/solstice-memecoin-bundling and https://api.rugcheck.xyz/v1/tokens/527PdUTGwcFxVEMXt8tyRJA1nYbVedgSiSfh4s2LWTWz/report",
+  "public_code": "D",
+  "alternative_code": null,
+  "mapping_note": "Developer sold tokens; liquidity not pulled per page. Pool is the Raydium CPMM pool from rugcheck (LP 100% locked); pool_created_at not retrieved.",
+  "confidence": "medium",
+  "found_by": [
+   "G"
+  ]
+ },
+ {
+  "mint": "4PFGKQbJYRZbk8SHNzqQf4DcpyrKJ7r5UKwj4f37pump",
+  "symbol": "RAX",
+  "name": "Rax",
+  "launch_venue": "Pump.fun then PumpSwap",
+  "pool_created_approx": "2026-08-27",
+  "source_cause": "RAX rose about 76 times in 40 minutes and lost 93% within an hour of its peak; the page does not report a liquidity pull or dev sale.",
+  "source_urls": [
+   "https://bitquery.io/investigations/fomo-app-traders-lose-money"
+  ],
+  "quote": "Within an hour of the peak it had lost 93% of its value.",
+  "mint_verified_at": "https://bitquery.io/investigations/fomo-app-traders-lose-money and https://api.rugcheck.xyz/v1/tokens/4PFGKQbJYRZbk8SHNzqQf4DcpyrKJ7r5UKwj4f37pump/report",
+  "public_code": null,
+  "alternative_code": null,
+  "mapping_note": "The source states no mechanism that maps to one of our causes. Early buyer wallet sales are shown but not characterised as a dump; could equally be S/F. Page uses it as a FOMO-app trader-loss example.",
+  "confidence": "low",
+  "found_by": [
+   "G"
+  ]
+ },
+ {
+  "mint": "GFziLKWd2JX7XpzGMCL5fpWZfZ2DnbCraPkTkF5upump",
+  "symbol": "UFOBEAT",
+  "name": "UFO BEAT",
+  "launch_venue": "Pump.fun then PumpSwap",
+  "pool_created_approx": "2026-06-23",
+  "source_cause": "A paid-signal channel called it; it peaked 14.1x about 3.2 hours after the call; the page reports no liquidity event.",
+  "source_urls": [
+   "https://bitquery.io/investigations/signals-channel-manufactured-10x"
+  ],
+  "quote": null,
+  "mint_verified_at": "https://bitquery.io/investigations/signals-channel-manufactured-10x and https://api.rugcheck.xyz/v1/tokens/GFziLKWd2JX7XpzGMCL5fpWZfZ2DnbCraPkTkF5upump/report",
+  "public_code": null,
+  "alternative_code": null,
+  "mapping_note": "The source states no mechanism that maps to one of our causes. Call date approximate (article verified June 24, calls over four days); cause of the later decline not stated.",
+  "confidence": "low",
+  "found_by": [
+   "G"
+  ]
+ }
+]

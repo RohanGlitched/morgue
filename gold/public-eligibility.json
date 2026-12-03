@@ -1,0 +1,743 @@
+{
+ "at": "2026-12-03T20:25:35.442Z",
+ "snapshotAt": 1796327627,
+ "calls": 48,
+ "results": [
+  {
+   "mint": "EMWtbpHaNqMbjUMZguuazhuZUVLWG3z4C5oZnGJPSqxS",
+   "symbol": "GOLD",
+   "public_code": "P",
+   "eligible": false,
+   "reason": "No pool on PumpSwap or Meteora DAMM v2 with a SOL, USDC or USDT quote (outside the cohort's venues)",
+   "poolsSeen": [
+    {
+     "pool": "Hw5DkpbhbUd7QXj5syiShyPsYCpRCzbz2Vu433mdWEnU",
+     "dex": "meteora-damm-v2",
+     "createdAt": 1787963712
+    },
+    {
+     "pool": "HoUYwSN7LBnGn5C2LcSXDVgMAbs2USr6adKMoc8uUPkj",
+     "dex": "meteora",
+     "createdAt": 1787965685
+    },
+    {
+     "pool": "HnUi37g5RumSUqAGdZEzzNiSvCFDQ42cdjyaeMKCx7KS",
+     "dex": "meteora",
+     "createdAt": 1787971981
+    },
+    {
+     "pool": "3WXDUfNaq3qYWAE1NZZ9E9bQCXESUhPWC5DfG3Af9eAL",
+     "dex": "raydium-clmm",
+     "createdAt": 1787976522
+    },
+    {
+     "pool": "AbA7sjwTBrdfwTC6A4koR5AfvY1pCdnAyT413SXXeq11",
+     "dex": "meteora",
+     "createdAt": 1787970363
+    },
+    {
+     "pool": "4rRbjZEBh4qUr7g9dmaVXxoK6svFAjJQ7hkfvsa5jTUY",
+     "dex": "meteora",
+     "createdAt": 1787971271
+    },
+    {
+     "pool": "95FYwUYG6u4qiGCKGSu3xW8zKYkY5ggXVDKEzeCUioAn",
+     "dex": "meteora",
+     "createdAt": 1787966823
+    },
+    {
+     "pool": "8RM7CmrUggug8yA31jZK8ruZHnbyPTWecHXZsBvtEb5L",
+     "dex": "raydium-clmm",
+     "createdAt": 1787972651
+    },
+    {
+     "pool": "7GcBon872tJLGGD5uUrsPeCFaQpDYH9MmTrHzWo7RsHu",
+     "dex": "meteora",
+     "createdAt": 1787967640
+    },
+    {
+     "pool": "2kvW2JQt7HY4UCnMVeq7i2jYKtDVAxzPMFtUkZ44ZKNn",
+     "dex": "meteora",
+     "createdAt": 1787975798
+    },
+    {
+     "pool": "41C5MkmMwfdTqQToKmpEehgBaCREtrF6CZRRiqPUqaAp",
+     "dex": "raydium-clmm",
+     "createdAt": 1788026584
+    },
+    {
+     "pool": "AhQt3wWY2JzUR23f5zwpzAqugbPT6NQxmCjPsPDC95Nx",
+     "dex": "raydium-clmm",
+     "createdAt": 1787978345
+    },
+    {
+     "pool": "oatZrffxv8uazCw8rgzjaQfQ4G5LZ7S2mUqH6iCDaRk",
+     "dex": "raydium",
+     "createdAt": 1787968783
+    },
+    {
+     "pool": "HSMLLRuZLmE8uiZjcRGbTbX9kRzQJcbZBe7ZcgucPXSN",
+     "dex": "raydium-clmm",
+     "createdAt": 1787971811
+    },
+    {
+     "pool": "MgX8dYJmpZpHg1aQBTyQrxr8C5AaX9EX7BDsdN5cFG6",
+     "dex": "raydium-clmm",
+     "createdAt": 1787974930
+    },
+    {
+     "pool": "6WcH6hg69edbVKemwnySsa3HC4v3ndW9K6YKsumDUwLX",
+     "dex": "raydium-clmm",
+     "createdAt": 1787969149
+    },
+    {
+     "pool": "HwU6ay3SUfXQR61aTQrLteu8MDswX1c6EzPDsP7ZtUQw",
+     "dex": "raydium-clmm",
+     "createdAt": 1787974463
+    },
+    {
+     "pool": "8WNc4wahindZBXRDF6DZTXjNVdPpSMLacodonwKyZR9r",
+     "dex": "orca",
+     "createdAt": 1787973360
+    }
+   ]
+  },
+  {
+   "mint": "6b7KQsXqb6JR5Nmeer5zGRmo51dwDfttM5b5Nu2rpump",
+   "symbol": "kylie",
+   "public_code": null,
+   "eligible": false,
+   "reason": "The public source states no mechanism that maps to one of our causes",
+   "poolsSeen": [
+    {
+     "pool": "3kBNdtPzHW76Zogfj4x3mpYU9Wp1FQBynyx743dxJTNo",
+     "dex": "pumpswap",
+     "createdAt": 1787607734
+    },
+    {
+     "pool": "2adkTtccCGT7nqAAZ4uDvKNa1FhjdYTubnoM1RiBhcnq",
+     "dex": "meteora",
+     "createdAt": 1787608169
+    },
+    {
+     "pool": "HVydT1Upww3VWaBJqAX9WASC8TjhdE7GALnqFGjxQCe5",
+     "dex": "meteora",
+     "createdAt": 1787611176
+    },
+    {
+     "pool": "2DKzyLtHAdN9WGs1RUB4oUjtfo4CP7idjJPjNYD5Jpxs",
+     "dex": "meteora",
+     "createdAt": 1787620680
+    },
+    {
+     "pool": "63HayVfWewUNZFr5MMwwoMs3eYZm5dUFp5JKsu9euqfs",
+     "dex": "meteora",
+     "createdAt": 1787607996
+    },
+    {
+     "pool": "4U6z43jV6S7vjA1Ni5WNvCv7woBi3ThG7qi6a9sq1DrM",
+     "dex": "pump-fun",
+     "createdAt": 1787607597
+    },
+    {
+     "pool": "7gkJYVQySAn7tJws2G2EQWPbJRtVm2iApQDomDrBqf6C",
+     "dex": "meteora-damm-v2",
+     "createdAt": 1787608602
+    },
+    {
+     "pool": "Fcq6TQZmATQ3vDPaKY5CvbxEgVU3RdV9JtTkxn9sEQse",
+     "dex": "meteora-damm-v2",
+     "createdAt": 1787612498
+    },
+    {
+     "pool": "2QSwsqNKHbqpif8cLRWvUSB77A9LeZ1CWeZR4ALSBdNb",
+     "dex": "meteora-damm-v2",
+     "createdAt": 1787607934
+    }
+   ],
+   "pool": "3kBNdtPzHW76Zogfj4x3mpYU9Wp1FQBynyx743dxJTNo",
+   "poolCreatedAt": 1787607734,
+   "reserveNowUsd": 3318.8090551366236,
+   "dead": true,
+   "deadReason": "No day with $28553 or more of volume in the last 14 days, reserve $3319"
+  },
+  {
+   "mint": "CSocnzcRpgSCr1naKcNTieWZUxb6rABe45j844m7pump",
+   "symbol": "Kimchi",
+   "public_code": "P",
+   "eligible": false,
+   "reason": "Not dead under the cohort's death test: Still trading or still holding liquidity",
+   "poolsSeen": [
+    {
+     "pool": "6DNxwecbtdNNstpB5tdnxZsfGe3HmsNgEUZhdue4b1PH",
+     "dex": "pumpswap",
+     "createdAt": 1792537216
+    },
+    {
+     "pool": "BVHdi4ERY2L6SLymCBq4Sg5sUdbbkEFW4AKoYjPxRU8G",
+     "dex": "meteora",
+     "createdAt": 1792538712
+    },
+    {
+     "pool": "7ZvTsPCzoypD1x4cwGDhWCLG61GbMCF18TXwcMPsYLxg",
+     "dex": "meteora",
+     "createdAt": 1792539339
+    },
+    {
+     "pool": "A6tKrDRxvDV39zRg6knhr89j4CskHhqWEXdQetwLxGSD",
+     "dex": "meteora",
+     "createdAt": 1792537531
+    },
+    {
+     "pool": "5yhTzDJCnqyWQyqktpkxBHoKHqWPDMLhEpqm1pE78EJv",
+     "dex": "orca",
+     "createdAt": 1792541855
+    },
+    {
+     "pool": "B2EAdRTpaGSR8t5SoAtyPnp7QfCNnkDasPZNEb4X9MRW",
+     "dex": "meteora",
+     "createdAt": 1792539440
+    }
+   ],
+   "pool": "6DNxwecbtdNNstpB5tdnxZsfGe3HmsNgEUZhdue4b1PH",
+   "poolCreatedAt": 1792537216,
+   "reserveNowUsd": 79493.37149518212,
+   "dead": false,
+   "deadReason": "Still trading or still holding liquidity"
+  },
+  {
+   "mint": "ApZuxdpzMrbEYTGEzeY9afh5pj9d6qPRJCTgQYiipbKg",
+   "symbol": "CYBERLEEK",
+   "public_code": "D",
+   "eligible": false,
+   "reason": "No pool on PumpSwap or Meteora DAMM v2 with a SOL, USDC or USDT quote (outside the cohort's venues)",
+   "poolsSeen": [
+    {
+     "pool": "G8kgi7aUpeX8EVR8VMkrth9SKEv5BietWC33UjAiiMGh",
+     "dex": "raydium",
+     "createdAt": 1786828046
+    },
+    {
+     "pool": "CK3ztgZaUs6dpJa5S1ku7fAiEhdrq1BBib4kDUV8hJnS",
+     "dex": "meteora",
+     "createdAt": 1787451548
+    },
+    {
+     "pool": "2W4XgLp3BNJFxbnGLnAyR8Hmc1pjnX65E1skBu6Ce14q",
+     "dex": "raydium-clmm",
+     "createdAt": 1787529343
+    }
+   ]
+  },
+  {
+   "mint": "HM3Waj53kGVzW6eW3AzSH9gAPCzMy6t9qew6F6nDizjw",
+   "symbol": null,
+   "public_code": "W1",
+   "eligible": true,
+   "reason": "Eligible",
+   "poolsSeen": [
+    {
+     "pool": "HLERTWAJmWsVXpXjjHezWodi7iVvUGBivJ6JVrdacE3f",
+     "dex": "pumpswap",
+     "createdAt": 1781377941
+    }
+   ],
+   "pool": "HLERTWAJmWsVXpXjjHezWodi7iVvUGBivJ6JVrdacE3f",
+   "poolCreatedAt": 1781377941,
+   "reserveNowUsd": 2.7827031896493472e-9,
+   "dead": true,
+   "deadReason": "Reserve $0 across all pools and $0 traded in the last 14 days"
+  },
+  {
+   "mint": "7oE8o8kS6iyn5GyGhaBoi2HNz9M9m6n7VEdUWaxpump",
+   "symbol": null,
+   "public_code": "P",
+   "eligible": true,
+   "reason": "Eligible",
+   "poolsSeen": [
+    {
+     "pool": "FQQ3q3nvLMz1VDCM2xPW4KBHsQCqbYSJWeNtnggaya5F",
+     "dex": "pumpswap",
+     "createdAt": 1781531897
+    },
+    {
+     "pool": "FfJDAVuW95P1HSL2z8ZKuvPVBBfAjcW5PiaEUPcfqrw9",
+     "dex": "meteora-damm-v2",
+     "createdAt": 1781537301
+    },
+    {
+     "pool": "H1ktLBABGpzq3biQn6UVtDkHWKWWrPGBNAqtRRvDAqeR",
+     "dex": "meteora-damm-v2",
+     "createdAt": 1781536640
+    },
+    {
+     "pool": "5Y1wofifqDkpWLSQijvW4atrCdMK4WG5dAFSrn9pTp8s",
+     "dex": "pump-fun",
+     "createdAt": 1781531897
+    }
+   ],
+   "pool": "FQQ3q3nvLMz1VDCM2xPW4KBHsQCqbYSJWeNtnggaya5F",
+   "poolCreatedAt": 1781531897,
+   "reserveNowUsd": 2139.5137592150336,
+   "dead": true,
+   "deadReason": "No day with $5598 or more of volume in the last 14 days, reserve $2140"
+  },
+  {
+   "mint": "Am8iBffqgaedfdK5XhtorbcRrKzwH9nyL3ySikQfpump",
+   "symbol": "Kimchi",
+   "public_code": "E",
+   "eligible": false,
+   "reason": "Not dead under the cohort's death test: Still trading or still holding liquidity",
+   "poolsSeen": [
+    {
+     "pool": "6f1HD3hodH3A8zHSL4ddA5yB6TjGYpidwiZVHJJRBn5M",
+     "dex": "pumpswap",
+     "createdAt": 1785114999
+    }
+   ],
+   "pool": "6f1HD3hodH3A8zHSL4ddA5yB6TjGYpidwiZVHJJRBn5M",
+   "poolCreatedAt": 1785114999,
+   "reserveNowUsd": 12104.354431177255,
+   "dead": false,
+   "deadReason": "Still trading or still holding liquidity"
+  },
+  {
+   "mint": "B1Y2fJW8rtirrBuUcda14pSaeiASHaGqTxQdxU8Mpump",
+   "symbol": "kimchi",
+   "public_code": "E",
+   "eligible": false,
+   "reason": "Not dead under the cohort's death test: Still trading or still holding liquidity",
+   "poolsSeen": [
+    {
+     "pool": "7XarT3gRATfP1KFRaRqwuJyJicBXNKUiS6BGi225ga5g",
+     "dex": "pumpswap",
+     "createdAt": 1792698578
+    },
+    {
+     "pool": "ACHYGccapyAVwW34JeuBTGpGRvgJKmZFCdu2VBcyGy3y",
+     "dex": "meteora",
+     "createdAt": 1792701067
+    }
+   ],
+   "pool": "7XarT3gRATfP1KFRaRqwuJyJicBXNKUiS6BGi225ga5g",
+   "poolCreatedAt": 1792698578,
+   "reserveNowUsd": 8037.663508532645,
+   "dead": false,
+   "deadReason": "Still trading or still holding liquidity"
+  },
+  {
+   "mint": "3dNW4MRMsiLbovbq7KKCy265JBqUPTmfintuxkfdjWMM",
+   "symbol": "LEVERAGE10",
+   "public_code": "W1",
+   "eligible": false,
+   "reason": "Not dead under the cohort's death test: Still trading or still holding liquidity",
+   "poolsSeen": [
+    {
+     "pool": "7u1ryUQ29vtLJvNcqmqb8VMcptp8tTQQ9jKqH95jr5UY",
+     "dex": "meteora-damm-v2",
+     "createdAt": 1781603916
+    }
+   ],
+   "pool": "7u1ryUQ29vtLJvNcqmqb8VMcptp8tTQQ9jKqH95jr5UY",
+   "poolCreatedAt": 1781603916,
+   "reserveNowUsd": 39417.15135678497,
+   "dead": false,
+   "deadReason": "Still trading or still holding liquidity"
+  },
+  {
+   "mint": "c2kKkg8Rvk8aKACB4dXHejVbtVFaY6YwmssmyyWpump",
+   "symbol": "FAT",
+   "public_code": "D",
+   "eligible": false,
+   "reason": "No pool on PumpSwap or Meteora DAMM v2 with a SOL, USDC or USDT quote (outside the cohort's venues)",
+   "poolsSeen": [
+    {
+     "pool": "EfZJ5iuFgAzzrGjXZwPT7URjJSPg4XWyK96kr8QiAYPP",
+     "dex": "pump-fun",
+     "createdAt": 1781534465
+    }
+   ]
+  },
+  {
+   "mint": "3rF2NSivMQcHgKJfSQST2SHESmsHr6vHbzfkVgG2pump",
+   "symbol": "XTO",
+   "public_code": null,
+   "eligible": false,
+   "reason": "The public source states no mechanism that maps to one of our causes",
+   "poolsSeen": [
+    {
+     "pool": "2aEWsofKAiPyoTEdsSWVDL5paCmb9GvK9Dtg5w8UhHgj",
+     "dex": "pumpswap",
+     "createdAt": 1792165232
+    },
+    {
+     "pool": "94RU1Y18iRPbMJpTvGLxSjoebrcXwyXkLy7198ESnaEF",
+     "dex": "pump-fun",
+     "createdAt": 1792165232
+    }
+   ],
+   "pool": "2aEWsofKAiPyoTEdsSWVDL5paCmb9GvK9Dtg5w8UhHgj",
+   "poolCreatedAt": 1792165232,
+   "reserveNowUsd": 558.5536953191357,
+   "dead": true,
+   "deadReason": "Reserve $559 across all pools and $0 traded in the last 14 days"
+  },
+  {
+   "mint": "TbX69Z9YEbBF647xRQSEKkdM5z99aAM8zyfXuUapump",
+   "symbol": "XTO",
+   "public_code": null,
+   "eligible": false,
+   "reason": "The public source states no mechanism that maps to one of our causes",
+   "poolsSeen": [
+    {
+     "pool": "AW9UyqdrLpqnt3gp8sTpECMTMECpfyC59iLa2bwKmLjg",
+     "dex": "pumpswap",
+     "createdAt": 1792534290
+    },
+    {
+     "pool": "CnCAzABAZPirZFxqR6UrHqzTPtjfktpey6hBzrLWiro3",
+     "dex": "pump-fun",
+     "createdAt": 1792534290
+    }
+   ],
+   "pool": "AW9UyqdrLpqnt3gp8sTpECMTMECpfyC59iLa2bwKmLjg",
+   "poolCreatedAt": 1792534290,
+   "reserveNowUsd": 401.0665451435107,
+   "dead": true,
+   "deadReason": "Reserve $401 across all pools and $2 traded in the last 14 days"
+  },
+  {
+   "mint": "8f5m7Y8po64WviteV1LKnN43M8Z8gUvDnNWRkDK1aSXo",
+   "symbol": "LLAMA",
+   "public_code": "D",
+   "eligible": true,
+   "reason": "Eligible",
+   "poolsSeen": [
+    {
+     "pool": "GNXNc9YuKWgnbivKRLSeMiCQnYSUhW63epiLrNYH8XQi",
+     "dex": "meteora",
+     "createdAt": 1791135429
+    },
+    {
+     "pool": "FwhwbtRxXnyvQwQ17S3YrDh9NuVFcoSVFozt7hsWaJSq",
+     "dex": "meteora",
+     "createdAt": 1791143936
+    },
+    {
+     "pool": "3xfHjdJwqYk3SGtaUv3GFxXpCVQviPqWmV1zLXoQ7Rrz",
+     "dex": "meteora",
+     "createdAt": 1791160055
+    },
+    {
+     "pool": "CpFRn3Wn8Ta8CztNLYkf52FV5vZKNBBykFpCvMZU9WUa",
+     "dex": "meteora-damm-v2",
+     "createdAt": 1790922197
+    }
+   ],
+   "pool": "CpFRn3Wn8Ta8CztNLYkf52FV5vZKNBBykFpCvMZU9WUa",
+   "poolCreatedAt": 1790922197,
+   "reserveNowUsd": 4586.828346636706,
+   "dead": true,
+   "deadReason": "No day with $100 or more of volume in the last 14 days, reserve $4587"
+  },
+  {
+   "mint": "2pA25N1kJdFMo5YApiykmsHWydXRnbb62cTXsr1NiZ5f",
+   "symbol": "PERCY",
+   "public_code": "D",
+   "eligible": true,
+   "reason": "Eligible",
+   "poolsSeen": [
+    {
+     "pool": "3YU9g1Fq5kjfGQoKTYoqRVezpDG9tKg1biyMwypcJD6C",
+     "dex": "raydium",
+     "createdAt": 1791081066
+    },
+    {
+     "pool": "BBtkqD1id6pwBkLECEKjbbZNqa2kzAWPaZKF75bz4SsS",
+     "dex": "meteora",
+     "createdAt": 1791081360
+    },
+    {
+     "pool": "8JdjbgoZbym8DZdo2Cg2ZrM2eHCR8Nz38sGCHZUnkCs3",
+     "dex": "meteora-damm-v2",
+     "createdAt": 1791082215
+    }
+   ],
+   "pool": "8JdjbgoZbym8DZdo2Cg2ZrM2eHCR8Nz38sGCHZUnkCs3",
+   "poolCreatedAt": 1791082215,
+   "reserveNowUsd": 2830.29529341052,
+   "dead": true,
+   "deadReason": "No day with $100 or more of volume in the last 14 days, reserve $2830"
+  },
+  {
+   "mint": "4tkupXEGfbYPCVN37CagviJd3tgWnudT9avKZvouT3Dm",
+   "symbol": "HEV",
+   "public_code": "P",
+   "eligible": false,
+   "reason": "Not dead under the cohort's death test: Still trading or still holding liquidity",
+   "poolsSeen": [
+    {
+     "pool": "Bkkau4CqFzUjyqLb5mfTXkpwBCknbMQYLBbwuQWNNJHU",
+     "dex": "raydium-clmm",
+     "createdAt": 1789153968
+    },
+    {
+     "pool": "AVKxbZ6NreXu9iLdrGtNxcovPsv5hzBrosp3LjEHcfFu",
+     "dex": "meteora",
+     "createdAt": 1789383735
+    },
+    {
+     "pool": "6NvuX2UPTHLmc78BCTAbqpThmbhwXEumcZL1pyxG1vwB",
+     "dex": "meteora",
+     "createdAt": 1789609263
+    },
+    {
+     "pool": "EaFDz41vBcgnD4psr91HxZP5ZBnwXbc7nCwyVH57XcBi",
+     "dex": "meteora",
+     "createdAt": 1789287011
+    },
+    {
+     "pool": "MCAarFLZ6wexuF4Xivx8kDeeKWdGpFT7WfsWgCBgeaq",
+     "dex": "meteora",
+     "createdAt": 1789234636
+    },
+    {
+     "pool": "13TMAtu55BMRCQZmhYdvTsoqthotKzHdxJsPEgQTGByD",
+     "dex": "meteora",
+     "createdAt": 1789678292
+    },
+    {
+     "pool": "bmyqEgLBpwyWHTpLLeGgtHgYer1jgyBnCYV9eJfF3Ld",
+     "dex": "raydium",
+     "createdAt": 1789620404
+    },
+    {
+     "pool": "7Y1uSjZbu6ibKASminnJUNFjtpH7MhnNkUb2bU3G1eef",
+     "dex": "meteora-damm-v2",
+     "createdAt": 1789154385
+    }
+   ],
+   "pool": "7Y1uSjZbu6ibKASminnJUNFjtpH7MhnNkUb2bU3G1eef",
+   "poolCreatedAt": 1789154385,
+   "reserveNowUsd": 6594.114034745109,
+   "dead": false,
+   "deadReason": "Still trading or still holding liquidity"
+  },
+  {
+   "mint": "4UHmZGe6X4DZ5dxYGiGXMhi3Sp34uPWtHB7qDMyvRbYB",
+   "symbol": "QUEEF",
+   "public_code": "P",
+   "eligible": false,
+   "reason": "Not dead under the cohort's death test: Still trading or still holding liquidity",
+   "poolsSeen": [
+    {
+     "pool": "AZ82R741qr3k6xA2xciK2AQecqpGQWU3TBg7wjcde4Kk",
+     "dex": "raydium",
+     "createdAt": 1789880018
+    },
+    {
+     "pool": "Dg6Y6E2r6n9x9K2UcfavLrmCNWMBezFpnaRFFjZLZMDz",
+     "dex": "meteora",
+     "createdAt": 1789993148
+    },
+    {
+     "pool": "FhN7E56howEpLn9JowdFYSEgeVvz4FcsmGZ8vWX61zEz",
+     "dex": "meteora",
+     "createdAt": 1789990472
+    },
+    {
+     "pool": "2CLepi8NqSm7Z4ZshP79wq2L4yE3b3LHc32VqWeSBMz4",
+     "dex": "meteora",
+     "createdAt": 1789887204
+    },
+    {
+     "pool": "6okgY2fFDnUQWZz3CZJTVQZygtG4uhP8RfX7H3TBtUcf",
+     "dex": "meteora",
+     "createdAt": 1789881521
+    },
+    {
+     "pool": "2fJ6EUMFvcaBvqp3VU3jfkcoNDYppNwvaS22rYxJsKRW",
+     "dex": "meteora",
+     "createdAt": 1789884040
+    },
+    {
+     "pool": "8JVdQvTjttYeAeKwpWWPeTHYuJmXKLBc1HQXi3VeCbCM",
+     "dex": "meteora",
+     "createdAt": 1789966167
+    },
+    {
+     "pool": "3pmEfgrW1DbPwX52DZ5ZeJjVTjYL5DDAcCw4CyY5WuPU",
+     "dex": "meteora-damm-v2",
+     "createdAt": 1789886838
+    }
+   ],
+   "pool": "3pmEfgrW1DbPwX52DZ5ZeJjVTjYL5DDAcCw4CyY5WuPU",
+   "poolCreatedAt": 1789886838,
+   "reserveNowUsd": 6173.962013693842,
+   "dead": false,
+   "deadReason": "Still trading or still holding liquidity"
+  },
+  {
+   "mint": "527PdUTGwcFxVEMXt8tyRJA1nYbVedgSiSfh4s2LWTWz",
+   "symbol": "BOP",
+   "public_code": "D",
+   "eligible": false,
+   "reason": "Not dead under the cohort's death test: Still trading or still holding liquidity",
+   "poolsSeen": [
+    {
+     "pool": "2Sra9Xw28W25LecbFhHzV4nP2BoWx7G1mqyMJPnJHFF5",
+     "dex": "raydium",
+     "createdAt": 1790054892
+    },
+    {
+     "pool": "6VDFNgroi56Eai3gSR45yKM8WMhR3VkBfvShjNwWSLzv",
+     "dex": "meteora",
+     "createdAt": 1790580625
+    },
+    {
+     "pool": "7gYu7X54BKVjGG9GRKAQXL44aBpvzLshqYPS6qvKsDuU",
+     "dex": "meteora",
+     "createdAt": 1790103871
+    },
+    {
+     "pool": "3FGvuj1gfAqWb7ZqcDuUobJyYNd8iZEDqyBPvKJ48URW",
+     "dex": "meteora",
+     "createdAt": 1790099450
+    },
+    {
+     "pool": "7tLcqXKGUnSBtVKAjBCAmFsodjzfAFfTis4EzNQxSapJ",
+     "dex": "meteora",
+     "createdAt": 1790106912
+    },
+    {
+     "pool": "HP8y6gm7N4UQntdxPvga65TyCFyeGcJrpMfdEfJBVf7V",
+     "dex": "meteora",
+     "createdAt": 1790156110
+    },
+    {
+     "pool": "2gD7KAV1kKvzVoYtMqwyErYEjkYURLdm7A1GMSkqishu",
+     "dex": "meteora",
+     "createdAt": 1790104083
+    },
+    {
+     "pool": "92tYFdKA9hfevX2i9zjBE431pw5Nz7GtLrmYXYy7wdGv",
+     "dex": "orca",
+     "createdAt": 1790871433
+    },
+    {
+     "pool": "GE5Pf4EZo631E7Qjs5kcmnNZ4zB6mPXW8Yc6amKvxFuU",
+     "dex": "meteora-damm-v2",
+     "createdAt": 1790054911
+    },
+    {
+     "pool": "DgmSiarYCTQ1PxzSNmYe3aQBRBNzLR2wJSLcyeRE8Rx5",
+     "dex": "meteora-damm-v2",
+     "createdAt": 1790156452
+    }
+   ],
+   "pool": "GE5Pf4EZo631E7Qjs5kcmnNZ4zB6mPXW8Yc6amKvxFuU",
+   "poolCreatedAt": 1790054911,
+   "reserveNowUsd": 8076.204343798667,
+   "dead": false,
+   "deadReason": "Still trading or still holding liquidity"
+  },
+  {
+   "mint": "4PFGKQbJYRZbk8SHNzqQf4DcpyrKJ7r5UKwj4f37pump",
+   "symbol": "RAX",
+   "public_code": null,
+   "eligible": false,
+   "reason": "The public source states no mechanism that maps to one of our causes",
+   "poolsSeen": [
+    {
+     "pool": "CG9HZoJt2y3vmuAKb8bgPTYMCbikc4WvbTNXbcJnUyHw",
+     "dex": "pumpswap",
+     "createdAt": 1787871754
+    },
+    {
+     "pool": "72RYMQGY8GgTUGi75BocY3UdV1HCEV78waKbttryZxU5",
+     "dex": "meteora",
+     "createdAt": 1787873327
+    },
+    {
+     "pool": "3WDyyyxxUAqgwNfGGLHfNLMxZRcW1cm6WFU1NhN1EXXf",
+     "dex": "meteora",
+     "createdAt": 1787872860
+    },
+    {
+     "pool": "5gBvx7Zs9udApyrJH8dAJfoAttJJjEkTJEHejbV6YkyY",
+     "dex": "meteora",
+     "createdAt": 1787872901
+    },
+    {
+     "pool": "2d3e2Su75AQVmriGDjJm33f8kgPShY8Ng4arxdVApngQ",
+     "dex": "raydium-clmm",
+     "createdAt": 1787873919
+    },
+    {
+     "pool": "422G6uUrtNySQQuisQ6jJ76P83PexYTnsLeUhyeohaKp",
+     "dex": "meteora-damm-v2",
+     "createdAt": 1787876672
+    },
+    {
+     "pool": "8q6qQWmTjU1vghseq4yjxp7chyNqLwCrdwUx8cxpPW4X",
+     "dex": "pump-fun",
+     "createdAt": 1787871347
+    }
+   ],
+   "pool": "CG9HZoJt2y3vmuAKb8bgPTYMCbikc4WvbTNXbcJnUyHw",
+   "poolCreatedAt": 1787871754,
+   "reserveNowUsd": 2600.6665363008974,
+   "dead": true,
+   "deadReason": "No day with $20036 or more of volume in the last 14 days, reserve $2601"
+  },
+  {
+   "mint": "GFziLKWd2JX7XpzGMCL5fpWZfZ2DnbCraPkTkF5upump",
+   "symbol": "UFOBEAT",
+   "public_code": null,
+   "eligible": false,
+   "reason": "The public source states no mechanism that maps to one of our causes",
+   "poolsSeen": [
+    {
+     "pool": "2AHfcdyezjBmxrtbe8zdYU4k88Dbe4doHfBaKX6Zx8Nt",
+     "dex": "pumpswap",
+     "createdAt": 1782153871
+    },
+    {
+     "pool": "8711iCS8S4fsaDaZoJgTuFe19SutJwD2bEP6BT4bKjdo",
+     "dex": "meteora",
+     "createdAt": 1782156491
+    },
+    {
+     "pool": "CesPH67KHNXTJoBDkLtvPZocpPbwnTsgip1QApfNXp6a",
+     "dex": "meteora-damm-v2",
+     "createdAt": 1782154080
+    },
+    {
+     "pool": "Eh6RAn3vsL914Rtdi6ZSQvHLXNc72nGomd8KftbVhG43",
+     "dex": "meteora-damm-v2",
+     "createdAt": 1782153901
+    },
+    {
+     "pool": "EuhyCWRXNwgutEeywC3EfnMwHQxpPrqp4vFD7cftk5kr",
+     "dex": "meteora-damm-v2",
+     "createdAt": 1782153905
+    },
+    {
+     "pool": "J3SCB385rysD6yhCEZtWDM8BhqQXBES1SGfMCbfnTM3f",
+     "dex": "meteora-damm-v2",
+     "createdAt": 1782154464
+    },
+    {
+     "pool": "HrpqvZU2DmyDAzDp1qW6C6K5jaEdu265TbowdP9RpMbM",
+     "dex": "pump-fun",
+     "createdAt": 1782153700
+    }
+   ],
+   "pool": "2AHfcdyezjBmxrtbe8zdYU4k88Dbe4doHfBaKX6Zx8Nt",
+   "poolCreatedAt": 1782153871,
+   "reserveNowUsd": 2371.4234867018017,
+   "dead": true,
+   "deadReason": "No day with $22328 or more of volume in the last 14 days, reserve $2371"
+  }
+ ]
+}

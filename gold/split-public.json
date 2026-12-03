@@ -1,0 +1,92 @@
+{
+ "seed": "morgue-gold-public-v1",
+ "rule": "eligible cases sorted by sha256(seed+mint), alternate dev / held-out starting with dev",
+ "createdAt": "2026-12-04",
+ "candidates": 19,
+ "eligible": 4,
+ "dev": [
+  "2pA25N1kJdFMo5YApiykmsHWydXRnbb62cTXsr1NiZ5f",
+  "HM3Waj53kGVzW6eW3AzSH9gAPCzMy6t9qew6F6nDizjw"
+ ],
+ "heldOut": [
+  "7oE8o8kS6iyn5GyGhaBoi2HNz9M9m6n7VEdUWaxpump",
+  "8f5m7Y8po64WviteV1LKnN43M8Z8gUvDnNWRkDK1aSXo"
+ ],
+ "excluded": [
+  {
+   "mint": "EMWtbpHaNqMbjUMZguuazhuZUVLWG3z4C5oZnGJPSqxS",
+   "symbol": "GOLD",
+   "reason": "No pool on PumpSwap or Meteora DAMM v2 with a SOL, USDC or USDT quote (outside the cohort's venues)"
+  },
+  {
+   "mint": "6b7KQsXqb6JR5Nmeer5zGRmo51dwDfttM5b5Nu2rpump",
+   "symbol": "kylie",
+   "reason": "The public source states no mechanism that maps to one of our causes"
+  },
+  {
+   "mint": "CSocnzcRpgSCr1naKcNTieWZUxb6rABe45j844m7pump",
+   "symbol": "Kimchi",
+   "reason": "Not dead under the cohort's death test: Still trading or still holding liquidity"
+  },
+  {
+   "mint": "ApZuxdpzMrbEYTGEzeY9afh5pj9d6qPRJCTgQYiipbKg",
+   "symbol": "CYBERLEEK",
+   "reason": "No pool on PumpSwap or Meteora DAMM v2 with a SOL, USDC or USDT quote (outside the cohort's venues)"
+  },
+  {
+   "mint": "Am8iBffqgaedfdK5XhtorbcRrKzwH9nyL3ySikQfpump",
+   "symbol": "Kimchi",
+   "reason": "Not dead under the cohort's death test: Still trading or still holding liquidity"
+  },
+  {
+   "mint": "B1Y2fJW8rtirrBuUcda14pSaeiASHaGqTxQdxU8Mpump",
+   "symbol": "kimchi",
+   "reason": "Not dead under the cohort's death test: Still trading or still holding liquidity"
+  },
+  {
+   "mint": "3dNW4MRMsiLbovbq7KKCy265JBqUPTmfintuxkfdjWMM",
+   "symbol": "LEVERAGE10",
+   "reason": "Not dead under the cohort's death test: Still trading or still holding liquidity"
+  },
+  {
+   "mint": "c2kKkg8Rvk8aKACB4dXHejVbtVFaY6YwmssmyyWpump",
+   "symbol": "FAT",
+   "reason": "No pool on PumpSwap or Meteora DAMM v2 with a SOL, USDC or USDT quote (outside the cohort's venues)"
+  },
+  {
+   "mint": "3rF2NSivMQcHgKJfSQST2SHESmsHr6vHbzfkVgG2pump",
+   "symbol": "XTO",
+   "reason": "The public source states no mechanism that maps to one of our causes"
+  },
+  {
+   "mint": "TbX69Z9YEbBF647xRQSEKkdM5z99aAM8zyfXuUapump",
+   "symbol": "XTO",
+   "reason": "The public source states no mechanism that maps to one of our causes"
+  },
+  {
+   "mint": "4tkupXEGfbYPCVN37CagviJd3tgWnudT9avKZvouT3Dm",
+   "symbol": "HEV",
+   "reason": "Not dead under the cohort's death test: Still trading or still holding liquidity"
+  },
+  {
+   "mint": "4UHmZGe6X4DZ5dxYGiGXMhi3Sp34uPWtHB7qDMyvRbYB",
+   "symbol": "QUEEF",
+   "reason": "Not dead under the cohort's death test: Still trading or still holding liquidity"
+  },
+  {
+   "mint": "527PdUTGwcFxVEMXt8tyRJA1nYbVedgSiSfh4s2LWTWz",
+   "symbol": "BOP",
+   "reason": "Not dead under the cohort's death test: Still trading or still holding liquidity"
+  },
+  {
+   "mint": "4PFGKQbJYRZbk8SHNzqQf4DcpyrKJ7r5UKwj4f37pump",
+   "symbol": "RAX",
+   "reason": "The public source states no mechanism that maps to one of our causes"
+  },
+  {
+   "mint": "GFziLKWd2JX7XpzGMCL5fpWZfZ2DnbCraPkTkF5upump",
+   "symbol": "UFOBEAT",
+   "reason": "The public source states no mechanism that maps to one of our causes"
+  }
+ ]
+}
