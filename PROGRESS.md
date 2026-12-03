@@ -116,3 +116,9 @@ Committed fc73b64 / e4e20d2. Tokens `src/app/tokens.css`, components `src/ui/*` 
 - `method.json` (or in report.json): rules version, indicator list with thresholds, pre-registration memo hash and devnet tx signature.
 - `reconciliation.json`: comparison against live trackers that start Dec 1.
 - report.json: time-to-death histogram per cause; SOL weekly series (weekly[].sol exists).
+
+## UI flows (flows engineer, 4 Dec)
+
+Done and committed: `/case/[mint]` record sheet (cause with probability, mechanism, conditions, born/peak/collapse minute/last breath/last recorded trade "may be a bot", price line with collapse marked, profit taken with Solscan links and "No purchase recorded by Coingecko", evidence + tx links + rules version + endpoints, Copy citation text/Markdown/BibTeX, Dispute this record, OG image per case, static params for every case, ISR 1 h, real 404 page), `/certificate/[mint]` and `/graveyard` redirect, `/cases` (search, cause, origin, month, profit, sort; table on desktop, cards on mobile; URL synced), `/lookup` (mint, wallet, case number or ticker; works without JS) with `<Lookup/>` for the home hero, `/wallet` (scan, per-account real lamports, nothing preselected, devnet burial through /api/bury, mainnet read only with the label "Mainnet burial opens after the security review", Blink link, devnet demo wallet via `/api/demo`), `/api` developer docs.
+
+Devnet demo wallet: `/api/demo` funds a browser-made throwaway wallet from a devnet funder key (env `MORGUE_DEVNET_FUNDER`, JSON byte array; locally falls back to `~/.long-tail/morgue/devnet-tester.json`). 4 demo wallets per IP per hour; refuses below 0.04 SOL. Each demo costs about 0.008 devnet SOL. Fixed bug: `/api/bury` PUT looked for the old memo program address and rejected every burial.

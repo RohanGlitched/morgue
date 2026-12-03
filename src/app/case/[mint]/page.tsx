@@ -61,7 +61,7 @@ export default async function CasePage({ params }: { params: Promise<{ mint: str
     ...removals.map((e) => ({ t: e.t, label: "Removal", kind: "removal" as const })),
   ];
   const top = c.wallets.filter((w) => w.realized > 0).slice(0, 5);
-  const noBuy = (w: (typeof c.wallets)[number]) => w.buyCount === 0 || w.tags.includes("No purchase recorded");
+  const noBuy = (w: (typeof c.wallets)[number]) => (w as any).noBuyRecorded ?? (w.buyCount === 0 || w.tags.includes("No purchase recorded"));
   const noBuyProfit = c.wallets.filter((w) => w.realized > 0 && noBuy(w)).reduce((a, w) => a + w.realized, 0);
   const posts = Object.entries(v.posterior).sort((a, b) => (b[1] ?? 0) - (a[1] ?? 0)).map(([k, pv]) => ({ code: k as keyof typeof CAUSES, p: pv ?? 0 }));
   const cite = buildCitation(c);
@@ -87,7 +87,7 @@ export default async function CasePage({ params }: { params: Promise<{ mint: str
         </div>
         <div className="case-actions">
           <a className="btn" href="#cite">Copy citation</a>
-          <Link className="btn alt" href={`/certificate/${c.mint}`}>Certificate</Link>
+          <a className="btn alt" href={`/case/${c.mint}/opengraph-image`} target="_blank" rel="noopener">Share card<span className="sr"> (image, opens in a new tab)</span></a>
           <a className="btn alt" href={solscan("token", c.mint)} target="_blank" rel="noopener">Solscan<span className="sr"> (opens in a new tab)</span></a>
         </div>
       </header>
@@ -210,11 +210,12 @@ export default async function CasePage({ params }: { params: Promise<{ mint: str
                     <th scope="row">
                       <a className="mono" href={solscan("account", w.address)} target="_blank" rel="noopener">{short(w.address, 5)}<span className="sr"> on Solscan (opens in a new tab)</span></a>
                     </th>
-                    <td className="r num">{usd(w.realized)}</td>
-                    <td className="r num">{usd(w.buyUsd)} <small className="faint">in {w.buyCount}</small></td>
-                    <td className="r num">{usd(w.sellUsd)} <small className="faint">in {w.sellCount}</small></td>
-                    <td>
+                    <td className="r num" data-l="Realized profit">{usd(w.realized)}</td>
+                    <td className="r num" data-l="Bought">{usd(w.buyUsd)} <small className="faint">in {w.buyCount}</small></td>
+                    <td className="r num" data-l="Sold">{usd(w.sellUsd)} <small className="faint">in {w.sellCount}</small></td>
+                    <td className="fx-notes">
                       {noBuy(w) && <span className="flag">No purchase recorded by Coingecko</span>}
+                      {(w as any).roundTrip && <span className="flag plain">Round-trip wallet, left out of the totals</span>}
                       {w.tags.filter((t) => t !== "No purchase recorded").map((t) => <span className="flag plain" key={t}>{t}</span>)}
                     </td>
                   </tr>

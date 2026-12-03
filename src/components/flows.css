@@ -53,3 +53,7 @@
 /* citation */
 .fx-cite { display: grid; gap: 12px; justify-items: start; }
 .fx-pre { margin: 0; width: 100%; padding: 16px 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--sunk); font: 13.5px/1.6 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; color: var(--ink2); }
+.fx-cite .seg button { min-height: 44px; }
+.prose a, .case-lead a, .note a { text-decoration: underline; text-underline-offset: 3px; }
+.fx-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.case-lead { max-width: 66ch; margin-bottom: 20px; }

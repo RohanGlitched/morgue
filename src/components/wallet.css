@@ -52,3 +52,4 @@
 .wc-dialog summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 600; }
 .wc-understand { display: flex; gap: 12px; align-items: center; min-height: 44px; margin-top: 12px; cursor: pointer; }
 .wc-understand input { width: 22px; height: 22px; accent-color: var(--ink); }
+.wc-opts .seg button, .fx-cite .seg button { min-height: 44px; }

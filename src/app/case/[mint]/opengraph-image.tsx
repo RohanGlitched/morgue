@@ -22,7 +22,7 @@ export default async function Og({ params }: { params: Promise<{ mint: string }>
   const ink = "#0e1a2b";
   const ink2 = "#44546a";
   const row = (k: string, val: string) => (
-    <div style={{ display: "flex", flexDirection: "column", flex: 1 }}>
+    <div style={{ display: "flex", flexDirection: "column", flex: 1, paddingRight: 24 }}>
       <div style={{ display: "flex", fontSize: 22, color: ink2 }}>{k}</div>
       <div style={{ display: "flex", fontSize: 30, fontWeight: 700, color: ink, marginTop: 4 }}>{val}</div>
     </div>

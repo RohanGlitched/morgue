@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { WalletCheck } from "@/components/WalletCheck";
+import { CopyButton } from "@/components/Copy";
+import { SITE_URL } from "@/lib/citation";
 import "@/components/flows.css";
 
 export const metadata: Metadata = {
@@ -21,6 +23,16 @@ export default async function WalletPage({ params, searchParams }: { params: Pro
         </p>
       </header>
       <WalletCheck initial={a} defaultCluster={cluster} />
+      <section className="fx-band" aria-labelledby="blink-h">
+        <h2 id="blink-h">Bury my dead tokens, from a link</h2>
+        <p className="muted case-lead">
+          The same flow is a Solana Action, so it can be shared as a link or posted as a Blink. It builds one transaction for up to eight of your accounts that Morgue has a case file for, and your wallet signs it. It runs on devnet today.
+        </p>
+        <div className="fx-actions">
+          <a className="btn alt" href={`https://dial.to/?action=${encodeURIComponent(`solana-action:${SITE_URL}/api/actions/bury`)}&cluster=devnet`} target="_blank" rel="noopener">Open the Blink<span className="sr"> (opens dial.to in a new tab)</span></a>
+          <CopyButton text={`solana-action:${SITE_URL}/api/actions/bury`} label="Copy the Action URL" />
+        </div>
+      </section>
       <section className="fx-band" aria-labelledby="how-h">
         <h2 id="how-h">How closing works</h2>
         <ol className="dispute-steps">
