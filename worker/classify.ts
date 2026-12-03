@@ -145,7 +145,7 @@ async function main() {
       evidence,
       lastTradeTx: null,
       citation: caseCitation({ caseNo, mint: e.mint, symbol: sym, diedAt: f.timeOfDeathAt, code: v.code, status: v.status, hash, retrievedAt: e.snapshotAt }),
-      ogImage: `/certificate/${e.mint}/opengraph-image`,
+      ogImage: `/case/${e.mint}/opengraph-image`,
       caseNo,
       mint: e.mint,
       symbol: withhold(e.symbol),
@@ -213,7 +213,7 @@ async function main() {
       posterior: v.posterior,
     });
   }
-  await putJSON(storage, "public/v1/index.json", { rules: RULES_VERSION, snapshotAt: all[0]?.snapshotAt ?? null, generatedAt: Math.floor(Date.now() / 1000), cases: index });
+  await putJSON(storage, "public/v1/index.json", { rules: RULES_VERSION, snapshotAt: all.length ? Math.max(...all.map((e) => e.snapshotAt)) : null, generatedAt: Math.floor(Date.now() / 1000), cases: index });
   const publicFunnel = { ...funnel, notAdmitted, admitted: index.length };
   delete (publicFunnel as any).sliceCounts;
   await putJSON(storage, "public/v1/funnel.json", publicFunnel, true);

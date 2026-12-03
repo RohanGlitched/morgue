@@ -4,11 +4,12 @@
  */
 import { RULES_VERSION, type Origin, type VerdictCode } from "../src/core/causes";
 import { CODES, csmf, family, median, q, ratio, isRoundTrip, type Report } from "../src/core/report";
+import { rng, wilson, quantile } from "../src/core/stats";
+import { CAUSES } from "../src/core/causes";
 import { getJSON, putJSON } from "../src/core/storage";
 import type { CaseFile } from "../src/core/types";
 import { storage } from "./lib";
 
-const SEP3 = Date.parse("2026-09-03T00:00:00Z") / 1000;
 const WEEK = 7 * 86400;
 
 async function main() {
@@ -20,6 +21,7 @@ async function main() {
     const c = await getJSON<CaseFile>(storage, `public/v1/cases/${r.mint}.json`);
     if (c) all.push(c);
   }
+  const isFull = (await getJSON<any>(storage, "private/work/manifest-full.json")) != null;
   const cases = all.filter((c) => !c.pending);
   const status = { probable: 0, possible: 0, undetermined: 0 };
   for (const c of cases) status[c.verdict.status]++;
@@ -38,7 +40,7 @@ async function main() {
   // profits (all among the 50 largest traders; lower bounds)
   const withT = cases.filter((c) => c.money.traders > 0);
   const zb = withT.map((c) => c.wallets.filter((w) => w.realized > 0 && w.buyCount === 0).reduce((a, w) => a + w.realized, 0));
-  const early = withT.map((c) => c.wallets.filter((w) => w.realized > 0 && w.tags.some((t) => t.startsWith("Average buy under"))).reduce((a, w) => a + w.realized, 0));
+  const early = withT.map((c) => c.wallets.filter((w) => w.realized > 0 && !w.roundTrip && w.tags.some((t) => t.startsWith("Average buy under"))).reduce((a, w) => a + w.realized, 0));
   const dev = withT.map((c) => c.wallets.filter((w) => w.realized > 0 && c.developer.address && w.address === c.developer.address).reduce((a, w) => a + w.realized, 0));
   const prof = withT.map((c) => c.money.profit);
   const rtIn = withT.map((c) => c.wallets.filter(isRoundTrip).reduce((a, w) => a + w.buyUsd, 0));
@@ -85,19 +87,121 @@ async function main() {
   for (const c of cases) if (c.developer.address) devDeaths.set(c.developer.address, (devDeaths.get(c.developer.address) ?? 0) + 1);
   const rep = [...devDeaths.entries()].filter(([, n]) => n >= 3);
 
-  // left behind: holders at death and an estimate of rent locked in their token accounts
+  // left behind: holders at death, and rent measured from the accounts that still exist (worker/rent.ts)
   const withH = cases.filter((c) => c.holders.atDeath != null);
-  let rentLamports = 0;
-  for (const c of withH) {
-    const per = c.bornAt < SEP3 ? 2_039_280 : c.mint.endsWith("pump") ? 1_513_840 : 1_488_440;
-    rentLamports += (c.holders.atDeath ?? 0) * per;
-  }
+  const rentFile = await getJSON<any>(storage, "public/v1/rent.json");
+  const keepMints = new Set(cases.map((c) => c.mint));
+  const rentRows = Object.entries<any>(rentFile?.perMint ?? {}).filter(([m]) => keepMints.has(m)).map(([, v]) => v);
+  const rent = rentFile
+    ? {
+        method: rentFile.method as string,
+        measuredAt: rentFile.measuredAt as string,
+        mintsMeasured: rentRows.length,
+        accountsOpen: rentRows.reduce((a, v) => a + v.accounts, 0),
+        emptyAccountsOpen: rentRows.reduce((a, v) => a + v.empty, 0),
+        lamports: rentRows.reduce((a, v) => a + v.lamports, 0),
+        sol: rentRows.reduce((a, v) => a + v.lamports, 0) / 1e9,
+        accountsToken2022: rentRows.reduce((a, v) => a + v.t22, 0),
+        accountsSpl: rentRows.reduce((a, v) => a + v.spl, 0),
+        medianLamportsPerAccount: median(rentRows.filter((v) => v.accounts > 0).map((v) => v.lamports / v.accounts)),
+      }
+    : null;
 
   const dustN = cases.filter((c) => c.lastTradeAt != null && c.lastBreathAt != null && c.lastTradeAt - c.lastBreathAt > 14 * 86400).length;
 
+
+  // ---------- v1.1 findings blocks (every share carries n and a Wilson or bootstrap 95% interval) ----------
+  const W = (k: number, n: number) => ({ ...wilson(k, n), k });
+  const byCode: Record<string, number> = {};
+  for (const c of cases) byCode[c.verdict.code] = (byCode[c.verdict.code] ?? 0) + 1;
+  const originSplit = origins
+    .map((o) => {
+      const cs = cases.filter((c) => c.origin === o);
+      const codes: Record<string, number> = {};
+      for (const c of cs) codes[c.verdict.code] = (codes[c.verdict.code] ?? 0) + 1;
+      return { origin: o, n: cs.length, withdrawn: W(cs.filter((c) => c.verdict.code === "W1" || c.verdict.code === "W2").length, cs.length), removalEventRecorded: W(cs.filter((c) => c.removals.count > 0).length, cs.length), byCode: codes };
+    })
+    .filter((x) => x.n > 0);
+  const zeroBuy = {
+    casesWithTraders: withT.length,
+    majorityZeroBuy: W(withT.filter((c) => c.shares.zeroBuy != null && c.shares.zeroBuy >= 0.5).length, withT.length),
+    preHeldVerdict: W(byCode.P ?? 0, cases.length),
+    profitShare: ratio(zb, prof, 2000, 4),
+    medianTopTake: Math.round(median(topTakes) ?? 0),
+  };
+  const allBuckets: [string, number, number][] = [...buckets];
+  const bucketsFor = (cs: CaseFile[]) => allBuckets.map(([label, a, b]) => ({ label, n: cs.filter((c) => c.ageAtDeathHours >= a && c.ageAtDeathHours < b).length }));
+  const ttdBy: NonNullable<Report["timeToDeath"]>["byCause"] = {};
+  for (const k of CODES) {
+    const cs = cases.filter((c) => c.verdict.code === k);
+    if (!cs.length) continue;
+    const hrs = cs.map((c) => c.ageAtDeathHours);
+    ttdBy[k] = { n: cs.length, medianHours: median(hrs), q1: q(hrs, 0.25), q3: q(hrs, 0.75), buckets: bucketsFor(cs) };
+  }
+  const timeToDeath = { overall: bucketsFor(cases), medianHours: median(cases.map((c) => c.ageAtDeathHours)), byCause: ttdBy, afterGraduationMin: { median: median(mag), q1: q(mag, 0.25), q3: q(mag, 0.75), within10: mag.filter((m) => m <= 10).length, within60: mag.filter((m) => m <= 60).length, n: mag.length } };
+
+  // population-level excess mortality in SOL drawdown weeks (descriptive; deaths are of notable tokens only, so counts follow launches too)
+  const DD = -0.1;
+  const dayIdx = (t: number) => Math.floor(t / 86400);
+  const dd0 = dayIdx(new Date("2026-05-16T00:00:00Z").getTime() / 1000);
+  const ddEnd = dayIdx(idx.snapshotAt) - 3; // leave out the last 3 days (72 h hold)
+  const deathsPerDay = new Map<number, number>();
+  const birthsPerDay = new Map<number, number>();
+  for (const c of cases) {
+    deathsPerDay.set(dayIdx(c.diedAt), (deathsPerDay.get(dayIdx(c.diedAt)) ?? 0) + 1);
+    birthsPerDay.set(dayIdx(c.bornAt), (birthsPerDay.get(dayIdx(c.bornAt)) ?? 0) + 1);
+  }
+  const sumDays = (m: Map<number, number>, a: number, b: number) => {
+    let s2 = 0;
+    for (let d = a; d < b; d++) s2 += m.get(d) ?? 0;
+    return s2;
+  };
+  const solAt = (d: number) => (sol ? sol[String(d)] ?? sol[String(d - 1)] ?? null : null);
+  const exWeeks: any[] = [];
+  for (let d = dd0 + 28; d + 7 <= ddEnd; d += 7) {
+    const obs = sumDays(deathsPerDay, d, d + 7);
+    const exp = (sumDays(deathsPerDay, d - 28, d) / 28) * 7;
+    const births = sumDays(birthsPerDay, d, d + 7);
+    const a = solAt(d - 1), b = solAt(d + 6);
+    const ret = a && b ? b / a - 1 : null;
+    exWeeks.push({ week: d * 86400, deaths: obs, expected: Math.round(exp * 10) / 10, births, solReturn: ret, drawdown: ret != null && ret <= DD });
+  }
+  const pooled = (ws: any[], seed: number) => {
+    if (!ws.length) return null;
+    const val = ws.reduce((a, w) => a + w.deaths, 0) / Math.max(1e-9, ws.reduce((a, w) => a + w.expected, 0));
+    const r = rng(seed);
+    const bs: number[] = [];
+    for (let i = 0; i < 2000; i++) {
+      let o = 0, e = 0;
+      for (let j = 0; j < ws.length; j++) {
+        const w = ws[Math.floor(r() * ws.length)];
+        o += w.deaths;
+        e += w.expected;
+      }
+      bs.push(e > 0 ? o / e : 0);
+    }
+    bs.sort((x, y) => x - y);
+    return { ratio: val, lo: quantile(bs, 0.025), hi: quantile(bs, 0.975), weeks: ws.length };
+  };
+  const ddWeeks = exWeeks.filter((w) => w.drawdown);
+  const otherWeeks = exWeeks.filter((w) => !w.drawdown && w.solReturn != null);
+  const excess = {
+    definition: `Deaths in a calendar week against the mean of the 28 days before it, in weeks when SOL fell ${Math.abs(DD) * 100}% or more over the week, against all other weeks. The threshold was fixed before the full cohort was read. Counts are deaths of notable tokens, which also depend on how many were launched.`,
+    drawdownThreshold: DD,
+    weeks: exWeeks,
+    drawdown: pooled(ddWeeks, 31),
+    other: pooled(otherWeeks, 32),
+    deathsPerBirth: { drawdown: ddWeeks.reduce((a, w) => a + w.deaths, 0) / Math.max(1, ddWeeks.reduce((a, w) => a + w.births, 0)), other: otherWeeks.reduce((a, w) => a + w.deaths, 0) / Math.max(1, otherWeeks.reduce((a, w) => a + w.births, 0)) },
+    caveat: ddWeeks.length < 4 ? `Only ${ddWeeks.length} drawdown weeks in the window: treat the interval as the main message.` : "Observational: a drawdown week can also be a week of fewer launches or of one large event.",
+  };
+  const rtWallets = cases.reduce((a, c) => a + c.wallets.filter((w) => w.roundTrip).length, 0);
+  const rtMoney = cases.reduce((a, c) => a + c.wallets.filter((w) => w.roundTrip).reduce((b, w) => b + w.buyUsd, 0), 0);
+  const allIn = withT.reduce((a, c) => a + c.money.in, 0) + rtMoney;
+  const roundTrip = { walletsExcluded: rtWallets, moneyInExcluded: rtMoney, shareOfAllMoneyIn: allIn ? rtMoney / allIn : 0, casesOverHalf: withT.filter((c) => c.wallets.filter((w) => w.roundTrip).reduce((a, w) => a + w.buyUsd, 0) > 0.5 * (c.money.in + c.wallets.filter((w) => w.roundTrip).reduce((a, w) => a + w.buyUsd, 0))).length };
+
   const report: Report = {
-    version: "0.1-preliminary",
-    preliminary: true,
+    version: isFull ? "1.1" : "1.1-preliminary",
+    preliminary: !isFull,
     rules: RULES_VERSION,
     generatedAt: Math.floor(Date.now() / 1000),
     snapshotAt: idx.snapshotAt,
@@ -132,10 +236,46 @@ async function main() {
     hours,
     weekly,
     repeatDevelopers: { addresses: rep.length, deaths: rep.reduce((a, [, n]) => a + n, 0), maxDeaths: Math.max(0, ...devDeaths.values()), shared3: cases.filter((c) => c.conditions.includes("X5")).length },
-    leftBehind: { holdersAtDeath: withH.reduce((a, c) => a + (c.holders.atDeath ?? 0), 0), casesWithHolders: withH.length, rentSolEstimate: rentLamports / 1e9 },
+    leftBehind: { holdersAtDeath: withH.reduce((a, c) => a + (c.holders.atDeath ?? 0), 0), casesWithHolders: withH.length, rentSol: rent?.sol ?? null, rentSolEstimate: withH.reduce((a, c) => a + (c.holders.atDeath ?? 0), 0) * 2_039_280 / 1e9, rent },
     dust: { lastTradeAfterBreath14d: dustN, n: cases.length },
+    counts: { n: cases.length, byCode, byStatus: status },
+    originSplit,
+    zeroBuy,
+    timeToDeath,
+    excess,
+    roundTrip,
   };
   await putJSON(storage, "public/v1/report.json", report, true);
+
+  // ---------- call ledger summary and health ----------
+  const led = (await storage.get("private/ledger.jsonl")) ?? "";
+  const byEndpoint: Record<string, { calls: number; ok: number }> = {};
+  const norm = (u: string) =>
+    u
+      .split("?")[0]
+      .replace(/\/tokens\/multi\/[^/]+/, "/tokens/multi/{mints}")
+      .replace(/\/tokens\/[1-9A-HJ-NP-Za-km-z]{32,44}/, "/tokens/{mint}")
+      .replace(/\/pools\/[1-9A-HJ-NP-Za-km-z]{32,44}/, "/pools/{pool}")
+      .replace(/\/wallets\/[1-9A-HJ-NP-Za-km-z]{32,44}/, "/wallets/{address}");
+  let total = 0, since = "";
+  for (const line of led.split(String.fromCharCode(10))) {
+    if (!line) continue;
+    try {
+      const r = JSON.parse(line);
+      total++;
+      since ||= r.t;
+      const k = norm(r.path);
+      const e = (byEndpoint[k] ??= { calls: 0, ok: 0 });
+      e.calls++;
+      if (r.status === 200) e.ok++;
+    } catch {
+      /* skip */
+    }
+  }
+  const monthly = (await getJSON<any>(storage, "private/work/key-last.json")) ?? null;
+  await putJSON(storage, "public/v1/calls.json", { since, total, ceilingForMonth: 100000, byEndpoint, note: "Every Coingecko call the worker made, logged at request time (retries included). The site's own live lookups are not in this count." }, true);
+  const prevHealth = (await getJSON<any>(storage, "public/v1/health.json")) ?? {};
+  await putJSON(storage, "public/v1/health.json", { ...prevHealth, updatedAt: Math.floor(Date.now() / 1000), snapshotAt: idx.snapshotAt, rules: RULES_VERSION, cases: all.length, coingecko: { morgueCalls: total, morgueCeiling: 100000, account: monthly } }, true);
   const f = (i: { value: number; lo: number; hi: number }) => `${(i.value * 100).toFixed(1)}% (${(i.lo * 100).toFixed(1)}–${(i.hi * 100).toFixed(1)})`;
   console.log(`n analysed ${cases.length} (pending ${all.length - cases.length})`, status);
   for (const k of CODES) console.log(k, f(report.csmf[k as VerdictCode]));

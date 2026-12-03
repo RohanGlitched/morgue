@@ -6,6 +6,8 @@
 import type { CauseCode, Origin, VerdictCode } from "./causes";
 import type { CaseFile } from "./types";
 
+export interface Wilson { value: number; lo: number; hi: number; n: number; k: number }
+
 export interface Interval {
   value: number;
   lo: number;
@@ -50,7 +52,15 @@ export interface Report {
   hours: number[];
   weekly: { week: number; deaths: number; byFamily: Record<string, number>; sol: number | null }[];
   repeatDevelopers: { addresses: number; deaths: number; maxDeaths: number; shared3: number };
-  leftBehind: { holdersAtDeath: number; casesWithHolders: number; rentSolEstimate: number };
+  leftBehind: { holdersAtDeath: number; casesWithHolders: number; rentSol: number | null; rentSolEstimate: number; rent: Record<string, any> | null };
+  /** hard counts per verdict code and status, n = analysed */
+  counts?: { n: number; byCode: Record<string, number>; byStatus: Record<string, number> };
+  /** v1.1 additions, all with n and a 95% interval */
+  originSplit?: { origin: Origin; n: number; withdrawn: Wilson; removalEventRecorded: Wilson; byCode: Record<string, number> }[];
+  zeroBuy?: { casesWithTraders: number; majorityZeroBuy: Wilson; preHeldVerdict: Wilson; profitShare: Interval; medianTopTake: number };
+  timeToDeath?: { overall: { label: string; n: number }[]; medianHours: number | null; byCause: Partial<Record<VerdictCode, { n: number; medianHours: number | null; q1: number | null; q3: number | null; buckets: { label: string; n: number }[] }>>; afterGraduationMin: Report["speed"]["minutesAfterGraduation"] };
+  excess?: Record<string, any>;
+  roundTrip?: { walletsExcluded: number; moneyInExcluded: number; shareOfAllMoneyIn: number; casesOverHalf: number };
   dust: { lastTradeAfterBreath14d: number; n: number };
 }
 

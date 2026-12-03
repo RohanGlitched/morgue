@@ -7,7 +7,8 @@
  * Re-runs are cheap: every response is cached by request, so only new requests cost calls.
  */
 import { num } from "../src/core/cg";
-import { extract, T } from "../src/core/rules/features";
+import { isRoundTrip, T } from "../src/core/rules/features";
+import { examineToken } from "./examine-lib";
 import { getJSON, putJSON } from "../src/core/storage";
 import type { Evidence } from "../src/core/types";
 import { MAJORS, QUOTES, candles, iso, isoMin, liqEvents, makeClient, mintOf, nowSec, pool, storage, traders, windowTrades } from "./lib";
@@ -52,6 +53,7 @@ async function main() {
     const k = (await cg.get("/key", { noCache: true })).body;
     const rem = Number(k?.current_remaining_monthly_calls ?? 0);
     console.log(`  [key] account used ${k?.current_total_monthly_calls}, remaining ${rem}; morgue calls this run ${cg.calls}`);
+    await putJSON(storage, "private/work/key-last.json", { at: new Date().toISOString(), used: k?.current_total_monthly_calls, remaining: rem, monthlyCredit: k?.monthly_call_credit });
     if (rem && rem < 100000) {
       console.log("  [key] remaining under 20% of the month: stopping");
       process.exit(3);
@@ -119,6 +121,13 @@ async function main() {
   }
   console.log(`A. ${enumerated} pools in ${days.length} days x 2 DEXes, ${pools.size} admitted pools, ${byMint.size} tokens. calls=${cg.calls}`);
 
+  // the roster is what the daily refresh walks: one primary pool per cohort token
+  await putJSON(storage, `private/work/roster-${RUN}.json`, { snapshotAt: S, tokens: [...byMint.values()] });
+  if (args.roster) {
+    console.log(`roster written: ${byMint.size} tokens`);
+    return;
+  }
+
   // ---------- B. token vitals ----------
   const mints = [...byMint.keys()];
   const vitals = new Map<string, any>();
@@ -147,10 +156,12 @@ async function main() {
     const l = traders(r.body);
     if (!l || !l.length) emptyTT++;
   });
-  const notableMoney = candidates.filter((m) => {
+  // v1.1 notability counts only wallets that are not round-trip volume, so tokens that pass on round-trip money alone are not examined
+  const moneyAll = candidates.filter((m) => {
     const l = traders(tt.get(m));
     return l && l.reduce((a, t) => a + t.buyUsd, 0) >= T.notableMoneyInUsd;
   });
+  const notableMoney = moneyAll.filter((m) => traders(tt.get(m))!.filter((t) => !isRoundTrip(t)).reduce((a, t) => a + t.buyUsd, 0) >= T.notableMoneyInUsd);
   console.log(`C. top traders for ${candidates.length} (${emptyTT} empty); ${notableMoney.length} with money in >= $${T.notableMoneyInUsd}. calls=${cg.calls}`);
 
   // SOL daily closes for the SOL-drawdown condition
@@ -161,141 +172,23 @@ async function main() {
   // ---------- D + E. day candles, death test, full examination ----------
   let examined = 0,
     alive = 0;
-  const funnel = { enumerated, admittedPools: pools.size, tokens: byMint.size, vitals: vitals.size, reserveUnder5k: candidates.length, topTradersEmpty: emptyTT, moneyIn25k: notableMoney.length, deadConfirmed: 0, examined: 0 };
+  const funnel = { enumerated, admittedPools: pools.size, tokens: byMint.size, vitals: vitals.size, reserveUnder5k: candidates.length, topTradersEmpty: emptyTT, moneyIn25kAllWallets: moneyAll.length, moneyIn25k: notableMoney.length, deadConfirmed: 0, examined: 0 };
   await pool(notableMoney, 4, async (m) => {
-    const p = byMint.get(m)!;
-    const v = vitals.get(m);
-    const P = `/onchain/networks/solana/pools/${p.pool}`;
     await keyGuard();
-    let day = candles((await cg.get(`${P}/ohlcv/day?limit=1000&include_empty_intervals=false`, { maxAgeSec: fresh() })).body);
-    if (day.length && day[0][0] > p.createdAt + 2 * DAY && p.createdAt < S - 170 * DAY) {
-      const older = candles((await cg.get(`${P}/ohlcv/day?limit=1000&include_empty_intervals=false&before_timestamp=${day[0][0]}`, { maxAgeSec: fresh() })).body);
-      const seen = new Set(day.map((c) => c[0]));
-      day = [...older.filter((c) => !seen.has(c[0])), ...day].sort((a, b) => a[0] - b[0]);
-    }
-    const lp = v.launchpad_details;
-    const base: Evidence = {
-      mint: m,
-      symbol: v.symbol,
-      name: v.name,
-      decimals: v.decimals ?? null,
-      imageUrl: v.image_url && v.image_url !== "missing.png" ? v.image_url : null,
-      isNsfw: null,
-      pool: p.pool,
-      poolName: p.name,
-      dex: p.dex,
-      quoteMint: p.quote,
-      poolCreatedAt: p.createdAt,
-      snapshotAt: S,
-      reserveNowUsd: num(v.total_reserve_in_usd),
-      lastTradeAt: v.last_trade_timestamp ? Number(v.last_trade_timestamp) : null,
-      launchpad: lp ? { completed: !!lp.completed, completedAt: lp.completed_at ? Math.floor(Date.parse(lp.completed_at) / 1000) : null, migratedPool: lp.migrated_destination_pool_address ?? null } : null,
-      day,
-      minute: null,
-      info: null,
-      holders: null,
-      traders: traders(tt.get(m)),
-      liq: null,
-      quoteBalanceNow: null,
-      windowTrades: null,
-      solDaily: {},
-      developerTokenCount: 0,
-    };
-    const f0 = extract(base);
-    if (!f0.dead) {
+    const { stage, evidence } = await examineToken(cg, S, solDaily, byMint.get(m)!, vitals.get(m), tt.get(m), { maxAgeSec: fresh() });
+    if (stage === "alive") {
       alive++;
       manifest[m] = "alive";
       return;
     }
     funnel.deadConfirmed++;
-    // info + holders chart
-    const info = (await cg.get(`/onchain/networks/solana/tokens/${m}/info`)).body?.data?.attributes;
-    if (info) {
-      base.info = {
-        developer: info.developer_address ?? null,
-        developerPct: num(info.developer_holding_percentage),
-        mintAuthority: info.mint_authority ?? null,
-        freezeAuthority: info.freeze_authority ?? null,
-        holdersNow: info.holders?.count ?? null,
-        gtScore: num(info.gt_score),
-      };
-      base.isNsfw = info.is_nsfw ?? null;
-      if (!base.launchpad && info.launchpad_details) {
-        const l = info.launchpad_details;
-        base.launchpad = { completed: !!l.completed, completedAt: l.completed_at ? Math.floor(Date.parse(l.completed_at) / 1000) : null, migratedPool: l.migrated_destination_pool_address ?? null };
-      }
+    await putJSON(storage, `private/evidence/${m}.json`, { ...evidence, solDaily, _stage: stage });
+    manifest[m] = stage;
+    if (stage === "examined") {
+      examined++;
+      funnel.examined++;
+      if (examined % 25 === 0) console.log(`  examined ${examined} (alive ${alive}) calls=${cg.calls}`);
     }
-    const hc = (await cg.get(`/onchain/networks/solana/tokens/${m}/holders_chart?days=max`)).body?.data?.attributes?.token_holders_list;
-    base.holders = Array.isArray(hc) ? hc.map((h: any[]) => [Math.floor(Date.parse(h[0]) / 1000), Number(h[1])] as [number, number]) : null;
-    const peakH = base.holders?.length ? Math.max(...base.holders.map((h) => h[1])) : 0;
-    if (peakH < T.notableHoldersPeak) {
-      // not notable: keep a small stub so the funnel is reproducible, skip the expensive calls
-      await putJSON(storage, `private/evidence/${m}.json`, { ...base, solDaily, _stage: "not-notable-holders" });
-      manifest[m] = "not-notable-holders";
-      return;
-    }
-    // minute candles over the 2 days starting at the peak-close day (up to 3 pages, newest first)
-    const pk = day.length ? day.reduce((a, b) => (b[4] > a[4] ? b : a)) : null;
-    if (pk) {
-      const wStart = pk[0];
-      let before = Math.min(wStart + 2 * DAY, S);
-      const mins: typeof day = [];
-      for (let pg = 0; pg < 3; pg++) {
-        const r = candles((await cg.get(`${P}/ohlcv/minute?aggregate=1&limit=1000&include_empty_intervals=false&before_timestamp=${before}`)).body);
-        if (!r.length) break;
-        mins.push(...r);
-        if (r[0][0] <= wStart || r.length < 1000) break;
-        before = r[0][0];
-      }
-      const seen = new Set<number>();
-      base.minute = mins.filter((c) => c[0] >= wStart - 3600 && !seen.has(c[0]) && seen.add(c[0])).sort((a, b) => a[0] - b[0]);
-    }
-    // liquidity events (cursor pages of 50, up to 4)
-    let cursor: string | null = null;
-    const evs: any[] = [];
-    let tracked = true;
-    let truncated = false;
-    for (let pg = 0; pg < 4; pg++) {
-      const r: any = await cg.get(`${P}/liquidity_events?per_page=50${cursor ? `&cursor=${encodeURIComponent(cursor)}` : ""}`);
-      if (r.body?._http_error) {
-        tracked = false;
-        break;
-      }
-      evs.push(...(r.body?.data ?? []));
-      cursor = r.body?.meta?.next_cursor ?? null;
-      if (!cursor) break;
-      if (pg === 3) truncated = true;
-    }
-    base.liq = { tracked, events: liqEvents(evs), truncated };
-    if (base.liq.events.some((e) => e.kind === "remove")) {
-      const comp = (await cg.get(`${P}?include_composition=true`)).body?.data?.attributes;
-      base.quoteBalanceNow = comp ? num(comp.quote_token_balance) : null;
-    }
-    // collapse-window trades for fast deaths
-    const f1 = extract({ ...base, solDaily });
-    if (f1.collapseAt && f1.peakAt && f1.t90Min != null && f1.t90Min <= T.rapidMin) {
-      const from = f1.peakAt - 10 * 60;
-      const to = f1.collapseAt + 10 * 60;
-      const all: any[] = [];
-      let cur: string | null = null;
-      let trunc = false;
-      for (let pg = 0; pg < 3; pg++) {
-        const q = new URLSearchParams({ from: isoMin(from), to: isoMin(to), trade_volume_in_usd_greater_than: String(T.windowSellMinUsd), per_page: "100" });
-        if (cur) q.set("cursor", cur);
-        const r: any = await cg.get(`/onchain/networks/solana/tokens/${m}/trades/range?${q}`);
-        if (r.body?._http_error) break;
-        all.push(...(r.body?.data ?? []));
-        cur = r.body?.meta?.next_cursor ?? null;
-        if (!cur) break;
-        if (pg === 2) trunc = true;
-      }
-      base.windowTrades = { from, to, trades: windowTrades(all), truncated: trunc };
-    }
-    await putJSON(storage, `private/evidence/${m}.json`, { ...base, solDaily, _stage: "examined" });
-    manifest[m] = "examined";
-    examined++;
-    funnel.examined++;
-    if (examined % 25 === 0) console.log(`  examined ${examined} (alive ${alive}) calls=${cg.calls}`);
   });
 
   const key1 = await cg.get("/key", { noCache: true });
