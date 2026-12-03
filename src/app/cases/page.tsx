@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { getIndex } from "@/server/data";
 import { CasesExplorer } from "@/components/CasesExplorer";
 import { Lookup } from "@/components/Lookup";
@@ -22,7 +23,9 @@ export default async function CasesPage() {
           Every dead token in the register. Filter by how it died, where it was launched, when, and how much the 50 most profitable wallets took. Open a row for the full case file.
         </p>
       </header>
-      <CasesExplorer cases={cases} rules={idx.rules} snapshotAt={idx.snapshotAt} />
+      <Suspense fallback={<p className="fx-help" role="status">Loading the register…</p>}>
+        <CasesExplorer cases={cases} rules={idx.rules} snapshotAt={idx.snapshotAt} />
+      </Suspense>
       <section className="fx-band" aria-labelledby="cases-lookup">
         <h2 id="cases-lookup">Know the address?</h2>
         <Lookup size="md" chips={[]} />

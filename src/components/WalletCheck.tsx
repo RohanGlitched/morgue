@@ -55,12 +55,19 @@ export function WalletCheck({ initial, defaultCluster, demoExample }: { initial:
   const [override, setOverride] = useState<Set<string>>(new Set());
   const [conn, setConn] = useState<Connected | null>(null);
   const [demo, setDemo] = useState<DemoWallet | null>(null);
+  const [demoOn, setDemoOn] = useState<boolean | null>(null);
   const [demoState, setDemoState] = useState<"idle" | "funding" | "error">("idle");
   const [wallets, setWallets] = useState<ReturnType<typeof solanaWallets>>([]);
   const [phase, setPhase] = useState<Phase>({ k: "idle" });
   const [understood, setUnderstood] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
 
+  useEffect(() => {
+    fetch("/api/demo")
+      .then((r) => r.json())
+      .then((j) => setDemoOn(!!j.available))
+      .catch(() => setDemoOn(false));
+  }, []);
   useEffect(() => {
     const t = setTimeout(() => setWallets(solanaWallets()), 300);
     return () => clearTimeout(t);
@@ -304,9 +311,14 @@ export function WalletCheck({ initial, defaultCluster, demoExample }: { initial:
             We make a throwaway wallet in your browser, give it a little devnet SOL and three test tokens, then you close them for real on devnet and get the rent back. Devnet money has no value; nothing here touches mainnet.
           </p>
         </div>
-        <button type="button" className="btn alt" onClick={startDemo} disabled={demoState === "funding"}>
+        <button type="button" className="btn alt" onClick={startDemo} disabled={demoState === "funding" || demoOn === false}>
           {demoState === "funding" ? "Setting up the demo wallet…" : "Use the devnet demo wallet"}
         </button>
+        {demoOn === false && (
+          <p className="fx-help" style={{ flexBasis: "100%" }} role="status">
+            The demo is switched off on this site right now. You can still switch to devnet above and scan a devnet wallet of your own.
+          </p>
+        )}
       </div>
 
       {loading && (
