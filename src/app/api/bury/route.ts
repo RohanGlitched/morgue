@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getCompiledTransactionMessageDecoder, getTransactionDecoder } from "@solana/kit";
+import { getAddMemoInstruction } from "@solana-program/memo";
 import { BASE58, buildBurial, ineligible, scanTokenAccounts, sendSigned, type Cluster } from "@/core/solana";
 import { getIndex } from "@/server/data";
 
@@ -56,7 +57,7 @@ export async function PUT(req: Request) {
     const tx = getTransactionDecoder().decode(Buffer.from(body.signed, "base64"));
     const msg = getCompiledTransactionMessageDecoder().decode(tx.messageBytes) as any;
     const keys = msg.staticAccounts.map(String);
-    const memoIdx = keys.indexOf("MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr");
+    const memoIdx = keys.indexOf(String(getAddMemoInstruction({ memo: "x" }).programAddress));
     const memo = msg.instructions.find((i: any) => i.programAddressIndex === memoIdx);
     if (memoIdx < 0 || !memo?.data || !Buffer.from(memo.data).toString("utf8").startsWith("morgue bury v1")) throw new Error("not a burial");
   } catch {

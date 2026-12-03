@@ -2,373 +2,324 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CAUSES, CONDITIONS, MECHANISMS, ORIGINS } from "@/core/causes";
-import { PriceChart } from "@/components/PriceChart";
-import { causeVarOf, DataNote, verdictLine } from "@/components/CaseBits";
+import { CollapseChart } from "@/components/CollapseChart";
+import { CopyCitation } from "@/components/Copy";
+import { CauseBadge, ProbabilityBar, Attribution } from "@/ui";
+import { buildCitation, causeSentence, SITE_URL } from "@/lib/citation";
+import { causeColor } from "@/lib/cause";
+import { withhold } from "@/core/display";
 import { getCase, getIndex } from "@/server/data";
 import { age, date, dateTime, duration, int, pct, price, short, solscan, usd } from "@/lib/format";
+import "@/components/flows.css";
 import "../case.css";
-import "@/components/drawers.css";
-import "@/components/charts.css";
 
 export const revalidate = 3600;
 export const dynamicParams = true;
 
 export async function generateStaticParams() {
   const idx = await getIndex();
-  return idx.cases.slice(0, 200).map((c) => ({ mint: c.mint }));
+  return idx.cases.map((c) => ({ mint: c.mint }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ mint: string }> }): Promise<Metadata> {
   const { mint } = await params;
   const c = await getCase(mint);
   if (!c) return { title: "Case not found" };
-  return {
-    title: `Case ${c.caseNo}: $${c.symbol}`,
-    description: `$${c.symbol} died ${dateTime(c.diedAt)}. ${MECHANISMS[c.mechanism].name}. ${verdictLine(c)}`,
-  };
+  const sym = withhold(c.symbol);
+  const title = `Case ${c.caseNo}: $${sym}`;
+  const description = `$${sym} died ${dateTime(c.diedAt)}. ${causeSentence(c)}.`;
+  return { title, description, alternates: { canonical: `/case/${mint}` }, openGraph: { title, description, type: "article", url: `/case/${mint}` }, twitter: { card: "summary_large_image", title, description } };
 }
+
+const DEFAULT_ENDPOINTS = [
+  "/onchain/networks/solana/tokens/multi/{mints}",
+  "/onchain/networks/solana/tokens/{mint}/info",
+  "/onchain/networks/solana/pools/{pool}/ohlcv/day",
+  "/onchain/networks/solana/pools/{pool}/ohlcv/minute",
+  "/onchain/tokens/{mint}/top_traders (beta)",
+  "/onchain/networks/solana/pools/{pool}/liquidity_events",
+  "/onchain/networks/solana/tokens/{mint}/holders_chart (beta)",
+];
 
 export default async function CasePage({ params }: { params: Promise<{ mint: string }> }) {
   const { mint } = await params;
   const c = await getCase(mint);
   if (!c) notFound();
-  const cause = CAUSES[c.verdict.code];
-  const retrieved = date(c.retrievedAt);
+  const x = c as any;
+  const sym = withhold(c.symbol);
+  const name = withhold(c.name);
+  const v = c.verdict;
+  const determined = !c.pending && v.status !== "undetermined" && v.top;
+  const p = determined ? v.posterior[v.top!] ?? 0 : null;
+  const rules: string = x.rules ?? "1.0";
+  const endpoints: string[] = Array.isArray(x.endpoints) && x.endpoints.length ? x.endpoints : DEFAULT_ENDPOINTS;
   const removals = c.removals.events.filter((e) => e.kind === "remove");
   const marks = [
-    ...(c.peakAt ? [{ t: c.peakAt, label: "Peak close", kind: "peak" as const }] : []),
-    { t: c.diedAt, label: "Time of death", kind: "death" as const },
+    ...(c.peakAt ? [{ t: c.peakAt, label: "Peak", kind: "peak" as const }] : []),
+    { t: c.collapseAt ?? c.diedAt, label: "Collapse", kind: "collapse" as const },
     ...(c.graduatedAt ? [{ t: c.graduatedAt, label: "Graduated", kind: "grad" as const }] : []),
-    ...removals.map((e) => ({ t: e.t, label: "Removal", kind: "remove" as const })),
+    ...removals.map((e) => ({ t: e.t, label: "Removal", kind: "removal" as const })),
   ];
-  const top3 = c.wallets.filter((w) => w.realized > 0).slice(0, 3);
+  const top = c.wallets.filter((w) => w.realized > 0).slice(0, 5);
+  const noBuy = (w: (typeof c.wallets)[number]) => w.buyCount === 0 || w.tags.includes("No purchase recorded");
+  const noBuyProfit = c.wallets.filter((w) => w.realized > 0 && noBuy(w)).reduce((a, w) => a + w.realized, 0);
+  const posts = Object.entries(v.posterior).sort((a, b) => (b[1] ?? 0) - (a[1] ?? 0)).map(([k, pv]) => ({ code: k as keyof typeof CAUSES, p: pv ?? 0 }));
+  const cite = buildCitation(c);
+  const issue = `https://github.com/RohanGlitched/morgue/issues/new?title=${encodeURIComponent(`Dispute: case ${c.caseNo}`)}&body=${encodeURIComponent(`Case: ${SITE_URL}/case/${c.mint}\nWhat is wrong:\nEvidence (transaction links welcome):\n`)}`;
+  const evTx = [...removals.map((e) => ({ label: `Liquidity removal, ${usd(e.usd)}`, tx: e.tx, t: e.t })), ...(Array.isArray(x.evidence) ? x.evidence.filter((e: any) => e.tx).map((e: any) => ({ label: e.label, tx: e.tx, t: e.t })) : [])];
+  const jsonLd = { "@context": "https://schema.org", "@type": "Dataset", name: `Case ${c.caseNo}: $${sym}`, description: causeSentence(c), url: `${SITE_URL}/case/${c.mint}`, creator: { "@type": "Organization", name: "Morgue" }, isBasedOn: "https://www.coingecko.com/en/api" };
+
   return (
-    <div className="wrap">
-      <nav aria-label="Breadcrumb" className="small" style={{ marginTop: 24 }}>
-        <Link href="/drawers">Drawers</Link> <span aria-hidden="true">/</span> Case {c.caseNo}
+    <div className="fx-page case">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <nav aria-label="Breadcrumb" className="small faint case-crumb">
+        <Link href="/cases">All cases</Link> <span aria-hidden="true">/</span> Case {c.caseNo}
       </nav>
-      <div className="folder">
-        <div className="folder-tab">Case {c.caseNo}</div>
-        <div className="folder-body">
-          <section className="csheet" aria-labelledby="s1">
-            <p className="sheet-no">Sheet 1 of 7, summary</p>
-            <div className="summary">
-              <span className="toetag" style={{ maxWidth: 300 }}>
-                <span className="t-k">${c.symbol}</span>
-                <span className="t-l">Case</span>
-                <span className="t-v">{c.caseNo}</span>
-                <span className="t-l">Born</span>
-                <span className="t-v">{dateTime(c.bornAt)}</span>
-                <span className="t-l">Died</span>
-                <span className="t-v">{dateTime(c.diedAt)}</span>
-                <span className="t-l">Age at death</span>
-                <span className="t-v">{age(c.ageAtDeathHours)}</span>
-              </span>
-              <div style={{ minWidth: 0 }}>
-                <h1 id="s1">{c.name}</h1>
-                <p className="muted" style={{ marginTop: 8 }}>
-                  {ORIGINS[c.origin].name}. Pool {c.poolName} on {c.dex === "pumpswap" ? "PumpSwap" : "Meteora DAMM v2"}.
-                </p>
-                <div className="verdict" style={{ ["--cause" as any]: causeVarOf(c.verdict.code) }}>
-                  <p className="small muted">Part I (a), immediate cause</p>
-                  <p className="v-line">{MECHANISMS[c.mechanism].name}</p>
-                  <p className="small muted" style={{ marginTop: 10 }}>
-                    Part I (b), due to
-                  </p>
-                  <p className="v-line">{verdictLine(c)}</p>
-                  <p className="small" style={{ marginTop: 8 }}>
-                    {c.verdict.status === "undetermined" ? c.verdict.reason : cause.plain}
-                  </p>
-                  <p className="small muted" style={{ marginTop: 8 }}>
-                    Manner of death: not determined. Morgue reports mechanisms, not intent.
-                  </p>
-                </div>
-                <div className="formgrid">
-                  <div>
-                    <span className="fl">Money in, 50 most profitable wallets</span>
-                    <span className="fv">{usd(c.money.in)}</span>
-                  </div>
-                  <div>
-                    <span className="fl">Realized profit taken</span>
-                    <span className="fv">{usd(c.money.profit)}</span>
-                  </div>
-                  <div>
-                    <span className="fl">Realized losses</span>
-                    <span className="fv">{usd(c.money.loss)}</span>
-                  </div>
-                  <div>
-                    <span className="fl">Time to fall 90%</span>
-                    <span className="fv">{c.t90Min != null ? duration(c.t90Min) : "No 90% fall"}</span>
-                  </div>
-                  <div>
-                    <span className="fl">Peak holders</span>
-                    <span className="fv">{int(c.holders.peak)}</span>
-                  </div>
-                  <div>
-                    <span className="fl">Holders at death</span>
-                    <span className="fv">{int(c.holders.atDeath)}</span>
-                  </div>
-                  <div>
-                    <span className="fl">Last real trading day</span>
-                    <span className="fv">{date(c.lastBreathAt)}</span>
-                  </div>
-                  <div>
-                    <span className="fl">Last recorded trade (may be a bot)</span>
-                    <span className="fv">{date(c.lastTradeAt)}</span>
-                  </div>
-                </div>
-                <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 20 }}>
-                  <Link className="btn" href={`/certificate/${c.mint}`}>
-                    View certificate
-                  </Link>
-                  <a className="btn ghost" href={solscan("token", c.mint)} target="_blank" rel="noopener">
-                    Token on Solscan
-                  </a>
-                </div>
-              </div>
+
+      <header className="case-head">
+        <div>
+          <p className="case-no">Case {c.caseNo}</p>
+          <h1>${sym}</h1>
+          <p className="muted case-sub">
+            {name !== sym ? `${name}. ` : ""}
+            {ORIGINS[c.origin].name}, pool {c.poolName} on {c.dex === "pumpswap" ? "PumpSwap" : "Meteora DAMM v2"}.
+          </p>
+        </div>
+        <div className="case-actions">
+          <a className="btn" href="#cite">Copy citation</a>
+          <Link className="btn alt" href={`/certificate/${c.mint}`}>Certificate</Link>
+          <a className="btn alt" href={solscan("token", c.mint)} target="_blank" rel="noopener">Solscan<span className="sr"> (opens in a new tab)</span></a>
+        </div>
+      </header>
+
+      <section className="rec" aria-labelledby="cause-h" style={{ ["--cause" as any]: causeColor(determined ? v.top! : "U") }}>
+        <div className="rec-main">
+          <h2 id="cause-h" className="rec-title">Probable cause</h2>
+          {c.pending ? (
+            <>
+              <p className="rec-cause">Held for examination</p>
+              <p className="muted">Bodies are held 72 hours before a cause is recorded, so the data has time to settle.</p>
+            </>
+          ) : determined ? (
+            <>
+              <p className="rec-cause"><CauseBadge code={v.top!} long /></p>
+              <p className="rec-p"><b>{pct(p, 0)}</b> {v.status === "possible" ? "possible: one of several, not enough to call it probable" : "probability"}</p>
+              <p className="muted">{CAUSES[v.top!].plain}</p>
+            </>
+          ) : (
+            <>
+              <p className="rec-cause"><CauseBadge code="U" long /></p>
+              <p className="muted">{v.reason} The evidence does not point clearly to one cause, or data needed for a call was missing. Morgue shows these cases and counts them, and never forces a guess.</p>
+            </>
+          )}
+          <div className="rec-mech">
+            <span className="fx-k">Mechanism</span>
+            <b>{MECHANISMS[c.mechanism].name}</b> <span className="muted">{MECHANISMS[c.mechanism].plain}</span>
+          </div>
+          {c.conditions.length > 0 && (
+            <div className="rec-mech">
+              <span className="fx-k">Contributing conditions</span>
+              <ul>
+                {c.conditions.map((k) => (
+                  <li key={k}>{CONDITIONS[k]}</li>
+                ))}
+              </ul>
             </div>
-          </section>
+          )}
+          {posts.length > 1 && (
+            <details className="fx-details">
+              <summary>How the probability splits across causes</summary>
+              <ProbabilityBar rows={posts} />
+            </details>
+          )}
+          <p className="note">Morgue reports mechanisms from onchain data. It does not report intent, and none of this is a finding of wrongdoing.</p>
+        </div>
 
-          <section className="csheet" aria-labelledby="s2">
-            <p className="sheet-no">Sheet 2 of 7</p>
-            <h2 id="s2">Vital signs</h2>
-            <PriceChart series={c.chart.day} marks={marks} title={`Lifetime, daily closes of the primary pool ${short(c.pool)}`} />
-            {c.chart.minute && c.chart.minute.length > 2 && (
-              <div style={{ marginTop: 28 }}>
-                <PriceChart series={c.chart.minute} marks={marks} title="The collapse window, one-minute closes" height={200} />
-              </div>
-            )}
-            <p className="small muted" style={{ marginTop: 12 }}>
-              Time of death basis: {c.diedBasis}. Peak close {price(c.peakClose)}.
-            </p>
-            <DataNote retrieved={retrieved} />
-          </section>
+        <dl className="rec-sheet">
+          <div>
+            <dt>Born</dt>
+            <dd>{dateTime(c.bornAt)}</dd>
+          </div>
+          <div>
+            <dt>Peak</dt>
+            <dd>{c.peakAt ? dateTime(c.peakAt) : "—"}{c.peakClose ? <small> at {price(c.peakClose)}</small> : null}</dd>
+          </div>
+          <div>
+            <dt>Collapse minute</dt>
+            <dd>{dateTime(c.collapseAt ?? c.diedAt)}{c.t90Min != null ? <small> fell 90% in {duration(c.t90Min)}</small> : <small> no 90% fall within a day</small>}</dd>
+          </div>
+          <div>
+            <dt>Last breath</dt>
+            <dd>{date(c.lastBreathAt)}<small> last day with real trading</small></dd>
+          </div>
+          <div>
+            <dt>Last recorded trade</dt>
+            <dd>{dateTime(c.lastTradeAt)}<small> may be a bot: dust trades continue after a token is dead</small></dd>
+          </div>
+          <div>
+            <dt>Age at death</dt>
+            <dd>{age(c.ageAtDeathHours)}</dd>
+          </div>
+          <div>
+            <dt>Holders at peak, at death</dt>
+            <dd>{int(c.holders.peak)}, {int(c.holders.atDeath)}</dd>
+          </div>
+        </dl>
+      </section>
 
-          <section className="csheet" aria-labelledby="s3">
-            <p className="sheet-no">Sheet 3 of 7</p>
-            <h2 id="s3">Findings</h2>
-            <p className="muted">Twelve indicators, each checked against Coingecko data. A filled box is met, an empty box is not met, a dashed box could not be computed.</p>
-            <ul className="checklist">
-              {c.indicators.map((i) => (
-                <li key={i.id}>
-                  <span className={`checkbox${i.met ? " met" : i.met == null ? " na" : ""}`} aria-label={i.met ? "Met" : i.met == null ? "Not computable" : "Not met"}>
-                    {i.met ? "X" : i.met == null ? "?" : ""}
-                  </span>
-                  <span>
-                    {i.label}
-                    <br />
-                    <span className="src">Source: {i.source}</span>
-                  </span>
-                  <span className="val">{i.value}</span>
+      <section className="case-sec" aria-labelledby="chart-h">
+        <h2 id="chart-h">The price line, with the collapse marked</h2>
+        <p className="muted case-lead">Time of death basis: {c.diedBasis.toLowerCase()}.</p>
+        {c.chart.minute && c.chart.minute.length > 2 ? (
+          <>
+            <CollapseChart id="cm" series={c.chart.minute} marks={marks} title="The collapse window, one-minute closes" />
+            <div style={{ height: 24 }} />
+          </>
+        ) : null}
+        <CollapseChart id="cd" series={c.chart.day} marks={marks} title={`Lifetime, daily closes of pool ${short(c.pool)}`} />
+        <Attribution>Coingecko pool candles, retrieved {date(c.retrievedAt)}.</Attribution>
+      </section>
+
+      <section className="case-sec" aria-labelledby="profit-h">
+        <h2 id="profit-h">Profit taken</h2>
+        <p className="muted case-lead">
+          The 50 most profitable wallets, as Coingecko ranks them, put in {usd(c.money.in)} and realized {usd(c.money.profit)} of profit; losers lost {usd(c.money.loss)}. Totals are lower bounds.
+          {noBuyProfit > 0 && c.money.profit > 0 ? ` Wallets with no purchase recorded by Coingecko took ${usd(noBuyProfit)} (${pct(noBuyProfit / c.money.profit, 0)}).` : ""}
+        </p>
+        {top.length === 0 ? (
+          <div className="fx-empty">
+            <h3>No wallet ended in profit</h3>
+            <p>Among the top traders Coingecko returned for this token, none realized a gain. That is itself a finding: the money here was lost, not taken.</p>
+          </div>
+        ) : (
+          <div className="tablewrap" tabIndex={0}>
+            <table className="table fx-wallets">
+              <caption className="sr">Top wallets by realized profit</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Wallet</th>
+                  <th scope="col" className="r">Realized profit</th>
+                  <th scope="col" className="r">Bought</th>
+                  <th scope="col" className="r">Sold</th>
+                  <th scope="col">Note</th>
+                </tr>
+              </thead>
+              <tbody>
+                {top.map((w) => (
+                  <tr key={w.address}>
+                    <th scope="row">
+                      <a className="mono" href={solscan("account", w.address)} target="_blank" rel="noopener">{short(w.address, 5)}<span className="sr"> on Solscan (opens in a new tab)</span></a>
+                    </th>
+                    <td className="r num">{usd(w.realized)}</td>
+                    <td className="r num">{usd(w.buyUsd)} <small className="faint">in {w.buyCount}</small></td>
+                    <td className="r num">{usd(w.sellUsd)} <small className="faint">in {w.sellCount}</small></td>
+                    <td>
+                      {noBuy(w) && <span className="flag">No purchase recorded by Coingecko</span>}
+                      {w.tags.filter((t) => t !== "No purchase recorded").map((t) => <span className="flag plain" key={t}>{t}</span>)}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+        {c.wallets.length > top.length && (
+          <details className="fx-details">
+            <summary>All {c.wallets.length} top traders</summary>
+            <div className="tablewrap" tabIndex={0}>
+              <table className="table">
+                <thead>
+                  <tr><th scope="col">Wallet</th><th scope="col" className="r">Realized</th><th scope="col" className="r">Bought</th><th scope="col" className="r">Sold</th></tr>
+                </thead>
+                <tbody>
+                  {c.wallets.map((w) => (
+                    <tr key={w.address}>
+                      <th scope="row"><a className="mono" href={solscan("account", w.address)} target="_blank" rel="noopener">{short(w.address, 5)}</a></th>
+                      <td className="r num">{usd(w.realized)}</td>
+                      <td className="r num">{usd(w.buyUsd)}</td>
+                      <td className="r num">{usd(w.sellUsd)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </details>
+        )}
+        <p className="note">
+          A wallet with &ldquo;no purchase recorded by Coingecko&rdquo; sold tokens it never bought in the data Coingecko holds. It may have received them by transfer, or the purchase may predate or sit outside the record. It says nothing about who owns the wallet.
+        </p>
+      </section>
+
+      <section className="case-sec" aria-labelledby="ev-h">
+        <h2 id="ev-h">Evidence</h2>
+        <p className="muted case-lead">Twelve checks, each read from Coingecko data. A filled mark means the condition was met, an empty one that it was not, a dash that the data to test it was missing.</p>
+        <ul className="ev">
+          {c.indicators.map((i) => (
+            <li key={i.id}>
+              <span className={`ev-mark ${i.met ? "met" : i.met == null ? "na" : "no"}`} aria-hidden="true">{i.met ? "✓" : i.met == null ? "–" : ""}</span>
+              <span className="ev-body">
+                <span className="sr">{i.met ? "Met: " : i.met == null ? "Not computable: " : "Not met: "}</span>
+                {i.label}
+                <small>{i.value}. Source: {i.source}</small>
+              </span>
+            </li>
+          ))}
+        </ul>
+        {evTx.length > 0 && (
+          <>
+            <h3 className="case-h3">Transactions</h3>
+            <ul className="ev-tx">
+              {evTx.slice(0, 40).map((e, n) => (
+                <li key={e.tx + n}>
+                  <span>{e.label}{e.t ? `, ${dateTime(e.t)}` : ""}</span>
+                  <a className="mono" href={solscan("tx", e.tx)} target="_blank" rel="noopener">{short(e.tx, 6)}<span className="sr"> on Solscan (opens in a new tab)</span></a>
                 </li>
               ))}
             </ul>
-            <h3 style={{ marginTop: 24 }}>Probabilities by cause</h3>
-            <div className="hbars" style={{ marginTop: 12 }}>
-              {Object.entries(c.verdict.posterior)
-                .sort((a, b) => (b[1] ?? 0) - (a[1] ?? 0))
-                .map(([k, v]) => (
-                  <div key={k} style={{ display: "contents" }}>
-                    <span className="lab">
-                      <b>{k}</b>
-                      {CAUSES[k as keyof typeof CAUSES].short}
-                    </span>
-                    <span className="track">
-                      <span className="bar" style={{ width: `${(v ?? 0) * 100}%`, background: causeVarOf(k) }} />
-                    </span>
-                    <span className="val">{(v ?? 0).toFixed(2)}</span>
-                  </div>
-                ))}
-            </div>
-            {c.conditions.length > 0 && (
-              <>
-                <h3 style={{ marginTop: 24 }}>Part II, other significant conditions</h3>
-                <ul>
-                  {c.conditions.map((x) => (
-                    <li key={x}>
-                      {x}: {CONDITIONS[x]}
-                    </li>
-                  ))}
-                </ul>
-              </>
-            )}
-            {c.missing.length > 0 && <p className="small muted">Data not available for this case: {c.missing.join(", ")}.</p>}
-          </section>
-
-          <section className="csheet" aria-labelledby="s4">
-            <p className="sheet-no">Sheet 4 of 7</p>
-            <h2 id="s4">Who profited</h2>
-            <p>
-              The 50 most profitable wallets put in {usd(c.money.in)}. Wallets that ended in profit took {usd(c.money.profit)}; wallets that ended in loss lost {usd(c.money.loss)}. Totals are
-              lower bounds.
-            </p>
-            {top3.length === 0 && <p className="muted">No wallet among the top traders ended in profit.</p>}
-            {top3.map((w, i) => (
-              <div className="wallet-row" key={w.address}>
-                <div className="typed">#{i + 1}</div>
-                <div>
-                  <span className="fl small muted">Wallet</span>
-                  <br />
-                  <a className="typed" href={solscan("account", w.address)} target="_blank" rel="noopener">
-                    {short(w.address, 5)}
-                  </a>
-                </div>
-                <div>
-                  <span className="small muted">Realized</span>
-                  <br />
-                  <span className="typed">{usd(w.realized)}</span>
-                </div>
-                <div>
-                  <span className="small muted">Bought</span>
-                  <br />
-                  <span className="typed">
-                    {usd(w.buyUsd)} in {w.buyCount}
-                  </span>
-                </div>
-                <div>
-                  <span className="small muted">Sold</span>
-                  <br />
-                  <span className="typed">
-                    {usd(w.sellUsd)} in {w.sellCount}
-                  </span>
-                </div>
-                {w.tags.length > 0 && (
-                  <div className="tags">
-                    {w.tags.map((t) => (
-                      <span className="tagpill" key={t}>
-                        {t}
-                      </span>
-                    ))}
-                  </div>
-                )}
-              </div>
-            ))}
-            <details style={{ marginTop: 18 }}>
-              <summary style={{ cursor: "pointer", fontWeight: 600, minHeight: 44, display: "flex", alignItems: "center" }}>All {c.wallets.length} top traders</summary>
-              <div className="scroll-x">
-                <table className="table">
-                  <thead>
-                    <tr>
-                      <th>Wallet</th>
-                      <th className="r">Realized</th>
-                      <th className="r">Bought</th>
-                      <th className="r">Buys</th>
-                      <th className="r">Sold</th>
-                      <th className="r">Sells</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {c.wallets.map((w) => (
-                      <tr key={w.address}>
-                        <td>
-                          <a href={solscan("account", w.address)} target="_blank" rel="noopener" className="typed">
-                            {short(w.address)}
-                          </a>
-                        </td>
-                        <td className="r">{usd(w.realized)}</td>
-                        <td className="r">{usd(w.buyUsd)}</td>
-                        <td className="r">{w.buyCount}</td>
-                        <td className="r">{usd(w.sellUsd)}</td>
-                        <td className="r">{w.sellCount}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </details>
-            <DataNote retrieved={retrieved} />
-          </section>
-
-          <section className="csheet" aria-labelledby="s5">
-            <p className="sheet-no">Sheet 5 of 7</p>
-            <h2 id="s5">Liquidity record</h2>
-            {c.missing.some((m) => m.startsWith("liquidity events")) ? (
-              <p className="muted">Coingecko does not track liquidity events for this pool.</p>
-            ) : c.removals.events.length === 0 ? (
-              <p>
-                No liquidity was added or removed after the pool opened. {c.origin === "pumpfun" ? "pump.fun locks the migration liquidity, so nobody could pull it; the token was sold into." : ""}
-              </p>
-            ) : (
-              <>
-                <p>
-                  {c.removals.count} removals totalling {usd(c.removals.usd)}.{" "}
-                  {c.removals.share != null ? `The 48 hours ending at the largest removal took ${pct(c.removals.share)} of what was left in the pool.` : "A removal share could not be computed because trading continued afterwards."}{" "}
-                  {c.removals.role ? `The largest removal came from ${c.removals.role === "developer" ? "the developer address" : c.removals.role === "first-provider" ? "the pool's first liquidity provider" : "another wallet"}.` : ""}
-                </p>
-                <div className="scroll-x">
-                  <table className="table">
-                    <thead>
-                      <tr>
-                        <th>When</th>
-                        <th>Kind</th>
-                        <th>Wallet</th>
-                        <th className="r">Value</th>
-                        <th>Transaction</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {c.removals.events.slice(0, 30).map((e) => (
-                        <tr key={e.tx + e.kind}>
-                          <td>{dateTime(e.t)}</td>
-                          <td>{e.kind === "add" ? "Added" : "Removed"}</td>
-                          <td className="typed">
-                            {short(e.from)}
-                            {e.from === c.developer.address ? " (developer address)" : ""}
-                          </td>
-                          <td className="r">{usd(e.usd)}</td>
-                          <td>
-                            <a href={solscan("tx", e.tx)} target="_blank" rel="noopener" className="typed">
-                              {short(e.tx, 6)}
-                            </a>
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </>
-            )}
-            <DataNote retrieved={retrieved} />
-          </section>
-
-          <section className="csheet" aria-labelledby="s6">
-            <p className="sheet-no">Sheet 6 of 7</p>
-            <h2 id="s6">Certificate and burial</h2>
-            <p>
-              The certificate records the findings above under rules v1.0. Its hash covers the mint, mechanism, cause probabilities, conditions, times and evidence transactions.
-            </p>
-            <p className="hashline">sha256:{c.hash}</p>
-            <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 14 }}>
-              <Link className="btn" href={`/certificate/${c.mint}`}>
-                View certificate
-              </Link>
-              <Link className="btn ghost" href="/graveyard">
-                Bury your copy
-              </Link>
-            </div>
-            <p className="small muted" style={{ marginTop: 10 }}>
-              Holding ${c.symbol}? Open your graveyard to burn it and close the account; the rent comes back to you and Morgue takes no fee.
-            </p>
-          </section>
-
-          <section className="csheet" aria-labelledby="s7">
-            <p className="sheet-no">Sheet 7 of 7</p>
-            <h2 id="s7">Provenance and corrections</h2>
-            <ul className="small">
-              <li>Token vitals and launchpad record: Coingecko tokens/multi and token info.</li>
-              <li>Candles: pool OHLCV, day and minute, primary pool {short(c.pool)}.</li>
-              <li>Profit: top traders (beta), up to 50 wallets.</li>
-              <li>Liquidity: pool liquidity events and pool composition.</li>
-              <li>Holders: holders chart (beta), weekly points.</li>
-              <li>Retrieved {dateTime(c.retrievedAt)}. Rules v1.0.</li>
+          </>
+        )}
+        {c.missing.length > 0 && <p className="note">Data not available for this case: {c.missing.join(", ")}.</p>}
+        <div className="ev-prov">
+          <div>
+            <h3 className="case-h3">Rules version</h3>
+            <p>v{rules}. <Link href="/method">How the rules work</Link>.</p>
+            <p className="faint small">Record hash <span className="mono">sha256:{c.hash.slice(0, 16)}…</span></p>
+          </div>
+          <div>
+            <h3 className="case-h3">Coingecko endpoints used</h3>
+            <ul className="mono small">
+              {endpoints.map((e) => <li key={e}>{e}</li>)}
             </ul>
-            <p className="notice">
-              These are onchain facts reported by Coingecko's API. They are not findings of wrongdoing. If you control one of these addresses and think the record is wrong,{" "}
-              <Link href="/docs/corrections">file a correction</Link>.
-            </p>
-          </section>
+          </div>
         </div>
-      </div>
+        <Attribution>Retrieved {dateTime(c.retrievedAt)}. On-chain data provided by GeckoTerminal.</Attribution>
+      </section>
+
+      <section className="case-sec" id="cite" aria-labelledby="cite-h">
+        <h2 id="cite-h">Cite this record</h2>
+        <p className="muted case-lead">Pick a format and copy it. The citation names the rules version, the record hash and today&rsquo;s date.</p>
+        <CopyCitation citation={cite} />
+      </section>
+
+      <section className="case-sec dispute" aria-labelledby="disp-h">
+        <h2 id="disp-h">Dispute this record</h2>
+        <p className="muted case-lead">
+          If you control one of these wallets, or you think a fact here is wrong, tell us. You do not need an account.
+        </p>
+        <ol className="dispute-steps">
+          <li>Open a public issue with the button below. It starts with this case number filled in.</li>
+          <li>Say which fact is wrong and, if you can, link the transaction that shows it. To show a wallet is yours, say so; a signed message from the wallet will be asked for before any change.</li>
+          <li>We read every dispute. A wrong fact is fixed and noted in the changelog; a record that is right but unwelcome stays, with your dispute attached.</li>
+        </ol>
+        <a className="btn alt" href={issue} target="_blank" rel="noopener">Dispute this record<span className="sr"> (opens GitHub in a new tab)</span></a>
+        <p className="note">These are onchain facts reported by Coingecko&rsquo;s API. They are not findings of wrongdoing.</p>
+      </section>
+
+      <section className="case-sec" aria-labelledby="own-h">
+        <h2 id="own-h">Holding ${sym}?</h2>
+        <p className="muted case-lead">Burn it and close the account to get the rent back. Morgue takes no fee.</p>
+        <Link className="btn" href="/wallet">Check your wallet</Link>
+      </section>
     </div>
   );
 }

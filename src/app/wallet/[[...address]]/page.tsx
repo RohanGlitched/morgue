@@ -1,0 +1,36 @@
+import type { Metadata } from "next";
+import { WalletCheck } from "@/components/WalletCheck";
+import "@/components/flows.css";
+
+export const metadata: Metadata = {
+  title: "Wallet check",
+  description: "Paste or connect a Solana wallet to see which of its tokens are dead, how each died, and the SOL of rent you can get back by closing the accounts. Devnet burial today; mainnet is read only.",
+};
+
+export default async function WalletPage({ params, searchParams }: { params: Promise<{ address?: string[] }>; searchParams: Promise<{ cluster?: string }> }) {
+  const { address } = await params;
+  const sp = await searchParams;
+  const a = address?.[0] ?? null;
+  const cluster = sp.cluster === "devnet" ? "devnet" : "mainnet-beta";
+  return (
+    <div className="fx-page">
+      <header className="fx-head">
+        <h1>Wallet check</h1>
+        <p className="fx-lede">
+          Every token account in a wallet holds a rent deposit of about 0.002 SOL, even when the token is dead. See which of yours are dead, how each died, and close the ones you pick to take the SOL back. Nothing is selected for you.
+        </p>
+      </header>
+      <WalletCheck initial={a} defaultCluster={cluster} />
+      <section className="fx-band" aria-labelledby="how-h">
+        <h2 id="how-h">How closing works</h2>
+        <ol className="dispute-steps">
+          <li>Scan a wallet. Morgue reads its token accounts from Solana and matches each token against the register and Coingecko.</li>
+          <li>Tick the accounts you want gone. Tokens still trading cannot be ticked, and anything worth $5 or more asks you to allow it first.</li>
+          <li>Morgue builds the transactions from what the chain says right now, test-runs them, and lists every instruction in plain words. Each account gets two: burn the balance, then close the account with the rent sent to you. Never an approval or a delegate.</li>
+          <li>Your wallet signs. Morgue never holds a key and charges no fee; the network fee is about 0.000005 SOL per batch of eight.</li>
+        </ol>
+        <p className="note">Burials are live on devnet only. Mainnet burial opens after the security review.</p>
+      </section>
+    </div>
+  );
+}
