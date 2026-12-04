@@ -41,7 +41,7 @@ export default async function WalletPage({ params, searchParams }: { params: Pro
           <li>Morgue builds the transactions from what the chain says right now, test-runs them, and lists every instruction in plain words. Each account gets two: burn the balance, then close the account with the rent sent to you. Never an approval or a delegate.</li>
           <li>Your wallet signs. Morgue never holds a key and charges no fee; the network fee is about 0.000005 SOL per batch of eight.</li>
         </ol>
-        <p className="note">Burials are live on devnet only. Mainnet burial opens after the security review.</p>
+        <p className="note">Burials run on Solana devnet with practice tokens. Your mainnet wallet is only read, never signed.</p>
       </section>
     </div>
   );

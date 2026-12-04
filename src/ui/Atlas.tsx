@@ -80,7 +80,7 @@ export function Atlas({ cases, rows, title, foot, calloutMint }: { cases: AtlasC
         const list = bandItems[b.k].slice().sort((a, c) => a.d - c.d);
         const pl = swarm(list, xs, rad); let ext = 0; pl.forEach((o) => (ext = Math.max(ext, Math.abs(o.y) + o.r)));
         const labelH = mob ? 28 : 0, pad = mob ? 9 : 12; let extra = 0; let minH = mob ? 48 : b.k === "P" ? 78 : 62;
-        if (!mob && b.k === PBk) { const first = list.length ? xs(list[0].d) : x0; const avail = first - 34 - (gut + 16); const chars = Math.max(18, Math.floor(avail / 7)); callLines = wrapLines(callText, chars); minH = Math.max(minH, 30 + (1 + callLines.length) * 18 + 16); }
+        if (!mob && b.k === PBk) { callLines = wrapLines(callText, 42); minH = Math.max(minH, 64 + (1 + callLines.length) * 18 + 14); }
         if (b.k === "P" && mob) extra = 118;
         const h = Math.max(minH, labelH + 2 * ext + 2 * pad + extra);
         const cy = b.k === "P" && mob ? y + labelH + pad + ext + 2 : b.k === "P" ? y + 34 : y + labelH + (h - labelH) / 2;
@@ -142,14 +142,11 @@ export function Atlas({ cases, rows, title, foot, calloutMint }: { cases: AtlasC
       call.addEventListener("click", () => router.push(`/case/${star.m}`)); call.addEventListener("keydown", (e) => { if ((e as KeyboardEvent).key === "Enter") router.push(`/case/${star.m}`); });
       (call as SVGElement).style.cursor = "pointer";
       if (!L.mob) {
-        const pxs = bandItems[PB.b.k].map((c) => ((c as any)._o as Dot).x), minPx = Math.min(...pxs), tr = Math.min(minPx - 34, no.x - 60), y0 = PB.y + 28, yc = PB.y + PB.h - 11;
-        const wmax = Math.max(...lines.map((l) => l.length), 18) * 7, bw = Math.min(tr - L.gut - 6, wmax + 20);
-        if (tr - L.gut > 120) {
-          call.appendChild(ns("rect", { x: tr - bw + 8, y: y0 - 18, width: bw, height: (lines.length + 1) * 18 + 10, rx: 6, fill: "var(--bg)", "fill-opacity": 0.94 }));
-          call.appendChild(ns("path", { d: `M${tr + 10} ${yc}H${no.x}V${no.cy + no.r + 4}`, fill: "none", stroke: "var(--ink3)", "stroke-width": 1 }));
-          call.appendChild(ns("text", { x: tr, y: y0, "text-anchor": "end", class: "t-link" }, tl));
-          lines.forEach((ln, i) => call.appendChild(ns("text", { x: tr, y: y0 + (i + 1) * 18, "text-anchor": "end", class: "t-callout" }, ln)));
-        }
+        const tx = L.gut + 16, y0 = PB.y + 66, wmax = Math.max(...lines.map((l) => l.length), 18) * 7 + 10;
+        call.appendChild(ns("rect", { x: tx - 8, y: y0 - 18, width: wmax + 16, height: (lines.length + 1) * 18 + 10, rx: 6, fill: "var(--bg)", "fill-opacity": 0.94 }));
+        call.appendChild(ns("path", { d: `M${tx + wmax + 8} ${y0 - 5}H${no.x}V${no.cy + no.r + 4}`, fill: "none", stroke: "var(--ink3)", "stroke-width": 1 }));
+        call.appendChild(ns("text", { x: tx, y: y0, class: "t-link" }, tl));
+        lines.forEach((ln, i) => call.appendChild(ns("text", { x: tx, y: y0 + (i + 1) * 18, class: "t-callout" }, ln)));
       } else {
         const ty = no.cy + no.r + 26, ax = Math.min(no.x + 8, W - 10);
         call.appendChild(ns("line", { x1: no.x, x2: no.x, y1: no.cy + no.r + 4, y2: ty - 12, stroke: "var(--ink3)", "stroke-width": 1 }));

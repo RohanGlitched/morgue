@@ -49,7 +49,7 @@ export default async function RegisterPage() {
           ) : (
             "not set"
           )}
-          . Mainnet burial opens after the security review.
+          . Burials run on Solana devnet with practice tokens. Your mainnet wallet is only read, never signed.
         </p>
       </header>
 

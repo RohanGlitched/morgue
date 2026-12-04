@@ -45,7 +45,7 @@ type Phase =
   | { k: "error"; msg: string; sigs: string[] };
 
 const VALUE_GUARD = 5;
-export const MAINNET_NOTE = "Mainnet burial opens after the security review";
+export const MAINNET_NOTE = "Burials run on Solana devnet with practice tokens. Your mainnet wallet is only read, never signed";
 const sol = (l: number) => (l / 1e9).toFixed(6);
 const isAddress = (s: string) => /^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(s.trim());
 
@@ -264,7 +264,7 @@ export function WalletCheck({ initial, defaultCluster, demoExample }: { initial:
                 Devnet
               </button>
             </div>
-            <p className="fx-help">{cluster === "mainnet-beta" ? `Read only. ${MAINNET_NOTE}.` : "Full burial with test tokens."}</p>
+            <p className="fx-help">{cluster === "mainnet-beta" ? `${MAINNET_NOTE}.` : "Full burial with test tokens."}</p>
           </div>
           <div>
             <span className="fx-label">Sign with</span>
@@ -400,7 +400,7 @@ export function WalletCheck({ initial, defaultCluster, demoExample }: { initial:
             </div>
             {!burialsOn && (
               <p className="wc-lock" role="note">
-                {MAINNET_NOTE}. You can read this wallet now. To try the whole flow today, switch to devnet or use the demo wallet.
+                {MAINNET_NOTE}. To try the whole flow, switch to devnet or use the demo wallet.
               </p>
             )}
             {scan.topProfiteer && (
@@ -456,7 +456,7 @@ export function WalletCheck({ initial, defaultCluster, demoExample }: { initial:
                           {r.amount.toLocaleString("en-US", { maximumFractionDigits: 2 })}
                         </span>
                         <span className="wc-cell" data-l="Worth now">
-                          {r.valueUsd == null ? "—" : usd(r.valueUsd)}
+                          {r.valueUsd == null ? <span className="faint">price unavailable</span> : (r.valueSource as string) === "no-market" ? <span className="faint">no market price</span> : usd(r.valueUsd)}
                         </span>
                         <span className="wc-cell wc-rent" data-l="Rent back">
                           {sol(r.lamports)} SOL
