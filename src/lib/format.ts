@@ -32,7 +32,10 @@ export function price(n: number | null | undefined): string {
 }
 export function pct(x: number | null | undefined, digits = 0): string {
   if (x == null || !Number.isFinite(x)) return "—";
-  return `${(x * 100).toFixed(digits)}%`;
+  const v = x * 100;
+  // A small non-zero share must never read as "0%".
+  if (v > 0 && Number(v.toFixed(digits)) === 0) return v < 0.1 ? "under 0.1%" : `${v.toFixed(1)}%`;
+  return `${v.toFixed(digits)}%`;
 }
 export function int(n: number | null | undefined): string {
   if (n == null || !Number.isFinite(n)) return "—";
