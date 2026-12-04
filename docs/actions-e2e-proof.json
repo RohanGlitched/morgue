@@ -1,10 +1,10 @@
 {
   "label": "Solana Actions end to end, external signer, devnet",
-  "at": "2026-12-03T20:41:42.047Z",
+  "at": "2026-12-04T07:15:55.417Z",
   "site": "https://morgue-pi.vercel.app",
   "cluster": "devnet",
   "chain": "solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1",
-  "signer": "5YMVNkmbR1cdcggB9pGYymV4ZvUkNXLy4rx8W7ETJ5D4",
+  "signer": "GwxZv6DX6x7weUvBhioV5XgLeeBVJhY1Q3QSxqWUsTXL",
   "signerNote": "A fresh keypair made for this run. It is not a treasury, funder or personal key.",
   "actionsJson": {
     "rules": [
@@ -31,46 +31,90 @@
       "cors": "*"
     },
     "type": "action",
-    "title": "Bury my dead tokens",
+    "title": "Bury practice tokens (devnet demo)",
     "label": "Bury",
     "actions": [
       {
         "type": "transaction",
-        "label": "Bury up to 8 dead tokens",
+        "label": "Bury up to 8 practice tokens",
         "href": "https://morgue-pi.vercel.app/api/actions/bury"
       },
       {
         "type": "external-link",
-        "label": "Choose which tokens in the graveyard",
-        "href": "https://morgue-pi.vercel.app/graveyard"
+        "label": "Choose which tokens on the site",
+        "href": "https://morgue-pi.vercel.app/wallet"
       }
     ]
   },
   "post": {
     "status": 200,
     "type": "transaction",
-    "message": "Burns and closes 3 accounts on devnet and returns 0.002276 SOL of rent to you. Burning cannot be undone."
+    "message": "Burns and closes 3 practice accounts on devnet and returns 0.002276 SOL of rent to you. Burning cannot be undone."
   },
-  "demoSetupSignature": "2cwXRsuu4Cs4wVKDZpb7UaDG7sYJDTrvTpya8PnmB7KDvrVNtyMg8YYz6ufy2658VvKjkQNuPn1aX1QyHZewn78G",
+  "demoSetupSignature": "5ATZV9UtVjFWRqXUxZXZbKGUms1mu52b16bVG2pd8dY9W14Rz7EmfQyPfZKGiDx6cK1T8MAMwp4mfFpP32wtMw5q",
   "accountsBefore": [
     {
-      "account": "FbrmyDZ7HhBrwXZ9YyU3SDZUGZ674NZ7trxVPydv5eH4",
+      "account": "AY1TiSTxM8rF7HQWkiAwJZgKNZSrgdGwjruRLqQ4f1r5",
       "program": "spl",
       "lamports": 754475
     },
     {
-      "account": "FjE46KcxDU3JEXSL28Tgvd2rtCnLCTKXiHhyDBMWsjAc",
+      "account": "HwqzshouXsQ1D7Y7XpwRUWg9W9j86A1oRHLgfSCSbRke",
       "program": "spl",
       "lamports": 754475
     },
     {
-      "account": "DZtkgnKhfMCkaQCV6ErC2AY3C2SMTN54eD3cXPbvK1Ye",
+      "account": "5N2Nuw7yheyP8TQevLfZeRWcw7oRJ9f6Ytt5mrrNP8Kv",
       "program": "token-2022",
       "lamports": 767350
     }
   ],
-  "burialSignature": "5a6vrXrTw159Ng7nGbTrtjbp2RqKUZiXtdvr2drEa2snYKQ9yTzWjGnF4qxReDbDGKCSCA3RyUg51uQ5YySEPfBJ",
-  "explorer": "https://explorer.solana.com/tx/5a6vrXrTw159Ng7nGbTrtjbp2RqKUZiXtdvr2drEa2snYKQ9yTzWjGnF4qxReDbDGKCSCA3RyUg51uQ5YySEPfBJ?cluster=devnet",
+  "burialSignature": "63SggxmWuUPmAZwWXBy7cBn8KmBqfDswc1ZF8X77dELty6zEtMRgN2WF1PrZjjWrDrqzmNsui9P69ufKfLgNv7oE",
+  "explorer": "https://explorer.solana.com/tx/63SggxmWuUPmAZwWXBy7cBn8KmBqfDswc1ZF8X77dELty6zEtMRgN2WF1PrZjjWrDrqzmNsui9P69ufKfLgNv7oE?cluster=devnet",
   "accountsAfter": 0,
-  "balanceChangeLamports": 2271100
+  "balanceChangeLamports": 2271100,
+  "siteFlow": {
+    "label": "Site flow: POST /api/bury, decoded in the client, signed, PUT /api/bury with the server receipt",
+    "signer": "2zD8as9m7esT1hBfgVnUnkcoxCdRizrz958nC3phDG9Z",
+    "accountsBefore": 3,
+    "clientDecode": {
+      "ok": true,
+      "burns": 2,
+      "closes": 3,
+      "lines": [
+        "Set the compute limit to 200,000 units",
+        "Set the priority fee to 1000 micro-lamports per unit",
+        "Burn the balance of token account BAw8…xGw8 (mint DL6P…DuQE)",
+        "Close token account BAw8…xGw8 and send its rent to you",
+        "Close token account ETy7…fre4 and send its rent to you",
+        "Burn the balance of token account 5FH9…mTY9 (mint FeoN…rjKs)",
+        "Close token account 5FH9…mTY9 and send its rent to you",
+        "Write the memo \"morgue bury v1 cases=unlisted,unlisted,unlisted n=3\""
+      ]
+    },
+    "relayAbuseTransferPlusMemo": {
+      "status": 400,
+      "response": {
+        "ok": false,
+        "error": "This is not a Morgue burial transaction: Calls an unexpected program (1111…1111)."
+      }
+    },
+    "relayWithoutReceipt": {
+      "status": 400,
+      "response": {
+        "ok": false,
+        "error": "Morgue did not build this transaction (or it is too old). Prepare the burial again."
+      }
+    },
+    "relayed": {
+      "status": 200,
+      "response": {
+        "signature": "2oTMnGdvXVsUXpsWFECb4gmo5CW9NWARi5zTEZjaHZTTtknN51JWZJfz7utBwZaeWkjZCctViv7hEFpXGkN81aaX",
+        "ok": true,
+        "err": null
+      }
+    },
+    "explorer": "https://explorer.solana.com/tx/2oTMnGdvXVsUXpsWFECb4gmo5CW9NWARi5zTEZjaHZTTtknN51JWZJfz7utBwZaeWkjZCctViv7hEFpXGkN81aaX?cluster=devnet",
+    "accountsAfter": 0
+  }
 }
