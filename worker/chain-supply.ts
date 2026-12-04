@@ -44,7 +44,7 @@ mkdirSync(CACHE, { recursive: true });
 // ---------------------------------------------------------------- RPC with alternating endpoints, rate limits and backoff
 interface Ep { name: string; url: string; gapMs: number; nextAt: number; calls: number; limited: number; failed: number; archive: boolean }
 const eps: Ep[] = [
-  { name: "mainnet-beta", url: "https://api.mainnet-beta.solana.com", gapMs: 230, nextAt: 0, calls: 0, limited: 0, failed: 0, archive: true },
+  { name: "mainnet-beta", url: "https://api.mainnet-beta.solana.com", gapMs: 340, nextAt: 0, calls: 0, limited: 0, failed: 0, archive: true },
   { name: "publicnode", url: "https://solana-rpc.publicnode.com", gapMs: 300, nextAt: 0, calls: 0, limited: 0, failed: 0, archive: false },
 ];
 let publicnodeFirstSlot = Infinity; // slots below this are not served by publicnode
@@ -62,14 +62,14 @@ async function rpcOnce(ep: Ep, method: string, params: any[]): Promise<{ ok: boo
     if (res.status === 429 || res.status === 403 || res.status >= 500) {
       ep.limited++;
       const ra = Number(res.headers.get("retry-after") || 0);
-      ep.nextAt = Math.max(ep.nextAt, Date.now() + (ra > 0 ? ra * 1000 : 4000 + Math.random() * 3000));
-      ep.gapMs = Math.min(ep.gapMs * 1.25, 900);
+      ep.nextAt = Math.max(ep.nextAt, Date.now() + (ra > 0 ? ra * 1000 : 1500 + Math.random() * 1500));
+      ep.gapMs = Math.min(ep.gapMs * 1.1, 800);
       return { ok: false, status: res.status };
     }
     let j: any;
     try { j = JSON.parse(text); } catch { ep.failed++; return { ok: false, status: res.status }; }
     if (j.error) return { ok: false, error: j.error, status: res.status };
-    ep.gapMs = Math.max(ep.name === "mainnet-beta" ? 230 : 300, ep.gapMs * 0.99);
+    ep.gapMs = Math.max(ep.name === "mainnet-beta" ? 340 : 300, ep.gapMs * 0.99);
     return { ok: true, result: j.result, status: 200 };
   } catch {
     ep.failed++;
@@ -115,6 +115,7 @@ interface SigList { sigs: Sig[]; exhausted: boolean; pages: number; error?: stri
 
 async function sigsFor(addr: string, maxPages: number): Promise<SigList> {
   const k = `sigs|${addr}|${maxPages}`;
+  if (!mem.has(k) && maxPages === 4 && mem.has(`sigs|${addr}|20`)) return mem.get(`sigs|${addr}|20`);
   if (mem.has(k)) return mem.get(k);
   const all: Sig[] = [];
   let before: string | undefined;
@@ -138,6 +139,8 @@ async function sigsFor(addr: string, maxPages: number): Promise<SigList> {
   return v;
 }
 
+const txWhy = new Map<string, string>();
+const why = (sig?: string) => `transaction not returned by the node (pruned or unavailable${sig && txWhy.has(sig) ? "; " + txWhy.get(sig) : ""})`;
 export interface CTx {
   sig: string; slot: number; t: number | null; err: boolean; payer: string; signers: string[]; progs: string[];
   tok: { owner: string; pre: number; post: number }[]; // for the mint asked about
@@ -149,8 +152,8 @@ export interface CTx {
 async function getTx(sig: string, mint: string | null): Promise<CTx | null> {
   const k = `tx|${sig}|${mint ?? ""}`;
   if (mem.has(k)) return mem.get(k);
-  const r = await rpc("getTransaction", [sig, { encoding: "jsonParsed", maxSupportedTransactionVersion: 0, commitment: "finalized" }], true);
-  if (r.error) return null;
+  const r = await rpc("getTransaction", [sig, { encoding: "jsonParsed", maxSupportedTransactionVersion: 1, commitment: "finalized" }], true);
+  if (r.error) { txWhy.set(sig, `${r.error.code}: ${String(r.error.message).slice(0, 80)}`); return null; }
   const x = r.result;
   if (!x) { remember(k, null); return null; }
   const msg = x.transaction.message;
@@ -362,7 +365,7 @@ async function firstInbound(w: Wallet, s: Subject, mint: string, mi: { program: 
   const oldest = [...sl.sigs].reverse().filter((x) => !x.err).slice(0, 4);
   for (const sg of oldest) {
     const x = await getTx(sg.signature, mint);
-    if (!x) return { kind: "unreadable", tx: sg.signature, reason: "transaction not returned by the node (pruned or unavailable)" };
+    if (!x) return { kind: "unreadable", tx: sg.signature, reason: why(sg.signature) };
     const me = x.tok.find((o) => o.owner === w.address);
     if (!me || me.post - me.pre <= 1e-9) continue;
     const tokens = me.post - me.pre;
@@ -381,14 +384,14 @@ async function firstInbound(w: Wallet, s: Subject, mint: string, mi: { program: 
 
 async function funderOf(w: Wallet): Promise<Funder> {
   if (botClass(recurrence.get(w.address) ?? 0) === "heavy") return { status: "skipped", reason: "recurring wallet (100+ cases): funding not traced" };
-  const sl = await sigsFor(w.address, 3);
+  const sl = await sigsFor(w.address, 2);
   if (sl.error) return { status: "unreadable", reason: `signature lookup failed: ${sl.error}` };
-  if (!sl.exhausted) return { status: "unreadable", reason: "wallet history longer than 3,000 transactions" };
-  const oldest = [...sl.sigs].reverse().filter((x) => !x.err).slice(0, 5);
+  if (!sl.exhausted) return { status: "unreadable", reason: "wallet history longer than 2,000 transactions" };
+  const oldest = [...sl.sigs].reverse().filter((x) => !x.err).slice(0, 3);
   if (!oldest.length) return { status: "unreadable", reason: "no history found" };
   for (const sg of oldest) {
     const x = await getTx(sg.signature, null);
-    if (!x) return { status: "unreadable", reason: "transaction not returned by the node (pruned or unavailable)" };
+    if (!x) return { status: "unreadable", reason: why(sg.signature) };
     const t = x.transfers.filter((q) => q.dst === w.address && q.src !== w.address).sort((a, b) => b.lam - a.lam)[0];
     if (t) return { status: "traced", address: t.src, tx: x.sig, sol: r4(t.lam / 1e9), t: x.t };
     const me = x.sol.find((q) => q.k === w.address);
@@ -434,7 +437,7 @@ async function processToken(s: Subject, K: number): Promise<any> {
     const first = asc[0];
     const slot0 = first.slot;
     const inWin = asc.filter((x) => x.slot <= slot0 + 3);
-    const { txs, unreadable, capped } = await readTxs(inWin, s.mint, 25);
+    const { txs, unreadable, capped } = await readTxs(inWin, s.mint, 14);
     const ct = txs.find((x) => x.sig === first.signature) ?? null;
     if (ct) { creator = ct.payer; creatorBasis = "creation transaction fee payer"; creationTx = ct.sig; }
     if (!txs.length) {
@@ -445,13 +448,13 @@ async function processToken(s: Subject, K: number): Promise<any> {
     // 2. graduation window: the last curve slots before the migration transaction
     const desc = curveSigs.sigs.filter((x) => !x.err);
     let mig: CTx | null = null;
-    for (const sg of desc.slice(0, 12)) {
+    for (const sg of desc.slice(0, 6)) {
       const x = await getTx(sg.signature, s.mint);
       if (x?.migrate) { mig = x; break; }
     }
     if (mig) {
       const win = desc.filter((x) => x.slot >= mig!.slot - 3 && x.slot <= mig!.slot);
-      const { txs: gt, unreadable: gu, capped: gc } = await readTxs(win, s.mint, 25);
+      const { txs: gt, unreadable: gu, capped: gc } = await readTxs(win, s.mint, 14);
       out.graduation = { readable: true, slot: mig.slot, tx: mig.sig, t: mig.t, ...summariseWindow(gt, mig.slot - 3, venues, mi.supply, creator), txsRead: gt.length, txsUnreadable: gu, capped: gc, note: "slots from 3 before the migration slot up to it" };
       // buyers in the final slot only
       const lastSlot = buyersIn(gt.filter((x) => x.slot === mig!.slot || x.slot === mig!.slot - 1), venues, mi.supply, creator);
@@ -480,13 +483,13 @@ async function processToken(s: Subject, K: number): Promise<any> {
   // 4. pool-open window (all origins)
   let poolOpenT: number | null = null;
   if (s.pool) {
-    const ps = await sigsFor(s.pool, 20);
+    const ps = await sigsFor(s.pool, 4);
     if (ps.sigs.length && ps.exhausted) {
       const asc = [...ps.sigs].reverse().filter((x) => !x.err);
       const first = asc[0];
       poolOpenT = first.blockTime;
       const inWin = asc.filter((x) => x.slot <= first.slot + 3);
-      const { txs, unreadable, capped } = await readTxs(inWin, s.mint, 25);
+      const { txs, unreadable, capped } = await readTxs(inWin, s.mint, 14);
       if (txs.length) {
         out.poolOpen = { readable: true, slot: first.slot, tx: first.signature, t: first.blockTime, ...summariseWindow(txs, first.slot, venues, mi.supply, creator ?? listed), txsRead: txs.length, txsUnreadable: unreadable, capped };
         if (!isPump) { // pool creator as the developer proxy for launches without a bonding curve
@@ -497,7 +500,7 @@ async function processToken(s: Subject, K: number): Promise<any> {
     }
     if (!out.poolOpen) {
       const fb = await cgPoolOpen(s, mi.supply);
-      out.poolOpen = fb ?? { readable: false, reason: ps.error ? `pool history lookup failed: ${ps.error}` : !ps.sigs.length ? "no pool history returned" : "pool history longer than 20,000 transactions and the Coingecko window returned nothing" };
+      out.poolOpen = fb ?? { readable: false, reason: ps.error ? `pool history lookup failed: ${ps.error}` : !ps.sigs.length ? "no pool history returned" : "pool history longer than 4,000 transactions and the Coingecko window returned nothing" };
     }
   } else {
     out.poolOpen = { readable: false, reason: "no pool recorded" };
@@ -660,7 +663,7 @@ async function main() {
       if (!s) { log(`no local data for ${mint}, skipped`); continue; }
       const t1 = Date.now();
       try {
-        const o = await processToken(s, at < prio ? Math.max(K, 10) : K);
+        const o = await processToken(s, at < prio ? Math.max(K, 8) : Math.min(K, 5));
         writeFileSync(file, JSON.stringify(o, null, 1));
         done++;
         const e = eps.map((x) => `${x.name}:${x.calls}/${x.limited}`).join(" ");
