@@ -1,0 +1,19 @@
+{
+ "label": "v1.1 gold set B (assembled Dec 4, after rules were frozen)",
+ "frozenAt": "2026-12-04T01:23:40.033Z",
+ "rules": "1.1",
+ "files": [
+  {
+   "path": "gold/setB-candidates.json",
+   "sha256": "80bd4d1f9fb63dc168b62a7ba96e293b228abcdbe1eff5c380bc96bb6591ad59"
+  },
+  {
+   "path": "gold/setB-controls.json",
+   "sha256": "ca7fe137bfcdf2aff4b616a75f6f30721b4797d922950b67d5024b8348e2f394"
+  },
+  {
+   "path": "worker/gold-b.ts",
+   "sha256": "d01360905c694218fb912c67663862387ff31b21d0d066b1cdd3350f5ae44615"
+  }
+ ]
+}

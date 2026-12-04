@@ -19,7 +19,7 @@ const FROM = Date.parse("2026-05-16T00:00:00Z") / 1000;
 const TO = Date.parse("2026-11-16T00:00:00Z") / 1000;
 
 async function main() {
-  const cases: any[] = JSON.parse(await fs.readFile(path.join(ROOT, "gold", "public-cases.json"), "utf8"));
+  const cases: any[] = JSON.parse(await fs.readFile(path.join(ROOT, "gold", process.env.GOLD_IN ?? "public-cases.json"), "utf8"));
   const run = await getJSON<{ snapshotAt: number }>(storage, "private/work/run-full.json");
   const S = run?.snapshotAt ?? nowSec();
   const cg = makeClient("gold-" + new Date().toISOString().slice(0, 16));
@@ -73,7 +73,7 @@ async function main() {
         out.push(rec);
         continue;
       }
-      await putJSON(storage, `private/evidence-gold/${c.mint}.json`, { ...evidence, solDaily, _stage: stage });
+      await putJSON(storage, `private/${process.env.GOLD_EVID ?? "evidence-gold"}/${c.mint}.json`, { ...evidence, solDaily, _stage: stage });
       rec.eligible = true;
       rec.reason = "Eligible";
     } catch (e) {
@@ -81,7 +81,7 @@ async function main() {
     }
     out.push(rec);
   }
-  await fs.writeFile(path.join(ROOT, "gold", "public-eligibility.json"), JSON.stringify({ at: new Date().toISOString(), snapshotAt: S, calls: cg.calls, results: out }, null, 1));
+  await fs.writeFile(path.join(ROOT, "gold", process.env.GOLD_OUT ?? "public-eligibility.json"), JSON.stringify({ at: new Date().toISOString(), snapshotAt: S, calls: cg.calls, results: out }, null, 1));
   for (const r of out) console.log(r.eligible ? "ELIGIBLE " : "excluded ", r.symbol, r.public_code ?? "-", "|", r.reason);
   console.log("calls", cg.calls);
 }

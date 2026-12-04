@@ -1,0 +1,609 @@
+{
+ "label": "v1.1 gold set B, alive controls (assembled Dec 4, after rules were frozen)",
+ "seed": "morgue-gold-b-controls-v1",
+ "rule": "tokens with a primary pool at least 21 days old, reserve >= $50,000 and 24h volume >= $5,000 in the vitals read at the snapshot, in sha256(seed+mint) order, first 60",
+ "snapshotAt": 1796327627,
+ "eligibleControls": 147,
+ "controls": [
+  {
+   "mint": "UPTx1d24aBWuRgwxVnFmX4gNraj3QGFzL3QqBgxtWQG",
+   "pool": "BXdMNepTSoLuuvcBfMCSY33sUZxChS1gz6gXDuz3tUya",
+   "dex": "meteora-damm-v2",
+   "quote": "So11111111111111111111111111111111111111112",
+   "createdAt": 1787916339,
+   "name": "UPT / SOL",
+   "reserveUsd": 85831.36593744079,
+   "volume24hUsd": 5860.8170954626
+  },
+  {
+   "mint": "42cXQvAAr7hcPBPWAS4ocVtDyeJ4Fa6gRR2uG4gppump",
+   "pool": "6unnG2hL8udPjDpu3TchvAtptu3dq8AS7tymrWDN2LLC",
+   "dex": "pumpswap",
+   "quote": "So11111111111111111111111111111111111111112",
+   "createdAt": 1782777993,
+   "name": "TBB / SOL",
+   "reserveUsd": 70058.177958123,
+   "volume24hUsd": 12779.1995206535
+  },
+  {
+   "mint": "98sMhvDwXj1RQi5c5Mndm3vPe9cBqPrbLaufMXFNMh5g",
+   "pool": "72Egr1xG6a8vGNiZnA49GUEhczDtSw6aoZZjUwu7NV4u",
+   "dex": "meteora-damm-v2",
+   "quote": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+   "createdAt": 1779340690,
+   "name": "HYPE / USDC",
+   "reserveUsd": 3583985.9063051417,
+   "volume24hUsd": 47845792.0650664
+  },
+  {
+   "mint": "ARXwZkNAtzPfdcoqQiduJn8EPv9fKiDfGn2KyggyDrFs",
+   "pool": "C9hJc9CovPUX11bLNrvEJEFBFQ25jTbvXaAggVfgRACT",
+   "dex": "meteora-damm-v2",
+   "quote": "So11111111111111111111111111111111111111112",
+   "createdAt": 1782124734,
+   "name": "ARX / SOL",
+   "reserveUsd": 55923.641151695796,
+   "volume24hUsd": 27746.9579507243
+  },
+  {
+   "mint": "J6pQQ3FAcJQeWPPGppWRb4nM8jU3wLyYbRrLh7feMfvd",
+   "pool": "JCpiRDLFJxdEPsd1rb6Y1xqPRsxwgkdfXKuW53yZWA3P",
+   "dex": "meteora-damm-v2",
+   "quote": "So11111111111111111111111111111111111111112",
+   "createdAt": 1790108488,
+   "name": "2Z / SOL",
+   "reserveUsd": 768415.9509906039,
+   "volume24hUsd": 622859.213350518
+  },
+  {
+   "mint": "Hg5Ja55T5wESq4vyFoiVCMeHXtGyVA69X2UHq8hgpump",
+   "pool": "4GJQp4Ve4hgBETgh2XztxezKD5xwN86zK6RkJr8Gbxfj",
+   "dex": "meteora-damm-v2",
+   "quote": "So11111111111111111111111111111111111111112",
+   "createdAt": 1788986003,
+   "name": "baton / SOL",
+   "reserveUsd": 262686.25690221484,
+   "volume24hUsd": 504403.923086118
+  },
+  {
+   "mint": "2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM",
+   "pool": "Fe7bpDYCs74GqiCUF14HwgUMToPKV1d9mDYVX5BTohFr",
+   "dex": "pumpswap",
+   "quote": "So11111111111111111111111111111111111111112",
+   "createdAt": 1791337470,
+   "name": "CLAUDIA / SOL",
+   "reserveUsd": 388699.4705392255,
+   "volume24hUsd": 3885404.83105077
+  },
+  {
+   "mint": "8RNUw4N655VSrZKuhGdywhbSMDTrheguFPfxbpE2NZHQ",
+   "pool": "DdoqD4ck2cLdMPNYEMNGKDMhTLpAy6gEdUAZGYfHmJcW",
+   "dex": "meteora-damm-v2",
+   "quote": "So11111111111111111111111111111111111111112",
+   "createdAt": 1787188020,
+   "name": "PURR / SOL",
+   "reserveUsd": 97057.36854929503,
+   "volume24hUsd": 99704.3217405139
+  },
+  {
+   "mint": "NKEda5nHhNGgjrE9nDdMvaEmkmJ96qqxzBVZEcKmjSg",
+   "pool": "8diiy439PAyP6gQ8JKyYrRpSEhWSfBUpAmzRpEy3R3K4",
+   "dex": "meteora-damm-v2",
+   "quote": "So11111111111111111111111111111111111111112",
+   "createdAt": 1788879037,
+   "name": "NKE / SOL",
+   "reserveUsd": 166431.18876507983,
+   "volume24hUsd": 21564.4132027256
+  },
+  {
+   "mint": "CatEvkKVmK2fsiVJZ3EzEBuCW8bmNoHKxsXvbBggdebp",
+   "pool": "DNEZtzjLyhdyDD2VuiTcK8M4DVGggzW8M1iYA8u326MX",
+   "dex": "meteora-damm-v2",
+   "quote": "So11111111111111111111111111111111111111112",
+   "createdAt": 1788967192,
+   "name": "GTR / SOL",
+   "reserveUsd": 810695.5008962913,
+   "volume24hUsd": 76040.3474459297
+  },
+  {
+   "mint": "HmjCoarLh5duURfJ333DwfFiPyTCgFT35pRSAoP8pump",
+   "pool": "A6H1MXmS33Mu4H2njYMQR5cptM6vt1ajTyPXvLEccWnQ",
+   "dex": "meteora-damm-v2",
+   "quote": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+   "createdAt": 1783701022,
+   "name": "TOS / USDC",
+   "reserveUsd": 67334.40203537655,
+   "volume24hUsd": 10929.1455246075
+  },
+  {
+   "mint": "58QyXQ1UDgHh64EiTsCeevVM9cLPqBDNf3qZE6EdfUhZ",
+   "pool": "2ob4BvJEPKYqoDLnGYJm37nfLQZgt46z3dVLhqg4UxVt",
+   "dex": "meteora-damm-v2",
+   "quote": "So11111111111111111111111111111111111111112",
+   "createdAt": 1792093922,
+   "name": "FRONTIER / SOL",
+   "reserveUsd": 169953.20859161217,
+   "volume24hUsd": 1915319.31064958
+  },
+  {
+   "mint": "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh",
+   "pool": "8D3Vhv1eHcfHUiJgwFt5W76he9ghoHd8YGM6ugeupS5p",
+   "dex": "meteora-damm-v2",
+   "quote": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+   "createdAt": 1791895814,
+   "name": "NVDAx / USDC",
+   "reserveUsd": 4319061.742994054,
+   "volume24hUsd": 15401820.9114655
+  },
+  {
+   "mint": "PerPsCe2SJ7Q25CN4R5TTX4fmBdmknE2hQmqCt96fHL",
+   "pool": "84uf4YpzybB4vm8RsermBFqjGxThAETpyMbp5HvkVRJQ",
+   "dex": "meteora-damm-v2",
+   "quote": "So11111111111111111111111111111111111111112",
+   "createdAt": 1783349604,
+   "name": "PERPSPAD / SOL",
+   "reserveUsd": 52169.85072660823,
+   "volume24hUsd": 9491.4122393067
+  },
+  {
+   "mint": "CARDSccUMFKoPRZxt5vt3ksUbxEFEcnZ3H2pd3dKxYjp",
+   "pool": "E4w3Z6c3gtbfCXGQbJQiSwtDPxtxoPCATqbBRwTBN7tq",
+   "dex": "meteora-damm-v2",
+   "quote": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+   "createdAt": 1780714002,
+   "name": "CARDS / USDC",
+   "reserveUsd": 3993982.084717455,
+   "volume24hUsd": 6669527.77789644
+  },
+  {
+   "mint": "CYPHuMmCL1GxJWa2tsPhLKykC7GrHJTCHwbXD4g5uawK",
+   "pool": "5XtjeM8TsC3FPoVeBuybD7bGpd4STYZTF2uF88HwKCzd",
+   "dex": "meteora-damm-v2",
+   "quote": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+   "createdAt": 1792090413,
+   "name": "CYPH / USDC",
+   "reserveUsd": 143344.04432170396,
+   "volume24hUsd": 668902.015488955
+  },
+  {
+   "mint": "BPxxfRCXkUVhig4HS1Lh7kZqV6SPJhzfEk4x6fVBjPCy",
+   "pool": "5nBrXU9YLBorJrZvb2XoPbtqfJU7T5hoWzsQwKYFuCCC",
+   "dex": "meteora-damm-v2",
+   "quote": "So11111111111111111111111111111111111111112",
+   "createdAt": 1791836246,
+   "name": "BP / SOL",
+   "reserveUsd": 1718369.3599486095,
+   "volume24hUsd": 3540004.3919172
+  },
+  {
+   "mint": "M1M6sdffCs3ozzhpRveweRCWdZhxth4mvVujPtYEC3h",
+   "pool": "7KtcdeJheMeFcqyGboYZprHAUSSGbkiwvzAYds3UwSL5",
+   "dex": "meteora-damm-v2",
+   "quote": "So11111111111111111111111111111111111111112",
+   "createdAt": 1787668251,
+   "name": "MIM / SOL",
+   "reserveUsd": 180028.53613721288,
+   "volume24hUsd": 7445.4494806106
+  },
+  {
+   "mint": "Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk",
+   "pool": "9wpya1KP5DZHuP9YkuoDj9bxHmHUZ3xefAgZ44Bq8f2Z",
+   "dex": "meteora-damm-v2",
+   "quote": "So11111111111111111111111111111111111111112",
+   "createdAt": 1783792781,
+   "name": "USELESS / SOL",
+   "reserveUsd": 2105503.832962221,
+   "volume24hUsd": 3675830.13000651
+  },
+  {
+   "mint": "CWZ6BsdnjkDVTGkmL6bGbJXXig6ceef12KvyGQW14cMt",
+   "pool": "EuzQnZ6B6rqYZF2nC9yXQa1nc28yVDmYA2NEViG5H58f",
+   "dex": "meteora-damm-v2",
+   "quote": "So11111111111111111111111111111111111111112",
+   "createdAt": 1789987413,
+   "name": "ANTFUN / SOL",
+   "reserveUsd": 6312748.246133281,
+   "volume24hUsd": 293519.007255131
+  },
+  {
+   "mint": "Ge87EtsjwRQbHaqQmKRno69RFTwh9bfSsm99XNxTpump",
+   "pool": "5PGhKctym6odbHGo2tKMST2AjmJsb2uZBQrKkn4ZuFT5",
+   "dex": "pumpswap",
+   "quote": "So11111111111111111111111111111111111111112",
+   "createdAt": 1784196945,
+   "name": "Jimothy / SOL",
+   "reserveUsd": 166153.60432111993,
+   "volume24hUsd": 30519.3313849091
+  },
+  {
+   "mint": "qntUzPUsJ51abNP7VYNxkmsQ4RnvEZAhavUxsCxpxH4",
+   "pool": "9spqkBwzeHAudF16kdfxm57kF6hx9rYtJBEhVXbyxHTp",
+   "dex": "meteora-damm-v2",
+   "quote": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+   "createdAt": 1790892719,
+   "name": "QNT / USDC",
+   "reserveUsd": 95862.92379517922,
+   "volume24hUsd": 75355.4045891869
+  },
+  {
+   "mint": "FjPKUGnF5zBpdEv18gT8FJCtxh3MKrFkoeYekgYr1win",
+   "pool": "6q41xLaEecNehnNDtuCsNk66sPJwzm6HfhWQeLewz9P2",
+   "dex": "meteora-damm-v2",
+   "quote": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+   "createdAt": 1793462467,
+   "name": "1WIN / USDC",
+   "reserveUsd": 566466.6997255365,
+   "volume24hUsd": 774937.619388248
+  },
+  {
+   "mint": "7SL2VnfYsChvog5oQY9Nmtqu1wceaMiQzWoqoLQpump",
+   "pool": "B4Wmjc6PvjCtU3qSVS3eTT9Mr4M5V5jBkRQctWANTc71",
+   "dex": "pumpswap",
+   "quote": "So11111111111111111111111111111111111111112",
+   "createdAt": 1792598306,
+   "name": "NIO / SOL",
+   "reserveUsd": 90264.97512376221,
+   "volume24hUsd": 2362030.13157096
+  },
+  {
+   "mint": "6HHzBVkxtoz86Bjy2duaUw77hVfJzQkuoLizWeEMBLEM",
+   "pool": "AY4RmBTYLG35dUttMpFxQR1bH5spziLCsCkGNzU7M6et",
+   "dex": "meteora-damm-v2",
+   "quote": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+   "createdAt": 1791038638,
+   "name": "EMBLEM / USDC",
+   "reserveUsd": 64081.79801815367,
+   "volume24hUsd": 6800.0101962747
+  },
+  {
+   "mint": "PreweJYECqtQwBtpxHL171nL2K6umo692gTm7Q3rpgF",
+   "pool": "8XVmESSJPN9EBnnLNh85E6VcLVuwR11ye6BMsHb2BGtF",
+   "dex": "meteora-damm-v2",
+   "quote": "So11111111111111111111111111111111111111112",
+   "createdAt": 1790101290,
+   "name": "OPENAI / SOL",
+   "reserveUsd": 512253.73257975024,
+   "volume24hUsd": 738487.551798076
+  },
+  {
+   "mint": "CbcyNo7m1amFWqEQm2m4PLv1UNvpcL3C1Ujm6AkzpKoU",
+   "pool": "4JAnKFddd5fFTk5PxDj3PpTWJuTEfSWQEjZJcgKQ9KwW",
+   "dex": "pumpswap",
+   "quote": "So11111111111111111111111111111111111111112",
+   "createdAt": 1790370915,
+   "name": "e/acc / SOL",
+   "reserveUsd": 89912.74519525077,
+   "volume24hUsd": 18421.814534243
+  },
+  {
+   "mint": "HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3",
+   "pool": "3piNpZjdmfHMggyA3oCY5qAmg2dq6Rd5HdUp6iYVEXur",
+   "dex": "meteora-damm-v2",
+   "quote": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+   "createdAt": 1787309630,
+   "name": "PYTH / USDC",
+   "reserveUsd": 665758.5369757287,
+   "volume24hUsd": 709904.169593051
+  },
+  {
+   "mint": "6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN",
+   "pool": "BtHCaCPiwpxJyXQbmgHJacwBGeoYPEA9UQZrnWQqaeNY",
+   "dex": "meteora-damm-v2",
+   "quote": "So11111111111111111111111111111111111111112",
+   "createdAt": 1789006976,
+   "name": "TRUMP / SOL",
+   "reserveUsd": 4462719.497552828,
+   "volume24hUsd": 7338295.6342947
+  },
+  {
+   "mint": "METvsvVRapdj9cFLzq4Tr43xK4tAjQfwX76z3n6mWQL",
+   "pool": "2kYQVpASZDhozveWrB3YPYocqUY7LESXFNsKkznv1E2j",
+   "dex": "pumpswap",
+   "quote": "So11111111111111111111111111111111111111112",
+   "createdAt": 1783181256,
+   "name": "MET / SOL",
+   "reserveUsd": 3071583.794228651,
+   "volume24hUsd": 2316974.48495923
+  },
+  {
+   "mint": "LLYuwZ33keFihgwoxXsBawy31AiRFLFSva32TYq5TvD",
+   "pool": "5uEGKPMSkbhRSm4jEkQUCzEZxPFB7Q4pexzhSb2yDTfp",
+   "dex": "meteora-damm-v2",
+   "quote": "So11111111111111111111111111111111111111112",
+   "createdAt": 1787234240,
+   "name": "LLY / SOL",
+   "reserveUsd": 123094.66238582635,
+   "volume24hUsd": 43206.7202099472
+  },
+  {
+   "mint": "Cm6fNnMk7NfzStP9CZpsQA2v3jjzbcYGAxdJySmHpump",
+   "pool": "15383kH2wdECRkyg2kLdnQvPabvTkwJns9hb6WiDn4B",
+   "dex": "meteora-damm-v2",
+   "quote": "So11111111111111111111111111111111111111112",
+   "createdAt": 1786401690,
+   "name": "Buttcoin / SOL",
+   "reserveUsd": 465055.1508353995,
+   "volume24hUsd": 366718.480651067
+  },
+  {
+   "mint": "PTNzAfFAB4LvoUQEUUGrFMyUoRLExMYjH6CcfyQfsVP",
+   "pool": "D6nQ3foYjuwBA11FdXhVnabzSpaJQA5PapFj3q1dFtHr",
+   "dex": "meteora-damm-v2",
+   "quote": "So11111111111111111111111111111111111111112",
+   "createdAt": 1792096506,
+   "name": "PTN / SOL",
+   "reserveUsd": 52614.923799084245,
+   "volume24hUsd": 7370.5710210944
+  },
+  {
+   "mint": "9Pq7aLAbhDG2tTnS22cm6kuysZVcZpLFE368HWuypump",
+   "pool": "HAUVBmNthCFmG9SRXMvZ1GAXNpU955hkPdSAsC2cx4C8",
+   "dex": "pumpswap",
+   "quote": "So11111111111111111111111111111111111111112",
+   "createdAt": 1793128408,
+   "name": "JOB / SOL",
+   "reserveUsd": 163465.57672035834,
+   "volume24hUsd": 1469806.61983402
+  },
+  {
+   "mint": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
+   "pool": "GJAuAqfBztXvukk3Hznr5BgdZAZhDXi1yKLV5SZ7SFJE",
+   "dex": "meteora-damm-v2",
+   "quote": "So11111111111111111111111111111111111111112",
+   "createdAt": 1787324247,
+   "name": "TSLAx / SOL",
+   "reserveUsd": 1640890.2762897438,
+   "volume24hUsd": 3836704.46658246
+  },
+  {
+   "mint": "Grass7B4RdKfBCjTKgSqnXkqjwiGvQyFbuSCUJr3XXjs",
+   "pool": "9K2aoMsMd9mKs5U5n5VRAv4aMttwrkx1XUSznXMnxZgY",
+   "dex": "meteora-damm-v2",
+   "quote": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+   "createdAt": 1790060366,
+   "name": "GRASS / USDC",
+   "reserveUsd": 246837.15449547712,
+   "volume24hUsd": 121197.792940495
+  },
+  {
+   "mint": "2zMMhcVQEXDtdE6vsFS7S7D5oUodfJHE8vd1gnBouauv",
+   "pool": "jyNZUcVGKSgd1rUbfLZCG1Rqh2NVssfqH6HjouFBLEP",
+   "dex": "meteora-damm-v2",
+   "quote": "So11111111111111111111111111111111111111112",
+   "createdAt": 1782606841,
+   "name": "PENGU / SOL",
+   "reserveUsd": 2635586.6936210166,
+   "volume24hUsd": 1908034.23763986
+  },
+  {
+   "mint": "AAPLEDt8RpzPgXyhvFzkMBofvFSQw9gpeMCoUdPdLnB8",
+   "pool": "GgaBNeJM9RZMiAsCnj5brMSaZJ9ETGGXRkSvHtM1fSwD",
+   "dex": "meteora-damm-v2",
+   "quote": "So11111111111111111111111111111111111111112",
+   "createdAt": 1792782105,
+   "name": "AAPL / SOL",
+   "reserveUsd": 97037.82827210953,
+   "volume24hUsd": 44806.8942896439
+  },
+  {
+   "mint": "XsP7xzNPvEHS1m6qfanPUGjNmdnmsLKEoNAnHjdxxyZ",
+   "pool": "DijYWfw3X6E8bf1JtxxtGKkTcwWyxTKPZ9peutpPE9Nd",
+   "dex": "meteora-damm-v2",
+   "quote": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+   "createdAt": 1791999730,
+   "name": "MSTRx / USDC",
+   "reserveUsd": 581362.1336285679,
+   "volume24hUsd": 3040391.66174574
+  },
+  {
+   "mint": "63LfDmNb3MQ8mw9MtZ2To9bEA2M71kZUUGq5tiJxcqj9",
+   "pool": "3czK3GrU7puCBcviK7USopc6V5ciWZj7oEJSgzKWFdaS",
+   "dex": "meteora-damm-v2",
+   "quote": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+   "createdAt": 1781428308,
+   "name": "GIGA / USDC",
+   "reserveUsd": 1236259.6973301047,
+   "volume24hUsd": 116324.391131071
+  },
+  {
+   "mint": "EuwTQRtAQQe3FjvVMXepm8vrw3CLpRoQSoEpv6Fomoon",
+   "pool": "H64aSx6XNm5u92P5DBQyZ3yKPPGvj6Ezae4F9tJJLcpL",
+   "dex": "meteora-damm-v2",
+   "quote": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+   "createdAt": 1791918388,
+   "name": "UKFLMS / USDC",
+   "reserveUsd": 123473.27062096048,
+   "volume24hUsd": 12898.8056966619
+  },
+  {
+   "mint": "XsgSaSvNSqLTtFuyWPBhK9196Xb9Bbdyjj4fH3cPJGo",
+   "pool": "5HJRo6LiRV9kHwViaRqxHB68TGdtrseHPDaj7b5Ent7v",
+   "dex": "meteora-damm-v2",
+   "quote": "So11111111111111111111111111111111111111112",
+   "createdAt": 1791823621,
+   "name": "AVGOx / SOL",
+   "reserveUsd": 219585.6142828694,
+   "volume24hUsd": 176072.396562935
+  },
+  {
+   "mint": "Hg8bKz4mvs8KNj9zew1cEF9tDw1x2GViB4RFZjVEmfrD",
+   "pool": "5kipPPQ9zy46qds8jU93yVEVk6pzJ7t1sYEti76rBg12",
+   "dex": "meteora-damm-v2",
+   "quote": "So11111111111111111111111111111111111111112",
+   "createdAt": 1779609478,
+   "name": "TDCCP / SOL",
+   "reserveUsd": 752749.7167990953,
+   "volume24hUsd": 25081.4211491523
+  },
+  {
+   "mint": "Bv1a7cEj5aRnJQhMw4kRQqAFesMSd5LwcDnUzq52BMmr",
+   "pool": "EfwM2s56fzxoB2nAFerh7Q5gkpdSBdbMM2UXJoCLUJSS",
+   "dex": "meteora-damm-v2",
+   "quote": "So11111111111111111111111111111111111111112",
+   "createdAt": 1793246121,
+   "name": "FLOAT / SOL",
+   "reserveUsd": 144796.39993120288,
+   "volume24hUsd": 338219.947652461
+  },
+  {
+   "mint": "TUNAfXDZEdQizTMTh3uEvNvYqJmqFHZbEJt8joP4cyx",
+   "pool": "GRieKDTkYHWD64Y1srMqr5yEx4NwVyMQ5S3XC5BjEKUA",
+   "dex": "meteora-damm-v2",
+   "quote": "So11111111111111111111111111111111111111112",
+   "createdAt": 1780953872,
+   "name": "TUNA / SOL",
+   "reserveUsd": 72509.31396625399,
+   "volume24hUsd": 5881.479523192
+  },
+  {
+   "mint": "PreANxuXjsy2pvisWWMNB6YaJNzr7681wJJr2rHsfTh",
+   "pool": "5p3vpXQJJaHwmXGtdAN1pcStxh6Y7vEY2X5VW1qKdEvE",
+   "dex": "meteora-damm-v2",
+   "quote": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+   "createdAt": 1789486485,
+   "name": "SPACEX / USDC",
+   "reserveUsd": 295202.1381950892,
+   "volume24hUsd": 14659.716064276
+  },
+  {
+   "mint": "PUSAG1stksTcAoK9MjinEHUwAYRJsbovywYCk37m6hy",
+   "pool": "8ufoHF5V8icTaV4UdsXPNcHwn2jmsH9vXt56EDRcW7Ak",
+   "dex": "meteora-damm-v2",
+   "quote": "So11111111111111111111111111111111111111112",
+   "createdAt": 1790952959,
+   "name": "PUSA / SOL",
+   "reserveUsd": 75101.07661037799,
+   "volume24hUsd": 88215.0011381727
+  },
+  {
+   "mint": "H74CYmXgMkYHYuSRsZt6RJb4NYp2u72Vw8BS5huApump",
+   "pool": "AehDkxVKERzq4A8M5EXLkctj4QFPNyJBwUBphkQsrdVW",
+   "dex": "meteora-damm-v2",
+   "quote": "So11111111111111111111111111111111111111112",
+   "createdAt": 1783185603,
+   "name": "LMAO! / SOL",
+   "reserveUsd": 144882.6992310435,
+   "volume24hUsd": 11319.9896012237
+  },
+  {
+   "mint": "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn",
+   "pool": "E7bi2bweeFmtdMeRmzFp9bHFqos4YtHigGoNWmJPFpuQ",
+   "dex": "pumpswap",
+   "quote": "So11111111111111111111111111111111111111112",
+   "createdAt": 1785979078,
+   "name": "PUMP / SOL",
+   "reserveUsd": 14955471.116551692,
+   "volume24hUsd": 28320104.4222871
+  },
+  {
+   "mint": "moonThZEkkTVoNB7v6YVCQiT56JYDZ1oN185ba3WizL",
+   "pool": "HYHRkofMYNfEXCLUk76zSTSwc9M6QdcQzmrpDBfpgG2P",
+   "dex": "pumpswap",
+   "quote": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+   "createdAt": 1787922684,
+   "name": "MF / USDT",
+   "reserveUsd": 108798.46997802373,
+   "volume24hUsd": 8199.41494657228
+  },
+  {
+   "mint": "H8xQ6poBjB9DTPMDTKWzWPrnxu4bDEhybxiouF8Ppump",
+   "pool": "xHrBgA5WuXQwpJHFtd6VR3Gr9aQibUC3JL5sPvFKps4",
+   "dex": "meteora-damm-v2",
+   "quote": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+   "createdAt": 1789266838,
+   "name": "Tokabu / USDC",
+   "reserveUsd": 212264.0656386312,
+   "volume24hUsd": 22301.1046879456
+  },
+  {
+   "mint": "oreoU2P8bN6jkk3jbaiVxYnG1dCXcYxwhwyK9jSybcp",
+   "pool": "33w5c6tLc4ZtS1cgyNZjD6gcGLzZShhK6cxsEfbsmDMe",
+   "dex": "meteora-damm-v2",
+   "quote": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+   "createdAt": 1781276713,
+   "name": "ORE / USDC",
+   "reserveUsd": 1023364.9733693918,
+   "volume24hUsd": 1660334.59887459
+  },
+  {
+   "mint": "HiMSSzzwkZkrXJ4PGVJRdtfLaANeAztjjcgk5Dxe7Lwx",
+   "pool": "GHmCvwpz1gjvYbbSLKBaDQw3QT85UJmc8MJ1dmv2Meoz",
+   "dex": "meteora-damm-v2",
+   "quote": "So11111111111111111111111111111111111111112",
+   "createdAt": 1793702898,
+   "name": "HIMS / SOL",
+   "reserveUsd": 143896.14797224163,
+   "volume24hUsd": 181186.543222111
+  },
+  {
+   "mint": "uniHfuPhEQSrtpzXpJZDCSq53yaejKKpNhFUiKoHKHV",
+   "pool": "7vUgM8mzxAsvUUVxhCF7FLtEUn3nuvbc8PJywKXETZt2",
+   "dex": "meteora-damm-v2",
+   "quote": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+   "createdAt": 1792000339,
+   "name": "UNI / USDC",
+   "reserveUsd": 130238.6572002979,
+   "volume24hUsd": 52588.8997574275
+  },
+  {
+   "mint": "5dvXTZ5qwgafnHtwu3Ls3QrWx1U4LQsFeCuJgkk4QEC6",
+   "pool": "2Uh1qxzvghmjXvntEyPguQDn1mW4ABG1awpk4qU6yw5q",
+   "dex": "meteora-damm-v2",
+   "quote": "So11111111111111111111111111111111111111112",
+   "createdAt": 1789040158,
+   "name": "EMBER / SOL",
+   "reserveUsd": 158813.1788145124,
+   "volume24hUsd": 160055.544541801
+  },
+  {
+   "mint": "LRxbtkvPfpctgR6MS52MAwtobrCCY9KiJgKMmpPpump",
+   "pool": "Fsh341BW29hKREf9tuWqKBXxRSXNV3752E7pgH4LPXqU",
+   "dex": "pumpswap",
+   "quote": "So11111111111111111111111111111111111111112",
+   "createdAt": 1782067821,
+   "name": "GOLD / SOL",
+   "reserveUsd": 82234.52487687355,
+   "volume24hUsd": 18757.9762113529
+  },
+  {
+   "mint": "SKHYhSjuRWHgikq8eRKbtBbpABgJSkd7ytQV14i9EQ3",
+   "pool": "BbAFxfyt1hdNPpmf8h7FCdQahDEeCzSVErQ5xoo9T6qe",
+   "dex": "meteora-damm-v2",
+   "quote": "So11111111111111111111111111111111111111112",
+   "createdAt": 1792341662,
+   "name": "SKHY / SOL",
+   "reserveUsd": 2052470.5838039585,
+   "volume24hUsd": 4193296.28957193
+  },
+  {
+   "mint": "Ai66LHZG9MCzg1WKdawwqduVAXpNDUuV8M3uyq5ppump",
+   "pool": "HMzvsEEmtzHhvZNw9uwbaG85HCTmFnkbhzUx16cy7ca3",
+   "dex": "pumpswap",
+   "quote": "So11111111111111111111111111111111111111112",
+   "createdAt": 1785083563,
+   "name": "CATE / SOL",
+   "reserveUsd": 869728.9982593693,
+   "volume24hUsd": 1137986.60519155
+  },
+  {
+   "mint": "DtcicPCKTKeAh7TDEzTym3hXeoHAoMiBdYJhMYxZpump",
+   "pool": "B4Cp45PGifVM5FAXfh6AeV8QZ3eUNQnqGBw7KuC7MHnB",
+   "dex": "pumpswap",
+   "quote": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+   "createdAt": 1791311394,
+   "name": "CBUCKS / USDC",
+   "reserveUsd": 117166.28194152693,
+   "volume24hUsd": 337913.061626212
+  },
+  {
+   "mint": "j9mzYU58xFCyqLQKbjMBghpg9E66HKEbC92e9SV3A2i",
+   "pool": "Dmb9tdCW8M4EQBRwcEJm7aQd1WzvqgHq1286GnW2a6XB",
+   "dex": "pumpswap",
+   "quote": "So11111111111111111111111111111111111111112",
+   "createdAt": 1790826428,
+   "name": "BTCs / SOL",
+   "reserveUsd": 186936.03956290914,
+   "volume24hUsd": 11326.2062209407
+  }
+ ]
+}

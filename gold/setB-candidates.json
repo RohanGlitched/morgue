@@ -1,0 +1,41 @@
+[
+ {
+  "mint": "F5v2odurfbucdViokrzwYNczrrTZuvHhnY8ofRU2pump",
+  "symbol": "MIKA",
+  "name": "Free Mika",
+  "launch_venue": "pump.fun / PumpSwap (also Meteora DLMM and DAMM v2 pools per RugCheck)",
+  "pool_created_approx": "2026-10-28",
+  "source_cause": "The influencer posted her dev wallet's private key on X instead of the contract address. About 500M MIKA (half the supply) was moved out of the dev wallet to another wallet, which sold it on PumpSwap seconds later; the next trades printed about 99% lower.",
+  "source_urls": [
+   "https://coinstats.app/news/7f7bd92b7b70216ee2a8bc4acced717d4a069f4586733815ef4f1355aeb437d2_Private-Key-Instead-of-Contract-Address-Mikas-Memecoin-Drained-in-81-Seconds/",
+   "https://www.coinspeaker.com/mika-crypto-celebrity-tokens/"
+  ],
+  "quote": "posted the private key of her dev wallet on X on Wednesday evening, instead of the contract address",
+  "mint_verified_at": "https://api.rugcheck.xyz/v1/tokens/F5v2odurfbucdViokrzwYNczrrTZuvHhnY8ofRU2pump/report (Free Mika, MIKA, detectedAt 2026-10-28T17:35:45Z, liquidity about $2.8K) and https://api.geckoterminal.com/api/v2/networks/solana/tokens/F5v2odurfbucdViokrzwYNczrrTZuvHhnY8ofRU2pump/pools",
+  "public_code": "D",
+  "alternative_code": "E",
+  "mapping_note": "The sold half of supply was the dev wallet's, moved to and sold by another wallet (identity unknown; Coinspeaker says unknown, CoinStats says a bot). Not a liquidity pull, so W1/W2 do not fit. D is the nearest code. A second 'Free Mika' token (3fDmywEh...) exists and is NOT this one. cryptoticker.io returned 403 and was not read directly.",
+  "confidence": "medium",
+  "found_by": "agent web research 2026-12-04"
+ },
+ {
+  "mint": "AmpR1bXuz5hVQZ7CTtBbrHW91MB6TDrJ5Np7rupApump",
+  "symbol": "WORLD",
+  "name": "THE REAL WORLD (linked to James Wynn)",
+  "launch_venue": "pump.fun, Pump.Fun AMM (PumpSwap) pool paired with SOL per RugCheck",
+  "pool_created_approx": "2026-05-27",
+  "source_cause": "Lookonchain alleged the creator wallet launched WORLD in late May 2026 and pulled the pool's liquidity shortly after trading opened (about 3.2 SOL). Another outlet describes the same wallet selling its whole position (220M WORLD for 26.5 SOL) instead, so the sources disagree between a liquidity pull and a dump.",
+  "source_urls": [
+    "https://crypto.news/world-token-rug-pull-allegations-drag-james-wynn-back-into-controversy/",
+    "https://ourcryptotalk.com/news/james-wynn-world-rug-pull-solana",
+    "https://www.livebitcoinnews.com/from-100m-in-unrealised-gains-to-rugging-for-260-on-solana/"
+  ],
+  "quote": "just launched a token called $WORLD and rugged it",
+  "mint_verified_at": "https://api.rugcheck.xyz/v1/tokens/AmpR1bXuz5hVQZ7CTtBbrHW91MB6TDrJ5Np7rupApump/report (THE REAL WORLD, WORLD, detectedAt 2026-05-27T15:55Z, liquidity about $2.8K)",
+  "public_code": "W1",
+  "alternative_code": "D",
+  "mapping_note": "Weak case: sources conflict (liquidity removal vs creator selling tokens). Token is tiny (peak cap a few thousand to about 17K dollars) and RugCheck shows about $2.8K liquidity still in the pool with rugged=false, so death by liquidity removal is not confirmed. Quote is Lookonchain's post as relayed by crypto.news. Consider excluding from scoring.",
+  "confidence": "low",
+  "found_by": "agent web research 2026-12-04"
+ }
+]
