@@ -1,0 +1,438 @@
+{
+ "label": "v1.1 gold set B (assembled Dec 4, after rules were frozen)",
+ "ranAt": "2026-12-04T01:51:08.000Z",
+ "frozenSnapshotAt": 1796327627,
+ "n": 60,
+ "falsePositives": 0,
+ "falsePositiveRate": {
+  "value": 0,
+  "lo": 0,
+  "hi": 0.060171853034227174,
+  "n": 60
+ },
+ "falsePositivesListedFirst": [],
+ "controls": [
+  {
+   "mint": "42cXQvAAr7hcPBPWAS4ocVtDyeJ4Fa6gRR2uG4gppump",
+   "name": "TBB / SOL",
+   "stage": "alive",
+   "flaggedDead": false,
+   "reserveNowUsd": 70119.62553572175
+  },
+  {
+   "mint": "UPTx1d24aBWuRgwxVnFmX4gNraj3QGFzL3QqBgxtWQG",
+   "name": "UPT / SOL",
+   "stage": "alive",
+   "flaggedDead": false,
+   "reserveNowUsd": 85579.78801698251
+  },
+  {
+   "mint": "J6pQQ3FAcJQeWPPGppWRb4nM8jU3wLyYbRrLh7feMfvd",
+   "name": "2Z / SOL",
+   "stage": "alive",
+   "flaggedDead": false,
+   "reserveNowUsd": 766149.1719259873
+  },
+  {
+   "mint": "Hg5Ja55T5wESq4vyFoiVCMeHXtGyVA69X2UHq8hgpump",
+   "name": "baton / SOL",
+   "stage": "alive",
+   "flaggedDead": false,
+   "reserveNowUsd": 262748.0852299008
+  },
+  {
+   "mint": "98sMhvDwXj1RQi5c5Mndm3vPe9cBqPrbLaufMXFNMh5g",
+   "name": "HYPE / USDC",
+   "stage": "alive",
+   "flaggedDead": false,
+   "reserveNowUsd": 3569629.9051510366
+  },
+  {
+   "mint": "ARXwZkNAtzPfdcoqQiduJn8EPv9fKiDfGn2KyggyDrFs",
+   "name": "ARX / SOL",
+   "stage": "alive",
+   "flaggedDead": false,
+   "reserveNowUsd": 55726.1093300108
+  },
+  {
+   "mint": "NKEda5nHhNGgjrE9nDdMvaEmkmJ96qqxzBVZEcKmjSg",
+   "name": "NKE / SOL",
+   "stage": "alive",
+   "flaggedDead": false,
+   "reserveNowUsd": 166287.91621888173
+  },
+  {
+   "mint": "2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM",
+   "name": "CLAUDIA / SOL",
+   "stage": "alive",
+   "flaggedDead": false,
+   "reserveNowUsd": 388001.77352522133
+  },
+  {
+   "mint": "HmjCoarLh5duURfJ333DwfFiPyTCgFT35pRSAoP8pump",
+   "name": "TOS / USDC",
+   "stage": "alive",
+   "flaggedDead": false,
+   "reserveNowUsd": 66991.07975526071
+  },
+  {
+   "mint": "58QyXQ1UDgHh64EiTsCeevVM9cLPqBDNf3qZE6EdfUhZ",
+   "name": "FRONTIER / SOL",
+   "stage": "alive",
+   "flaggedDead": false,
+   "reserveNowUsd": 167285.79392628054
+  },
+  {
+   "mint": "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh",
+   "name": "NVDAx / USDC",
+   "stage": "alive",
+   "flaggedDead": false,
+   "reserveNowUsd": 4307580.952567208
+  },
+  {
+   "mint": "8RNUw4N655VSrZKuhGdywhbSMDTrheguFPfxbpE2NZHQ",
+   "name": "PURR / SOL",
+   "stage": "alive",
+   "flaggedDead": false,
+   "reserveNowUsd": 95897.74354131443
+  },
+  {
+   "mint": "CARDSccUMFKoPRZxt5vt3ksUbxEFEcnZ3H2pd3dKxYjp",
+   "name": "CARDS / USDC",
+   "stage": "alive",
+   "flaggedDead": false,
+   "reserveNowUsd": 4023323.275532527
+  },
+  {
+   "mint": "CYPHuMmCL1GxJWa2tsPhLKykC7GrHJTCHwbXD4g5uawK",
+   "name": "CYPH / USDC",
+   "stage": "alive",
+   "flaggedDead": false,
+   "reserveNowUsd": 141773.13405266096
+  },
+  {
+   "mint": "BPxxfRCXkUVhig4HS1Lh7kZqV6SPJhzfEk4x6fVBjPCy",
+   "name": "BP / SOL",
+   "stage": "alive",
+   "flaggedDead": false,
+   "reserveNowUsd": 1713863.2084471537
+  },
+  {
+   "mint": "CatEvkKVmK2fsiVJZ3EzEBuCW8bmNoHKxsXvbBggdebp",
+   "name": "GTR / SOL",
+   "stage": "alive",
+   "flaggedDead": false,
+   "reserveNowUsd": 809992.4326733144
+  },
+  {
+   "mint": "PerPsCe2SJ7Q25CN4R5TTX4fmBdmknE2hQmqCt96fHL",
+   "name": "PERPSPAD / SOL",
+   "stage": "alive",
+   "flaggedDead": false,
+   "reserveNowUsd": 51879.258846117686
+  },
+  {
+   "mint": "M1M6sdffCs3ozzhpRveweRCWdZhxth4mvVujPtYEC3h",
+   "name": "MIM / SOL",
+   "stage": "alive",
+   "flaggedDead": false,
+   "reserveNowUsd": 180044.7167895125
+  },
+  {
+   "mint": "Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk",
+   "name": "USELESS / SOL",
+   "stage": "alive",
+   "flaggedDead": false,
+   "reserveNowUsd": 2088109.9953659454
+  },
+  {
+   "mint": "CWZ6BsdnjkDVTGkmL6bGbJXXig6ceef12KvyGQW14cMt",
+   "name": "ANTFUN / SOL",
+   "stage": "alive",
+   "flaggedDead": false,
+   "reserveNowUsd": 6290302.912239245
+  },
+  {
+   "mint": "Ge87EtsjwRQbHaqQmKRno69RFTwh9bfSsm99XNxTpump",
+   "name": "Jimothy / SOL",
+   "stage": "alive",
+   "flaggedDead": false,
+   "reserveNowUsd": 166099.09533948082
+  },
+  {
+   "mint": "qntUzPUsJ51abNP7VYNxkmsQ4RnvEZAhavUxsCxpxH4",
+   "name": "QNT / USDC",
+   "stage": "alive",
+   "flaggedDead": false,
+   "reserveNowUsd": 93795.69648179591
+  },
+  {
+   "mint": "FjPKUGnF5zBpdEv18gT8FJCtxh3MKrFkoeYekgYr1win",
+   "name": "1WIN / USDC",
+   "stage": "alive",
+   "flaggedDead": false,
+   "reserveNowUsd": 564909.445777474
+  },
+  {
+   "mint": "7SL2VnfYsChvog5oQY9Nmtqu1wceaMiQzWoqoLQpump",
+   "name": "NIO / SOL",
+   "stage": "alive",
+   "flaggedDead": false,
+   "reserveNowUsd": 87540.89929161507
+  },
+  {
+   "mint": "6HHzBVkxtoz86Bjy2duaUw77hVfJzQkuoLizWeEMBLEM",
+   "name": "EMBLEM / USDC",
+   "stage": "alive",
+   "flaggedDead": false,
+   "reserveNowUsd": 64081.79801815367
+  },
+  {
+   "mint": "PreweJYECqtQwBtpxHL171nL2K6umo692gTm7Q3rpgF",
+   "name": "OPENAI / SOL",
+   "stage": "alive",
+   "flaggedDead": false,
+   "reserveNowUsd": 519458.5400951127
+  },
+  {
+   "mint": "CbcyNo7m1amFWqEQm2m4PLv1UNvpcL3C1Ujm6AkzpKoU",
+   "name": "e/acc / SOL",
+   "stage": "alive",
+   "flaggedDead": false,
+   "reserveNowUsd": 89124.14951248994
+  },
+  {
+   "mint": "HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3",
+   "name": "PYTH / USDC",
+   "stage": "alive",
+   "flaggedDead": false,
+   "reserveNowUsd": 664085.9971352975
+  },
+  {
+   "mint": "LLYuwZ33keFihgwoxXsBawy31AiRFLFSva32TYq5TvD",
+   "name": "LLY / SOL",
+   "stage": "alive",
+   "flaggedDead": false,
+   "reserveNowUsd": 123413.0558716774
+  },
+  {
+   "mint": "Cm6fNnMk7NfzStP9CZpsQA2v3jjzbcYGAxdJySmHpump",
+   "name": "Buttcoin / SOL",
+   "stage": "alive",
+   "flaggedDead": false,
+   "reserveNowUsd": 463562.17772321665
+  },
+  {
+   "mint": "6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN",
+   "name": "TRUMP / SOL",
+   "stage": "alive",
+   "flaggedDead": false,
+   "reserveNowUsd": 4467703.546745936
+  },
+  {
+   "mint": "METvsvVRapdj9cFLzq4Tr43xK4tAjQfwX76z3n6mWQL",
+   "name": "MET / SOL",
+   "stage": "alive",
+   "flaggedDead": false,
+   "reserveNowUsd": 3063160.5925048417
+  },
+  {
+   "mint": "PTNzAfFAB4LvoUQEUUGrFMyUoRLExMYjH6CcfyQfsVP",
+   "name": "PTN / SOL",
+   "stage": "alive",
+   "flaggedDead": false,
+   "reserveNowUsd": 52529.60475619201
+  },
+  {
+   "mint": "9Pq7aLAbhDG2tTnS22cm6kuysZVcZpLFE368HWuypump",
+   "name": "JOB / SOL",
+   "stage": "alive",
+   "flaggedDead": false,
+   "reserveNowUsd": 155028.73596045
+  },
+  {
+   "mint": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
+   "name": "TSLAx / SOL",
+   "stage": "alive",
+   "flaggedDead": false,
+   "reserveNowUsd": 1654625.1047907234
+  },
+  {
+   "mint": "Grass7B4RdKfBCjTKgSqnXkqjwiGvQyFbuSCUJr3XXjs",
+   "name": "GRASS / USDC",
+   "stage": "alive",
+   "flaggedDead": false,
+   "reserveNowUsd": 246130.07112252843
+  },
+  {
+   "mint": "AAPLEDt8RpzPgXyhvFzkMBofvFSQw9gpeMCoUdPdLnB8",
+   "name": "AAPL / SOL",
+   "stage": "alive",
+   "flaggedDead": false,
+   "reserveNowUsd": 96719.78023237541
+  },
+  {
+   "mint": "2zMMhcVQEXDtdE6vsFS7S7D5oUodfJHE8vd1gnBouauv",
+   "name": "PENGU / SOL",
+   "stage": "alive",
+   "flaggedDead": false,
+   "reserveNowUsd": 2617396.0182787585
+  },
+  {
+   "mint": "EuwTQRtAQQe3FjvVMXepm8vrw3CLpRoQSoEpv6Fomoon",
+   "name": "UKFLMS / USDC",
+   "stage": "alive",
+   "flaggedDead": false,
+   "reserveNowUsd": 123473.27062096048
+  },
+  {
+   "mint": "XsP7xzNPvEHS1m6qfanPUGjNmdnmsLKEoNAnHjdxxyZ",
+   "name": "MSTRx / USDC",
+   "stage": "alive",
+   "flaggedDead": false,
+   "reserveNowUsd": 574139.7200488333
+  },
+  {
+   "mint": "63LfDmNb3MQ8mw9MtZ2To9bEA2M71kZUUGq5tiJxcqj9",
+   "name": "GIGA / USDC",
+   "stage": "alive",
+   "flaggedDead": false,
+   "reserveNowUsd": 1230122.584489872
+  },
+  {
+   "mint": "XsgSaSvNSqLTtFuyWPBhK9196Xb9Bbdyjj4fH3cPJGo",
+   "name": "AVGOx / SOL",
+   "stage": "alive",
+   "flaggedDead": false,
+   "reserveNowUsd": 219528.97958323735
+  },
+  {
+   "mint": "Hg8bKz4mvs8KNj9zew1cEF9tDw1x2GViB4RFZjVEmfrD",
+   "name": "TDCCP / SOL",
+   "stage": "alive",
+   "flaggedDead": false,
+   "reserveNowUsd": 752742.2723809684
+  },
+  {
+   "mint": "PreANxuXjsy2pvisWWMNB6YaJNzr7681wJJr2rHsfTh",
+   "name": "SPACEX / USDC",
+   "stage": "alive",
+   "flaggedDead": false,
+   "reserveNowUsd": 295038.9364743621
+  },
+  {
+   "mint": "Bv1a7cEj5aRnJQhMw4kRQqAFesMSd5LwcDnUzq52BMmr",
+   "name": "FLOAT / SOL",
+   "stage": "alive",
+   "flaggedDead": false,
+   "reserveNowUsd": 148516.4269353189
+  },
+  {
+   "mint": "H74CYmXgMkYHYuSRsZt6RJb4NYp2u72Vw8BS5huApump",
+   "name": "LMAO! / SOL",
+   "stage": "alive",
+   "flaggedDead": false,
+   "reserveNowUsd": 143862.58728806052
+  },
+  {
+   "mint": "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn",
+   "name": "PUMP / SOL",
+   "stage": "alive",
+   "flaggedDead": false,
+   "reserveNowUsd": 14938057.446432387
+  },
+  {
+   "mint": "TUNAfXDZEdQizTMTh3uEvNvYqJmqFHZbEJt8joP4cyx",
+   "name": "TUNA / SOL",
+   "stage": "alive",
+   "flaggedDead": false,
+   "reserveNowUsd": 72509.31396625399
+  },
+  {
+   "mint": "PUSAG1stksTcAoK9MjinEHUwAYRJsbovywYCk37m6hy",
+   "name": "PUSA / SOL",
+   "stage": "alive",
+   "flaggedDead": false,
+   "reserveNowUsd": 74886.83075206348
+  },
+  {
+   "mint": "oreoU2P8bN6jkk3jbaiVxYnG1dCXcYxwhwyK9jSybcp",
+   "name": "ORE / USDC",
+   "stage": "alive",
+   "flaggedDead": false,
+   "reserveNowUsd": 1022430.8267546407
+  },
+  {
+   "mint": "moonThZEkkTVoNB7v6YVCQiT56JYDZ1oN185ba3WizL",
+   "name": "MF / USDT",
+   "stage": "alive",
+   "flaggedDead": false,
+   "reserveNowUsd": 108746.2782120031
+  },
+  {
+   "mint": "H8xQ6poBjB9DTPMDTKWzWPrnxu4bDEhybxiouF8Ppump",
+   "name": "Tokabu / USDC",
+   "stage": "alive",
+   "flaggedDead": false,
+   "reserveNowUsd": 212264.0656386312
+  },
+  {
+   "mint": "5dvXTZ5qwgafnHtwu3Ls3QrWx1U4LQsFeCuJgkk4QEC6",
+   "name": "EMBER / SOL",
+   "stage": "alive",
+   "flaggedDead": false,
+   "reserveNowUsd": 158399.448271677
+  },
+  {
+   "mint": "HiMSSzzwkZkrXJ4PGVJRdtfLaANeAztjjcgk5Dxe7Lwx",
+   "name": "HIMS / SOL",
+   "stage": "alive",
+   "flaggedDead": false,
+   "reserveNowUsd": 143409.0480769345
+  },
+  {
+   "mint": "uniHfuPhEQSrtpzXpJZDCSq53yaejKKpNhFUiKoHKHV",
+   "name": "UNI / USDC",
+   "stage": "alive",
+   "flaggedDead": false,
+   "reserveNowUsd": 129981.5530047505
+  },
+  {
+   "mint": "Ai66LHZG9MCzg1WKdawwqduVAXpNDUuV8M3uyq5ppump",
+   "name": "CATE / SOL",
+   "stage": "alive",
+   "flaggedDead": false,
+   "reserveNowUsd": 861777.0449796468
+  },
+  {
+   "mint": "LRxbtkvPfpctgR6MS52MAwtobrCCY9KiJgKMmpPpump",
+   "name": "GOLD / SOL",
+   "stage": "alive",
+   "flaggedDead": false,
+   "reserveNowUsd": 81537.88424127981
+  },
+  {
+   "mint": "j9mzYU58xFCyqLQKbjMBghpg9E66HKEbC92e9SV3A2i",
+   "name": "BTCs / SOL",
+   "stage": "alive",
+   "flaggedDead": false,
+   "reserveNowUsd": 185749.57218941627
+  },
+  {
+   "mint": "SKHYhSjuRWHgikq8eRKbtBbpABgJSkd7ytQV14i9EQ3",
+   "name": "SKHY / SOL",
+   "stage": "alive",
+   "flaggedDead": false,
+   "reserveNowUsd": 2058696.4061546405
+  },
+  {
+   "mint": "DtcicPCKTKeAh7TDEzTym3hXeoHAoMiBdYJhMYxZpump",
+   "name": "CBUCKS / USDC",
+   "stage": "alive",
+   "flaggedDead": false,
+   "reserveNowUsd": 117993.42730420225
+  }
+ ],
+ "calls": 121,
+ "note": "Controls test the death test only (does it call a clearly alive token dead). They say nothing about cause classification."
+}

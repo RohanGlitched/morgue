@@ -1,0 +1,45 @@
+{
+ "at": "2026-12-04T01:51:06.146Z",
+ "snapshotAt": 1796327627,
+ "calls": 3,
+ "results": [
+  {
+   "mint": "F5v2odurfbucdViokrzwYNczrrTZuvHhnY8ofRU2pump",
+   "symbol": "MIKA",
+   "public_code": "D",
+   "eligible": true,
+   "reason": "Eligible",
+   "poolsSeen": [
+    {
+     "pool": "89MFRL9ypWvMYsMvpGayei4rje6MDctEpoWqrSfuYWw8",
+     "dex": "pumpswap",
+     "createdAt": 1793208945
+    },
+    {
+     "pool": "HiV2vj1NNT2xEsRkundcNxiAbkiFxwN5JzFP9j1R27uy",
+     "dex": "meteora",
+     "createdAt": 1793210814
+    }
+   ],
+   "pool": "89MFRL9ypWvMYsMvpGayei4rje6MDctEpoWqrSfuYWw8",
+   "poolCreatedAt": 1793208945,
+   "reserveNowUsd": 2194.131180247075,
+   "dead": true,
+   "deadReason": "No day with $17037 or more of volume in the last 14 days, reserve $2194"
+  },
+  {
+   "mint": "AmpR1bXuz5hVQZ7CTtBbrHW91MB6TDrJ5Np7rupApump",
+   "symbol": "WORLD",
+   "public_code": "W1",
+   "eligible": false,
+   "reason": "No pool on PumpSwap or Meteora DAMM v2 with a SOL, USDC or USDT quote (outside the cohort's venues)",
+   "poolsSeen": [
+    {
+     "pool": "EAQANzbUfbdgJtHVH7hwajLV3W7hq3bG5Dxyoz6NhRjb",
+     "dex": "pump-fun",
+     "createdAt": 1779897356
+    }
+   ]
+  }
+ ]
+}
