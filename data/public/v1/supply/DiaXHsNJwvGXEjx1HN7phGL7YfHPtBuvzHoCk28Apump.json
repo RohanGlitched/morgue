@@ -149,7 +149,8 @@
     "tx": "u7DyYLWsEGT25UhqQ8ZZNBgBu4PVaS4466y1e71rAjMdD11aBnqKWZHnAJGa7cht5aVhLeSvjfpa6vVrhhAhazi",
     "sol": 5.9753,
     "t": 1784206260,
-    "hub": null
+    "hub": "hub",
+    "tokensSeenIn": 3
    },
    "acquiredInLaunchSlot": false,
    "acquiredOutsidePool": false
@@ -385,7 +386,9 @@
  "funderClustersNonHub": [],
  "funderClustersExcluded": {
   "rule": "exchange hot wallets (known list) and any funder seen across 3 or more tokens in this dataset",
-  "funders": []
+  "funders": [
+   "hub:2snHHreXbpJ7UwZxPe37gnUNf7Wx7wv6UKDSR2JckKuS"
+  ]
  },
  "chainCheck": {
   "agreesWithLabel": true,

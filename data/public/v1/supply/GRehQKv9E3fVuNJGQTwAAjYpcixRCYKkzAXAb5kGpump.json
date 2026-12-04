@@ -217,7 +217,9 @@
    "funder": {
     "status": "unreadable",
     "reason": "wallet history longer than 2,000 transactions"
-   }
+   },
+   "acquiredInLaunchSlot": false,
+   "acquiredOutsidePool": false
   },
   {
    "address": "GsVfkZAoTLCCHtWN54kjaWw9dDXyTLY1MzJeEck9KpCo",
@@ -242,7 +244,9 @@
    "funder": {
     "status": "unreadable",
     "reason": "no inbound SOL in the oldest transactions"
-   }
+   },
+   "acquiredInLaunchSlot": false,
+   "acquiredOutsidePool": true
   },
   {
    "address": "Com59ujBXi12JHdG9WTN7tDUfd76T1hDn7f6d14GgLFT",
@@ -268,8 +272,12 @@
     "address": "BmFdpraQhkiDQE6SnfG5omcA1VwzqfXrwtNYBwWTymy6",
     "tx": "2timW61K5RyuWWju39kxHBKZmCA4XkUw2QnBihJhkKRtJ1ibpoktohN6JQf3nTNADrHNVVQ48HT2K8s5TPk4xpAw",
     "sol": 25.6719,
-    "t": 1785384798
-   }
+    "t": 1785384798,
+    "hub": "exchange",
+    "label": "KuCoin Hot Wallet"
+   },
+   "acquiredInLaunchSlot": false,
+   "acquiredOutsidePool": false
   },
   {
    "address": "5vg7he5HibvsAW86wfiuP6jw7VwKmUAnP6P93mVCdpJu",
@@ -293,7 +301,9 @@
    "funder": {
     "status": "unreadable",
     "reason": "wallet history longer than 2,000 transactions"
-   }
+   },
+   "acquiredInLaunchSlot": false,
+   "acquiredOutsidePool": false
   },
   {
    "address": "ENGkTtUanFtqD5avHk5jJARwZNz5DX1AZ8TGQqASw8CT",
@@ -317,7 +327,9 @@
    "funder": {
     "status": "unreadable",
     "reason": "wallet history longer than 2,000 transactions"
-   }
+   },
+   "acquiredInLaunchSlot": false,
+   "acquiredOutsidePool": false
   },
   {
    "address": "EGM1pkKhiy7b8jvqaeuFSWW7aAqCV6m2n2eANjix2fEp",
@@ -341,7 +353,9 @@
    "funder": {
     "status": "unreadable",
     "reason": "wallet history longer than 2,000 transactions"
-   }
+   },
+   "acquiredInLaunchSlot": true,
+   "acquiredOutsidePool": false
   }
  ],
  "outsidePool": {
@@ -374,7 +388,11 @@
   "largestFunderCluster": 0,
   "largestFunderClusterProfitUsd": 0,
   "developerCheck": "match",
-  "recurringShareOfTopProfit": 0.2884
+  "recurringShareOfTopProfit": 0.2884,
+  "largestFunderClusterNonHub": 0,
+  "largestFunderClusterNonHubProfitUsd": 0,
+  "largestFunderClusterNonHubProfitShare": 0,
+  "launchSlotOrTransferShareOfTopWalletProfit": 0.3099
  },
  "coverage": {
   "status": "partial",
@@ -382,5 +400,22 @@
   "walletsInboundReadable": "6/6",
   "walletsFunderTraced": "1/6",
   "notes": []
- }
+ },
+ "funderClustersNonHub": [],
+ "funderClustersExcluded": {
+  "rule": "exchange hot wallets (known list) and any funder seen across 3 or more tokens in this dataset",
+  "funders": [
+   "KuCoin Hot Wallet:BmFdpraQhkiDQE6SnfG5omcA1VwzqfXrwtNYBwWTymy6"
+  ]
+ },
+ "chainCheck": {
+  "agreesWithLabel": true,
+  "reason": "label is S; no launch-slot bundle, outside-pool transfer majority or non-exchange funder cluster found among the readable top wallets",
+  "labelCode": "S",
+  "labelStatus": "probable",
+  "signals": [],
+  "bundleShare": 0.1452,
+  "outsidePoolShare": 0.183
+ },
+ "rulesVersion": "1.2"
 }

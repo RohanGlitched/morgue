@@ -139,7 +139,7 @@
     "sol": 9.9933,
     "t": 1783482247,
     "hub": "hub",
-    "tokensSeenIn": 4
+    "tokensSeenIn": 5
    },
    "acquiredInLaunchSlot": false,
    "acquiredOutsidePool": false
@@ -170,7 +170,7 @@
     "sol": 1.4588,
     "t": 1783725555,
     "hub": "hub",
-    "tokensSeenIn": 4
+    "tokensSeenIn": 5
    },
    "acquiredInLaunchSlot": false,
    "acquiredOutsidePool": false
@@ -222,7 +222,8 @@
     "tx": "2NFUChe3noZmrCYzYTbNhrSiQZ5WkTqmkntBq9GKBb2kuHHFnNwNQaEcJpBz1KAV7JyqqvWjNfh2NCQfgkarGc96",
     "sol": 16.4943,
     "t": 1773368875,
-    "hub": null
+    "hub": "hub",
+    "tokensSeenIn": 3
    },
    "acquiredInLaunchSlot": false,
    "acquiredOutsidePool": true
@@ -349,6 +350,7 @@
   "rule": "exchange hot wallets (known list) and any funder seen across 3 or more tokens in this dataset",
   "funders": [
    "hub:Dv34prGm2BT7Ph2n6qKLgzeLgjnii87RJJ7Db6ZQQvKM",
+   "hub:AaZkwhkiDStDcgrU37XAj9fpNLrD8Erz5PNkdm4k5hjy",
    "hub:B48kNVXs4YK4amkBCH2XokQiv1SeiVQGHDR17xDeKAAn"
   ]
  },

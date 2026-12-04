@@ -198,8 +198,12 @@
     "address": "A77HErqtfN1hLLpvZ9pCtu66FEtM8BveoaKbbMoZ4RiR",
     "tx": "2G9ca6P3rEU4ibpCPYGfprhTgbbHuYm6KKe46aGfwdoiwH6Dui1HK2NUvcNXMtwDHYCFAqbENpMrVQsYnD17NDp",
     "sol": 0.1709,
-    "t": 1787505511
-   }
+    "t": 1787505511,
+    "hub": "hub",
+    "tokensSeenIn": 7
+   },
+   "acquiredInLaunchSlot": false,
+   "acquiredOutsidePool": false
   },
   {
    "address": "4YLi5zLdKY3JMwJgDfhcZF8Xo2QxuaMkCWia8Nz8K97e",
@@ -225,8 +229,12 @@
     "address": "iGdFcQoyR2MwbXMHQskhmNsqddZ6rinsipHc4TNSdwu",
     "tx": "2vyK15LvAs432wVryy2nHjw1vevqCLrDa59FvRbYu99Rbv3E9CDwveDZiHxwFJZUWHT3bDsuNGdPcn99e65W1tWv",
     "sol": 0.1157,
-    "t": 1787591890
-   }
+    "t": 1787591890,
+    "hub": "exchange",
+    "label": "Bybit Wallet 10"
+   },
+   "acquiredInLaunchSlot": true,
+   "acquiredOutsidePool": false
   },
   {
    "address": "GF4xnjFm2oNNhT9q5y5vxSahESu2G2y4rcBrwoBtijqY",
@@ -252,8 +260,12 @@
     "address": "iGdFcQoyR2MwbXMHQskhmNsqddZ6rinsipHc4TNSdwu",
     "tx": "51jsXkERXvmY741wGMiJc4NPKJgdyroH9MSB4u8NUawi4WWozVHeZpdRteQtLQiArjEwGAtaFnEddbRs57vjiFBh",
     "sol": 0.0698,
-    "t": 1787537520
-   }
+    "t": 1787537520,
+    "hub": "exchange",
+    "label": "Bybit Wallet 10"
+   },
+   "acquiredInLaunchSlot": true,
+   "acquiredOutsidePool": false
   },
   {
    "address": "A68doXX227ZdpY1oiUeq5vVPFNMnof6nXSW1oF6qsPuq",
@@ -279,8 +291,12 @@
     "address": "iGdFcQoyR2MwbXMHQskhmNsqddZ6rinsipHc4TNSdwu",
     "tx": "5YjJXFc2ctwZq6o9iurbHHLGbuzMzacunFP47XncUGf3uhR3HzMpQJZovdccLwqYtiH7xSh4ih3omu5YizbogbnQ",
     "sol": 0.0543,
-    "t": 1787574461
-   }
+    "t": 1787574461,
+    "hub": "exchange",
+    "label": "Bybit Wallet 10"
+   },
+   "acquiredInLaunchSlot": true,
+   "acquiredOutsidePool": false
   },
   {
    "address": "FZmiinifDuAEyF6cRN9MuEnLbzM7PEeu2ZepxzGUyNwB",
@@ -306,8 +322,11 @@
     "address": "G3wdPMJADwytWRwfLGkQcKYRbZvbNC3AEYyDrioavubp",
     "tx": "2hZ5xM5iZQCTMM1iS4zim37HNhQA3iZdvWsTHM1rEAYhF89bjW5bsanjNAa5UkopcJw5TKYJW8B156PhFDDcsMHM",
     "sol": 0.1315,
-    "t": 1787294422
-   }
+    "t": 1787294422,
+    "hub": null
+   },
+   "acquiredInLaunchSlot": true,
+   "acquiredOutsidePool": false
   },
   {
    "address": "4PNHf1c7NYiuMaxKGHMjkCRdVUQrvmhraspSbHJW7vEt",
@@ -333,8 +352,12 @@
     "address": "5tzFkiKscXHK5ZXCGbXZxdw7gTjjD1mBwuoFbhUvuAi9",
     "tx": "2G7Tj6YGqNEmt5YkHW9qABN6YTYDCzoChDdmuaFoUfRdK9kSCdRD5UT3Fp4mDuiJUNfkS2cGbDLDe9WuCtQukPiD",
     "sol": 0.1419,
-    "t": 1787499121
-   }
+    "t": 1787499121,
+    "hub": "exchange",
+    "label": "Binance 2"
+   },
+   "acquiredInLaunchSlot": false,
+   "acquiredOutsidePool": false
   }
  ],
  "outsidePool": {
@@ -396,7 +419,11 @@
   "largestFunderCluster": 3,
   "largestFunderClusterProfitUsd": 113643,
   "developerCheck": "match",
-  "recurringShareOfTopProfit": 0
+  "recurringShareOfTopProfit": 0,
+  "largestFunderClusterNonHub": 0,
+  "largestFunderClusterNonHubProfitUsd": 0,
+  "largestFunderClusterNonHubProfitShare": 0,
+  "launchSlotOrTransferShareOfTopWalletProfit": 0.6986
  },
  "coverage": {
   "status": "partial",
@@ -404,5 +431,26 @@
   "walletsInboundReadable": "6/6",
   "walletsFunderTraced": "6/6",
   "notes": []
- }
+ },
+ "funderClustersNonHub": [],
+ "funderClustersExcluded": {
+  "rule": "exchange hot wallets (known list) and any funder seen across 3 or more tokens in this dataset",
+  "funders": [
+   "hub:A77HErqtfN1hLLpvZ9pCtu66FEtM8BveoaKbbMoZ4RiR",
+   "Bybit Wallet 10:iGdFcQoyR2MwbXMHQskhmNsqddZ6rinsipHc4TNSdwu",
+   "Binance 2:5tzFkiKscXHK5ZXCGbXZxdw7gTjjD1mBwuoFbhUvuAi9"
+  ]
+ },
+ "chainCheck": {
+  "agreesWithLabel": false,
+  "reason": "label is S, but 75% of supply was bought in the launch slot: it reads as a bundled launch",
+  "labelCode": "S",
+  "labelStatus": "probable",
+  "signals": [
+   "75% of supply was bought in the launch slot"
+  ],
+  "bundleShare": 0.7457,
+  "outsidePoolShare": 0
+ },
+ "rulesVersion": "1.2"
 }

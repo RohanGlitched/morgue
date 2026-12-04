@@ -166,7 +166,7 @@
     "sol": 15.21,
     "t": 1787947746,
     "hub": "hub",
-    "tokensSeenIn": 5
+    "tokensSeenIn": 6
    },
    "acquiredInLaunchSlot": true,
    "acquiredOutsidePool": false
@@ -228,7 +228,7 @@
     "sol": 2.867,
     "t": 1783171931,
     "hub": "hub",
-    "tokensSeenIn": 7
+    "tokensSeenIn": 9
    },
    "acquiredInLaunchSlot": false,
    "acquiredOutsidePool": false
@@ -320,7 +320,7 @@
     "sol": 0.8796,
     "t": 1776099184,
     "hub": "hub",
-    "tokensSeenIn": 5
+    "tokensSeenIn": 6
    },
    "acquiredInLaunchSlot": false,
    "acquiredOutsidePool": false

@@ -149,7 +149,8 @@
     "tx": "5nS5U7KsYCth35PHPHigNRuL8LzzMFkQFNqjJABuYfpYPodkieqMkgoVg4K5r5vGWsGXAD4skxqVadWLPHDEv5pt",
     "sol": 47.7865,
     "t": 1788888247,
-    "hub": null
+    "hub": "hub",
+    "tokensSeenIn": 3
    },
    "acquiredInLaunchSlot": false,
    "acquiredOutsidePool": false
@@ -179,7 +180,8 @@
     "tx": "2V2KussUTty6LkT1g24wwZEjhHB3JHxJSGP2nBJCvzgpxLeEKy5gL94EPYunSDEyQyoV2PLAznwCvxonQCsFUCbx",
     "sol": 35.6884,
     "t": 1789120701,
-    "hub": null
+    "hub": "hub",
+    "tokensSeenIn": 3
    },
    "acquiredInLaunchSlot": false,
    "acquiredOutsidePool": false
@@ -260,9 +262,9 @@
   "largestFunderClusterProfitUsd": 75686,
   "developerCheck": "unreadable",
   "recurringShareOfTopProfit": 0.6539,
-  "largestFunderClusterNonHub": 2,
-  "largestFunderClusterNonHubProfitUsd": 75686,
-  "largestFunderClusterNonHubProfitShare": 0.1708,
+  "largestFunderClusterNonHub": 0,
+  "largestFunderClusterNonHubProfitUsd": 0,
+  "largestFunderClusterNonHubProfitShare": 0,
   "launchSlotOrTransferShareOfTopWalletProfit": 0.5054
  },
  "coverage": {
@@ -272,24 +274,12 @@
   "walletsFunderTraced": "3/6",
   "notes": []
  },
- "funderClustersNonHub": [
-  {
-   "funder": "F7p3dFrjRTbtRp8FRF6qHLomXbKRBzpvBLjtQcfcgmNe",
-   "wallets": [
-    "GiM3cRz5U1ZtxgJtvdoVP9ZaJoYUzupBC9ohS6W5nBUt",
-    "3SkuCNNC26mDqY6trSoEH4DENoxfxNgWFEcEuyvQWSSY"
-   ],
-   "size": 2,
-   "realizedUsd": 75686,
-   "txs": [
-    "5nS5U7KsYCth35PHPHigNRuL8LzzMFkQFNqjJABuYfpYPodkieqMkgoVg4K5r5vGWsGXAD4skxqVadWLPHDEv5pt",
-    "2V2KussUTty6LkT1g24wwZEjhHB3JHxJSGP2nBJCvzgpxLeEKy5gL94EPYunSDEyQyoV2PLAznwCvxonQCsFUCbx"
-   ]
-  }
- ],
+ "funderClustersNonHub": [],
  "funderClustersExcluded": {
   "rule": "exchange hot wallets (known list) and any funder seen across 3 or more tokens in this dataset",
-  "funders": []
+  "funders": [
+   "hub:F7p3dFrjRTbtRp8FRF6qHLomXbKRBzpvBLjtQcfcgmNe"
+  ]
  },
  "chainCheck": {
   "agreesWithLabel": false,
