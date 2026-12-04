@@ -199,8 +199,12 @@
     "address": "5tzFkiKscXHK5ZXCGbXZxdw7gTjjD1mBwuoFbhUvuAi9",
     "tx": "2Q3QBpY856MuszqBnTVa2WDg83yDDCXYVhYziRSrEaU7MPPTZHafg5YzfcX9PB5ZJgz3tmSt4SdoqtmSip6p4ZN5",
     "sol": 0.9243,
-    "t": 1792741473
-   }
+    "t": 1792741473,
+    "hub": "exchange",
+    "label": "Binance 2"
+   },
+   "acquiredInLaunchSlot": false,
+   "acquiredOutsidePool": true
   },
   {
    "address": "GX4poSmufxvtv4iS3DwjJnnBc86cV7qrTthHTzGr455R",
@@ -227,8 +231,12 @@
     "address": "5tzFkiKscXHK5ZXCGbXZxdw7gTjjD1mBwuoFbhUvuAi9",
     "tx": "5oRKonbx7Sg24o8NEaCyMG3S7vHSbNjcpVyCjmzpxVJHoYu5meHHngtheVUgXeRp216gdvsUhqVX7hT767o3pNg5",
     "sol": 1.1125,
-    "t": 1792741474
-   }
+    "t": 1792741474,
+    "hub": "exchange",
+    "label": "Binance 2"
+   },
+   "acquiredInLaunchSlot": false,
+   "acquiredOutsidePool": true
   },
   {
    "address": "7rxiP9VAFn2ut4BmwegRE3c4qZry2DU2LFQhVDFqinHq",
@@ -255,8 +263,12 @@
     "address": "5tzFkiKscXHK5ZXCGbXZxdw7gTjjD1mBwuoFbhUvuAi9",
     "tx": "2LFzQ4ZTowj7dBianjFYRZMx8nskprq2ZSiVmLq4JxShp2E8tHPEcNeeQwhQh3USkrygKAynTzHpwPAwdB8Abzda",
     "sol": 1.0419,
-    "t": 1792741474
-   }
+    "t": 1792741474,
+    "hub": "exchange",
+    "label": "Binance 2"
+   },
+   "acquiredInLaunchSlot": false,
+   "acquiredOutsidePool": true
   },
   {
    "address": "2YTB5cKiCJTPpv6PTNCfQp2o1PteUbbsAkC45G9kAf7U",
@@ -283,8 +295,12 @@
     "address": "5tzFkiKscXHK5ZXCGbXZxdw7gTjjD1mBwuoFbhUvuAi9",
     "tx": "5oRKonbx7Sg24o8NEaCyMG3S7vHSbNjcpVyCjmzpxVJHoYu5meHHngtheVUgXeRp216gdvsUhqVX7hT767o3pNg5",
     "sol": 1.0184,
-    "t": 1792741474
-   }
+    "t": 1792741474,
+    "hub": "exchange",
+    "label": "Binance 2"
+   },
+   "acquiredInLaunchSlot": false,
+   "acquiredOutsidePool": true
   },
   {
    "address": "3tZ3C3KYjm7Zxs3V8zHPbbG9CjS3PUirGbDz2md5s3MY",
@@ -310,8 +326,11 @@
     "address": "ATRsNGv2nDw7hSMfkUTBoVUDsFDwN7po7KbecyiGWNB4",
     "tx": "3M1AA7DuYPXo5sBLLEnhwa9mpLHanqezW5UvkZicojLqiuyfyZuDVKrCu5j673fgNXYXMjYgPc852gKZRKETXBCq",
     "sol": 0.0015,
-    "t": 1792629606
-   }
+    "t": 1792629606,
+    "hub": null
+   },
+   "acquiredInLaunchSlot": false,
+   "acquiredOutsidePool": false
   },
   {
    "address": "9AStadUx9V4zsHpQb6enVfe8qAqgFT5Y3EYfp5iaxcEd",
@@ -335,7 +354,9 @@
    "funder": {
     "status": "unreadable",
     "reason": "wallet history longer than 2,000 transactions"
-   }
+   },
+   "acquiredInLaunchSlot": false,
+   "acquiredOutsidePool": false
   },
   {
    "address": "2dkTAonYH2ZaHhW6RAcnXQaWGyNtN59xsswsERoNiA33",
@@ -359,7 +380,9 @@
    "funder": {
     "status": "unreadable",
     "reason": "wallet history longer than 2,000 transactions"
-   }
+   },
+   "acquiredInLaunchSlot": false,
+   "acquiredOutsidePool": false
   },
   {
    "address": "C13NNQ1ewokxvgGJDG9W3Z6rPcyJPGfHgdYdCG59V9Kg",
@@ -383,7 +406,9 @@
    "funder": {
     "status": "unreadable",
     "reason": "wallet history longer than 2,000 transactions"
-   }
+   },
+   "acquiredInLaunchSlot": false,
+   "acquiredOutsidePool": false
   }
  ],
  "outsidePool": {
@@ -437,7 +462,11 @@
   "largestFunderCluster": 4,
   "largestFunderClusterProfitUsd": 42092,
   "developerCheck": "match",
-  "recurringShareOfTopProfit": 0
+  "recurringShareOfTopProfit": 0,
+  "largestFunderClusterNonHub": 0,
+  "largestFunderClusterNonHubProfitUsd": 0,
+  "largestFunderClusterNonHubProfitShare": 0,
+  "launchSlotOrTransferShareOfTopWalletProfit": 0.9336
  },
  "coverage": {
   "status": "partial",
@@ -445,5 +474,25 @@
   "walletsInboundReadable": "8/8",
   "walletsFunderTraced": "5/8",
   "notes": []
- }
+ },
+ "funderClustersNonHub": [],
+ "funderClustersExcluded": {
+  "rule": "exchange hot wallets (known list) and any funder seen across 3 or more tokens in this dataset",
+  "funders": [
+   "Binance 2:5tzFkiKscXHK5ZXCGbXZxdw7gTjjD1mBwuoFbhUvuAi9"
+  ]
+ },
+ "chainCheck": {
+  "agreesWithLabel": true,
+  "reason": "the listed developer address matches the creator read from chain",
+  "labelCode": "D",
+  "labelStatus": "probable",
+  "signals": [
+   "74% of supply was bought in the launch slot",
+   "93% of the top wallets' profit sits with wallets that first received tokens by transfer"
+  ],
+  "bundleShare": 0.7444,
+  "outsidePoolShare": 0.9336
+ },
+ "rulesVersion": "1.2"
 }

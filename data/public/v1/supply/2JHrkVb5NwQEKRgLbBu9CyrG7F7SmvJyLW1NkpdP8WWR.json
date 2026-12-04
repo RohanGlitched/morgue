@@ -161,7 +161,9 @@
    "funder": {
     "status": "unreadable",
     "reason": "wallet history longer than 2,000 transactions"
-   }
+   },
+   "acquiredInLaunchSlot": false,
+   "acquiredOutsidePool": false
   },
   {
    "address": "GVbCJfSoEoZFc17AZjgniS5mS8N7tCLDo9gSXEBddprj",
@@ -188,8 +190,12 @@
     "address": "iGdFcQoyR2MwbXMHQskhmNsqddZ6rinsipHc4TNSdwu",
     "tx": "35fhQkfHQZwuayL4Lp2pkanQgrSiPeZ9AYYKUvqLW8DEiPP7VxiJk4TvE7GqUnGW1KsguZzjKbam6bXtFHAJtapW",
     "sol": 0.0461,
-    "t": 1782028321
-   }
+    "t": 1782028321,
+    "hub": "exchange",
+    "label": "Bybit Wallet 10"
+   },
+   "acquiredInLaunchSlot": false,
+   "acquiredOutsidePool": true
   },
   {
    "address": "arWPSfKEEUv3pKhzAXUFP1nYQteFoDuJJzPYhK2ayJ2",
@@ -216,8 +222,12 @@
     "address": "iGdFcQoyR2MwbXMHQskhmNsqddZ6rinsipHc4TNSdwu",
     "tx": "6X7MNYHR8wpSYfMqFidDnMmLnumSAznoUgd67dBSecSiE9GqXitrhjwrGyXxDRDhwwGFri4HCrbiMJnRLt42s5R",
     "sol": 0.0374,
-    "t": 1781610528
-   }
+    "t": 1781610528,
+    "hub": "exchange",
+    "label": "Bybit Wallet 10"
+   },
+   "acquiredInLaunchSlot": false,
+   "acquiredOutsidePool": true
   },
   {
    "address": "9JqoT9qWe3N89z1HDBjwxiZ4HhA6xiZDfcndEi6MhRuT",
@@ -244,8 +254,12 @@
     "address": "5tzFkiKscXHK5ZXCGbXZxdw7gTjjD1mBwuoFbhUvuAi9",
     "tx": "3xBdDeVjLCbGEU6ageVPwsRjs62LZijFrpJLcw2HUqanNNn4Z5zyGqQhY5Sfzk3AKpVNztA2fhspd3nKNXjTmqaN",
     "sol": 0.047,
-    "t": 1782521839
-   }
+    "t": 1782521839,
+    "hub": "exchange",
+    "label": "Binance 2"
+   },
+   "acquiredInLaunchSlot": false,
+   "acquiredOutsidePool": true
   },
   {
    "address": "sihKWf9o9kQY9Tpktf5s7DpZPGotpWAJRU1UtAmv3SF",
@@ -272,8 +286,12 @@
     "address": "iGdFcQoyR2MwbXMHQskhmNsqddZ6rinsipHc4TNSdwu",
     "tx": "62L2bNbdu82J5Tsrn89otEE3QAKVnNQZ6yELPnmYUPfysW3CmudsKAcrGAg5d39HzUWSdGPJ6respijCAFjG9V3p",
     "sol": 0.0416,
-    "t": 1783361506
-   }
+    "t": 1783361506,
+    "hub": "exchange",
+    "label": "Bybit Wallet 10"
+   },
+   "acquiredInLaunchSlot": false,
+   "acquiredOutsidePool": true
   },
   {
    "address": "TwrXC8VUEq33o53fuF6cwBSpUQGmmPLBftMEuczuwWV",
@@ -300,8 +318,12 @@
     "address": "5tzFkiKscXHK5ZXCGbXZxdw7gTjjD1mBwuoFbhUvuAi9",
     "tx": "DW8u92K1iieHoaakhLztwcHm8VNw6neSX7yBgmhNXvNBReTdTZCZum8NW1Axp3Qb3q2du9afgcURAsPgjkt1irS",
     "sol": 0.0418,
-    "t": 1782740585
-   }
+    "t": 1782740585,
+    "hub": "exchange",
+    "label": "Binance 2"
+   },
+   "acquiredInLaunchSlot": false,
+   "acquiredOutsidePool": true
   },
   {
    "address": "Gy615bjbLJ4atq88UtxCrj3YbPPH2rEoUY37GvsRMxF6",
@@ -328,8 +350,12 @@
     "address": "BmFdpraQhkiDQE6SnfG5omcA1VwzqfXrwtNYBwWTymy6",
     "tx": "5zu4BxMeDJHudFqjhZQQ1TPFsR25WeMU1DncPzvUHtnwZ6uz7GokQDVn1FYHKyNBCw11Jmg1ncAkN9fTiTVFyujH",
     "sol": 0.0341,
-    "t": 1783354608
-   }
+    "t": 1783354608,
+    "hub": "exchange",
+    "label": "KuCoin Hot Wallet"
+   },
+   "acquiredInLaunchSlot": false,
+   "acquiredOutsidePool": true
   },
   {
    "address": "GZoz4t6A1TbubMLrWHSDbYwErJeEXpu5mRELGGzt1tSd",
@@ -356,8 +382,12 @@
     "address": "5tzFkiKscXHK5ZXCGbXZxdw7gTjjD1mBwuoFbhUvuAi9",
     "tx": "3QimHJkgNTBCnxU4LkUccPW1oNNSqSXBsFsqknTkxZTAsQSgucNHVeLuoWPCPQuR9MFuemb8QD39yGZPyZXGLqot",
     "sol": 0.0436,
-    "t": 1782731221
-   }
+    "t": 1782731221,
+    "hub": "exchange",
+    "label": "Binance 2"
+   },
+   "acquiredInLaunchSlot": false,
+   "acquiredOutsidePool": true
   }
  ],
  "outsidePool": {
@@ -424,7 +454,11 @@
   "largestFunderCluster": 3,
   "largestFunderClusterProfitUsd": 110804,
   "developerCheck": "match",
-  "recurringShareOfTopProfit": 0
+  "recurringShareOfTopProfit": 0,
+  "largestFunderClusterNonHub": 0,
+  "largestFunderClusterNonHubProfitUsd": 0,
+  "largestFunderClusterNonHubProfitShare": 0,
+  "launchSlotOrTransferShareOfTopWalletProfit": 0.4858
  },
  "coverage": {
   "status": "partial",
@@ -434,5 +468,27 @@
   "notes": [
    "1 of 8 top wallets: first inbound token movement unreadable (see each wallet's reason)"
   ]
- }
+ },
+ "funderClustersNonHub": [],
+ "funderClustersExcluded": {
+  "rule": "exchange hot wallets (known list) and any funder seen across 3 or more tokens in this dataset",
+  "funders": [
+   "Bybit Wallet 10:iGdFcQoyR2MwbXMHQskhmNsqddZ6rinsipHc4TNSdwu",
+   "Binance 2:5tzFkiKscXHK5ZXCGbXZxdw7gTjjD1mBwuoFbhUvuAi9",
+   "KuCoin Hot Wallet:BmFdpraQhkiDQE6SnfG5omcA1VwzqfXrwtNYBwWTymy6"
+  ]
+ },
+ "chainCheck": {
+  "agreesWithLabel": true,
+  "reason": "label is pre-held supply; chain read agrees: 70% of supply was bought in the launch slot",
+  "labelCode": "P",
+  "labelStatus": "probable",
+  "signals": [
+   "70% of supply was bought in the launch slot",
+   "100% of the top wallets' profit sits with wallets that first received tokens by transfer"
+  ],
+  "bundleShare": 0.7009,
+  "outsidePoolShare": 1
+ },
+ "rulesVersion": "1.2"
 }

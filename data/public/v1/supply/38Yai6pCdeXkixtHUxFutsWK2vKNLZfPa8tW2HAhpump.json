@@ -114,8 +114,11 @@
     "address": "AnoM9NEPSZVp1sbTZZ7CoytKSJ9H7CXZ5fD9XrbFP7fW",
     "tx": "3SdgRG4M3GxRnnJGRe15FqBPrb2LRBvWTnSe7aiXeBjH186RKE6EYQfZTrcNqm9whf8oipqqRjR2kjGD4ixKeH8o",
     "sol": 6.8426,
-    "t": 1786545745
-   }
+    "t": 1786545745,
+    "hub": null
+   },
+   "acquiredInLaunchSlot": true,
+   "acquiredOutsidePool": false
   },
   {
    "address": "FvUJEhMj4ffZeQgSBpGbAguFqXEfQ2u86Dmnd57gFKaj",
@@ -141,8 +144,11 @@
     "address": "C3Ga9v8USDNR6Z87jW66pPaDWTTuYmMX5UqX8rsLdKgp",
     "tx": "MyKAUpvwap1UZcuPQcDNmVi8HDzaBa8gemBP79Bps2NHNiYKVwS46ph1WZfTS9xyWb8RVg6wQfS9vHUaqMSRMJE",
     "sol": 1.0494,
-    "t": 1786545355
-   }
+    "t": 1786545355,
+    "hub": null
+   },
+   "acquiredInLaunchSlot": true,
+   "acquiredOutsidePool": false
   },
   {
    "address": "8cPk1GaGfFLHTcddPjuiwGpkWPcescxMdXFWkx1cqBc6",
@@ -168,8 +174,11 @@
     "address": "Gc1ioeBdckQmATUsmcWE7SzY3xWzyBcikpoMARAvnjXA",
     "tx": "5jebmmMMrLnngmeiDkNoDmgu4sJUsNdULtKQXje3fh2nEhfNY1URPw6dsH2XDWgMN9S9Cnk61sjrhaEGgnckYveD",
     "sol": 1.6892,
-    "t": 1786545744
-   }
+    "t": 1786545744,
+    "hub": null
+   },
+   "acquiredInLaunchSlot": true,
+   "acquiredOutsidePool": false
   },
   {
    "address": "HE6L6hPvNUsN7F5ya5Zci4m835RBLxouQDrqJec6hgKv",
@@ -196,8 +205,11 @@
     "address": "CheEqxz6sizPhsvCS2n9zXbNwTcTCdJHSbBCvar5raSV",
     "tx": "2gCS4G9Vfq27BHBMiM9arFg9GSBgYzoj4m9JyRGgTYswD16SktFg7CQu5Aq5AGFLEz68knRtMsfYUgxzRAfp9sbM",
     "sol": 0.0183,
-    "t": 1783191177
-   }
+    "t": 1783191177,
+    "hub": null
+   },
+   "acquiredInLaunchSlot": false,
+   "acquiredOutsidePool": true
   },
   {
    "address": "3n3cgvzXjMFBwc7FVJrkoJPBKy1Q1xVc1YT5vJUhJrut",
@@ -221,7 +233,9 @@
    "funder": {
     "status": "unreadable",
     "reason": "wallet history longer than 2,000 transactions"
-   }
+   },
+   "acquiredInLaunchSlot": false,
+   "acquiredOutsidePool": false
   },
   {
    "address": "3UsTGtmMmG5VpFnoTPTmLUzAKGpjAUbS5JaKhFiHrEYV",
@@ -245,7 +259,9 @@
    "funder": {
     "status": "unreadable",
     "reason": "wallet history longer than 2,000 transactions"
-   }
+   },
+   "acquiredInLaunchSlot": false,
+   "acquiredOutsidePool": false
   },
   {
    "address": "7cqUKKw5sk4GbHKq7LSm6fWtGrvLG3vod7sJgLGZf32D",
@@ -271,8 +287,11 @@
     "address": "7zrMCfTPFatAh6pE1zwauw1tNBDCz4kLxjLrWq7KCWrX",
     "tx": "2md9M7Po9Z5kiArKfF67Tmbbf29NPwBeUk2E1DbVxbUupPgXre2PWj3Jjz67wq4EM2cV481URm1pME5FBdQneqZD",
     "sol": 0.1187,
-    "t": 1785234687
-   }
+    "t": 1785234687,
+    "hub": null
+   },
+   "acquiredInLaunchSlot": false,
+   "acquiredOutsidePool": false
   },
   {
    "address": "6Gt9n7A8CjuQFuSfXAAz7eKstGwQeb36ZkSVdGzLjUqE",
@@ -298,8 +317,11 @@
     "address": "APhQRkpHv7h4vAokvLA8MtDt9mk7Ms4566bEYtCdp3kX",
     "tx": "2L9j41DRRtyebinJRgo9gwXuKfKUSyv2waqYpuuF1cg3C1WLK3nLszhRdzmdNTkgMbJV8GYguXcdxDWCkrTiCjL",
     "sol": 0.0529,
-    "t": 1785164963
-   }
+    "t": 1785164963,
+    "hub": null
+   },
+   "acquiredInLaunchSlot": false,
+   "acquiredOutsidePool": false
   }
  ],
  "outsidePool": {
@@ -340,7 +362,11 @@
   "largestFunderCluster": 0,
   "largestFunderClusterProfitUsd": 0,
   "developerCheck": "match",
-  "recurringShareOfTopProfit": 0
+  "recurringShareOfTopProfit": 0,
+  "largestFunderClusterNonHub": 0,
+  "largestFunderClusterNonHubProfitUsd": 0,
+  "largestFunderClusterNonHubProfitShare": 0,
+  "launchSlotOrTransferShareOfTopWalletProfit": 0.7947
  },
  "coverage": {
   "status": "partial",
@@ -348,5 +374,22 @@
   "walletsInboundReadable": "8/8",
   "walletsFunderTraced": "6/8",
   "notes": []
- }
+ },
+ "funderClustersNonHub": [],
+ "funderClustersExcluded": {
+  "rule": "exchange hot wallets (known list) and any funder seen across 3 or more tokens in this dataset",
+  "funders": []
+ },
+ "chainCheck": {
+  "agreesWithLabel": false,
+  "reason": "label is E, but 81% of supply was bought in the launch slot: it reads as a bundled launch",
+  "labelCode": "E",
+  "labelStatus": "possible",
+  "signals": [
+   "81% of supply was bought in the launch slot"
+  ],
+  "bundleShare": 0.8129,
+  "outsidePoolShare": 0.0821
+ },
+ "rulesVersion": "1.2"
 }

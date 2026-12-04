@@ -119,8 +119,11 @@
     "address": "xEA2cMzVs5CD6TpdMQf6keCrK6uGcWAShQqokKUbJAy",
     "tx": "5S9UMj5Q4C7BLmVHY3xuHBfzYU2wh4nQrRxeGQDgycyziQ4hpjK1zvAVW9EGRa7WLzQ3JkC4DzMHR4EbuRR2mP9s",
     "sol": 0.1,
-    "t": 1789480054
-   }
+    "t": 1789480054,
+    "hub": null
+   },
+   "acquiredInLaunchSlot": false,
+   "acquiredOutsidePool": true
   },
   {
    "address": "5FvwPQt647Kxou5EHqxCbK7dqu4S4oDYnzUZg82mivNm",
@@ -147,8 +150,11 @@
     "address": "wJzxtZefQw6kt2DFpdtgeF6M3eGWkgmsrZ8VFAXGswc",
     "tx": "22EfcULgQh1ZsZm9HE2sqDzcFmmH5bgqzxozp2i5FAHiZPyKy1t14MeLogoa6ZYBp7p4JdQ6UeMowPVh78z4HufD",
     "sol": 0.1,
-    "t": 1789480047
-   }
+    "t": 1789480047,
+    "hub": null
+   },
+   "acquiredInLaunchSlot": false,
+   "acquiredOutsidePool": true
   },
   {
    "address": "A9TE3CbPqGAgwWYfDvSQp5E29fiRFqc2eEGx6P83YPg5",
@@ -175,8 +181,11 @@
     "address": "3hriSeDqA5CShsp7dxF4vTniV5BK68fQd9YvGgnF3Smd",
     "tx": "2uW1udxyY9z1uQNaof4PfRktEjsPRK3U4by5xZWApk72ZnSNdgLXHnnKa6jhRFgBNu3jFVqQT9UDAKwJyd3Q2Gcc",
     "sol": 0.1,
-    "t": 1789480046
-   }
+    "t": 1789480046,
+    "hub": null
+   },
+   "acquiredInLaunchSlot": false,
+   "acquiredOutsidePool": true
   },
   {
    "address": "FCt7pTWMTcog3711pNbk6Wr4PWfH2xnkTcPE2XjQkBBM",
@@ -203,8 +212,11 @@
     "address": "DYT8FDHpAGU2mPa3aJWjmLmJwH4MWoCk42zGHyh4SybX",
     "tx": "5jZd3C5egfiYVhMPZ4uc3XUxsCRDz5wj98MpJKFDUMBoDjJ2RbP8icW5wn7vuAWHervVovBLnAKyzehTar8heKvP",
     "sol": 0.1,
-    "t": 1789480046
-   }
+    "t": 1789480046,
+    "hub": null
+   },
+   "acquiredInLaunchSlot": false,
+   "acquiredOutsidePool": true
   },
   {
    "address": "BP98L7SLs5JSFhD2BX6MDmVzYTzVxCyRy8dHUKpHsotq",
@@ -231,8 +243,11 @@
     "address": "4v2qa3r2z8L9YCr311ZWhgFLecNKDeGhnuHkLDevWte7",
     "tx": "GXohyPrKH18uvc9WkxSVUnxnK1qEZawwqSEd1tyBeqr5Zm9zFLiHF27uaJAQ19YCiMUn2ygKw6rJ5sziAvMzmfs",
     "sol": 0.1,
-    "t": 1789480047
-   }
+    "t": 1789480047,
+    "hub": null
+   },
+   "acquiredInLaunchSlot": false,
+   "acquiredOutsidePool": true
   },
   {
    "address": "9k6PaDyjfTdTo4PgcTAY4DfPHXZU1L1pdPB2zqYJTPTU",
@@ -256,7 +271,9 @@
    "funder": {
     "status": "unreadable",
     "reason": "wallet history longer than 2,000 transactions"
-   }
+   },
+   "acquiredInLaunchSlot": false,
+   "acquiredOutsidePool": false
   },
   {
    "address": "8WT6QtSRAYjrtT3xPdZMGy96CAD119yE9gtTWjxuZE4U",
@@ -280,7 +297,9 @@
    "funder": {
     "status": "unreadable",
     "reason": "wallet history longer than 2,000 transactions"
-   }
+   },
+   "acquiredInLaunchSlot": false,
+   "acquiredOutsidePool": false
   },
   {
    "address": "FXrpNeajXbhnR4prLnDxJThWD2XrrmdTdnJRdKAXRDTx",
@@ -307,8 +326,11 @@
     "address": "CysPigVhYcMeYzqCHs11pVb9eAvYMUcYuaaUM69fXV7s",
     "tx": "5rwAna6fZU68h46n4WWMQtEgrSo3LDyNLJeV5LHWwA6bMHrjX3GXzQuGwetB1xmzezXp8ecHHGEsudcdYemihvRG",
     "sol": 0.1,
-    "t": 1789480046
-   }
+    "t": 1789480046,
+    "hub": null
+   },
+   "acquiredInLaunchSlot": false,
+   "acquiredOutsidePool": true
   }
  ],
  "outsidePool": {
@@ -341,7 +363,11 @@
   "largestFunderCluster": 0,
   "largestFunderClusterProfitUsd": 0,
   "developerCheck": "match",
-  "recurringShareOfTopProfit": 0
+  "recurringShareOfTopProfit": 0,
+  "largestFunderClusterNonHub": 0,
+  "largestFunderClusterNonHubProfitUsd": 0,
+  "largestFunderClusterNonHubProfitShare": 0,
+  "launchSlotOrTransferShareOfTopWalletProfit": 0.9522
  },
  "coverage": {
   "status": "full",
@@ -349,5 +375,22 @@
   "walletsInboundReadable": "8/8",
   "walletsFunderTraced": "6/8",
   "notes": []
- }
+ },
+ "funderClustersNonHub": [],
+ "funderClustersExcluded": {
+  "rule": "exchange hot wallets (known list) and any funder seen across 3 or more tokens in this dataset",
+  "funders": []
+ },
+ "chainCheck": {
+  "agreesWithLabel": true,
+  "reason": "label is pre-held supply; chain read agrees: 95% of the top wallets' profit sits with wallets that first received tokens by transfer",
+  "labelCode": "P",
+  "labelStatus": "probable",
+  "signals": [
+   "95% of the top wallets' profit sits with wallets that first received tokens by transfer"
+  ],
+  "bundleShare": 0.9907,
+  "outsidePoolShare": 0.9522
+ },
+ "rulesVersion": "1.2"
 }

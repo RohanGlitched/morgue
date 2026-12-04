@@ -133,8 +133,12 @@
     "address": "A77HErqtfN1hLLpvZ9pCtu66FEtM8BveoaKbbMoZ4RiR",
     "tx": "3P5tBKw4M9y6UVESKWKnmc8H6YhQCZhekryCpyvL2YNBjRPdfYtptk7RVj7joZGHDLTDqzq6sm5JixCJCVNzameQ",
     "sol": 0.1735,
-    "t": 1782593012
-   }
+    "t": 1782593012,
+    "hub": "hub",
+    "tokensSeenIn": 3
+   },
+   "acquiredInLaunchSlot": false,
+   "acquiredOutsidePool": false
   },
   {
    "address": "GKDg16tPzuM2Nc3R6TXFrvJrt17VE7W9tyYpcG1ady6o",
@@ -158,7 +162,9 @@
    "funder": {
     "status": "unreadable",
     "reason": "no inbound SOL in the oldest transactions"
-   }
+   },
+   "acquiredInLaunchSlot": false,
+   "acquiredOutsidePool": false
   },
   {
    "address": "FXwc6YDJoLECNkBSpc3ZztkkNDZJqjmmPxLznJPXgYLm",
@@ -184,8 +190,12 @@
     "address": "BmFdpraQhkiDQE6SnfG5omcA1VwzqfXrwtNYBwWTymy6",
     "tx": "2LQL6KePEH7KhXqyXXHSivFHH979ZWDDegSQs9PhyLFE6G5QD9QuegSPVE1rJLK7umPYC1t5LtWBVAdKZSs8csCS",
     "sol": 0.023,
-    "t": 1782624669
-   }
+    "t": 1782624669,
+    "hub": "exchange",
+    "label": "KuCoin Hot Wallet"
+   },
+   "acquiredInLaunchSlot": false,
+   "acquiredOutsidePool": false
   },
   {
    "address": "BC9EeCa7ZJTp8rBhJjJWgeiUi2FbeZwb8jGeLLjaGM37",
@@ -211,8 +221,12 @@
     "address": "5tzFkiKscXHK5ZXCGbXZxdw7gTjjD1mBwuoFbhUvuAi9",
     "tx": "3aHbFpwXKwnFZAi4ot486pd7CmUmuFrmH7WMEjbfbvAJ2qjtDnQdfecCyrtZPmmytoF4A1ANTZ2u8AEgQQL5LorU",
     "sol": 0.023,
-    "t": 1782630526
-   }
+    "t": 1782630526,
+    "hub": "exchange",
+    "label": "Binance 2"
+   },
+   "acquiredInLaunchSlot": false,
+   "acquiredOutsidePool": false
   },
   {
    "address": "4yi4iozza5kYiKBwTwJ4Z9MkarPCZhFU8J1cW93584X4",
@@ -238,8 +252,11 @@
     "address": "8d9FNC7AgKLTCPKNd3MMkLLXZYLmiYFYR3vfXMBNJVNx",
     "tx": "5vKVTjVJZoqTNGEfPW44gV5ySeNS14HLdDpq7JWxAnAjPQxXgUKstf3dg4LYFfC4GAEaCFmsEPhPPkhkhmUv2Zmz",
     "sol": 1.1073,
-    "t": 1778115143
-   }
+    "t": 1778115143,
+    "hub": null
+   },
+   "acquiredInLaunchSlot": false,
+   "acquiredOutsidePool": false
   },
   {
    "address": "6vUTKLrT5vAH4QuHQ7cE1DAQ4hTtcj96oo4dV1gRT8i2",
@@ -265,8 +282,12 @@
     "address": "iGdFcQoyR2MwbXMHQskhmNsqddZ6rinsipHc4TNSdwu",
     "tx": "ozTkLnLQsAkLYMTfp89SjuDNYaVgz4j4QkWEEYKbJVHD3XxRAHt1aTDH3LsMXbUA7NLi46bH9u3RXzMofpWtkUo",
     "sol": 12.0986,
-    "t": 1783634148
-   }
+    "t": 1783634148,
+    "hub": "exchange",
+    "label": "Bybit Wallet 10"
+   },
+   "acquiredInLaunchSlot": false,
+   "acquiredOutsidePool": false
   },
   {
    "address": "7Vw2aLpQeBkbfmMMPdqjQY8Ds5BUvQK2XakA8jyXNo7s",
@@ -293,8 +314,11 @@
     "address": "3boQYReR6vMUMLLqqdMsMMxxak9vfTtLyFj3cokbEZyn",
     "tx": "5GXwmibayUvaLdECviKFvoFKzDBrpGfaqGZkuH625sH5VD5Tjf4XKf6r6xTwhnXnh9zKoe3rGYmPKf1zcEMH8us8",
     "sol": 0.05,
-    "t": 1783742420
-   }
+    "t": 1783742420,
+    "hub": null
+   },
+   "acquiredInLaunchSlot": false,
+   "acquiredOutsidePool": true
   },
   {
    "address": "9iHLdogCtNPuMjPbVdcLUUzDAMJayqH4HPAWjG8BVD6J",
@@ -318,7 +342,9 @@
    "funder": {
     "status": "unreadable",
     "reason": "no inbound SOL in the oldest transactions"
-   }
+   },
+   "acquiredInLaunchSlot": false,
+   "acquiredOutsidePool": false
   }
  ],
  "outsidePool": {
@@ -351,7 +377,11 @@
   "largestFunderCluster": 0,
   "largestFunderClusterProfitUsd": 0,
   "developerCheck": "match",
-  "recurringShareOfTopProfit": 0
+  "recurringShareOfTopProfit": 0,
+  "largestFunderClusterNonHub": 0,
+  "largestFunderClusterNonHubProfitUsd": 0,
+  "largestFunderClusterNonHubProfitShare": 0,
+  "launchSlotOrTransferShareOfTopWalletProfit": 0.0218
  },
  "coverage": {
   "status": "full",
@@ -359,5 +389,25 @@
   "walletsInboundReadable": "8/8",
   "walletsFunderTraced": "6/8",
   "notes": []
- }
+ },
+ "funderClustersNonHub": [],
+ "funderClustersExcluded": {
+  "rule": "exchange hot wallets (known list) and any funder seen across 3 or more tokens in this dataset",
+  "funders": [
+   "hub:A77HErqtfN1hLLpvZ9pCtu66FEtM8BveoaKbbMoZ4RiR",
+   "KuCoin Hot Wallet:BmFdpraQhkiDQE6SnfG5omcA1VwzqfXrwtNYBwWTymy6",
+   "Binance 2:5tzFkiKscXHK5ZXCGbXZxdw7gTjjD1mBwuoFbhUvuAi9",
+   "Bybit Wallet 10:iGdFcQoyR2MwbXMHQskhmNsqddZ6rinsipHc4TNSdwu"
+  ]
+ },
+ "chainCheck": {
+  "agreesWithLabel": null,
+  "reason": "label is undetermined",
+  "labelCode": "U",
+  "labelStatus": "undetermined",
+  "signals": [],
+  "bundleShare": 0.0015,
+  "outsidePoolShare": 0.0218
+ },
+ "rulesVersion": "1.2"
 }

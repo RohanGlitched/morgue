@@ -69,7 +69,9 @@
    "funder": {
     "status": "skipped",
     "reason": "recurring wallet (100+ cases): funding not traced"
-   }
+   },
+   "acquiredInLaunchSlot": false,
+   "acquiredOutsidePool": false
   },
   {
    "address": "5yBFrJcjxG2Mh3jHQpxbmpvucQjeFZc817yJ5YdW1tyT",
@@ -93,7 +95,9 @@
    "funder": {
     "status": "unreadable",
     "reason": "wallet history longer than 2,000 transactions"
-   }
+   },
+   "acquiredInLaunchSlot": false,
+   "acquiredOutsidePool": false
   },
   {
    "address": "AMZKNSFYoXCGPZBFtXcsD8RKJzuy6ytGEEFpAW8fJUWn",
@@ -119,8 +123,11 @@
     "address": "2UL8hbNaoErAYNePqgQYPP9yDCDRZGWbzKW4krLqkhNL",
     "tx": "2wc9maa9rdNhuuLikM4Wy5Aw2APgemN8ZoUwvxnL7nfW9AbXpvrp8fvCfReFuipp8MofNphj6gMbT1hSbhGKDWM7",
     "sol": 2.8629,
-    "t": 1749690436
-   }
+    "t": 1749690436,
+    "hub": null
+   },
+   "acquiredInLaunchSlot": false,
+   "acquiredOutsidePool": false
   },
   {
    "address": "6DQAGJT7VZPVBsuG4kn3AvpyHCEi7B2RFFvMZdbqQqqP",
@@ -144,7 +151,9 @@
    "funder": {
     "status": "unreadable",
     "reason": "wallet history longer than 2,000 transactions"
-   }
+   },
+   "acquiredInLaunchSlot": false,
+   "acquiredOutsidePool": false
   },
   {
    "address": "eZs5QxvjnMHqF5Z1eBn8LVntDAEfsWwQjXNStSsuSg6",
@@ -168,7 +177,9 @@
    "funder": {
     "status": "unreadable",
     "reason": "wallet history longer than 2,000 transactions"
-   }
+   },
+   "acquiredInLaunchSlot": false,
+   "acquiredOutsidePool": false
   },
   {
    "address": "HkMhw3K6gjs5WV5f7uDkzyrvZBbCa79YX1QpLqt61GFD",
@@ -194,8 +205,11 @@
     "address": "F7p3dFrjRTbtRp8FRF6qHLomXbKRBzpvBLjtQcfcgmNe",
     "tx": "46thUou2vW1TtcqaqYWSN6aiyaAzmxWwxX1Aws2Zgy2bcEFqu147vC4tLFYVew1VZfyMp4XsveP4rvnaCRBoRZ69",
     "sol": 5.6164,
-    "t": 1793415047
-   }
+    "t": 1793415047,
+    "hub": null
+   },
+   "acquiredInLaunchSlot": false,
+   "acquiredOutsidePool": false
   },
   {
    "address": "9biuMP2KjkVXJijutDcajbPq6iTajQNZqbRKgqoNg88v",
@@ -219,7 +233,9 @@
    "funder": {
     "status": "unreadable",
     "reason": "no inbound SOL in the oldest transactions"
-   }
+   },
+   "acquiredInLaunchSlot": false,
+   "acquiredOutsidePool": false
   },
   {
    "address": "6M8veUzgjRH9uEbKs8JFjLoAcTcZKfJ6WCWdUsahwp7F",
@@ -243,7 +259,9 @@
    "funder": {
     "status": "unreadable",
     "reason": "wallet history longer than 2,000 transactions"
-   }
+   },
+   "acquiredInLaunchSlot": false,
+   "acquiredOutsidePool": false
   }
  ],
  "outsidePool": {
@@ -274,7 +292,11 @@
   "largestFunderCluster": 0,
   "largestFunderClusterProfitUsd": 0,
   "developerCheck": "unreadable",
-  "recurringShareOfTopProfit": 0.5425
+  "recurringShareOfTopProfit": 0.5425,
+  "largestFunderClusterNonHub": 0,
+  "largestFunderClusterNonHubProfitUsd": 0,
+  "largestFunderClusterNonHubProfitShare": 0,
+  "launchSlotOrTransferShareOfTopWalletProfit": 0
  },
  "coverage": {
   "status": "partial",
@@ -284,5 +306,20 @@
   "notes": [
    "1 of 8 top wallets: first inbound token movement unreadable (see each wallet's reason)"
   ]
- }
+ },
+ "funderClustersNonHub": [],
+ "funderClustersExcluded": {
+  "rule": "exchange hot wallets (known list) and any funder seen across 3 or more tokens in this dataset",
+  "funders": []
+ },
+ "chainCheck": {
+  "agreesWithLabel": null,
+  "reason": "developer address could not be checked against chain",
+  "labelCode": "D",
+  "labelStatus": "probable",
+  "signals": [],
+  "bundleShare": 0.0001,
+  "outsidePoolShare": 0
+ },
+ "rulesVersion": "1.2"
 }

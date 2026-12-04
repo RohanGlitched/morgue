@@ -176,8 +176,12 @@
     "address": "BmFdpraQhkiDQE6SnfG5omcA1VwzqfXrwtNYBwWTymy6",
     "tx": "3UBTKM5fgF32XPFdTqqmUvUJ6du3xXr4oypQTttkZvgRzjPAaAhGwgj31FzX7qGVEC5yXMvfteUK8BXbwQWMoGtE",
     "sol": 0.986,
-    "t": 1792547572
-   }
+    "t": 1792547572,
+    "hub": "exchange",
+    "label": "KuCoin Hot Wallet"
+   },
+   "acquiredInLaunchSlot": false,
+   "acquiredOutsidePool": true
   },
   {
    "address": "Akkx57JaEsFzJcnqDNpEcvBdt3JDwGrq3evppGznLdbV",
@@ -204,8 +208,12 @@
     "address": "u6PJ8DtQuPFnfmwHbGFULQ4u4EgjDiyYKjVEsynXq2w",
     "tx": "5vZcQDR7S2ET5w8Kh3mKSvZcrohSyoPNmrXhthSubpv5GdN9VNgsqWSBRWb4PHArm31e57VHkaV4juV6bRTvfdVU",
     "sol": 0.9917,
-    "t": 1792547559
-   }
+    "t": 1792547559,
+    "hub": "hub",
+    "tokensSeenIn": 5
+   },
+   "acquiredInLaunchSlot": false,
+   "acquiredOutsidePool": true
   },
   {
    "address": "HjfUeQJJbEPGXE6obTCpTHknEUpnq8jJerwKKu9rLayw",
@@ -232,8 +240,12 @@
     "address": "2AQdpHJ2JpcEgPiATUXjQxA8QmafFegfQwSLWSprPicm",
     "tx": "2igNWYcCZwB987dQMdYob2kdXAWMMy8WjuWp1bNEcWSrgBKkXq53wwL6J7BKZJwJoa5QvJRCSwxU7ZJYaWjGNfZw",
     "sol": 0.994,
-    "t": 1792547685
-   }
+    "t": 1792547685,
+    "hub": "hub",
+    "tokensSeenIn": 3
+   },
+   "acquiredInLaunchSlot": false,
+   "acquiredOutsidePool": true
   },
   {
    "address": "BnNUQegY8fkjrqq3r2oihYZjUxBodVhc9XuE43AjvTgb",
@@ -260,8 +272,12 @@
     "address": "BmFdpraQhkiDQE6SnfG5omcA1VwzqfXrwtNYBwWTymy6",
     "tx": "4xSTQ3M3ss5WTEyErj4rqcAzRfhqjwyagtftqLgwnvYmSYdxyL1h7bVCmSbf9Pm4CyMbnTBDe4tVBTzLWjpo7bK1",
     "sol": 0.986,
-    "t": 1792547564
-   }
+    "t": 1792547564,
+    "hub": "exchange",
+    "label": "KuCoin Hot Wallet"
+   },
+   "acquiredInLaunchSlot": false,
+   "acquiredOutsidePool": true
   },
   {
    "address": "HD8QQZZPc4AJBQqhqSECPpDf9ZzvrpXqdsAbE1MopDky",
@@ -287,8 +303,12 @@
     "address": "5tzFkiKscXHK5ZXCGbXZxdw7gTjjD1mBwuoFbhUvuAi9",
     "tx": "5QxgfUeJXe7XNnyXDRsbQP4NGbQekZ8n4FjoayBDq7rHhyPUqyudXS8Byok7JYJ3LXNoMfHUBkYneHJ2vsY5MiVo",
     "sol": 0.995,
-    "t": 1792571251
-   }
+    "t": 1792571251,
+    "hub": "exchange",
+    "label": "Binance 2"
+   },
+   "acquiredInLaunchSlot": false,
+   "acquiredOutsidePool": false
   },
   {
    "address": "CXTC4M5W7Ls1s1be5rHhkRtzgE4k8N4iypxJDp4bEQq3",
@@ -312,7 +332,9 @@
    "funder": {
     "status": "unreadable",
     "reason": "wallet history longer than 2,000 transactions"
-   }
+   },
+   "acquiredInLaunchSlot": false,
+   "acquiredOutsidePool": false
   },
   {
    "address": "AyAHoyzsSFWUhnNJdfNeDUfxn9kB4pLSibkSgkxyxnKc",
@@ -336,7 +358,9 @@
    "funder": {
     "status": "unreadable",
     "reason": "wallet history longer than 2,000 transactions"
-   }
+   },
+   "acquiredInLaunchSlot": false,
+   "acquiredOutsidePool": false
   },
   {
    "address": "AaXkcUY8e7RbaFk62gypiQ15JpWgCSKJ1J9mAd59LJiG",
@@ -360,7 +384,9 @@
    "funder": {
     "status": "unreadable",
     "reason": "wallet history longer than 2,000 transactions"
-   }
+   },
+   "acquiredInLaunchSlot": false,
+   "acquiredOutsidePool": false
   }
  ],
  "outsidePool": {
@@ -410,7 +436,11 @@
   "largestFunderCluster": 2,
   "largestFunderClusterProfitUsd": 28047,
   "developerCheck": "match",
-  "recurringShareOfTopProfit": 0
+  "recurringShareOfTopProfit": 0,
+  "largestFunderClusterNonHub": 0,
+  "largestFunderClusterNonHubProfitUsd": 0,
+  "largestFunderClusterNonHubProfitShare": 0,
+  "launchSlotOrTransferShareOfTopWalletProfit": 0.6934
  },
  "coverage": {
   "status": "full",
@@ -418,5 +448,28 @@
   "walletsInboundReadable": "8/8",
   "walletsFunderTraced": "5/8",
   "notes": []
- }
+ },
+ "funderClustersNonHub": [],
+ "funderClustersExcluded": {
+  "rule": "exchange hot wallets (known list) and any funder seen across 3 or more tokens in this dataset",
+  "funders": [
+   "KuCoin Hot Wallet:BmFdpraQhkiDQE6SnfG5omcA1VwzqfXrwtNYBwWTymy6",
+   "hub:u6PJ8DtQuPFnfmwHbGFULQ4u4EgjDiyYKjVEsynXq2w",
+   "hub:2AQdpHJ2JpcEgPiATUXjQxA8QmafFegfQwSLWSprPicm",
+   "Binance 2:5tzFkiKscXHK5ZXCGbXZxdw7gTjjD1mBwuoFbhUvuAi9"
+  ]
+ },
+ "chainCheck": {
+  "agreesWithLabel": true,
+  "reason": "the listed developer address matches the creator read from chain",
+  "labelCode": "D",
+  "labelStatus": "probable",
+  "signals": [
+   "76% of supply was bought in the launch slot",
+   "69% of the top wallets' profit sits with wallets that first received tokens by transfer"
+  ],
+  "bundleShare": 0.7607,
+  "outsidePoolShare": 0.6934
+ },
+ "rulesVersion": "1.2"
 }

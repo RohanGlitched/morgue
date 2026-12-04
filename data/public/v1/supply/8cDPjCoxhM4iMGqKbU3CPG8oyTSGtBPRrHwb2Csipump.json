@@ -197,7 +197,9 @@
    "funder": {
     "status": "unreadable",
     "reason": "wallet history longer than 2,000 transactions"
-   }
+   },
+   "acquiredInLaunchSlot": false,
+   "acquiredOutsidePool": true
   },
   {
    "address": "59YX51QNJnP22j26L73AMRTAYX9zksukYKprk5KgoyHk",
@@ -223,8 +225,12 @@
     "address": "5tzFkiKscXHK5ZXCGbXZxdw7gTjjD1mBwuoFbhUvuAi9",
     "tx": "5Rb1Cso3vpFZoCrqiT8hv1MUrmBW4KK6giSjnsFPBE5NR2rDmXC1RZDVD3V3ef2UkLRKis9qgtddEmr63xKJwQZJ",
     "sol": 3.8626,
-    "t": 1780818383
-   }
+    "t": 1780818383,
+    "hub": "exchange",
+    "label": "Binance 2"
+   },
+   "acquiredInLaunchSlot": false,
+   "acquiredOutsidePool": false
   },
   {
    "address": "CQKJHYqVPn8P944dpQtNud5eVLQr4p8iFuKSVNgKYNxY",
@@ -249,7 +255,9 @@
    "funder": {
     "status": "unreadable",
     "reason": "wallet history longer than 2,000 transactions"
-   }
+   },
+   "acquiredInLaunchSlot": false,
+   "acquiredOutsidePool": true
   },
   {
    "address": "BYbWPruke442aU62wtaheJej2j9Rtd94wMv6G6Txium9",
@@ -275,8 +283,12 @@
     "address": "ASTyfSima4LLAdDgoFGkgqoKowG1LZFDr9fAQrg7iaJZ",
     "tx": "3G2q3wwqdMtzkhXryQfc8YkA7afcW8wLAo3JLnRz9zfNXj6M3jLBMx6qGnrxNg8kqBatxHzCeKuiv5Sj8qSstkfc",
     "sol": 3.4516,
-    "t": 1780823825
-   }
+    "t": 1780823825,
+    "hub": "hub",
+    "tokensSeenIn": 3
+   },
+   "acquiredInLaunchSlot": false,
+   "acquiredOutsidePool": false
   },
   {
    "address": "2V5uzHvbzoewhsdddah6ujwJmchpb8CfD7JjeaJQocNa",
@@ -302,8 +314,12 @@
     "address": "BmFdpraQhkiDQE6SnfG5omcA1VwzqfXrwtNYBwWTymy6",
     "tx": "3cFRtmhpuoeHSUhXzvxJWCCv5KzTy58eFr56EZr7ZkAqtsYa97fXrLr1qg6xiHehkeN4gqbUwz8FHpxHeuaw8XKW",
     "sol": 2.4149,
-    "t": 1779885789
-   }
+    "t": 1779885789,
+    "hub": "exchange",
+    "label": "KuCoin Hot Wallet"
+   },
+   "acquiredInLaunchSlot": false,
+   "acquiredOutsidePool": false
   },
   {
    "address": "9WpxWgCs3anUX812jABEZbhjKwxxnJMoSo31RbG4PqdL",
@@ -329,8 +345,12 @@
     "address": "BmFdpraQhkiDQE6SnfG5omcA1VwzqfXrwtNYBwWTymy6",
     "tx": "4RBaUGFeqhonicG9FU7NprDVK9z7T8mhLb8pay2eG8myRMVPrg8eyQbnCSDHGu6dRC7hLLd3MWRZGUjfZaRwCzte",
     "sol": 3.6499,
-    "t": 1780749597
-   }
+    "t": 1780749597,
+    "hub": "exchange",
+    "label": "KuCoin Hot Wallet"
+   },
+   "acquiredInLaunchSlot": false,
+   "acquiredOutsidePool": false
   },
   {
    "address": "46ojZjmvYCzgikVQ4NZ1rSMz2vURDhW74U1CQm5p6HSM",
@@ -354,7 +374,9 @@
    "funder": {
     "status": "unreadable",
     "reason": "wallet history longer than 2,000 transactions"
-   }
+   },
+   "acquiredInLaunchSlot": false,
+   "acquiredOutsidePool": false
   },
   {
    "address": "GSJ5dhANKjEs6ekH9DopafZgwDdz75WBYsx8DGSP7pDx",
@@ -380,8 +402,12 @@
     "address": "ASTyfSima4LLAdDgoFGkgqoKowG1LZFDr9fAQrg7iaJZ",
     "tx": "49VcRi1geQuonMh5uMuMsP87UFDmqDn2jLs6sfDoqA9CuZU99mD7xRLQMHunSJuQJHht7JSYGZnoeuQhntpK6aJ6",
     "sol": 5.5364,
-    "t": 1780827422
-   }
+    "t": 1780827422,
+    "hub": "hub",
+    "tokensSeenIn": 3
+   },
+   "acquiredInLaunchSlot": false,
+   "acquiredOutsidePool": false
   }
  ],
  "outsidePool": {
@@ -442,7 +468,11 @@
   "largestFunderCluster": 2,
   "largestFunderClusterProfitUsd": 31611,
   "developerCheck": "match",
-  "recurringShareOfTopProfit": 0
+  "recurringShareOfTopProfit": 0,
+  "largestFunderClusterNonHub": 0,
+  "largestFunderClusterNonHubProfitUsd": 0,
+  "largestFunderClusterNonHubProfitShare": 0,
+  "launchSlotOrTransferShareOfTopWalletProfit": 0.4321
  },
  "coverage": {
   "status": "partial",
@@ -450,5 +480,26 @@
   "walletsInboundReadable": "8/8",
   "walletsFunderTraced": "5/8",
   "notes": []
- }
+ },
+ "funderClustersNonHub": [],
+ "funderClustersExcluded": {
+  "rule": "exchange hot wallets (known list) and any funder seen across 3 or more tokens in this dataset",
+  "funders": [
+   "Binance 2:5tzFkiKscXHK5ZXCGbXZxdw7gTjjD1mBwuoFbhUvuAi9",
+   "hub:ASTyfSima4LLAdDgoFGkgqoKowG1LZFDr9fAQrg7iaJZ",
+   "KuCoin Hot Wallet:BmFdpraQhkiDQE6SnfG5omcA1VwzqfXrwtNYBwWTymy6"
+  ]
+ },
+ "chainCheck": {
+  "agreesWithLabel": false,
+  "reason": "label is S, but 82% of supply was bought in the launch slot: it reads as a bundled launch",
+  "labelCode": "S",
+  "labelStatus": "probable",
+  "signals": [
+   "82% of supply was bought in the launch slot"
+  ],
+  "bundleShare": 0.8183,
+  "outsidePoolShare": 0.4321
+ },
+ "rulesVersion": "1.2"
 }

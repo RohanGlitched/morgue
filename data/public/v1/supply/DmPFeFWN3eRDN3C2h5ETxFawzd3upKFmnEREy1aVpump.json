@@ -126,8 +126,11 @@
     "address": "FeU2Mk8prVLyQuVruhRcX29cE2q4ktM7agHPfuFGh6pm",
     "tx": "4cESWpYfDVwgxmwswsdn1C87e3UKKuQ66Gfc141adXe2FpDELqgMdZZpkfp3UWMVRn66hBWuVGLr1fbtnjprAdhA",
     "sol": 0.1,
-    "t": 1792965485
-   }
+    "t": 1792965485,
+    "hub": null
+   },
+   "acquiredInLaunchSlot": false,
+   "acquiredOutsidePool": true
   },
   {
    "address": "5uL13gh7dcZxciUSeaFZEf1qtz4dVDhjkw2Tgxxm9Pck",
@@ -154,8 +157,11 @@
     "address": "GsDQrERp4KU8a1cZoEtREPeNuRx7eFZHSwmcYomhnCDK",
     "tx": "TNuVRt11fVx9WYs5iM3EqMqpZL5FxsFoqejaexrZotma654obhQUDXGUQ8w8gpUGLpTLuntQJ1mDACSdJiaohZ4",
     "sol": 0.1,
-    "t": 1792965485
-   }
+    "t": 1792965485,
+    "hub": null
+   },
+   "acquiredInLaunchSlot": false,
+   "acquiredOutsidePool": true
   },
   {
    "address": "EdkQCj87cvRnqB8ttStvnz3uJJQmJoeQj3c6Ck5w5yZJ",
@@ -182,8 +188,11 @@
     "address": "9gq77L4P8MwiYb9cz8XficWUSzZZVN9xV5d7S6dYL6Wi",
     "tx": "4Hpxh6AXfuEdgLxA4mnh9f4ZGi41Nv1g7WiRsEVJ3iuDZJNqEQm7V9MDXRbTQeRPdBJUjNtycMnohXfjj1QJFr7Z",
     "sol": 0.1,
-    "t": 1792965486
-   }
+    "t": 1792965486,
+    "hub": null
+   },
+   "acquiredInLaunchSlot": false,
+   "acquiredOutsidePool": true
   },
   {
    "address": "DAUBDehuoc5YqKjnPexiwJ45LZNCNTSnfetrnQwXJQoy",
@@ -210,8 +219,11 @@
     "address": "4aREcmBAQAU7f7VpEcMjTTBvGAXJu5jp8gVTtCJoUZFf",
     "tx": "4SfC3fG4Dwqsuc5hpo9LEqbVNKJhqNMMbZNYT5mJRPM1fYD2Ez1cnbFdZBARVahtjchVmofm5pknsg3LiVc2HMnN",
     "sol": 0.1,
-    "t": 1792965485
-   }
+    "t": 1792965485,
+    "hub": null
+   },
+   "acquiredInLaunchSlot": false,
+   "acquiredOutsidePool": true
   },
   {
    "address": "4yk6hpU9SDm9kBotnenGiyHwfdVzuPBg3tYbKycpDyD1",
@@ -238,8 +250,11 @@
     "address": "7kT8ifL3NUKKdjwBsZgCP5anM6iEidtJMhtnP9LjK7fd",
     "tx": "4aGAPTQcdZ6sNCcvAxj1Mswb4kTTmZ7VRFDesz8j9eLjiYdeR1ArTJaNQ2RKbDTouuHzQQg4FwJdmMNMEdkM9GvB",
     "sol": 0.1,
-    "t": 1792965486
-   }
+    "t": 1792965486,
+    "hub": null
+   },
+   "acquiredInLaunchSlot": false,
+   "acquiredOutsidePool": true
   },
   {
    "address": "hZksUvnrs4NEHktW7HGtE4YYgLsnwBPyBUfxAoc4KD9",
@@ -266,8 +281,11 @@
     "address": "31wPZmrJ4QkRLEupzPFG9uD7Qw2ZWvmvtqDxs8AzEWUZ",
     "tx": "tJj6wziDHVABZkM6iRcmyGkftjrHxXpbK8dWjgZn4jvpyUF4d9DbUe4vZeZRKMTR64QCEGt4khzUz2DBkbd4Qqz",
     "sol": 0.1,
-    "t": 1792965486
-   }
+    "t": 1792965486,
+    "hub": null
+   },
+   "acquiredInLaunchSlot": false,
+   "acquiredOutsidePool": true
   },
   {
    "address": "6MuvkaVbiwqpVs8j7TeLa78bEe3DmitckXXJMSmbwKKH",
@@ -294,8 +312,11 @@
     "address": "B3buacv7yqWrkGNwXE4C9HqSjqWbxZZitWtoMoLMVu53",
     "tx": "5MvtCFdezzV4TEbLhvcRZfhMwmANiti7nW3ycQV49k2utFZjvgJU6pR1aGKQGBmCzqnRnirG5EeAxVzU4c5xYCVM",
     "sol": 0.1,
-    "t": 1792965485
-   }
+    "t": 1792965485,
+    "hub": null
+   },
+   "acquiredInLaunchSlot": false,
+   "acquiredOutsidePool": true
   },
   {
    "address": "6nHcgTqcd6LEgFyrJ5LGYYajydmJ4Nf3JLq1L93dXAq9",
@@ -322,8 +343,11 @@
     "address": "8bpx5VKosbyDyReVCGykiJv23A717944KCqdd3AJ1Suk",
     "tx": "h72RerYgAVZZoAtx677grmaSEBy4oTnPcautQrcnjaTw975K484hHRLMkaNVWVA1ZXqx9MPKj9Sr4i5n7VK8qeq",
     "sol": 0.1,
-    "t": 1792965486
-   }
+    "t": 1792965486,
+    "hub": null
+   },
+   "acquiredInLaunchSlot": false,
+   "acquiredOutsidePool": true
   }
  ],
  "outsidePool": {
@@ -364,7 +388,11 @@
   "largestFunderCluster": 0,
   "largestFunderClusterProfitUsd": 0,
   "developerCheck": "match",
-  "recurringShareOfTopProfit": 0
+  "recurringShareOfTopProfit": 0,
+  "largestFunderClusterNonHub": 0,
+  "largestFunderClusterNonHubProfitUsd": 0,
+  "largestFunderClusterNonHubProfitShare": 0,
+  "launchSlotOrTransferShareOfTopWalletProfit": 1
  },
  "coverage": {
   "status": "full",
@@ -372,5 +400,22 @@
   "walletsInboundReadable": "8/8",
   "walletsFunderTraced": "8/8",
   "notes": []
- }
+ },
+ "funderClustersNonHub": [],
+ "funderClustersExcluded": {
+  "rule": "exchange hot wallets (known list) and any funder seen across 3 or more tokens in this dataset",
+  "funders": []
+ },
+ "chainCheck": {
+  "agreesWithLabel": true,
+  "reason": "label is pre-held supply; chain read agrees: 100% of the top wallets' profit sits with wallets that first received tokens by transfer",
+  "labelCode": "P",
+  "labelStatus": "probable",
+  "signals": [
+   "100% of the top wallets' profit sits with wallets that first received tokens by transfer"
+  ],
+  "bundleShare": 0,
+  "outsidePoolShare": 1
+ },
+ "rulesVersion": "1.2"
 }

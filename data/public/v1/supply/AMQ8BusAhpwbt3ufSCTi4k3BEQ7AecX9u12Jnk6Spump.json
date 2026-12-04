@@ -92,7 +92,9 @@
    "funder": {
     "status": "skipped",
     "reason": "recurring wallet (100+ cases): funding not traced"
-   }
+   },
+   "acquiredInLaunchSlot": false,
+   "acquiredOutsidePool": false
   },
   {
    "address": "5oHSfZRjr6eDnhS56oPD7SrBV7GEVCzTYkwCTuSxU3YU",
@@ -118,8 +120,11 @@
     "address": "4AV2Qzp3N4c9RfzyEbNZs2wqWfW4EwKnnxFAZCndvfGh",
     "tx": "4cNM4uRkv6gAXcv9ref2h9bjQ8AAALQ51baPPvX7HB5UnBvgmNJP9B2Lh87hZyS5RKTGZ4GfoohnG6cih2NikHcy",
     "sol": 39.846,
-    "t": 1786560624
-   }
+    "t": 1786560624,
+    "hub": null
+   },
+   "acquiredInLaunchSlot": false,
+   "acquiredOutsidePool": false
   },
   {
    "address": "CG8coPwA6gUgdgLozbvs81SWbtKF41b5Gy2ajaDkjYD6",
@@ -143,7 +148,9 @@
    "funder": {
     "status": "unreadable",
     "reason": "wallet history longer than 2,000 transactions"
-   }
+   },
+   "acquiredInLaunchSlot": false,
+   "acquiredOutsidePool": false
   },
   {
    "address": "AxU6zY8qAn8n85UJwhgfe87Zgw3hkF4sgMtaNyuNVi3i",
@@ -169,8 +176,12 @@
     "address": "5tzFkiKscXHK5ZXCGbXZxdw7gTjjD1mBwuoFbhUvuAi9",
     "tx": "5CDFBrhxsnnM5y4aftU7exQzo6DXkfNwoF7vUiaYvfaWJ8LfqQjy986dGJCXqcgWdxYituFy9KiD5C323B3W9WhQ",
     "sol": 0.4968,
-    "t": 1791791180
-   }
+    "t": 1791791180,
+    "hub": "exchange",
+    "label": "Binance 2"
+   },
+   "acquiredInLaunchSlot": false,
+   "acquiredOutsidePool": false
   },
   {
    "address": "89cisAy9H7HXc5SMmtT8xTW7X9NreC9bXNTNjDWWhW8y",
@@ -196,8 +207,12 @@
     "address": "5tzFkiKscXHK5ZXCGbXZxdw7gTjjD1mBwuoFbhUvuAi9",
     "tx": "susW3n1XUByWJHTjdGpL7LFwcK4sX9tfKDLvQGAtGNRcKsTtDwaEmAh7EdrQzPVnaTWSRo7n9JBoZtCkRpcMmH8",
     "sol": 43.1224,
-    "t": 1788104379
-   }
+    "t": 1788104379,
+    "hub": "exchange",
+    "label": "Binance 2"
+   },
+   "acquiredInLaunchSlot": false,
+   "acquiredOutsidePool": false
   },
   {
    "address": "H6wKGVdy8rsq9n4xCt6Xw1nExixdxpdcACzRpGmAG7kJ",
@@ -221,7 +236,9 @@
    "funder": {
     "status": "unreadable",
     "reason": "wallet history longer than 2,000 transactions"
-   }
+   },
+   "acquiredInLaunchSlot": false,
+   "acquiredOutsidePool": false
   },
   {
    "address": "2PG8ZAD7APFhoRxtfeM5oEC2mrUBiS7zukq5vm1WRhia",
@@ -247,8 +264,12 @@
     "address": "u6PJ8DtQuPFnfmwHbGFULQ4u4EgjDiyYKjVEsynXq2w",
     "tx": "3pmpPA7pgQ3zwwaddHYdpcRYAoCVZ6PRyKoHR3im1KStd6FC864z3LdMvt6AaK9TmJY8aQkwcxpGyLmLngeYG1nr",
     "sol": 39.8514,
-    "t": 1779743014
-   }
+    "t": 1779743014,
+    "hub": "hub",
+    "tokensSeenIn": 5
+   },
+   "acquiredInLaunchSlot": false,
+   "acquiredOutsidePool": false
   },
   {
    "address": "Ca7wDAa2kkoMNafVvJDD15jCrUepXJBawkk7kVoC1vjX",
@@ -274,8 +295,12 @@
     "address": "5tzFkiKscXHK5ZXCGbXZxdw7gTjjD1mBwuoFbhUvuAi9",
     "tx": "3iCcYMxES6AfHQVnZbhCbVxFkhZJRr5XLg4XtjMEZYkog7bjqT8Zbw9ike3DbGd1h6ZoXKUaiCLtz69uEDVnomyb",
     "sol": 24.5299,
-    "t": 1787794759
-   }
+    "t": 1787794759,
+    "hub": "exchange",
+    "label": "Binance 2"
+   },
+   "acquiredInLaunchSlot": false,
+   "acquiredOutsidePool": false
   }
  ],
  "outsidePool": {
@@ -322,7 +347,11 @@
   "largestFunderCluster": 3,
   "largestFunderClusterProfitUsd": 10817,
   "developerCheck": "match",
-  "recurringShareOfTopProfit": 0.2615
+  "recurringShareOfTopProfit": 0.2615,
+  "largestFunderClusterNonHub": 0,
+  "largestFunderClusterNonHubProfitUsd": 0,
+  "largestFunderClusterNonHubProfitShare": 0,
+  "launchSlotOrTransferShareOfTopWalletProfit": 0
  },
  "coverage": {
   "status": "partial",
@@ -332,5 +361,23 @@
   "notes": [
    "1 of 8 top wallets: first inbound token movement unreadable (see each wallet's reason)"
   ]
- }
+ },
+ "funderClustersNonHub": [],
+ "funderClustersExcluded": {
+  "rule": "exchange hot wallets (known list) and any funder seen across 3 or more tokens in this dataset",
+  "funders": [
+   "Binance 2:5tzFkiKscXHK5ZXCGbXZxdw7gTjjD1mBwuoFbhUvuAi9",
+   "hub:u6PJ8DtQuPFnfmwHbGFULQ4u4EgjDiyYKjVEsynXq2w"
+  ]
+ },
+ "chainCheck": {
+  "agreesWithLabel": true,
+  "reason": "label is F; no launch-slot bundle, outside-pool transfer majority or non-exchange funder cluster found among the readable top wallets",
+  "labelCode": "F",
+  "labelStatus": "probable",
+  "signals": [],
+  "bundleShare": 0.0002,
+  "outsidePoolShare": 0
+ },
+ "rulesVersion": "1.2"
 }

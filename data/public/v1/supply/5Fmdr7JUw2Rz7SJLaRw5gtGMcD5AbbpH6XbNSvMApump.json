@@ -120,8 +120,12 @@
     "address": "iGdFcQoyR2MwbXMHQskhmNsqddZ6rinsipHc4TNSdwu",
     "tx": "5LRuuxv6bugob1m3PMGptEsFj2iP3qB5GDsSNauQRexqhKFsBdh8Ga1SZVzPSBS8JjVNBmgviFcZM7xLbqaErBaB",
     "sol": 85.1376,
-    "t": 1780324117
-   }
+    "t": 1780324117,
+    "hub": "exchange",
+    "label": "Bybit Wallet 10"
+   },
+   "acquiredInLaunchSlot": false,
+   "acquiredOutsidePool": false
   },
   {
    "address": "JDwtyPSEEyZs3irGkxyvebW34Dz6bduwsHhbPDhwMxcT",
@@ -148,8 +152,12 @@
     "address": "B48kNVXs4YK4amkBCH2XokQiv1SeiVQGHDR17xDeKAAn",
     "tx": "MfXBW8eqg3xt7xqew8dUS2CKXcL2GVQDC8Gd172PFawzYTLLyFQRh1qjxZ92sUmwKccAYfdksYufyWz95YWtbvQ",
     "sol": 0.055,
-    "t": 1776916973
-   }
+    "t": 1776916973,
+    "hub": "hub",
+    "tokensSeenIn": 5
+   },
+   "acquiredInLaunchSlot": false,
+   "acquiredOutsidePool": true
   },
   {
    "address": "2JxHPucx9RvvqLh6uCb55EowRvFsbGvMxE2p8WWmdofj",
@@ -176,8 +184,12 @@
     "address": "B48kNVXs4YK4amkBCH2XokQiv1SeiVQGHDR17xDeKAAn",
     "tx": "5P3huKxndDVB4EGaw2U54w9cfAJoWmUtkQiuFE8Mhj7goC4xP7d6oNMXa9M8FrsdQH8MaL6RU3xvuuxYuTMjCV8d",
     "sol": 0.055,
-    "t": 1776916990
-   }
+    "t": 1776916990,
+    "hub": "hub",
+    "tokensSeenIn": 5
+   },
+   "acquiredInLaunchSlot": false,
+   "acquiredOutsidePool": true
   },
   {
    "address": "2vgzSqQjpvj4hTnTY3iTMRASHv6Ae2PC884MDWX7J1qi",
@@ -204,8 +216,12 @@
     "address": "B48kNVXs4YK4amkBCH2XokQiv1SeiVQGHDR17xDeKAAn",
     "tx": "4kqYj9r3PrYvMQA6WTaiCbM2qEectY32NdmqMgDfXWajp11jzgdgXrWnCGQteToksa4MrHUPrXaY97qmv4TsD3ho",
     "sol": 0.0569,
-    "t": 1776915511
-   }
+    "t": 1776915511,
+    "hub": "hub",
+    "tokensSeenIn": 5
+   },
+   "acquiredInLaunchSlot": false,
+   "acquiredOutsidePool": true
   },
   {
    "address": "BG3sck2n6GpbYWw3cXv7EMh3b9z1uNWm4to8jw2i3x34",
@@ -232,8 +248,12 @@
     "address": "B48kNVXs4YK4amkBCH2XokQiv1SeiVQGHDR17xDeKAAn",
     "tx": "Mi21x27w1TPp7mcNvrYGL3veZhF1cPCnZNSrdxSdbnCoguZnsSEoYyhpGJDeEtFEN6ZZci8rMSBAoekCu4FdrwE",
     "sol": 0.0567,
-    "t": 1776915708
-   }
+    "t": 1776915708,
+    "hub": "hub",
+    "tokensSeenIn": 5
+   },
+   "acquiredInLaunchSlot": false,
+   "acquiredOutsidePool": true
   },
   {
    "address": "5VKv9uPhiq6LPx3xUcUrUDw5SofRU3vkkgGrKajorkDJ",
@@ -257,7 +277,9 @@
    "funder": {
     "status": "unreadable",
     "reason": "wallet history longer than 2,000 transactions"
-   }
+   },
+   "acquiredInLaunchSlot": false,
+   "acquiredOutsidePool": false
   },
   {
    "address": "9yQR8xhLgodpcKnYr6CLMg9yHRwNS2GMLgh1QAtygQtv",
@@ -284,8 +306,12 @@
     "address": "B48kNVXs4YK4amkBCH2XokQiv1SeiVQGHDR17xDeKAAn",
     "tx": "2pbskG9oVquNTLRTfayYeacLkHVtBCgZXvKRHG6ZSniG1mpMXjFSLCA52Dfgtqb5eGcf46VPDgAqiQPfVhaTvpyw",
     "sol": 0.0567,
-    "t": 1776915650
-   }
+    "t": 1776915650,
+    "hub": "hub",
+    "tokensSeenIn": 5
+   },
+   "acquiredInLaunchSlot": false,
+   "acquiredOutsidePool": true
   },
   {
    "address": "HyxhZpvE6xvmw4jhJDh3Y54v6kuf8yh6FNMSJZxqFBCB",
@@ -312,8 +338,12 @@
     "address": "B48kNVXs4YK4amkBCH2XokQiv1SeiVQGHDR17xDeKAAn",
     "tx": "3L7wKG51TW8UUPtPGpXqbJmEa2C7qAwZwobAs6NMrjWqeRz5KubP6VXjrfaeTpLiP9Bbpfkn6QwyRHRj3aW8TDin",
     "sol": 0.0569,
-    "t": 1776915468
-   }
+    "t": 1776915468,
+    "hub": "hub",
+    "tokensSeenIn": 5
+   },
+   "acquiredInLaunchSlot": false,
+   "acquiredOutsidePool": true
   }
  ],
  "outsidePool": {
@@ -376,7 +406,11 @@
   "largestFunderCluster": 6,
   "largestFunderClusterProfitUsd": 34377,
   "developerCheck": "match",
-  "recurringShareOfTopProfit": 0
+  "recurringShareOfTopProfit": 0,
+  "largestFunderClusterNonHub": 0,
+  "largestFunderClusterNonHubProfitUsd": 0,
+  "largestFunderClusterNonHubProfitShare": 0,
+  "launchSlotOrTransferShareOfTopWalletProfit": 0.6291
  },
  "coverage": {
   "status": "full",
@@ -384,5 +418,25 @@
   "walletsInboundReadable": "8/8",
   "walletsFunderTraced": "7/8",
   "notes": []
- }
+ },
+ "funderClustersNonHub": [],
+ "funderClustersExcluded": {
+  "rule": "exchange hot wallets (known list) and any funder seen across 3 or more tokens in this dataset",
+  "funders": [
+   "Bybit Wallet 10:iGdFcQoyR2MwbXMHQskhmNsqddZ6rinsipHc4TNSdwu",
+   "hub:B48kNVXs4YK4amkBCH2XokQiv1SeiVQGHDR17xDeKAAn"
+  ]
+ },
+ "chainCheck": {
+  "agreesWithLabel": true,
+  "reason": "the listed developer address matches the creator read from chain",
+  "labelCode": "D",
+  "labelStatus": "probable",
+  "signals": [
+   "63% of the top wallets' profit sits with wallets that first received tokens by transfer"
+  ],
+  "bundleShare": 0.0367,
+  "outsidePoolShare": 0.6291
+ },
+ "rulesVersion": "1.2"
 }
