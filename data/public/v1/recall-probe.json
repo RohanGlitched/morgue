@@ -1,0 +1,41 @@
+{
+ "at": "2026-12-04T08:44:15.000Z",
+ "tokens": [
+  {
+   "name": "Manlets",
+   "mint": "HM3Waj53kGVzW6eW3AzSH9gAPCzMy6t9qew6F6nDizjw",
+   "inEnumeratedRoster": false,
+   "holdersNow": 3,
+   "holdersMax30d": 3,
+   "reserveNowUsd": 2.7827031896493472e-9,
+   "volume24hUsd": 0
+  },
+  {
+   "name": "LLAMA",
+   "mint": "8f5m7Y8po64WviteV1LKnN43M8Z8gUvDnNWRkDK1aSXo",
+   "inEnumeratedRoster": false,
+   "holdersNow": 71,
+   "holdersMax30d": 72,
+   "reserveNowUsd": 4586.828346636706,
+   "volume24hUsd": 0
+  },
+  {
+   "name": "PERCY",
+   "mint": "2pA25N1kJdFMo5YApiykmsHWydXRnbb62cTXsr1NiZ5f",
+   "inEnumeratedRoster": false,
+   "holdersNow": 559,
+   "holdersMax30d": 577,
+   "reserveNowUsd": 2916.3668669223143,
+   "volume24hUsd": 3.9566921626
+  },
+  {
+   "name": "ONLYFANS",
+   "mint": "7oE8o8kS6iyn5GyGhaBoi2HNz9M9m6n7VEdUWaxpump",
+   "inEnumeratedRoster": false,
+   "holdersNow": 40,
+   "holdersMax30d": 41,
+   "reserveNowUsd": 2139.5137592150336,
+   "volume24hUsd": 0
+  }
+ ]
+}

@@ -1,0 +1,66 @@
+[
+ {
+  "name": "Manlets",
+  "dex": "pumpswap",
+  "holderCountMin": 300,
+  "poolFoundOnPage": null,
+  "poolsSeenInSlice": 6,
+  "pagesFetchedAllFull": 0
+ },
+ {
+  "name": "Manlets",
+  "dex": "pumpswap",
+  "holderCountMin": 0,
+  "poolFoundOnPage": null,
+  "poolsSeenInSlice": 13,
+  "pagesFetchedAllFull": 0
+ },
+ {
+  "name": "ONLYFANS",
+  "dex": "pumpswap",
+  "holderCountMin": 300,
+  "poolFoundOnPage": null,
+  "poolsSeenInSlice": 1,
+  "pagesFetchedAllFull": 0
+ },
+ {
+  "name": "ONLYFANS",
+  "dex": "pumpswap",
+  "holderCountMin": 0,
+  "poolFoundOnPage": null,
+  "poolsSeenInSlice": 10,
+  "pagesFetchedAllFull": 1
+ },
+ {
+  "name": "LLAMA",
+  "dex": "meteora-damm-v2",
+  "holderCountMin": 300,
+  "poolFoundOnPage": null,
+  "poolsSeenInSlice": 5,
+  "pagesFetchedAllFull": 0
+ },
+ {
+  "name": "LLAMA",
+  "dex": "meteora-damm-v2",
+  "holderCountMin": 0,
+  "poolFoundOnPage": null,
+  "poolsSeenInSlice": 25,
+  "pagesFetchedAllFull": 1
+ },
+ {
+  "name": "PERCY",
+  "dex": "meteora-damm-v2",
+  "holderCountMin": 300,
+  "poolFoundOnPage": null,
+  "poolsSeenInSlice": 6,
+  "pagesFetchedAllFull": 0
+ },
+ {
+  "name": "PERCY",
+  "dex": "meteora-damm-v2",
+  "holderCountMin": 0,
+  "poolFoundOnPage": null,
+  "poolsSeenInSlice": 11,
+  "pagesFetchedAllFull": 1
+ }
+]

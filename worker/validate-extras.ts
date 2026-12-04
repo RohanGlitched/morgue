@@ -2,6 +2,7 @@
  * Adds gold set B and the blind audit to data/public/v1/validation.json and docs/VALIDATION.md (idempotent: replaces the block
  * between the markers). Run after worker/validate.ts and, when results exist, worker/audit-score.ts.
  */
+import { wilson } from "../src/core/stats";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { classify } from "../src/core/rules/classify";
@@ -59,6 +60,40 @@ const strictNM = existsSync(P("gold/setC-strict-result.json")) ? J("gold/setC-st
 if (strictNM) v.nearMissStrict = strictNM;
 if (av12) v.auditV12 = av12;
 if (aud) v.blindAudit = aud;
+// cohort recall: documented dead in-window tokens that are NOT in the cohort, and which stage removed each
+if (existsSync(P("data/public/v1/recall-probe.json")) && existsSync(P("data/public/v1/recall-enum.json"))) {
+  const pr = J("data/public/v1/recall-probe.json");
+  const en: any[] = J("data/public/v1/recall-enum.json");
+  const recall = pr.tokens.map((t: any) => {
+    const e = en.filter((x) => x.name === t.name);
+    const withFilter = e.find((x) => x.holderCountMin === 300);
+    const without = e.find((x) => x.holderCountMin === 0);
+    return {
+      name: t.name,
+      mint: t.mint,
+      inCohort: false,
+      removedBy: "Enumeration (stage A of the method): the pool search did not return the pool",
+      detail: `Replaying the search for the pool's creation day: pool ${withFilter?.poolFoundOnPage ? "found" : "not returned"} with the 300-holder filter the cohort run used${without ? `, and ${without.poolFoundOnPage ? "found" : "not returned"} without any holder filter (${without.poolsSeenInSlice} pools listed that day on that exchange)` : ""}. Holders now ${t.holdersNow}, ${t.holdersMax30d} at most in the last 30 days, reserve now $${Math.round(t.reserveNowUsd ?? 0).toLocaleString("en-US")}.`,
+      holdersNow: t.holdersNow,
+      peakHolders30d: t.holdersMax30d,
+      reserveNowUsd: t.reserveNowUsd,
+      wouldHaveFailedHolderFilter: !(t.holdersNow != null && t.holdersNow >= 300),
+      readAfterCohortRun: pr.at,
+    };
+  });
+  const n = recall.length + 1; // plus MIKA: documented and in the cohort
+  const w = wilson(1, n);
+  v.recall = {
+    label: "Cohort recall on documented dead tokens created inside the window",
+    documentedDeadInWindow: n,
+    inCohort: 1,
+    missing: recall,
+    recallPoint: 1 / n,
+    recallWilson95: [w.lo, w.hi],
+    reading: "Four of the five documented dead tokens in the window are not in the cohort. None was removed by a notability, death or exclusion screen: the pool search never returned them, with the 300-holder filter or without it. The cohort is therefore a lower bound of what died, and a sample of what the pool search lists, not a census. The cause shares describe that listed population.",
+    enumerationTest: "A full enumeration-completeness test (compare the search with an independent list of graduations) was not run: no independent per-day list was available within the call budget.",
+  };
+}
 writeFileSync(P("data/public/v1/validation.json"), JSON.stringify(v, null, 1));
 
 let mdPre = "";
