@@ -4,7 +4,7 @@
 
 ![Morgue home page](docs/cover.png)
 
-**How Solana memecoins collapse, and who was paid when they did.** A cause-of-death study of 1,875 notable Solana memecoins (PumpSwap and Meteora DAMM v2 pools created 16 May to 15 Nov 2026), each with a case file, a probable cause, who took the profit, and a wallet check that shows the rent locked in dead token accounts.
+**How Solana memecoins collapse, and who was paid when they did.** A cause-of-death study of 1,879 notable Solana memecoins (PumpSwap and Meteora DAMM v2 pools created 16 May to 15 Nov 2026), each with a case file, a probable cause, who took the profit, and a wallet check that shows the rent locked in dead token accounts.
 
 Built for the Long Tail hackathon (Analytics, Data and Media track), on Coingecko's onchain API.
 

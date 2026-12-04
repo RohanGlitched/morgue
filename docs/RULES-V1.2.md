@@ -8,7 +8,7 @@ v1.1 remains published, unchanged, as the preregistered result: `data/public/v1/
 |---|---|---|
 | 1 | **W1 and W2 need four conditions.** The half-removed indicator (i1) is met; the largest removal is at or before the collapse (within 10 minutes after the start is allowed); the remover is a net withdrawer (it removed more USD than it added); the removal is at least $1,000 and at least 10% of peak liquidity. If any fails, W is struck and the next cause stands. | A review found a W1 case where the developer added 98.9 SOL and removed 5.0 SOL four minutes after the price had already fallen 98.6%. |
 | 2 | **S needs the 20-sellers indicator (i9).** A fast fall where fewer than 20 wallets sold $500 or more is now undetermined (U): "a fast fall with no identified mechanism". | The method text said so; v1.1 did not enforce it. |
-| 3 | **S and F are patterns, not causes.** Renamed "stampede (no single seller)" and "faded (slow, no single shock)". The headline of the report is the speed split. | S is the residual of fast deaths with many sellers; F is the absence of a fast fall. Both are set by a 24 h gate. |
+| 3 | **S and F are patterns, not causes.** Renamed "Fast fall, many sellers" and "Slow fall" ("no single shock" was dropped: it is false for about half of the slow falls). The headline of the report is the speed split. | S is the residual of fast deaths with many sellers; F is the absence of a fast fall. Both are set by a 24 h gate. |
 | 4 | **Cohort hygiene.** Excluded: old tokens re-pooled inside the window (the holder history starts 30 or more days before the pool): 40 cases. Cases whose recorded peak is after the time of death: 6 cases (reviewers counted 9 under another definition). Both lists are in `data/public/v1/exclusions.json`. The cohort is 1,875 cases (was 1,921). | The window is for tokens launched in it. |
 | 5 | **"Went to zero" is removed.** Dead means: reserve under $5,000 and no day above the volume floor in 14 days (or the stricter arm). Most dead tokens still hold $1,500 to $4,600 in the pool. | Accuracy. |
 | 6 | **The rule score is not a probability.** The "probable" label and its figure are labelled an uncalibrated rule score. Rule-uncertainty intervals (prior and table perturbed) and a cluster bootstrap by week of death are published beside the case-level interval. | Hand-set table, correlated indicators. |
@@ -20,8 +20,8 @@ Cohort: the 1,879 cases that remain after the exclusions and after six admitted 
 
 | Code | v1.1 | v1.2 |
 |---|---|---|
-| S (stampede pattern) | 902 | 888 |
-| F (faded pattern) | 701 | 679 |
+| S (fast fall, many sellers) | 902 | 888 |
+| F (slow fall) | 701 | 679 |
 | P | 75 | 62 |
 | E | 73 | 26 |
 | D | 14 | 14 |
@@ -53,10 +53,10 @@ Strict death: reserve under $1,000 and no UTC day with $100 or more of volume in
 
 | | Main (collapsed) | Strict subset |
 |---|---|---|
-| Cases | 1,875 | 106 (5.7%, CI 4.7 to 6.8) |
+| Cases | 1,879 | 106 (5.7%, CI 4.7 to 6.8) |
 | Fast (90% fall within 24 h) | 62.4% | 87.7% (80.1 to 92.7), n=106 |
 | Fast at 12 / 36 / 48 h | 49.0 / 71.9 / 75.0% | 84.9 / 89.6 / 90.6% |
-| Among fast: stampede pattern | 75% | 32% |
+| Among fast: many-sellers pattern | 75% | 32% |
 | Among fast: P | 6% | 30% |
 | Among fast: E | 6% | 14% |
 | Among fast: D | 3% | 9% |

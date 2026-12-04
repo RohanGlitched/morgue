@@ -65,6 +65,8 @@ export interface Evidence {
   traders: Trader[] | null;
   liq: { tracked: boolean; events: LiqEvent[]; truncated: boolean } | null;
   quoteBalanceNow: number | null;
+  /** share of the pool's quote reserve taken by the largest removal group, read from the removal transactions (worker/removal-reserve.ts) */
+  removalVault?: { share: number | null; preQuote?: number | null; removedQuote?: number | null; error?: string } | null;
   windowTrades: { from: number; to: number; trades: WindowTrade[]; truncated: boolean } | null;
   solDaily: Record<number, number>;
   developerTokenCount: number;
@@ -116,6 +118,10 @@ export interface Features {
   largestRemovalAt: number | null;
   priceFrozenAfterRemoval: boolean | null;
   removalAtOrBeforeCollapse: boolean | null;
+  /** removal share against the pool's quote reserve just before the removal (rules v1.2 amended Dec 4; null when not read) */
+  removalShareBefore: number | null;
+  /** the removing wallet sold $500 or more into the pool within 60 seconds of the removal (null when the trades window does not cover it) */
+  removerSoldWithin60s: boolean | null;
   removerNetWithdrawer: boolean | null;
   removalSizeOk: boolean | null;
   peakLiquidityUsd: number | null;
@@ -214,7 +220,7 @@ export interface CaseFile {
   money: { in: number; out: number; profit: number; loss: number; traders: number };
   shares: { zeroBuy: number | null; early: number | null; developer: number | null };
   wallets: WalletRow[];
-  removals: { count: number; usd: number; share: number | null; role: string | null; events: LiqEvent[] };
+  removals: { count: number; usd: number; share: number | null; role: string | null; events: LiqEvent[]; /** share of the pool's quote reserve just before the largest removal (read from the removal transaction) */ shareBefore?: number | null; /** the remover sold into the pool within 60 s of the removal */ soldWithin60s?: boolean | null };
   window: { from: number; to: number; sellers: number | null; topShare: number | null; sellUsd: number | null } | null;
   holders: { peak: number | null; atDeath: number | null; now: number | null; series: [number, number][] };
   developer: { address: string | null; pctNow: number | null; sharedCount: number };
@@ -224,6 +230,8 @@ export interface CaseFile {
   peakClose: number | null;
   sol7d: number | null;
   /** v1.2 sensitivity: a strict, absolute definition of cessation (see strictDeath in rules/features.ts) */
+  /** rules v1.2: the W gate passed (needed to re-run the real classifier from the published indicators) */
+  wGatePass?: boolean;
   strictDeath?: { met: boolean; reserveUsd: number | null; maxDailyVolume7d: number };
   pending: boolean;
   missing: string[];

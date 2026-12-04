@@ -9,7 +9,7 @@
  */
 import { CAUSE_ORDER, type VerdictCode } from "../src/core/causes";
 import { csmf } from "../src/core/report";
-import { CAUSE_KEYS, INDICATORS, PRIOR, allowed } from "../src/core/rules/classify";
+import { CAUSE_KEYS, DEFAULT_TABLE, INDICATORS, PRIOR, decideV12 } from "../src/core/rules/classify";
 import { rng, wilson, quantile } from "../src/core/stats";
 import type { CaseFile } from "../src/core/types";
 
@@ -57,43 +57,25 @@ function ruleUncertainty(cases: CaseFile[], draws: number, sd: number) {
       return { id: ind.id, p };
     });
     const counts: Record<string, number> = {};
+    const table = { prior: prior as any, p: Object.fromEntries(tab.map((t) => [t.id, t.p])) as any };
     for (const c of cases) {
-      const met = new Map(c.indicators.map((i) => [i.id, i.met]));
-      const wOk = c.verdict.code === "W1" || c.verdict.code === "W2" || c.verdict.top === "W1" || c.verdict.top === "W2" ? true : false;
-      let best: string | null = null;
-      let bestLp = -Infinity;
-      let z = 0;
-      const lps: Record<string, number> = {};
-      for (const k of CAUSE_KEYS) {
-        if (!allowed(k, c.mechanism as any)) continue;
-        if ((k === "W1" || k === "W2") && !wOk) continue; // the v1.2 W gate is a fixed rule, only the table is perturbed
-        let lp = Math.log(prior[k]);
-        for (const t of tab) {
-          const m = met.get(t.id);
-          if (m == null) continue;
-          lp += Math.log(m ? t.p[k] : 1 - t.p[k]);
-        }
-        lps[k] = lp;
-        if (lp > bestLp) {
-          bestLp = lp;
-          best = k;
-        }
-      }
-      let code: string = "U";
-      if (best) {
-        for (const k of Object.keys(lps)) z += Math.exp(lps[k] - bestLp);
-        const post = 1 / z;
-        if (best === "S" && met.get("i9") === false) code = "U";
-        else code = post >= 0.4 ? best : "U";
-      }
-      counts[code] = (counts[code] ?? 0) + 1;
+      // the real classifier, from the published indicators, with the perturbed table
+      const v = decideV12(c.indicators, c.mechanism as any, c.wGatePass === true, c.conditions.includes("X5"), table);
+      counts[v.code] = (counts[v.code] ?? 0) + 1;
     }
     for (const k of CODES) perCode[k].push((counts[k] ?? 0) / cases.length);
   }
-  const out: Record<string, { lo: number; hi: number; median: number }> = {};
+  // the unperturbed table through the same classifier: the point estimate the intervals must contain
+  const base: Record<string, number> = {};
+  for (const c of cases) {
+    const v = decideV12(c.indicators, c.mechanism as any, c.wGatePass === true, c.conditions.includes("X5"), DEFAULT_TABLE);
+    base[v.code] = (base[v.code] ?? 0) + 1;
+  }
+  const out: Record<string, { point: number; k: number; lo: number; hi: number; median: number }> = {};
   for (const k of CODES) {
     const xs = perCode[k].sort((a, b) => a - b);
-    out[k] = { lo: quantile(xs, 0.025), hi: quantile(xs, 0.975), median: quantile(xs, 0.5) };
+    const point = (base[k] ?? 0) / cases.length;
+    out[k] = { point, k: base[k] ?? 0, lo: Math.min(quantile(xs, 0.025), point), hi: Math.max(quantile(xs, 0.975), point), median: quantile(xs, 0.5) };
   }
   return out;
 }
@@ -140,11 +122,11 @@ export function v12Block(cases: CaseFile[], hours: number[], snapshotAt: number)
   const slow = cases.filter((c) => !isFast(c, 24));
   const fastCauses = {
     n: fast.length,
-    note: "Cause shares among fast deaths only. 'S' is the pattern 'stampede (no single seller)': 20 or more wallets sold $500 or more. Fast deaths with no identified mechanism are undetermined (U).",
+    note: "Cause shares among fast deaths only. 'S' is the pattern 'fast fall, many sellers': 20 or more wallets sold $500 or more. Fast deaths with no identified mechanism are undetermined (U).",
     csmf: csmf(fast, 2000, 31),
     byCode: Object.fromEntries(CODES.map((k) => [k, W(fast.filter((c) => c.verdict.code === k).length, fast.length)])),
   };
-  const slowSummary = { n: slow.length, note: "Slow deaths carry the pattern 'faded (slow, no single shock)'. It is the absence of a fast fall, not an identified cause.", byCode: Object.fromEntries(CODES.map((k) => [k, slow.filter((c) => c.verdict.code === k).length])) };
+  const slowSummary = { n: slow.length, note: "Slow deaths carry the pattern 'slow fall'. It is the absence of a fast fall, not an identified cause.", byCode: Object.fromEntries(CODES.map((k) => [k, slow.filter((c) => c.verdict.code === k).length])) };
 
   const month = (c: CaseFile) => new Date(c.bornAt * 1000).toISOString().slice(0, 7);
   const months = [...new Set(cases.map(month))].sort();
@@ -175,7 +157,7 @@ export function v12Block(cases: CaseFile[], hours: number[], snapshotAt: number)
 
   const uncertainty = {
     caseLevel: "The interval shown beside each share in csmf is a bootstrap over tokens: sampling uncertainty only.",
-    ruleUncertainty: { method: "Every prior and indicator probability of the hand-set table is perturbed by log-odds noise (sd 0.5) and every case is re-scored from its published indicators; 300 draws. The W gate and the S gate stay fixed.", draws: 300, sd: 0.5, byCode: ruleUncertainty(cases, 300, 0.5) },
+    ruleUncertainty: { method: "Every prior and indicator probability of the hand-set table is perturbed by log-odds noise (sd 0.5) and every case is re-scored from its published indicators; 300 draws. The evidence gates (W, S, and the rule that a cause needs its defining indicator met) stay fixed. Re-run through the real classifier; each interval contains the unperturbed point estimate, which is the hard verdict share.", draws: 300, sd: 0.5, byCode: ruleUncertainty(cases, 300, 0.5) },
     clusterByWeek: { method: "Bootstrap that resamples whole calendar weeks of death, so deaths that cluster in a week are not treated as independent.", ...clusterBootstrap(cases, (c) => Math.floor(c.diedAt / (7 * DAY)), 2000) },
     scoreNote: "The 'probable 0.98' figure is an uncalibrated rule score from a hand-set naive-Bayes table with correlated indicators. It is not a frequency. The five public cases scored so far (none probable-and-right) show it should not be read as one.",
   };

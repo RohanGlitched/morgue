@@ -1,0 +1,90 @@
+{
+ "label": "Pools listed by the megafilter for one creation day per month, no holder filter",
+ "snapshotAt": 1796327627,
+ "rows": [
+  {
+   "day": "2026-06-15",
+   "dex": "pumpswap",
+   "poolsListed": 10,
+   "pagesRead": 2,
+   "hitPageCap": false
+  },
+  {
+   "day": "2026-06-15",
+   "dex": "meteora-damm-v2",
+   "poolsListed": 2,
+   "pagesRead": 1,
+   "hitPageCap": false
+  },
+  {
+   "day": "2026-07-15",
+   "dex": "pumpswap",
+   "poolsListed": 14,
+   "pagesRead": 3,
+   "hitPageCap": false
+  },
+  {
+   "day": "2026-07-15",
+   "dex": "meteora-damm-v2",
+   "poolsListed": 5,
+   "pagesRead": 1,
+   "hitPageCap": false
+  },
+  {
+   "day": "2026-08-15",
+   "dex": "pumpswap",
+   "poolsListed": 30,
+   "pagesRead": 3,
+   "hitPageCap": false
+  },
+  {
+   "day": "2026-08-15",
+   "dex": "meteora-damm-v2",
+   "poolsListed": 4,
+   "pagesRead": 1,
+   "hitPageCap": false
+  },
+  {
+   "day": "2026-09-15",
+   "dex": "pumpswap",
+   "poolsListed": 48,
+   "pagesRead": 4,
+   "hitPageCap": false
+  },
+  {
+   "day": "2026-09-15",
+   "dex": "meteora-damm-v2",
+   "poolsListed": 6,
+   "pagesRead": 1,
+   "hitPageCap": false
+  },
+  {
+   "day": "2026-10-15",
+   "dex": "pumpswap",
+   "poolsListed": 46,
+   "pagesRead": 5,
+   "hitPageCap": false
+  },
+  {
+   "day": "2026-10-15",
+   "dex": "meteora-damm-v2",
+   "poolsListed": 34,
+   "pagesRead": 3,
+   "hitPageCap": false
+  },
+  {
+   "day": "2026-11-10",
+   "dex": "pumpswap",
+   "poolsListed": 74,
+   "pagesRead": 7,
+   "hitPageCap": false
+  },
+  {
+   "day": "2026-11-10",
+   "dex": "meteora-damm-v2",
+   "poolsListed": 24,
+   "pagesRead": 2,
+   "hitPageCap": false
+  }
+ ]
+}

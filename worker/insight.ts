@@ -58,7 +58,15 @@ function group(th: number) {
   return { threshold: th, stopped, collapsedButTrading: rest, fisherTwoSidedP: p };
 }
 
+const frozenPath = path.join(ROOT, "data/public/v1/insight.json");
+if (existsSync(frozenPath) && JSON.parse(readFileSync(frozenPath, "utf8")).frozen && !process.argv.includes("--refreeze")) {
+  console.log("insight.json is frozen (versionId " + JSON.parse(readFileSync(frozenPath, "utf8")).versionId + "); pass --refreeze to replace it with a new version.");
+  process.exit(0);
+}
 const out = {
+  frozen: true,
+  versionId: `insight-v1-${new Date().toISOString().slice(0, 10)}-supply${sup.generatedAt}-n${ls?.n}`,
+  supplyGeneratedAt: sup.generatedAt,
   label: "Headline candidates from the supply-path reads (joined with the case files)",
   generatedAt: new Date().toISOString(),
   cohort,

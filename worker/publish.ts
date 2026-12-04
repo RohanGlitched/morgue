@@ -248,6 +248,42 @@ async function main() {
     excess,
     roundTrip,
     v12: v12Block(cases, hours, idx.snapshotAt),
+    removalSummary: (() => {
+      const any = cases.filter((c) => c.removals.count > 0);
+      const read = any.filter((c) => c.removals.shareBefore != null);
+      const emptied = cases.filter((c) => c.mechanism === "drained");
+      const labelled = cases.filter((c) => c.verdict.code === "W1" || c.verdict.code === "W2");
+      const byLabel: Record<string, number> = {};
+      for (const c of emptied) byLabel[c.verdict.code] = (byLabel[c.verdict.code] ?? 0) + 1;
+      const months = [...new Set(cases.map((c) => new Date(c.bornAt * 1000).toISOString().slice(0, 7)))].sort();
+      const sh = read.map((c) => c.removals.shareBefore as number).sort((a, b) => a - b);
+      return {
+        label: "Liquidity removals: three different counts, one table (rules v1.2 as amended Dec 4)",
+        n: cases.length,
+        labelledLiquidityRemoved: W(labelled.length, cases.length),
+        anyRecordedRemoval: W(any.length, cases.length),
+        poolsEmptiedByWithdrawals: { ...W(emptied.length, cases.length), byLabel, note: "The pool is empty today and a removal was the largest event. This is the mechanism label, measured against today's pool; the share actually taken at the time of the removal is below." },
+        shareAtRemoval: {
+          note: "Share of the pool's quote reserve taken by the largest removal group, measured against the reserve just before it, read from the removal transactions on a public Solana RPC. Earlier versions divided by today's empty pool and overstated it.",
+          read: read.length,
+          notReadable: any.length - read.length,
+          halfOrMore: W(read.filter((c) => (c.removals.shareBefore as number) >= 0.5).length, read.length),
+          median: sh.length ? sh[Math.floor(sh.length / 2)] : null,
+          q25: sh.length ? sh[Math.floor(sh.length * 0.25)] : null,
+          q75: sh.length ? sh[Math.floor(sh.length * 0.75)] : null,
+        },
+        pullAndSell: {
+          definition: "The removing wallet sold $500 or more into the pool within 60 seconds of removing liquidity (pulled part of the pool and sold the withdrawn tokens). Read from the trades window around the collapse; null where the window does not cover the 60 seconds.",
+          covered: any.filter((c) => c.removals.soldWithin60s != null).length,
+          met: any.filter((c) => c.removals.soldWithin60s === true).length,
+        },
+        byBirthMonth: months.map((m) => {
+          const cs = cases.filter((c) => new Date(c.bornAt * 1000).toISOString().slice(0, 7) === m);
+          const a = cs.filter((c) => c.removals.count > 0);
+          return { month: m, n: cs.length, anyRecordedRemoval: a.length, shareRead: a.filter((c) => c.removals.shareBefore != null).length, halfOrMoreAtRemoval: a.filter((c) => (c.removals.shareBefore ?? 0) >= 0.5).length, labelledLiquidityRemoved: cs.filter((c) => c.verdict.code === "W1" || c.verdict.code === "W2").length, emptiedByWithdrawals: cs.filter((c) => c.mechanism === "drained").length };
+        }),
+      };
+    })(),
   };
   await putJSON(storage, "public/v1/report.json", report, true);
 

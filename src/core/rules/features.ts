@@ -184,6 +184,8 @@ export function extract(e: Evidence): Features {
   let largestRemovalAt: number | null = null;
   let priceFrozenAfterRemoval: boolean | null = null;
   let removalAtOrBeforeCollapse: boolean | null = null;
+  let removalShareBefore: number | null = null;
+  let removerSoldWithin60s: boolean | null = null;
   let removerNetWithdrawer: boolean | null = null;
   let removalSizeOk: boolean | null = null;
   let peakLiquidityUsd: number | null = null;
@@ -207,6 +209,11 @@ export function extract(e: Evidence): Features {
       }
       if (e.quoteBalanceNow == null) missing.push("pool composition");
       remover = big.from;
+      removalShareBefore = e.removalVault?.share ?? null;
+      const wt = e.windowTrades;
+      if (wt && wt.from <= big.t && wt.to >= big.t + 60) {
+        removerSoldWithin60s = sum(wt.trades.filter((x) => x.kind === "sell" && x.from === big.from && x.t >= big.t && x.t <= big.t + 60).map((x) => x.usd)) >= T.windowSellMinUsd;
+      }
       // v1.2 evidence for the W gates
       removalAtOrBeforeCollapse = collapseAt == null ? null : big.t <= collapseAt + 10 * 60;
       const byRemover = e.liq.events.filter((x) => x.from === big.from);
@@ -375,6 +382,8 @@ export function extract(e: Evidence): Features {
     largestRemovalAt,
     priceFrozenAfterRemoval,
     removalAtOrBeforeCollapse,
+    removalShareBefore,
+    removerSoldWithin60s,
     removerNetWithdrawer,
     removalSizeOk,
     peakLiquidityUsd,

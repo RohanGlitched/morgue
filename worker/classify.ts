@@ -7,7 +7,7 @@
  */
 import { RULES_VERSION } from "../src/core/causes";
 import { certificateHash } from "../src/core/certificate";
-import { classify } from "../src/core/rules/classify";
+import { classify, wGate } from "../src/core/rules/classify";
 import { extract, isNotable, strictDeath, T } from "../src/core/rules/features";
 import { getJSON, putJSON } from "../src/core/storage";
 import type { CaseFile, Evidence, IndexEntry, Trader, WalletRow } from "../src/core/types";
@@ -50,6 +50,7 @@ async function main() {
     const e = await getJSON<Evidence & { _stage: string }>(storage, f);
     if (e) all.push(e);
   }
+  const removalReserve = (await getJSON<Record<string, any>>(storage, "public/v1/removal-reserve.json")) ?? {};
   const funnel = (await getJSON<any>(storage, "private/work/funnel.json")) ?? {};
   await putJSON(storage, "private/work/sol.json", all.find((e) => Object.keys(e.solDaily ?? {}).length)?.solDaily ?? {});
   const devCount = new Map<string, number>();
@@ -76,6 +77,10 @@ async function main() {
     if ((e as any)._stage !== "examined") {
       bump("Holders never reached 100 (holders chart)");
       continue;
+    }
+    {
+      const rv = removalReserve[e.mint];
+      e.removalVault = rv ? { share: rv.share ?? null, preQuote: rv.preQuote ?? null, removedQuote: rv.removedQuote ?? null, error: rv.error } : null;
     }
     e.developerTokenCount = e.info?.developer ? devCount.get(e.info.developer) ?? 0 : 0;
     const f = extract(e);
@@ -197,7 +202,7 @@ async function main() {
       money: { in: Math.round(f.moneyIn), out: Math.round(f.moneyOut), profit: Math.round(f.profitTaken), loss: Math.round(f.lossTaken), traders: f.traderCount },
       shares: { zeroBuy: f.zeroBuyShare, early: f.earlyShare, developer: f.devShare },
       wallets,
-      removals: { count: f.removals, usd: Math.round(f.removedUsd), share: f.removalShare, role: f.removerRole, events: (e.liq?.events ?? []).slice(0, 60) },
+      removals: { count: f.removals, usd: Math.round(f.removedUsd), share: f.removalShare, shareBefore: f.removalShareBefore, soldWithin60s: f.removerSoldWithin60s, role: f.removerRole, events: (e.liq?.events ?? []).slice(0, 60) },
       window: e.windowTrades ? { from: e.windowTrades.from, to: e.windowTrades.to, sellers: f.windowSellers, topShare: f.topWindowSellerShare, sellUsd: f.windowSellUsd } : null,
       holders: { peak: f.holdersPeak, atDeath: f.holdersAtDeath, now: e.info?.holdersNow ?? null, series: e.holders ?? [] },
       developer: { address: dev, pctNow: e.info?.developerPct ?? null, sharedCount: e.developerTokenCount },
@@ -210,6 +215,7 @@ async function main() {
       peakClose: f.peakClose,
       sol7d: f.sol7d,
       strictDeath: strictDeath(e),
+      wGatePass: wGate(f, v.indicators),
       pending: f.pending,
       missing: f.missing,
       retrievedAt: e.snapshotAt,
