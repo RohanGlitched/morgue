@@ -61,7 +61,7 @@ export function Lookup({ chips = [], autoFocus = false, size = "lg" }: { chips?:
         </button>
       </div>
       <p id={`${id}-help`} className={err ? "fx-err" : "fx-help"} role={err ? "alert" : undefined}>
-        {err ?? "A token goes to its case file. A wallet goes to its graveyard check. Read only: nothing is signed."}
+        {err ?? "A token goes to its case file. A wallet goes to its wallet check. Read only: nothing is signed."}
       </p>
       {chips.length > 0 && (
         <ul className="chips" aria-label="Examples">

@@ -82,7 +82,7 @@ export default async function Home() {
               <div className="sb-row" key={row.t}>
                 <div className="sb-t"><b>{row.t}</b><span>{int(row.n)} tokens</span></div>
                 <div className="sb-bar" role="img" aria-label={`${row.t}: ${row.s.map((x) => `${x.b.name} ${pct(x.n / row.n, 0)}`).join(", ")}`}>
-                  {row.s.map((x) => <div key={x.b.k} style={{ flex: x.n, background: x.b.k === "U" ? "var(--bg)" : colorVar(x.b.k), boxShadow: x.b.k === "U" ? "inset 0 0 0 1.5px var(--c-U)" : undefined }} title={`${x.b.name}: ${x.n}`}>{x.n / row.n >= 0.07 && <span>{x.b.name} {pct(x.n / row.n, 0)}</span>}</div>)}
+                  {row.s.map((x) => <div key={x.b.k} style={{ flex: x.n, background: x.b.k === "U" ? "var(--bg)" : colorVar(x.b.k), boxShadow: x.b.k === "U" ? "inset 0 0 0 1.5px var(--c-U)" : undefined }} title={`${x.b.name}: ${x.n}`}>{x.b.k !== "U" && x.n / row.n >= 0.07 && <span>{x.b.name} {pct(x.n / row.n, 0)}</span>}</div>)}
                 </div>
               </div>))}
             <div className="keys">{BANDS.map((b) => <span key={b.k}><i style={{ background: b.k === "U" ? "var(--bg)" : colorVar(b.k), boxShadow: b.k === "U" ? "inset 0 0 0 1.5px var(--c-U)" : undefined }} />{b.name}</span>)}</div>
