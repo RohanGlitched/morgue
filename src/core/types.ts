@@ -115,6 +115,14 @@ export interface Features {
   remover: string | null;
   largestRemovalAt: number | null;
   priceFrozenAfterRemoval: boolean | null;
+  removalAtOrBeforeCollapse: boolean | null;
+  removerNetWithdrawer: boolean | null;
+  removalSizeOk: boolean | null;
+  peakLiquidityUsd: number | null;
+  /** v1.2: the token's holder history starts 30 or more days before the pool (an old token re-pooled) */
+  repooled: boolean;
+  /** v1.2: the recorded peak is after the time of death */
+  peakAfterDeath: boolean;
   minutesAfterGraduation: number | null;
   sol7d: number | null;
   holdersPeak: number | null;

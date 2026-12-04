@@ -39,6 +39,10 @@ export const T = {
   /** v1.1: a round-trip wallet has this many buys and sells with buy and sell totals within roundTripTolerance */
   roundTripMinTrades: 20,
   roundTripTolerance: 0.03,
+  /** v1.2 (revised after external review, Dec 5) */
+  removalMinUsd: 1000,
+  removalMinPeakLiqShare: 0.1,
+  repoolDays: 30,
 } as const;
 
 const DAY = 86400;
@@ -164,6 +168,10 @@ export function extract(e: Evidence): Features {
   let remover: string | null = null;
   let largestRemovalAt: number | null = null;
   let priceFrozenAfterRemoval: boolean | null = null;
+  let removalAtOrBeforeCollapse: boolean | null = null;
+  let removerNetWithdrawer: boolean | null = null;
+  let removalSizeOk: boolean | null = null;
+  let peakLiquidityUsd: number | null = null;
   const dev = e.info?.developer ?? null;
   if (!e.liq) missing.push("liquidity events");
   else if (!e.liq.tracked) missing.push("liquidity events (DEX not tracked)");
@@ -184,6 +192,19 @@ export function extract(e: Evidence): Features {
       }
       if (e.quoteBalanceNow == null) missing.push("pool composition");
       remover = big.from;
+      // v1.2 evidence for the W gates
+      removalAtOrBeforeCollapse = collapseAt == null ? null : big.t <= collapseAt + 10 * 60;
+      const byRemover = e.liq.events.filter((x) => x.from === big.from);
+      removerNetWithdrawer = sum(byRemover.filter((x) => x.kind === "remove").map((x) => x.usd)) > sum(byRemover.filter((x) => x.kind === "add").map((x) => x.usd));
+      let run = 0;
+      let peakLiq = 0;
+      for (const x of [...e.liq.events].sort((a, b) => a.t - b.t)) {
+        run += x.kind === "add" ? x.usd : -x.usd;
+        if (run > peakLiq) peakLiq = run;
+      }
+      peakLiquidityUsd = peakLiq > 0 ? peakLiq : null;
+      const winUsd = sum(win.map((x) => x.usd));
+      removalSizeOk = winUsd >= T.removalMinUsd && (peakLiq > 0 ? winUsd >= T.removalMinPeakLiqShare * peakLiq : true);
       const firstAdd = adds.length ? adds.reduce((a, b) => (b.t < a.t ? b : a)) : null;
       removerRole = remover === dev ? "developer" : firstAdd && remover === firstAdd.from ? "first-provider" : "other";
       if (
@@ -338,6 +359,15 @@ export function extract(e: Evidence): Features {
     remover,
     largestRemovalAt,
     priceFrozenAfterRemoval,
+    removalAtOrBeforeCollapse,
+    removerNetWithdrawer,
+    removalSizeOk,
+    peakLiquidityUsd,
+    repooled: (() => {
+      const h0 = e.holders && e.holders.length ? Math.min(...e.holders.map((h) => h[0])) : null;
+      return h0 != null && e.poolCreatedAt - h0 >= T.repoolDays * DAY;
+    })(),
+    peakAfterDeath: peakAt != null && peakAt > timeOfDeathAt,
     minutesAfterGraduation,
     sol7d,
     holdersPeak,

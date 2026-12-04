@@ -12,7 +12,7 @@ const base: Features = {
   moneyIn: 1e5, moneyOut: 5e4, profitTaken: 5e4, lossTaken: 5e4, traderCount: 50, roundTripWallets: 0, roundTripIn: 0,
   zeroBuyShare: 0.05, zeroBuyCount: 1, earlyShare: 0.1, devShare: 0, topProfitShare: 0.08, devWindowSellShare: 0,
   windowSellers: 5, topWindowSellerShare: 0.1, windowSellUsd: 5000,
-  removals: 0, removedUsd: 0, removalShare: null, removerRole: null, remover: null, largestRemovalAt: null, priceFrozenAfterRemoval: null,
+  removals: 0, removedUsd: 0, removalShare: null, removerRole: null, remover: null, largestRemovalAt: null, priceFrozenAfterRemoval: null, removalAtOrBeforeCollapse: null, removerNetWithdrawer: null, removalSizeOk: null, peakLiquidityUsd: null, repooled: false, peakAfterDeath: false,
   minutesAfterGraduation: null, sol7d: null, holdersPeak: 500, holdersAtDeath: 400, ageAtDeathHours: 400,
   origin: "pumpswap-manual", conditions: [], excluded: null, pending: false, missing: [],
 };
@@ -24,7 +24,7 @@ test("faded: slow fall, profit spread out", () => {
 });
 
 test("liquidity withdrawn by the developer, price frozen", () => {
-  const v = classify({ ...base, t90Min: 2, removals: 1, removedUsd: 40000, removalShare: 0.95, removerRole: "developer", priceFrozenAfterRemoval: true, topProfitShare: 0.4 });
+  const v = classify({ ...base, t90Min: 2, removals: 1, removedUsd: 40000, removalShare: 0.95, removerRole: "developer", priceFrozenAfterRemoval: true, topProfitShare: 0.4, removalAtOrBeforeCollapse: true, removerNetWithdrawer: true, removalSizeOk: true });
   assert.equal(v.code, "W1");
   assert.equal(v.status, "probable");
 });

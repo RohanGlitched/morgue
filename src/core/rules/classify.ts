@@ -75,11 +75,12 @@ export function allowed(c: CauseCode, mechanism: Features["mechanism"]): boolean
   return true;
 }
 
-export function classify(f: Features): Verdict {
-  const ind = indicators(f);
+export type RulesVersion = "1.1" | "1.2";
+
+function posteriors(f: Features, ind: Indicator[], banned: Set<CauseCode>) {
   const logp: Record<CauseCode, number> = {} as any;
   for (const c of CAUSE_KEYS) {
-    if (!allowed(c, f.mechanism)) {
+    if (!allowed(c, f.mechanism) || banned.has(c)) {
       logp[c] = -Infinity;
       continue;
     }
@@ -95,18 +96,43 @@ export function classify(f: Features): Verdict {
   const z = CAUSE_KEYS.reduce((a, c) => a + (logp[c] === -Infinity ? 0 : Math.exp(logp[c] - mx)), 0);
   const post: Record<CauseCode, number> = {} as any;
   for (const c of CAUSE_KEYS) post[c] = logp[c] === -Infinity ? 0 : Math.exp(logp[c] - mx) / z;
-  const ranked = [...CAUSE_KEYS].sort((a, b) => post[b] - post[a]);
-  const top = ranked[0];
+  return post;
+}
+
+/**
+ * v1.2 (revised after external review, Dec 5): W1 and W2 need the half-removed indicator, a removal at or before the collapse, a remover who
+ * is a net withdrawer, and a removal of at least $1,000 and 10% of peak liquidity; otherwise W is struck and the next cause stands.
+ * S needs the 20-sellers indicator; otherwise the verdict is undetermined (a fast fall with no identified mechanism).
+ */
+export function wGate(f: Features, ind: Indicator[]): boolean {
+  return ind.find((x) => x.id === "i1")!.met === true && f.removalAtOrBeforeCollapse === true && f.removerNetWithdrawer === true && f.removalSizeOk === true;
+}
+
+export function classify(f: Features, version: RulesVersion = "1.2"): Verdict {
+  const ind = indicators(f);
+  const banned = new Set<CauseCode>();
+  let post = posteriors(f, ind, banned);
+  let ranked = [...CAUSE_KEYS].sort((a, b) => post[b] - post[a]);
+  let top = ranked[0];
+  if (version === "1.2" && (top === "W1" || top === "W2") && !wGate(f, ind)) {
+    banned.add("W1");
+    banned.add("W2");
+    post = posteriors(f, ind, banned);
+    ranked = [...CAUSE_KEYS].sort((a, b) => post[b] - post[a]);
+    top = ranked[0];
+  }
   const rounded: Partial<Record<CauseCode, number>> = {};
   for (const c of CAUSE_KEYS) if (post[c] >= 0.005) rounded[c] = Math.round(post[c] * 1000) / 1000;
-
+  if (version === "1.2" && top === "S" && ind.find((x) => x.id === "i9")!.met === false) {
+    return { code: "U", status: "undetermined", top, posterior: rounded, possible: [], reason: "A fast fall with no identified mechanism: fewer than 20 wallets sold $500 or more.", indicators: ind };
+  }
   const missingDefining = DEFINING[top].filter((id) => ind.find((x) => x.id === id)!.met == null);
   if (missingDefining.length) {
     const what = missingDefining.map((id) => ind.find((x) => x.id === id)!.value).join("; ");
     return { code: "U", status: "undetermined", top, posterior: rounded, possible: [], reason: `Data needed for a call is missing (${what}).`, indicators: ind };
   }
   let status: Verdict["status"] = post[top] >= 0.6 ? "probable" : post[top] >= 0.4 ? "possible" : "undetermined";
-  let reason = status === "probable" ? `Probable cause ${post[top].toFixed(2)}.` : status === "possible" ? `No cause reaches 0.60; the two most likely are listed.` : `No cause reaches 0.40.`;
+  let reason = status === "probable" ? `Rule score ${post[top].toFixed(2)} (hand-set rules, not a calibrated probability).` : status === "possible" ? `No cause reaches 0.60; the two most likely are listed.` : `No cause reaches 0.40.`;
   if (top === "D" && status === "probable" && f.conditions.includes("X5")) {
     status = "possible";
     reason = "Developer address is shared with 3 or more tokens, so developer attribution is downgraded to possible.";

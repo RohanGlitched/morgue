@@ -1,6 +1,6 @@
 /** Morgue cause codes, mechanisms and contributing conditions (rules v1). Shared by worker and web. */
 
-export const RULES_VERSION = "1.1";
+export const RULES_VERSION = "1.2";
 
 export type CauseCode = "W1" | "W2" | "P" | "D" | "E" | "S" | "F";
 export type VerdictCode = CauseCode | "U";
@@ -63,17 +63,17 @@ export const CAUSES: Record<VerdictCode, CauseMeta> = {
   S: {
     code: "S",
     family: "S",
-    name: "Stampede",
-    short: "Stampede",
-    plain: "A fast fall driven by many sellers at once: 20 or more wallets sold $500 or more during the collapse and no single wallet dominated.",
+    name: "Stampede (no single seller)",
+    short: "Stampede (no single seller)",
+    plain: "A pattern, not a cause: a fast fall in which 20 or more wallets sold $500 or more during the collapse. It does not say why the fall started.",
     color: "#4652B5",
   },
   F: {
     code: "F",
     family: "F",
-    name: "Faded",
-    short: "Faded",
-    plain: "No shock. Trading thinned out over days or weeks until nothing was left, with profits spread across many wallets.",
+    name: "Faded (slow, no single shock)",
+    short: "Faded (slow, no single shock)",
+    plain: "A pattern, not a cause: no 90% fall within a day of the peak. Trading thinned out over days or weeks. It is the absence of a fast fall, not an identified cause.",
     color: "#3F8C57",
   },
   U: {
