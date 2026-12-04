@@ -82,6 +82,46 @@ v1.2 was written after these cases were scored, so this is not a test of v1.2.
 
 1 of 5 hits under v1.2.
 
+## Near-miss controls (set C, assembled Dec 4 after external review)
+
+The alive controls of set B sit far from the death screen (reserve at least $50,000 against a screen of under $5,000), so they cannot fail. Set C is the test that can: 60 tokens in the cohort roster with a reserve of $1,000 to under $5,000 that still trade (24h volume of at least $500), frozen and hashed before the death test was run (docs/setC-manifest.json, commit a8d33f2).
+
+**The death test called 36 of 60 dead (60% (95% CI 47 to 71%, n=60)).** Reading: the test's "real volume" floor is $100 or 0.5% of the token's own peak day, whichever is larger, so a token trading above $500 a day but below 0.5% of a large peak counts as dead. The median 24h volume of the 36 flagged tokens is about $1,150. Whether these are dead or merely dying is a matter of definition: the cohort's "dead" means "reserve under $5,000 and no day above the volume floor in 14 days", not "empty" and not "no trades". This is the most important caveat on the death test.
+
+Under the strict definition (reserve under $1,000 and no day with $100 or more of volume in the last 7 days) 0 of the 36 flagged controls are still flagged (0 of 60 overall). This is close to true by construction, because these controls hold at least $1,000 in the pool; the volume arm alone is met by 6 of the 36. So the strict definition does not flag tokens that are merely quiet, and the collapse definition is the one that is relative to each token's own peak.
+
+## Rules v1.2 on the same public cases (post hoc)
+
+v1.2 was written after these cases were scored, so this is not a test of v1.2.
+
+- null (set A, dev): public W1; v1.1 F; v1.2 F (probable): miss.
+- null (set A, held-out): public P; v1.1 U; v1.2 U (undetermined): miss.
+- LLAMA (set A, held-out): public D; v1.1 W2; v1.2 U (undetermined): miss.
+- PERCY (set A, dev): public D; v1.1 W2; v1.2 S (probable): miss.
+- MIKA (set B, n/a): public D; v1.1 S; v1.2 S (probable): miss.
+
+0 of 5 hits under v1.2.
+
+## Near-miss controls (set C, assembled Dec 4 after external review)
+
+The alive controls of set B sit far from the death screen (reserve at least $50,000 against a screen of under $5,000), so they cannot fail. Set C is the test that can: 60 tokens in the cohort roster with a reserve of $1,000 to under $5,000 that still trade (24h volume of at least $500), frozen and hashed before the death test was run (docs/setC-manifest.json, commit a8d33f2).
+
+**The death test called 36 of 60 dead (60% (95% CI 47 to 71%, n=60)).** Reading: the test's "real volume" floor is $100 or 0.5% of the token's own peak day, whichever is larger, so a token trading above $500 a day but below 0.5% of a large peak counts as dead. The median 24h volume of the 36 flagged tokens is about $1,150. Whether these are dead or merely dying is a matter of definition: the cohort's "dead" means "reserve under $5,000 and no day above the volume floor in 14 days", not "empty" and not "no trades". This is the most important caveat on the death test.
+
+Under the strict definition (reserve under $1,000 and no day with $100 or more of volume in the last 7 days) 0 of the 36 flagged controls are still flagged (0 of 60 overall). This is close to true by construction, because these controls hold at least $1,000 in the pool; the volume arm alone is met by 6 of the 36. So the strict definition does not flag tokens that are merely quiet, and the collapse definition is the one that is relative to each token's own peak.
+
+## Rules v1.2 on the same public cases (post hoc)
+
+v1.2 was written after these cases were scored, so this is not a test of v1.2.
+
+- null (set A, dev): public W1; v1.1 F; v1.2 F (probable): miss.
+- null (set A, held-out): public P; v1.1 U; v1.2 U (undetermined): miss.
+- LLAMA (set A, held-out): public D; v1.1 W2; v1.2 U (undetermined): miss.
+- PERCY (set A, dev): public D; v1.1 W2; v1.2 S (probable): miss.
+- MIKA (set B, n/a): public D; v1.1 S; v1.2 S (probable): miss.
+
+0 of 5 hits under v1.2.
+
 <!-- extras:start -->
 ## Gold set B (assembled Dec 4, after rules were frozen)
 
@@ -198,16 +238,15 @@ Full rows with each auditor's one-line reason are in `data/public/v1/audit.json`
 The auditors read raw evidence plus the v1.1 rule text and never saw a v1.2 label. v1.2 was written after seeing where v1.1 disagreed with them, so agreement here is not an out-of-sample test of v1.2 and is biased upward. The auditors are AI agents, not humans.
 
 - v1.1 agreement with the auditors' majority on the 114 sampled dead cases still in the cohort: 76% (95% CI 68 to 83%, n=114).
-- v1.2 agreement on the same cases: 75% (95% CI 67 to 82%, n=114). v1.2 does not improve agreement with the auditors: its changes are principled gates and exclusions, not tuning to them.
+- v1.2 agreement on the same cases: 82% (95% CI 74 to 88%, n=114). v1.2 does not improve agreement with the auditors: its changes are principled gates and exclusions, not tuning to them.
 - 6 sampled cases are excluded in v1.2 (old tokens re-pooled, or peak after death).
-  - E -> U: 6
+  - U -> S: 5
   - U -> E: 4
-  - U -> S: 4
-  - E -> S: 3
-  - D -> U: 2
-  - D -> W1: 2
-  - P -> U: 1
+  - U -> F: 3
+  - U -> P: 2
+  - U -> W1: 2
   - P -> NO_MAJORITY: 1
-  - D -> S: 1
-  - D -> F: 1
+  - S -> P: 1
+  - E -> S: 1
+  - U -> NO_MAJORITY: 1
 <!-- extras:end -->

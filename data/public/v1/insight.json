@@ -1,0 +1,71 @@
+{
+ "label": "Headline candidates from the supply-path reads (joined with the case files)",
+ "generatedAt": "2026-12-04T09:03:12.300Z",
+ "cohort": 1879,
+ "coverage": {
+  "tokensRead": 144,
+  "tokens": 144,
+  "share": 0.0768,
+  "top50ProfitShareCovered": 0.237,
+  "casesWith250kPlusProfit": 307,
+  "of250kPlusCovered": 70
+ },
+ "launchSlotOrTransferProfit": {
+  "n": 140,
+  "shareOfTop50Profit": 0.2757,
+  "ci95": {
+   "lo": 0.2011,
+   "hi": 0.3539
+  },
+  "shareOfCoveredTopWalletsProfit": 0.5155,
+  "ci95Covered": {
+   "lo": 0.4108,
+   "hi": 0.6177
+  },
+  "definition": "Realized profit of covered top wallets (top 6 to 10 per case, ranked by profit) that first acquired supply in the launch slot or by wallet-to-wallet transfer, divided by the case's top-50 realized profit. A lower bound: the other 40+ wallets are not read.",
+  "sentence": "Across 140 covered dead tokens (144 read, 7.7% of the 1879-token cohort), wallets that got supply in the launch slot or by transfer took at least 28% of the top-50 realised profit (95% interval 20% to 35%), and 52% of the profit of the top wallets that were read (41% to 62%). The first figure is a lower bound: only the top 6 to 10 wallets per case are read. Coverage is partial and was not chosen at random."
+ },
+ "preHeldSupplyByStrictDeath": {
+  "definition": "Pre-held supply: the share of supply held at creation by launch-slot bundle wallets (supply path, bundleShareCreation) is at least the threshold. 'Stopped' = strict death (pool under $1,000 and no day with $100 of volume in the last 7 days); the comparison group is every other covered token (collapsed but still trading).",
+  "byThreshold": [
+   {
+    "threshold": 0.2,
+    "stopped": {
+     "n": 11,
+     "k": 7,
+     "rate": 0.6363636363636364,
+     "lo": 0.35380117262012434,
+     "hi": 0.8483352901086686
+    },
+    "collapsedButTrading": {
+     "n": 91,
+     "k": 46,
+     "rate": 0.5054945054945055,
+     "lo": 0.40464975238357964,
+     "hi": 0.6058941596544205
+    },
+    "fisherTwoSidedP": 0.5290196593565837
+   },
+   {
+    "threshold": 0.5,
+    "stopped": {
+     "n": 11,
+     "k": 6,
+     "rate": 0.5454545454545454,
+     "lo": 0.2800915357859759,
+     "hi": 0.7872872851236217
+    },
+    "collapsedButTrading": {
+     "n": 91,
+     "k": 41,
+     "rate": 0.45054945054945056,
+     "lo": 0.352397684603342,
+     "hi": 0.552707107054656
+    },
+    "fisherTwoSidedP": 0.7503916346980652
+   }
+  ],
+  "result": "Not supported on the tokens read so far: launch-slot bundles held at least half of supply at creation in 6 of 11 tokens that truly stopped (55%, 95% 28% to 79%) against 41 of 91 collapsed-but-trading tokens (45%); Fisher exact p = 0.75. Do not headline it.",
+  "caveat": "Covered tokens are those the supply read reached (largest profit first), not a random sample; the stopped group is small. This is a candidate finding, reported with its interval and the exact test, not a validated one."
+ }
+}

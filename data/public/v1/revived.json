@@ -1,0 +1,48 @@
+{
+ "label": "Admitted tokens that have recovered above the death test and left the cohort. Their case numbers stay reserved.",
+ "n": 6,
+ "list": [
+  {
+   "mint": "3QS7ujjZbsGo9gi5YjZG2UFUML6xwEfujiSMsuus5xn8",
+   "symbol": "Quantcum",
+   "caseNo": "26-1404",
+   "revivedAt": null,
+   "reserveUsd": null
+  },
+  {
+   "mint": "AENK1YJ9978xp19xQLKat6eNmndf7Jg2FxFfKiwvpump",
+   "symbol": "LOUIE",
+   "caseNo": "26-0479",
+   "revivedAt": "2026-12-04T08:47:46.000Z",
+   "reserveUsd": 5172.01182539206
+  },
+  {
+   "mint": "E8TYqR58QyLvZLQb3pdNcZTXwWU2p9Ug5uocPfjUpump",
+   "symbol": "frohorse",
+   "caseNo": "26-0688",
+   "revivedAt": "2026-12-04T08:47:44.000Z",
+   "reserveUsd": 5031.816655584619
+  },
+  {
+   "mint": "F5WvFdG9sCfhv3bVYAMJNWiwpx5e3X2uvpXDtLtdsDJs",
+   "symbol": "Ash",
+   "caseNo": "26-1375",
+   "revivedAt": "2026-12-04T08:47:48.000Z",
+   "reserveUsd": 5152.135740914517
+  },
+  {
+   "mint": "GiRrLzdan5Gz31ngH4zgxk6ybYaryNVCSLdAJyn1pump",
+   "symbol": "SalaryCat",
+   "caseNo": "26-0325",
+   "revivedAt": "2026-12-04T08:47:45.000Z",
+   "reserveUsd": 5041.5306897371975
+  },
+  {
+   "mint": "HMYd9tosnUXuNHmq7pXmoePRVBLBBjA3JBfydq6upump",
+   "symbol": "SI276",
+   "caseNo": "26-1786",
+   "revivedAt": "2026-12-04T08:47:49.000Z",
+   "reserveUsd": 5057.7908605401635
+  }
+ ]
+}

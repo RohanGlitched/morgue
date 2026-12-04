@@ -314,7 +314,7 @@
   "D": "any"
  },
  "v12": {
-  "label": "Rules v1.2, revised after external review, Dec 5. v1.1 stays published as the preregistered result (data/public/v1/rules-v1.1/).",
+  "label": "Rules v1.2, revised after external review, Dec 4. v1.1 stays published as the preregistered result (data/public/v1/rules-v1.1/).",
   "changes": "docs/RULES-V1.2.md",
   "deathTest": "Dead means: the pool reserve is under $5,000 and no day in the last 14 had real trading volume (or, in the stricter arm, reserve under $1,000 and under $1,000 traded in 14 days). It does not mean the pool is empty: most dead tokens still hold $1,500 to $4,600 in the pool.",
   "holderFloor": "The megafilter prefilter is holder_count_min=300, so the effective floor on tokens is about 300 holders at the time of the screen; the 100-holder rule is a second check on the holder chart.",
@@ -388,7 +388,7 @@
    "field": "pool address, creation time, base and quote token",
    "plan": "Analyst",
    "use": "enumerate every PumpSwap and Meteora DAMM v2 pool by creation day",
-   "calls": 543
+   "calls": 554
   },
   {
    "path": "/onchain/networks/solana/tokens/multi/{mints}",
@@ -396,7 +396,7 @@
    "field": "total_reserve_in_usd, last_trade_timestamp, launchpad_details",
    "plan": "Paid",
    "use": "token-level death screen",
-   "calls": 583
+   "calls": 643
   },
   {
    "path": "/onchain/networks/solana/tokens/{mint}/top_traders",
@@ -404,7 +404,7 @@
    "field": "realized_pnl_usd, total_buy/sell_usd, total_buy_count, average_buy_price_usd",
    "plan": "Analyst (beta)",
    "use": "money in and out, profit shares, wallets with no purchase recorded",
-   "calls": 3039
+   "calls": 4060
   },
   {
    "path": "/onchain/networks/solana/pools/{pool}/ohlcv/day",
@@ -412,7 +412,7 @@
    "field": "close, volume per day",
    "plan": "Paid",
    "use": "peak, daily collapse, last day with real volume",
-   "calls": 2578
+   "calls": 3238
   },
   {
    "path": "/onchain/networks/solana/pools/{pool}/ohlcv/minute",
@@ -420,7 +420,7 @@
    "field": "close per minute",
    "plan": "Paid",
    "use": "time of collapse to the minute",
-   "calls": 3848
+   "calls": 3867
   },
   {
    "path": "/onchain/networks/solana/tokens/{mint}/info",
@@ -428,7 +428,7 @@
    "field": "developer_address, developer_holding_percentage, mint/freeze authority, holders, launchpad_details",
    "plan": "Paid",
    "use": "developer address, authorities, graduation record",
-   "calls": 2072
+   "calls": 2085
   },
   {
    "path": "/onchain/networks/solana/tokens/{mint}/holders_chart",
@@ -436,7 +436,7 @@
    "field": "holders over time",
    "plan": "Analyst (beta)",
    "use": "holders at peak and at death",
-   "calls": 2065
+   "calls": 2078
   },
   {
    "path": "/onchain/networks/solana/pools/{pool}/liquidity_events",
@@ -444,7 +444,7 @@
    "field": "kind, tx_from_address, quote/base amounts, volume_in_usd",
    "plan": "Analyst",
    "use": "who removed liquidity and how much",
-   "calls": 2115
+   "calls": 2123
   },
   {
    "path": "/onchain/networks/solana/pools/{pool}",
@@ -452,7 +452,7 @@
    "field": "quote_token_balance",
    "plan": "Paid",
    "use": "pool balance after the last removal (removal share)",
-   "calls": 311
+   "calls": 313
   },
   {
    "path": "/onchain/networks/solana/tokens/{mint}/trades/range",
@@ -460,7 +460,7 @@
    "field": "tx_from_address, kind, volume_in_usd, tx_hash",
    "plan": "Analyst",
    "use": "sellers during the collapse window",
-   "calls": 2599
+   "calls": 2604
   },
   {
    "path": "/coins/solana/market_chart",
@@ -484,7 +484,7 @@
    "field": "monthly call counter",
    "plan": "Paid",
    "use": "budget guard every 500 calls",
-   "calls": 40
+   "calls": 44
   }
  ],
  "attribution": {

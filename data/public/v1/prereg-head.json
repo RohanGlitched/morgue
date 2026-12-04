@@ -2,7 +2,7 @@
  "memo": "morgue:prereg:v1:df13f1f2671e3d452f7b74f551e4cf70fb1351dc4f55c905ccacfb3924f8dd40",
  "freezeCommit": "a31dfa7",
  "freezeTag": "v1.1-prereg",
- "chain": "manifest rebuilt from the freeze commit matches the memo; devnet memo read back: match",
+ "chain": "not-checked",
  "rows": [
   {
    "path": "docs/PREREGISTRATION.md",

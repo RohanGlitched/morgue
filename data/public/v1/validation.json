@@ -769,9 +769,9 @@
     "symbol": "LLAMA",
     "publicCode": "D",
     "v11": "W2",
-    "v12": "D",
-    "v12Status": "probable",
-    "hitV12": true
+    "v12": "U",
+    "v12Status": "undetermined",
+    "hitV12": false
    },
    {
     "set": "A",
@@ -794,11 +794,11 @@
     "hitV12": false
    }
   ],
-  "hits": 1,
+  "hits": 0,
   "n": 5
  },
  "nearMissControls": {
-  "label": "Near-miss controls (assembled Dec 5)",
+  "label": "Near-miss controls (assembled Dec 4)",
   "ranAt": "2026-12-04T07:06:43.000Z",
   "frozenSnapshotAt": 1796327627,
   "n": 60,
@@ -2001,48 +2001,48 @@
    "k": 87
   },
   "agreementV12": {
-   "value": 0.7543859649122807,
-   "lo": 0.6679340466169861,
-   "hi": 0.8242526638210146,
+   "value": 0.8245614035087719,
+   "lo": 0.7444999439278813,
+   "hi": 0.8834624107688783,
    "n": 114,
-   "k": 86
+   "k": 94
   },
   "byV12Cause": [
    {
     "cause": "P",
-    "n": 11,
-    "v12MajorityAgrees": 9,
+    "n": 9,
+    "v12MajorityAgrees": 8,
     "v11MajorityAgrees": 9
    },
    {
-    "cause": "F",
-    "n": 29,
-    "v12MajorityAgrees": 29,
-    "v11MajorityAgrees": 28
+    "cause": "U",
+    "n": 28,
+    "v12MajorityAgrees": 11,
+    "v11MajorityAgrees": 2
    },
    {
     "cause": "S",
-    "n": 36,
-    "v12MajorityAgrees": 35,
+    "n": 38,
+    "v12MajorityAgrees": 37,
     "v11MajorityAgrees": 35
    },
    {
+    "cause": "F",
+    "n": 27,
+    "v12MajorityAgrees": 27,
+    "v11MajorityAgrees": 28
+   },
+   {
     "cause": "D",
-    "n": 16,
+    "n": 8,
     "v12MajorityAgrees": 8,
     "v11MajorityAgrees": 8
    },
    {
     "cause": "E",
-    "n": 10,
+    "n": 2,
     "v12MajorityAgrees": 1,
     "v11MajorityAgrees": 1
-   },
-   {
-    "cause": "U",
-    "n": 10,
-    "v12MajorityAgrees": 2,
-    "v11MajorityAgrees": 2
    },
    {
     "cause": "W1",
@@ -2059,43 +2059,27 @@
   ],
   "confusionV12ToAuditorMajority": [
    {
-    "pair": "E -> U",
-    "n": 6
+    "pair": "U -> S",
+    "n": 5
    },
    {
     "pair": "U -> E",
     "n": 4
    },
    {
-    "pair": "U -> S",
-    "n": 4
-   },
-   {
-    "pair": "E -> S",
+    "pair": "U -> F",
     "n": 3
    },
    {
-    "pair": "D -> U",
+    "pair": "U -> P",
     "n": 2
    },
    {
-    "pair": "D -> W1",
+    "pair": "U -> W1",
     "n": 2
-   },
-   {
-    "pair": "P -> U",
-    "n": 1
    },
    {
     "pair": "P -> NO_MAJORITY",
-    "n": 1
-   },
-   {
-    "pair": "D -> S",
-    "n": 1
-   },
-   {
-    "pair": "D -> F",
     "n": 1
    },
    {
@@ -2103,11 +2087,11 @@
     "n": 1
    },
    {
-    "pair": "D -> NO_MAJORITY",
+    "pair": "E -> S",
     "n": 1
    },
    {
-    "pair": "D -> P",
+    "pair": "U -> NO_MAJORITY",
     "n": 1
    }
   ],
@@ -2126,7 +2110,7 @@
    {
     "mint": "27b3yPhPVJQzCSDtML8XTNVYQcNa2urnMZXgzGhfpump",
     "v11": "F",
-    "v12": "F",
+    "v12": "U",
     "auditors": [
      "F",
      "F",
@@ -2148,7 +2132,7 @@
    {
     "mint": "2Er3UtbQGWyNgeKMyUs218i11Z6v4gtfgwmqoSNPpump",
     "v11": "W2",
-    "v12": "D",
+    "v12": "U",
     "auditors": [
      "U",
      "U",
@@ -2203,7 +2187,7 @@
    {
     "mint": "38Yai6pCdeXkixtHUxFutsWK2vKNLZfPa8tW2HAhpump",
     "v11": "W1",
-    "v12": "E",
+    "v12": "U",
     "auditors": [
      "S",
      "S",
@@ -2214,7 +2198,7 @@
    {
     "mint": "3BAXtVzSRVnFHbdgJgBKQZaVvJpa6pLksAbBbXFppump",
     "v11": "E",
-    "v12": "E",
+    "v12": "U",
     "auditors": [
      "U",
      "U",
@@ -2324,7 +2308,7 @@
    {
     "mint": "4z74i8Jo5zTWkFyyrx5zuusLasgKu6JtREVKgKVSpump",
     "v11": "P",
-    "v12": "P",
+    "v12": "U",
     "auditors": [
      "S",
      "U",
@@ -2335,7 +2319,7 @@
    {
     "mint": "51rmodatSFEcZgzVohX97YXPnX5dh7RH5JXyxSoepump",
     "v11": "P",
-    "v12": "P",
+    "v12": "U",
     "auditors": [
      "P",
      "P",
@@ -2489,7 +2473,7 @@
    {
     "mint": "7gmxQoGqCNK9BJSaD5NNSPgCjpLV8eTSsStnhQuGArDM",
     "v11": "E",
-    "v12": "E",
+    "v12": "U",
     "auditors": [
      "U",
      "E",
@@ -2566,7 +2550,7 @@
    {
     "mint": "8JVtwRnDiDmjV2pSRTmqzPtXZyNdgUkpijrufgYJRARA",
     "v11": "F",
-    "v12": "F",
+    "v12": "U",
     "auditors": [
      "F",
      "F",
@@ -2577,7 +2561,7 @@
    {
     "mint": "8VxPcu3K5gVK7VzZu3XsA87ZahyF6GP4UaTs54bApump",
     "v11": "E",
-    "v12": "E",
+    "v12": "U",
     "auditors": [
      "S",
      "U",
@@ -2665,7 +2649,7 @@
    {
     "mint": "9xJtKxAcipy5K11nDgEAokNQ3AgGMGNT36zXebNipump",
     "v11": "W2",
-    "v12": "D",
+    "v12": "U",
     "auditors": [
      "S",
      "S",
@@ -2731,7 +2715,7 @@
    {
     "mint": "AoRPrSYKamhkuQzuPQv8gz2gzPmESyqzLvwnzUhBabdF",
     "v11": "E",
-    "v12": "E",
+    "v12": "U",
     "auditors": [
      "U",
      "U",
@@ -2874,7 +2858,7 @@
    {
     "mint": "CsUuToUBCnJcsvExCuu3ACMHr7JuMcujQiEwQqmvpump",
     "v11": "E",
-    "v12": "E",
+    "v12": "U",
     "auditors": [
      "S",
      "S",
@@ -2918,7 +2902,7 @@
    {
     "mint": "DNYRJmZuD7cx3rXjaoosQyDx5QBV8ZS3eBWWnUFbpump",
     "v11": "W2",
-    "v12": "D",
+    "v12": "U",
     "auditors": [
      "U",
      "U",
@@ -2973,7 +2957,7 @@
    {
     "mint": "DsAt1Hyn5T4u34rSbPHgSysGBYUF4qV5oPRxtrACHyHW",
     "v11": "U",
-    "v12": "U",
+    "v12": "S",
     "auditors": [
      "S",
      "U",
@@ -2995,7 +2979,7 @@
    {
     "mint": "EFYdWBh6hQJLduR4QYnLNKLMq93PLqjjU5WwhNPgpump",
     "v11": "W2",
-    "v12": "D",
+    "v12": "U",
     "auditors": [
      "F",
      "F",
@@ -3105,7 +3089,7 @@
    {
     "mint": "FgoLzGV2nVrghVHCWwAh6388iZkcLZSedykJ5trRpump",
     "v11": "W1",
-    "v12": "D",
+    "v12": "U",
     "auditors": [
      "W1",
      "W1",
@@ -3160,7 +3144,7 @@
    {
     "mint": "Gg36bR4gXvN1hqDu6eoFNynhpfxoYg8oe47a2teZpump",
     "v11": "W1",
-    "v12": "D",
+    "v12": "U",
     "auditors": [
      "W1",
      "W1",
@@ -3171,7 +3155,7 @@
    {
     "mint": "GgN3jfbg75SiW4qJKmak4VJrnWQvQdnUmN4NLHW5pump",
     "v11": "W2",
-    "v12": "D",
+    "v12": "U",
     "auditors": [
      "F",
      "S",
@@ -3182,7 +3166,7 @@
    {
     "mint": "GorDnf8Xfp9bWm9XCuzi7NXy7i5x5MRYZecrVbrWxVoA",
     "v11": "W1",
-    "v12": "D",
+    "v12": "U",
     "auditors": [
      "P",
      "P",
@@ -3314,7 +3298,7 @@
    {
     "mint": "NtDaaTE8nPf2jJKC8qxkSykskrq9FDeSustuTfzu6GC",
     "v11": "E",
-    "v12": "E",
+    "v12": "U",
     "auditors": [
      "U",
      "U",
@@ -3380,7 +3364,7 @@
    {
     "mint": "pumpgrWRAztPTe9HpqUUj23hWDcz1qvkbMRiDM6wint",
     "v11": "U",
-    "v12": "U",
+    "v12": "S",
     "auditors": [
      "S",
      "S",
@@ -3402,7 +3386,7 @@
    {
     "mint": "usns9FifkVUgxSx5K8PDnGQfceB7YkT6mBCg415zByD",
     "v11": "E",
-    "v12": "E",
+    "v12": "U",
     "auditors": [
      "U",
      "U",
@@ -8694,5 +8678,67 @@
    "The auditors are AI agents, not humans. Their agreement with the classifier shows the rules are readable and consistent, not that they match ground truth.",
    "The sample is stratified by the classifier's cause, so overall agreement is not a cohort-wide accuracy figure."
   ]
+ },
+ "recall": {
+  "label": "Cohort recall on documented dead tokens created inside the window",
+  "documentedDeadInWindow": 5,
+  "inCohort": 1,
+  "missing": [
+   {
+    "name": "Manlets",
+    "mint": "HM3Waj53kGVzW6eW3AzSH9gAPCzMy6t9qew6F6nDizjw",
+    "inCohort": false,
+    "removedBy": "Enumeration (stage A of the method): the pool search did not return the pool",
+    "detail": "Replaying the search for the pool's creation day: pool not returned with the 300-holder filter the cohort run used, and not returned without any holder filter (13 pools listed that day on that exchange). Holders now 3, 3 at most in the last 30 days, reserve now $0.",
+    "holdersNow": 3,
+    "peakHolders30d": 3,
+    "reserveNowUsd": 2.7827031896493472e-9,
+    "wouldHaveFailedHolderFilter": true,
+    "readAfterCohortRun": "2026-12-04T08:44:15.000Z"
+   },
+   {
+    "name": "LLAMA",
+    "mint": "8f5m7Y8po64WviteV1LKnN43M8Z8gUvDnNWRkDK1aSXo",
+    "inCohort": false,
+    "removedBy": "Enumeration (stage A of the method): the pool search did not return the pool",
+    "detail": "Replaying the search for the pool's creation day: pool not returned with the 300-holder filter the cohort run used, and not returned without any holder filter (25 pools listed that day on that exchange). Holders now 71, 72 at most in the last 30 days, reserve now $4,587.",
+    "holdersNow": 71,
+    "peakHolders30d": 72,
+    "reserveNowUsd": 4586.828346636706,
+    "wouldHaveFailedHolderFilter": true,
+    "readAfterCohortRun": "2026-12-04T08:44:15.000Z"
+   },
+   {
+    "name": "PERCY",
+    "mint": "2pA25N1kJdFMo5YApiykmsHWydXRnbb62cTXsr1NiZ5f",
+    "inCohort": false,
+    "removedBy": "Enumeration (stage A of the method): the pool search did not return the pool",
+    "detail": "Replaying the search for the pool's creation day: pool not returned with the 300-holder filter the cohort run used, and not returned without any holder filter (11 pools listed that day on that exchange). Holders now 559, 577 at most in the last 30 days, reserve now $2,916.",
+    "holdersNow": 559,
+    "peakHolders30d": 577,
+    "reserveNowUsd": 2916.3668669223143,
+    "wouldHaveFailedHolderFilter": false,
+    "readAfterCohortRun": "2026-12-04T08:44:15.000Z"
+   },
+   {
+    "name": "ONLYFANS",
+    "mint": "7oE8o8kS6iyn5GyGhaBoi2HNz9M9m6n7VEdUWaxpump",
+    "inCohort": false,
+    "removedBy": "Enumeration (stage A of the method): the pool search did not return the pool",
+    "detail": "Replaying the search for the pool's creation day: pool not returned with the 300-holder filter the cohort run used, and not returned without any holder filter (10 pools listed that day on that exchange). Holders now 40, 41 at most in the last 30 days, reserve now $2,140.",
+    "holdersNow": 40,
+    "peakHolders30d": 41,
+    "reserveNowUsd": 2139.5137592150336,
+    "wouldHaveFailedHolderFilter": true,
+    "readAfterCohortRun": "2026-12-04T08:44:15.000Z"
+   }
+  ],
+  "recallPoint": 0.2,
+  "recallWilson95": [
+   0.03622410822563066,
+   0.6244653729700049
+  ],
+  "reading": "Four of the five documented dead tokens in the window are not in the cohort. None was removed by a notability, death or exclusion screen: the pool search never returned them, with the 300-holder filter or without it. The cohort is therefore a lower bound of what died, and a sample of what the pool search lists, not a census. The cause shares describe that listed population.",
+  "enumerationTest": "A full enumeration-completeness test (compare the search with an independent list of graduations) was not run: no independent per-day list was available within the call budget."
  }
 }

@@ -14,25 +14,22 @@ v1.1 remains published, unchanged, as the preregistered result: `data/public/v1/
 | 6 | **The rule score is not a probability.** The "probable" label and its figure are labelled an uncalibrated rule score. Rule-uncertainty intervals (prior and table perturbed) and a cluster bootstrap by week of death are published beside the case-level interval. | Hand-set table, correlated indicators. |
 | 7 | **P: "acquired outside the pool".** Not implemented here. The chain agent's transfer-in output (`data/public/v1/supply/`) was not available to the rules in time; P keeps the v1.1 zero-buy definition and carries the bonding-curve caveat. | Honest scope. |
 
-## Cause counts, v1.1 against v1.2 on the same cohort
+## Cause counts, v1.1 against v1.2 (as amended Dec 4) on the same cohort
 
-Cohort: the 1,875 cases that remain after the exclusions (v1.1 had 1,921; the 46 removed are not in this table). Source: `data/public/v1/rules-diff.json`.
+Cohort: the 1,879 cases that remain after the exclusions and after six admitted tokens that have since recovered left the cohort (listed in `data/public/v1/revived.json`). v1.1 had 1,921 before exclusions. Source: `data/public/v1/rules-diff.json`. 152 cases change verdict between v1.1 and v1.2.
 
 | Code | v1.1 | v1.2 |
 |---|---|---|
-| S (stampede pattern) | 898 | 875 |
-| F (faded pattern) | 701 | 704 |
-| P | 75 | 75 |
-| E | 73 | 74 |
-| D | 14 | 41 |
+| S (stampede pattern) | 902 | 888 |
+| F (faded pattern) | 701 | 679 |
+| P | 75 | 62 |
+| E | 73 | 26 |
+| D | 14 | 14 |
 | W1 | 44 | 16 |
 | W2 | 6 | 0 |
-| U | 64 | 90 |
-| changed verdicts | | 60 |
+| U | 64 | 194 |
 
-Largest changes: S to U 26 (fewer than 20 sellers); W1 to D 22 and W2 to D 5 (the withdrawal gate fails and the developer-profit indicator is the next best); W1 to S 3; W1 to F 2.
-
-Against the blind audit (same labels, post hoc): v1.1 agreed with the AI auditors' majority on 76% (87 of 114 sampled dead cases still in the cohort), v1.2 on 75% (86 of 114). The v1.2 changes are gates written from the reviewers' texts, not fitted to the audit, and they do not improve agreement. The W to D moves are the weakest: two of the sampled D cases the auditors read as W1.
+**Dec 4 amendment (second review).** The first v1.2 only required a cause's defining indicator to be computable, so 27 cases the W gate struck became "developer selling" with the developer indicator unmet. A cause now needs its defining evidence met: W (the four-part gate), P (i3), D (i4), E (i5), S (i9), F (slow fall with i7 and i3 known and unmet). Causes without it are struck before the posterior is computed, so the hard verdicts and the soft cause shares are one estimand (liquidity removed is 16 hard cases, 0.85%, and the soft share agrees). Cases where every cause is struck are undetermined (U). For the record, the first v1.2 (before the amendment) gave S 875, F 704, P 75, E 74, D 41, W1 16, W2 0, U 90 on 1,875 cases. Exploratory, post hoc.
 
 ## What is not changed
 

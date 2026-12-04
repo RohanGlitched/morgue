@@ -1,16 +1,24 @@
 {
- "updatedAt": 1796368950,
- "snapshotAt": 1796327627,
+ "updatedAt": 1796374602,
+ "snapshotAt": 1796368787,
  "rules": "1.2",
- "cases": 1875,
+ "cases": 1879,
  "coingecko": {
-  "morgueCalls": 19822,
+  "morgueCalls": 21632,
   "morgueCeiling": 100000,
   "account": {
-   "at": "2026-12-04T01:40:29.786Z",
-   "used": 30970,
-   "remaining": 469030,
+   "at": "2026-12-04T08:47:52.000Z",
+   "used": 36539,
+   "remaining": 463461,
    "monthlyCredit": 500000
   }
+ },
+ "lastRefresh": {
+  "at": 1796374058,
+  "atIso": "2026-12-04T08:47:38.000Z",
+  "newDeaths": 0,
+  "reexaminedAfterHold": 0,
+  "calls": 11,
+  "cacheHits": 331
  }
 }

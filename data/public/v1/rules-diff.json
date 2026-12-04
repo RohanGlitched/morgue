@@ -1,8 +1,8 @@
 {
- "label": "Rules v1.2 (revised after external review, Dec 5) against v1.1 on the same admitted cohort",
- "n": 1875,
+ "label": "Rules v1.2 (revised after external review, Dec 4) against v1.1 on the same admitted cohort",
+ "n": 1879,
  "v11": {
-  "S": 898,
+  "S": 902,
   "F": 701,
   "E": 73,
   "U": 64,
@@ -12,26 +12,42 @@
   "W2": 6
  },
  "v12": {
-  "S": 875,
-  "F": 704,
-  "E": 74,
-  "U": 90,
-  "D": 41,
-  "P": 75,
+  "S": 888,
+  "F": 679,
+  "U": 194,
+  "D": 14,
+  "E": 26,
+  "P": 62,
   "W1": 16
  },
- "changed": 60,
+ "changed": 152,
  "transitions": [
   {
+   "change": "E -> U",
+   "n": 47
+  },
+  {
    "change": "S -> U",
-   "n": 26
+   "n": 27
   },
   {
-   "change": "W1 -> D",
-   "n": 22
+   "change": "W1 -> U",
+   "n": 25
   },
   {
-   "change": "W2 -> D",
+   "change": "F -> U",
+   "n": 23
+  },
+  {
+   "change": "P -> U",
+   "n": 11
+  },
+  {
+   "change": "U -> S",
+   "n": 8
+  },
+  {
+   "change": "W2 -> U",
    "n": 5
   },
   {
@@ -39,12 +55,8 @@
    "n": 3
   },
   {
-   "change": "W1 -> F",
+   "change": "P -> S",
    "n": 2
-  },
-  {
-   "change": "W1 -> E",
-   "n": 1
   },
   {
    "change": "W2 -> F",
@@ -68,6 +80,12 @@
     "poolCreatedAt": 1783148723
    },
    {
+    "mint": "3H7kMWRa7WfrpBGcyMpiAxkjBCc7k1pDShjQLDHJpump",
+    "symbol": "SD",
+    "reason": "repooled",
+    "poolCreatedAt": 1785004140
+   },
+   {
     "mint": "3dejiWxvpL6QH63rBE38fSrVbna8pVrKbmbPPDke7wuH",
     "symbol": "PCAT",
     "reason": "repooled",
@@ -80,28 +98,22 @@
     "poolCreatedAt": 1787510208
    },
    {
-    "mint": "3H7kMWRa7WfrpBGcyMpiAxkjBCc7k1pDShjQLDHJpump",
-    "symbol": "SD",
-    "reason": "repooled",
-    "poolCreatedAt": 1785004140
-   },
-   {
     "mint": "3v2ekTxcn6voD4RDzhwaf5z1VXFxGBxoUKEWZRfBpump",
     "symbol": "YUKI",
     "reason": "repooled",
     "poolCreatedAt": 1784179397
    },
    {
-    "mint": "4dYpZESEYsKZDk3gKbw9mpd2aMfmHgie7wbKpkQdpump",
-    "symbol": "T1K0",
-    "reason": "repooled",
-    "poolCreatedAt": 1792788932
-   },
-   {
     "mint": "4EKDKWJDrqrCQtAD6j9sM5diTeZiKBepkEB8GLP9Dark",
     "symbol": "USDARK",
     "reason": "repooled",
     "poolCreatedAt": 1791062087
+   },
+   {
+    "mint": "4dYpZESEYsKZDk3gKbw9mpd2aMfmHgie7wbKpkQdpump",
+    "symbol": "T1K0",
+    "reason": "repooled",
+    "poolCreatedAt": 1792788932
    },
    {
     "mint": "4g2ToCkuFSBdW8GTJWMgnL7hGH2b2G2WkxgmS87Rpump",
@@ -140,22 +152,10 @@
     "poolCreatedAt": 1785366954
    },
    {
-    "mint": "7bofgQf4HGnLxciuQ678ML26UzVBjYeEGgdbBkWYpump",
-    "symbol": "One",
-    "reason": "repooled",
-    "poolCreatedAt": 1785729179
-   },
-   {
     "mint": "7PnnmFGcWzwWs5tLaRfTjLSw1s4AJGdXbu3kyUkApump",
     "symbol": "LionDad",
     "reason": "peak-after-death",
     "poolCreatedAt": 1790736623
-   },
-   {
-    "mint": "7tsiSR4b774u1prqAxfcWKgfQYavCDNBwK3xyYG8eR3F",
-    "symbol": "SharkCAT",
-    "reason": "repooled",
-    "poolCreatedAt": 1784230633
    },
    {
     "mint": "7Tw72WbSmYEqJme8ZaFGnW9Ss7Y8eJNUYkzFrgWQpump",
@@ -164,16 +164,28 @@
     "poolCreatedAt": 1785799158
    },
    {
-    "mint": "7ursFQJE7UykT95cMCBErzq5sqEq9AJ6q11cWzAqMp5",
-    "symbol": "COUGH",
-    "reason": "repooled",
-    "poolCreatedAt": 1787855608
-   },
-   {
     "mint": "7VKG39KqGopTetYvgBA3WADEB7fiB3kMChqA6Lj8pump",
     "symbol": "UPVEMBER",
     "reason": "repooled",
     "poolCreatedAt": 1781614653
+   },
+   {
+    "mint": "7bofgQf4HGnLxciuQ678ML26UzVBjYeEGgdbBkWYpump",
+    "symbol": "One",
+    "reason": "repooled",
+    "poolCreatedAt": 1785729179
+   },
+   {
+    "mint": "7tsiSR4b774u1prqAxfcWKgfQYavCDNBwK3xyYG8eR3F",
+    "symbol": "SharkCAT",
+    "reason": "repooled",
+    "poolCreatedAt": 1784230633
+   },
+   {
+    "mint": "7ursFQJE7UykT95cMCBErzq5sqEq9AJ6q11cWzAqMp5",
+    "symbol": "COUGH",
+    "reason": "repooled",
+    "poolCreatedAt": 1787855608
    },
    {
     "mint": "7wcnnmEwS6sjdaN7o7cxAXYbRCmqerSUJv1sPUtg2xdd",
@@ -206,16 +218,16 @@
     "poolCreatedAt": 1789449724
    },
    {
-    "mint": "AiM8uL5p7YVeKxGaEayYy7zXyyfJMpTRecqNpMeApump",
-    "symbol": "Cocaine",
-    "reason": "repooled",
-    "poolCreatedAt": 1783112737
-   },
-   {
     "mint": "AKsiofzfj1U2YZRweks8qtuzk484MtaeYGiVhxXxpump",
     "symbol": "WAGMI",
     "reason": "repooled",
     "poolCreatedAt": 1786137732
+   },
+   {
+    "mint": "AiM8uL5p7YVeKxGaEayYy7zXyyfJMpTRecqNpMeApump",
+    "symbol": "Cocaine",
+    "reason": "repooled",
+    "poolCreatedAt": 1783112737
    },
    {
     "mint": "CAMJCW5oNwSKtVbaS3GSqjwZ75MXKmgYgs7Bemui4dVq",
@@ -234,6 +246,12 @@
     "symbol": "TRUMPTV",
     "reason": "repooled",
     "poolCreatedAt": 1790026260
+   },
+   {
+    "mint": "DVee9B1Ja8pRWRLLruUAaN4Q7zHMh1x5CzdFat98iYv",
+    "symbol": "WIF",
+    "reason": "repooled",
+    "poolCreatedAt": 1784993211
    },
    {
     "mint": "DdLAc65EoiqmWN5ovfTsWUQZyYPQt5y3NK42BJrupump",
@@ -260,10 +278,10 @@
     "poolCreatedAt": 1791316485
    },
    {
-    "mint": "DVee9B1Ja8pRWRLLruUAaN4Q7zHMh1x5CzdFat98iYv",
-    "symbol": "WIF",
+    "mint": "FLowDnsiwYzFQRziTbg4ojLEPWiFXqB9TXu8GVGuChyg",
+    "symbol": "ECR",
     "reason": "repooled",
-    "poolCreatedAt": 1784993211
+    "poolCreatedAt": 1786564429
    },
    {
     "mint": "FfKbf617RoZZLdngUntSNDSGx8bwxfNhW5acpJQSpump",
@@ -290,12 +308,6 @@
     "poolCreatedAt": 1787591836
    },
    {
-    "mint": "FLowDnsiwYzFQRziTbg4ojLEPWiFXqB9TXu8GVGuChyg",
-    "symbol": "ECR",
-    "reason": "repooled",
-    "poolCreatedAt": 1786564429
-   },
-   {
     "mint": "GgPEigvRUuWRf256egenFe3KrQSH8u7ba2C9TdLFpump",
     "symbol": "ASI",
     "reason": "peak-after-death",
@@ -308,6 +320,12 @@
     "poolCreatedAt": 1793527364
    },
    {
+    "mint": "HLwEJQVzs7SvjXuXpBTRHaLp5S6uWoWTUhLjJxBfy1c7",
+    "symbol": "LAPTOP",
+    "reason": "repooled",
+    "poolCreatedAt": 1780857366
+   },
+   {
     "mint": "HajYqbuw1i6bTyyD9UMfWfUyedYPSHpjHBa6fTMA8GRV",
     "symbol": "PSYCHO",
     "reason": "repooled",
@@ -318,12 +336,6 @@
     "symbol": "SUSCAT",
     "reason": "repooled",
     "poolCreatedAt": 1783519039
-   },
-   {
-    "mint": "HLwEJQVzs7SvjXuXpBTRHaLp5S6uWoWTUhLjJxBfy1c7",
-    "symbol": "LAPTOP",
-    "reason": "repooled",
-    "poolCreatedAt": 1780857366
    },
    {
     "mint": "JB1diNdtXQgY6qPVUdim22nJrXe7LBAYPFKDYVKwpump",
