@@ -52,12 +52,12 @@ export async function POST(req: Request, { params }: { params: Promise<{ mint: s
     // On devnet this is a labelled demonstration of practice tokens (a devnet wallet cannot hold a real case token).
     // On mainnet it buries the signer's account of exactly this mint.
     const demo = actionCluster() === "devnet";
-    const { built, pick, cluster } = await buildActionBurial(account, demo ? undefined : mint);
+    const { built, pick, cluster } = await buildActionBurial(account, { only: demo ? undefined : mint });
     return NextResponse.json(
       { type: "transaction", transaction: built.transactions[0], message: demo ? `Devnet demonstration: burns and closes ${pick.length} practice account${pick.length === 1 ? "" : "s"} and returns ${(built.lamportsReturned / 1e9).toFixed(6)} SOL of devnet rent to you. It does not touch ${mint.slice(0, 4)}… or anything on mainnet.` : `Burns and closes ${pick.length} account on ${cluster} and returns ${(built.lamportsReturned / 1e9).toFixed(6)} SOL of rent to you. Burning cannot be undone.` },
       { headers: actionHeaders() },
     );
   } catch (e) {
-    return NextResponse.json({ message: (e as Error).message }, { status: 422, headers: actionHeaders() });
+    return NextResponse.json({ message: (e as Error).message }, { status: (e as any).status === 503 ? 503 : 422, headers: actionHeaders() });
   }
 }

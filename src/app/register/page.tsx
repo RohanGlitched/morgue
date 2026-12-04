@@ -15,19 +15,19 @@ export const metadata: Metadata = {
 
 type Burial = VerifiedBurial & { ok: true };
 
-async function readRegister(cluster: Cluster, reg: string): Promise<{ burials: Burial[]; rejected: number; error: string | null }> {
+async function readRegister(cluster: Cluster, reg: string): Promise<{ burials: Burial[]; rejected: number; unchecked: number; error: string | null }> {
   try {
     const r = await readVerifiedRegister(cluster, reg);
-    return { burials: r.burials.map((b) => ({ ...b, ok: true as const })), rejected: r.rejected, error: null };
+    return { burials: r.burials.map((b) => ({ ...b, ok: true as const })), rejected: r.rejected, unchecked: r.unchecked, error: null };
   } catch {
-    return { burials: [], rejected: 0, error: "The Solana RPC did not answer just now. This page reloads every minute; nothing is lost." };
+    return { burials: [], rejected: 0, unchecked: 0, error: "The Solana RPC did not answer just now. This page reloads every minute; nothing is lost." };
   }
 }
 
 export default async function RegisterPage() {
   const cluster: Cluster = process.env.SOLANA_CLUSTER === "mainnet-beta" ? "mainnet-beta" : "devnet";
   const reg = process.env.MORGUE_REGISTER_ADDRESS || "";
-  const { burials, rejected, error } = reg ? await readRegister(cluster, reg) : { burials: [], rejected: 0, error: "No register address is configured on this deployment." };
+  const { burials, rejected, unchecked, error } = reg ? await readRegister(cluster, reg) : { burials: [], rejected: 0, unchecked: 0, error: "No register address is configured on this deployment." };
   const ok = burials;
   const tokens = ok.reduce((a, b) => a + b.accounts, 0);
   const wallets = new Set(ok.map((b) => b.wallet)).size;
@@ -131,7 +131,7 @@ export default async function RegisterPage() {
           </ul>
         </>
       )}
-      <p className="note">The latest 40 verified burials among the last 150 finalized transactions that list the register address{rejected ? `; ${rejected} lookalike or failed ${rejected === 1 ? "transaction was" : "transactions were"} left out` : ""}. SOL returned is what the closed accounts held, read from the chain. {cluster === "devnet" ? "These are devnet burials, made with test tokens." : ""}</p>
+      <p className="note">The latest 40 verified burials among the last 150 finalized transactions that list the register address{rejected ? `; ${rejected} lookalike or failed ${rejected === 1 ? "transaction was" : "transactions were"} left out` : ""}{unchecked ? `; ${unchecked} could not be fetched just now and are retried on the next load` : ""}. SOL returned is what the closed accounts held, read from the chain. {cluster === "devnet" ? "These are devnet burials, made with test tokens." : ""}</p>
       <Attribution>Token labels in the wallet check come from Coingecko.</Attribution>
     </div>
   );

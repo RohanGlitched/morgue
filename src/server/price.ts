@@ -33,8 +33,3 @@ export async function vitalsFor(mints: string[]): Promise<{ vitals: Map<string, 
   }
   return { vitals: out, ok };
 }
-
-/** The value guard: burial of an account worth this much or more needs an explicit override. */
-export const VALUE_GUARD_USD = 5;
-/** A token still trading more than this in 24 hours is not buried, whatever the register says. */
-export const LIVE_VOLUME_USD = 1000;

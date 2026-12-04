@@ -29,6 +29,8 @@ export function checkRelay(signedB64: string, receipt: unknown): { ok: true } | 
   const d = decodeBurial(wire);
   if (!d.ok) return { ok: false, error: "This is not a Morgue burial transaction: " + d.problems[0] };
   const s = secret();
+  // fail closed in production: without a secret there is nothing to prove Morgue built the transaction
+  if (!s && process.env.NODE_ENV === "production") return { ok: false, error: "The relay is not configured on this deployment." };
   if (s) {
     const want = receiptFor(signedB64);
     const got = typeof receipt === "string" ? receipt : "";

@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { BASE58, buildBurial, ineligible, RpcUnavailable, scanTokenAccounts, sendSigned, type Cluster } from "@/core/solana";
 import { getIndex } from "@/server/data";
-import { LIVE_VOLUME_USD, VALUE_GUARD_USD, vitalsFor } from "@/server/price";
+import { assertBurnable, GuardError } from "@/server/guard";
 import { checkRelay, limited, receiptFor } from "@/server/relay";
 
 export const dynamic = "force-dynamic";
@@ -33,22 +33,11 @@ export async function POST(req: Request) {
   if (bad.length) return NextResponse.json({ error: `Not eligible: ${bad.map(([k, r]) => `${k.slice(0, 4)}… ${r}`).join("; ")}` }, { status: 400 });
   const idx = await getIndex();
   const reg = new Map(idx.cases.map((c) => [c.mint, c]));
-  if (cluster === "mainnet-beta") {
-    // Server-side guards, whatever the browser says. Fail closed when Coingecko cannot be reached.
-    const { vitals, ok } = await vitalsFor(pick.map((a) => a.mint));
-    if (!ok) return NextResponse.json({ error: "Coingecko did not answer, so Morgue cannot check what these tokens are worth. Nothing was prepared; try again in a minute." }, { status: 503 });
-    const allow = new Set<string>(Array.isArray(body.allowValuable) ? body.allowValuable.map(String) : []);
-    const refuse: string[] = [];
-    for (const a of pick) {
-      const v = vitals.get(a.mint);
-      const c = reg.get(a.mint);
-      const value = (v?.priceUsd ?? 0) * a.uiAmount;
-      const label = c?.symbol ?? a.mint.slice(0, 4) + "…";
-      if (!c && !(v && (v.reserveUsd ?? 0) < 1000 && (v.volume24h ?? 0) < 100)) refuse.push(`${label}: no Morgue case file and not confirmed dead by Coingecko`);
-      else if ((v?.volume24h ?? 0) >= LIVE_VOLUME_USD) refuse.push(`${label}: traded $${Math.round(v!.volume24h!).toLocaleString("en-US")} in the last 24 hours, so it is not dead`);
-      else if (value >= VALUE_GUARD_USD && !allow.has(a.pubkey)) refuse.push(`${label}: worth about $${value.toFixed(2)} now (limit $${VALUE_GUARD_USD}); sell it or allow it explicitly`);
-    }
-    if (refuse.length) return NextResponse.json({ error: "Not buried: " + refuse.join("; ") }, { status: 409 });
+  try {
+    await assertBurnable(cluster, pick, (m) => reg.get(m), new Set<string>(Array.isArray(body.allowValuable) ? body.allowValuable.map(String) : []));
+  } catch (e) {
+    if (e instanceof GuardError) return NextResponse.json({ error: e.message }, { status: e.status });
+    throw e;
   }
   const labels: Record<string, string> = body.labels && typeof body.labels === "object" ? body.labels : {};
   for (const a of pick) if (reg.has(a.mint)) labels[a.mint] = reg.get(a.mint)!.symbol;
