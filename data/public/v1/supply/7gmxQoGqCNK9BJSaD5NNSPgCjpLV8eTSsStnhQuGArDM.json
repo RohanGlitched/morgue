@@ -253,10 +253,10 @@
   "funders": []
  },
  "chainCheck": {
-  "agreesWithLabel": true,
-  "reason": "label is E; no launch-slot bundle, outside-pool transfer majority or non-exchange funder cluster found among the readable top wallets",
-  "labelCode": "E",
-  "labelStatus": "possible",
+  "agreesWithLabel": null,
+  "reason": "label is undetermined",
+  "labelCode": "U",
+  "labelStatus": "undetermined",
   "signals": [],
   "bundleShare": 0,
   "outsidePoolShare": 0

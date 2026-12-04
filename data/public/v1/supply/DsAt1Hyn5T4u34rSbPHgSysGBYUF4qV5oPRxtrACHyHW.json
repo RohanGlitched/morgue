@@ -70,7 +70,8 @@
     "tx": "3GGePXAzMQ6hMcoLYgmDVyFx9FPTbdeGLQS3Muzb9yVDf96P9YAWSvhM9u3MVmBcySJ2Pgie3juKfGofgkmWQnoR",
     "sol": 6.3261,
     "t": 1787959053,
-    "hub": null
+    "hub": "hub",
+    "tokensSeenIn": 3
    },
    "acquiredInLaunchSlot": false,
    "acquiredOutsidePool": false
@@ -121,7 +122,8 @@
     "tx": "4CMGV3sbC16xEaJbYhZgnaku6isMi4jQnAtoDSzYzvTnJx59j7DEDc9TekUD2Fw1msJtd7VvbghBbsYuubs8V3t",
     "sol": 0.01,
     "t": 1785880437,
-    "hub": null
+    "hub": "hub",
+    "tokensSeenIn": 3
    },
    "acquiredInLaunchSlot": false,
    "acquiredOutsidePool": false
@@ -313,14 +315,16 @@
  "funderClustersExcluded": {
   "rule": "exchange hot wallets (known list) and any funder seen across 3 or more tokens in this dataset",
   "funders": [
+   "hub:DQ5JWbJyWdJeyBxZuuyu36sUBud6L6wo3aN1QC1bRmsR",
+   "hub:AgmLJBMDCqWynYnQiPCuj9ewsNNsBJXyzoUhD9LJzN51",
    "Bybit Wallet 10:iGdFcQoyR2MwbXMHQskhmNsqddZ6rinsipHc4TNSdwu"
   ]
  },
  "chainCheck": {
-  "agreesWithLabel": null,
-  "reason": "label is undetermined",
-  "labelCode": "U",
-  "labelStatus": "undetermined",
+  "agreesWithLabel": true,
+  "reason": "label is S; no launch-slot bundle, outside-pool transfer majority or non-exchange funder cluster found among the readable top wallets",
+  "labelCode": "S",
+  "labelStatus": "probable",
   "signals": [],
   "bundleShare": 0,
   "outsidePoolShare": 0

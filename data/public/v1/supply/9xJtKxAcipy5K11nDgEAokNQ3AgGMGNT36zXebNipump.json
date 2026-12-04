@@ -483,10 +483,10 @@
   ]
  },
  "chainCheck": {
-  "agreesWithLabel": true,
-  "reason": "the listed developer address matches the creator read from chain",
-  "labelCode": "D",
-  "labelStatus": "probable",
+  "agreesWithLabel": null,
+  "reason": "label is undetermined",
+  "labelCode": "U",
+  "labelStatus": "undetermined",
   "signals": [
    "74% of supply was bought in the launch slot",
    "93% of the top wallets' profit sits with wallets that first received tokens by transfer"

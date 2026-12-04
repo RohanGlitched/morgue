@@ -214,7 +214,8 @@
     "tx": "tUJVpCwE2AhXPqb2fp72xc6sEN9us7m7BTkpkJZYgMRpyeJusSxPB7iepMWyT5jvsdsyYVuA1K7pQD3KU9r64P2",
     "sol": 0.247,
     "t": 1776853342,
-    "hub": null
+    "hub": "hub",
+    "tokensSeenIn": 3
    },
    "acquiredInLaunchSlot": false,
    "acquiredOutsidePool": false
@@ -430,13 +431,15 @@
  "funderClustersNonHub": [],
  "funderClustersExcluded": {
   "rule": "exchange hot wallets (known list) and any funder seen across 3 or more tokens in this dataset",
-  "funders": []
+  "funders": [
+   "hub:BY4StcU9Y2BpgH8quZzorg31EGE4L1rjomN8FNsCBEcx"
+  ]
  },
  "chainCheck": {
-  "agreesWithLabel": false,
-  "reason": "label is F, but 73% of the top wallets' profit sits with wallets that first received tokens by transfer: it reads as a bundled launch",
-  "labelCode": "F",
-  "labelStatus": "probable",
+  "agreesWithLabel": null,
+  "reason": "label is undetermined",
+  "labelCode": "U",
+  "labelStatus": "undetermined",
   "signals": [
    "73% of the top wallets' profit sits with wallets that first received tokens by transfer"
   ],

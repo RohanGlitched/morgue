@@ -309,7 +309,8 @@
     "tx": "9jLrpxU1QwnRU83WtkbawLB59uPzwEgRbBA5gjfPd42vW6GGCFystz56XSXLYzGRiV4GZzqJJc13YARgxQCF7WT",
     "sol": 0.01,
     "t": 1790307863,
-    "hub": null
+    "hub": "hub",
+    "tokensSeenIn": 3
    },
    "acquiredInLaunchSlot": false,
    "acquiredOutsidePool": false
@@ -389,13 +390,15 @@
  "funderClustersNonHub": [],
  "funderClustersExcluded": {
   "rule": "exchange hot wallets (known list) and any funder seen across 3 or more tokens in this dataset",
-  "funders": []
+  "funders": [
+   "hub:AgmLJBMDCqWynYnQiPCuj9ewsNNsBJXyzoUhD9LJzN51"
+  ]
  },
  "chainCheck": {
-  "agreesWithLabel": true,
-  "reason": "label is pre-held supply; chain read agrees: 55% of supply was bought in the launch slot",
-  "labelCode": "P",
-  "labelStatus": "possible",
+  "agreesWithLabel": null,
+  "reason": "label is undetermined",
+  "labelCode": "U",
+  "labelStatus": "undetermined",
   "signals": [
    "55% of supply was bought in the launch slot"
   ],

@@ -405,10 +405,10 @@
   "funders": []
  },
  "chainCheck": {
-  "agreesWithLabel": false,
-  "reason": "label is E, but 82% of supply was bought in the launch slot: it reads as a bundled launch",
-  "labelCode": "E",
-  "labelStatus": "possible",
+  "agreesWithLabel": null,
+  "reason": "label is undetermined",
+  "labelCode": "U",
+  "labelStatus": "undetermined",
   "signals": [
    "82% of supply was bought in the launch slot"
   ],

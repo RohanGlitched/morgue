@@ -303,7 +303,8 @@
     "tx": "2ot8HAkraiteuuKpHRcPQvAM1Sp6fkadnegH94WZiwUp67iA98jFKCgkXbCzQeELZddhVXUusfzFwxnhyyiGac2p",
     "sol": 1.04,
     "t": 1793356597,
-    "hub": null
+    "hub": "hub",
+    "tokensSeenIn": 3
    },
    "acquiredInLaunchSlot": false,
    "acquiredOutsidePool": false
@@ -357,13 +358,15 @@
  "funderClustersNonHub": [],
  "funderClustersExcluded": {
   "rule": "exchange hot wallets (known list) and any funder seen across 3 or more tokens in this dataset",
-  "funders": []
+  "funders": [
+   "hub:DQ5JWbJyWdJeyBxZuuyu36sUBud6L6wo3aN1QC1bRmsR"
+  ]
  },
  "chainCheck": {
-  "agreesWithLabel": true,
-  "reason": "label is E; no launch-slot bundle, outside-pool transfer majority or non-exchange funder cluster found among the readable top wallets",
-  "labelCode": "E",
-  "labelStatus": "possible",
+  "agreesWithLabel": null,
+  "reason": "label is undetermined",
+  "labelCode": "U",
+  "labelStatus": "undetermined",
   "signals": [],
   "bundleShare": 0.1421,
   "outsidePoolShare": 0.3098

@@ -289,7 +289,8 @@
     "tx": "4WeenV7vageEdEvsuJbBCQbu7ytc1VkihYP6F5acA8QjrfHWGddpzrUj9tm6dkoJRgjbhuFyfsAXRSJfPvtAFsAK",
     "sol": 0.0164,
     "t": 1772440376,
-    "hub": null
+    "hub": "hub",
+    "tokensSeenIn": 3
    },
    "acquiredInLaunchSlot": false,
    "acquiredOutsidePool": false
@@ -431,6 +432,7 @@
   "funders": [
    "Binance 2:5tzFkiKscXHK5ZXCGbXZxdw7gTjjD1mBwuoFbhUvuAi9",
    "KuCoin Hot Wallet:BmFdpraQhkiDQE6SnfG5omcA1VwzqfXrwtNYBwWTymy6",
+   "hub:BY4StcU9Y2BpgH8quZzorg31EGE4L1rjomN8FNsCBEcx",
    "Bybit Wallet 10:iGdFcQoyR2MwbXMHQskhmNsqddZ6rinsipHc4TNSdwu"
   ]
  },

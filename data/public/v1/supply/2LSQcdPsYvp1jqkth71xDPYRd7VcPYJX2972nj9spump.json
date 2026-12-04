@@ -210,7 +210,7 @@
     "sol": 0.9917,
     "t": 1792547559,
     "hub": "hub",
-    "tokensSeenIn": 5
+    "tokensSeenIn": 7
    },
    "acquiredInLaunchSlot": false,
    "acquiredOutsidePool": true
@@ -460,10 +460,10 @@
   ]
  },
  "chainCheck": {
-  "agreesWithLabel": true,
-  "reason": "the listed developer address matches the creator read from chain",
-  "labelCode": "D",
-  "labelStatus": "probable",
+  "agreesWithLabel": null,
+  "reason": "label is undetermined",
+  "labelCode": "U",
+  "labelStatus": "undetermined",
   "signals": [
    "76% of supply was bought in the launch slot",
    "69% of the top wallets' profit sits with wallets that first received tokens by transfer"

@@ -547,7 +547,7 @@
   "agreesWithLabel": true,
   "reason": "label is pre-held supply; chain read agrees: 71% of supply was bought in the launch slot",
   "labelCode": "P",
-  "labelStatus": "possible",
+  "labelStatus": "probable",
   "signals": [
    "71% of supply was bought in the launch slot",
    "83% of the top wallets' profit sits with wallets that first received tokens by transfer"

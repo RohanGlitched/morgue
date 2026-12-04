@@ -364,10 +364,10 @@
   ]
  },
  "chainCheck": {
-  "agreesWithLabel": false,
-  "reason": "label is E, but 96% of the top wallets' profit sits with wallets that first received tokens by transfer: it reads as a bundled launch",
-  "labelCode": "E",
-  "labelStatus": "possible",
+  "agreesWithLabel": null,
+  "reason": "label is undetermined",
+  "labelCode": "U",
+  "labelStatus": "undetermined",
   "signals": [
    "96% of the top wallets' profit sits with wallets that first received tokens by transfer"
   ],

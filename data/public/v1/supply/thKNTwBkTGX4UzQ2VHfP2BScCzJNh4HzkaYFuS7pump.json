@@ -283,10 +283,10 @@
   "funders": []
  },
  "chainCheck": {
-  "agreesWithLabel": null,
-  "reason": "label is undetermined",
-  "labelCode": "U",
-  "labelStatus": "undetermined",
+  "agreesWithLabel": false,
+  "reason": "label is S, but 56% of the top wallets' profit sits with wallets that first received tokens by transfer: it reads as a bundled launch",
+  "labelCode": "S",
+  "labelStatus": "probable",
   "signals": [
    "56% of the top wallets' profit sits with wallets that first received tokens by transfer"
   ],

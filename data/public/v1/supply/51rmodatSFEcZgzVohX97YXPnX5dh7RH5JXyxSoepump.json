@@ -359,10 +359,10 @@
   "funders": []
  },
  "chainCheck": {
-  "agreesWithLabel": false,
-  "reason": "label is pre-held supply, but no launch-slot bundle, outside-pool transfer or non-exchange funder cluster was found among the readable top wallets",
-  "labelCode": "P",
-  "labelStatus": "possible",
+  "agreesWithLabel": null,
+  "reason": "label is undetermined",
+  "labelCode": "U",
+  "labelStatus": "undetermined",
   "signals": [],
   "bundleShare": 0,
   "outsidePoolShare": 0

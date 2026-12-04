@@ -191,8 +191,11 @@
     "address": "5T6z6EuYVbpBRrXeHMc1yDbPADKxT7LX3yxmxYDGBzUY",
     "tx": "7EhUncdkbifjpATm45yvUwA9G74i5bAkC7jtAdqzXNTd7PDZbUp7J8uMsc1v7fdQBM5GHJWhRTzRmHYr1fXBNBf",
     "sol": 13.232,
-    "t": 1793572110
-   }
+    "t": 1793572110,
+    "hub": null
+   },
+   "acquiredInLaunchSlot": true,
+   "acquiredOutsidePool": false
   },
   {
    "address": "6mFkwuyZyBkfhA5fBrHMQFWFUTmdrjRMCw4GJ2m46fuo",
@@ -218,8 +221,11 @@
     "address": "5T6z6EuYVbpBRrXeHMc1yDbPADKxT7LX3yxmxYDGBzUY",
     "tx": "VYFpzs1EicJHj8DF1ihxRYfRx9DuLPJb3epQPKS75bVjsWPzy8Q82kRns18kaazaZtineabh6kxPvjeg6YLMytg",
     "sol": 19.9081,
-    "t": 1793572110
-   }
+    "t": 1793572110,
+    "hub": null
+   },
+   "acquiredInLaunchSlot": true,
+   "acquiredOutsidePool": false
   },
   {
    "address": "5TQwUNLU7i8jhh9y2wQMX7MAc9QsZo77H4BakeEhHXxi",
@@ -245,8 +251,11 @@
     "address": "5T6z6EuYVbpBRrXeHMc1yDbPADKxT7LX3yxmxYDGBzUY",
     "tx": "2BjNn5MANKjbpMr11rr2U5UY2uvj9QSXMvTrWBZRwXU2r32ynrtXvm3K52b1oUj8Tvkm6j83ZVjDZSMe2fyMCBWV",
     "sol": 8.889,
-    "t": 1793572110
-   }
+    "t": 1793572110,
+    "hub": null
+   },
+   "acquiredInLaunchSlot": true,
+   "acquiredOutsidePool": false
   },
   {
    "address": "7GwKYUcEddM4wi5BGJGLgiZdYEBiax6S2gotUzfiVgxE",
@@ -272,8 +281,11 @@
     "address": "5T6z6EuYVbpBRrXeHMc1yDbPADKxT7LX3yxmxYDGBzUY",
     "tx": "62FaWUFScy5fJEhHHkESoBhNrGSDJzREY5ub6WSoQYKk7aR7VnH4LxPrZ8dGwbME2DELSw3Ww3KP53UtzD153A8X",
     "sol": 5.9297,
-    "t": 1793572110
-   }
+    "t": 1793572110,
+    "hub": null
+   },
+   "acquiredInLaunchSlot": true,
+   "acquiredOutsidePool": false
   },
   {
    "address": "FLsefdNVznuwV5y1hCn3Ev7nUevi8f2Zfh3jx7F6W8B7",
@@ -299,8 +311,11 @@
     "address": "5T6z6EuYVbpBRrXeHMc1yDbPADKxT7LX3yxmxYDGBzUY",
     "tx": "5BE37d2AYrWsysA8NeFKjiiYeEKNZgpGAC5q5A3LCwQokAbudFwmMkeNw8JRRCHK8TyrDZrQUMwWdvUBTt3edwGU",
     "sol": 29.9576,
-    "t": 1793572110
-   }
+    "t": 1793572110,
+    "hub": null
+   },
+   "acquiredInLaunchSlot": true,
+   "acquiredOutsidePool": false
   },
   {
    "address": "7HospQnXYQUab8pzovneSM5qBdDEWH3EZnaiGkucyZHK",
@@ -326,8 +341,11 @@
     "address": "5T6z6EuYVbpBRrXeHMc1yDbPADKxT7LX3yxmxYDGBzUY",
     "tx": "3LiNhS7ixU89X9jZMSRJpQn8yPP3Se1YwAHk3agDvZyYyuwEFAbUbK7yfeynUDrPZozUSKgGCgsyMsRWmHi6jHnT",
     "sol": 4.2127,
-    "t": 1793572110
-   }
+    "t": 1793572110,
+    "hub": null
+   },
+   "acquiredInLaunchSlot": true,
+   "acquiredOutsidePool": false
   }
  ],
  "outsidePool": {
@@ -392,7 +410,11 @@
   "largestFunderCluster": 6,
   "largestFunderClusterProfitUsd": 334275,
   "developerCheck": "match",
-  "recurringShareOfTopProfit": 0
+  "recurringShareOfTopProfit": 0,
+  "largestFunderClusterNonHub": 6,
+  "largestFunderClusterNonHubProfitUsd": 334275,
+  "largestFunderClusterNonHubProfitShare": 1,
+  "launchSlotOrTransferShareOfTopWalletProfit": 1
  },
  "coverage": {
   "status": "partial",
@@ -400,5 +422,45 @@
   "walletsInboundReadable": "6/6",
   "walletsFunderTraced": "6/6",
   "notes": []
- }
+ },
+ "funderClustersNonHub": [
+  {
+   "funder": "5T6z6EuYVbpBRrXeHMc1yDbPADKxT7LX3yxmxYDGBzUY",
+   "wallets": [
+    "2BxhkJWayYKHyQ5mMcNMy73PfBD592VnaYGhE9y2rRUp",
+    "6mFkwuyZyBkfhA5fBrHMQFWFUTmdrjRMCw4GJ2m46fuo",
+    "5TQwUNLU7i8jhh9y2wQMX7MAc9QsZo77H4BakeEhHXxi",
+    "7GwKYUcEddM4wi5BGJGLgiZdYEBiax6S2gotUzfiVgxE",
+    "FLsefdNVznuwV5y1hCn3Ev7nUevi8f2Zfh3jx7F6W8B7",
+    "7HospQnXYQUab8pzovneSM5qBdDEWH3EZnaiGkucyZHK"
+   ],
+   "size": 6,
+   "realizedUsd": 334275,
+   "txs": [
+    "7EhUncdkbifjpATm45yvUwA9G74i5bAkC7jtAdqzXNTd7PDZbUp7J8uMsc1v7fdQBM5GHJWhRTzRmHYr1fXBNBf",
+    "VYFpzs1EicJHj8DF1ihxRYfRx9DuLPJb3epQPKS75bVjsWPzy8Q82kRns18kaazaZtineabh6kxPvjeg6YLMytg",
+    "2BjNn5MANKjbpMr11rr2U5UY2uvj9QSXMvTrWBZRwXU2r32ynrtXvm3K52b1oUj8Tvkm6j83ZVjDZSMe2fyMCBWV",
+    "62FaWUFScy5fJEhHHkESoBhNrGSDJzREY5ub6WSoQYKk7aR7VnH4LxPrZ8dGwbME2DELSw3Ww3KP53UtzD153A8X",
+    "5BE37d2AYrWsysA8NeFKjiiYeEKNZgpGAC5q5A3LCwQokAbudFwmMkeNw8JRRCHK8TyrDZrQUMwWdvUBTt3edwGU",
+    "3LiNhS7ixU89X9jZMSRJpQn8yPP3Se1YwAHk3agDvZyYyuwEFAbUbK7yfeynUDrPZozUSKgGCgsyMsRWmHi6jHnT"
+   ]
+  }
+ ],
+ "funderClustersExcluded": {
+  "rule": "exchange hot wallets (known list) and any funder seen across 3 or more tokens in this dataset",
+  "funders": []
+ },
+ "chainCheck": {
+  "agreesWithLabel": false,
+  "reason": "label is S, but 83% of supply was bought in the launch slot; 6 top wallets first funded by one non-exchange address hold 100% of the top wallets' profit: it reads as a bundled launch",
+  "labelCode": "S",
+  "labelStatus": "probable",
+  "signals": [
+   "83% of supply was bought in the launch slot",
+   "6 top wallets first funded by one non-exchange address hold 100% of the top wallets' profit"
+  ],
+  "bundleShare": 0.8321,
+  "outsidePoolShare": 0
+ },
+ "rulesVersion": "1.2"
 }

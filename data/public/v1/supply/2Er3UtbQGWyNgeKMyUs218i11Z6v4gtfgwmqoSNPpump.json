@@ -283,10 +283,10 @@
   "funders": []
  },
  "chainCheck": {
-  "agreesWithLabel": false,
-  "reason": "the developer address listed by Coingecko is not the creator read from chain",
-  "labelCode": "D",
-  "labelStatus": "probable",
+  "agreesWithLabel": null,
+  "reason": "label is undetermined",
+  "labelCode": "U",
+  "labelStatus": "undetermined",
   "signals": [],
   "bundleShare": 0,
   "outsidePoolShare": 0

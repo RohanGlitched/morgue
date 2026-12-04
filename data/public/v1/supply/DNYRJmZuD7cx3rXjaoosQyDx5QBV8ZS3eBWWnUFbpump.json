@@ -329,9 +329,9 @@
  },
  "chainCheck": {
   "agreesWithLabel": null,
-  "reason": "developer address could not be checked against chain",
-  "labelCode": "D",
-  "labelStatus": "probable",
+  "reason": "label is undetermined",
+  "labelCode": "U",
+  "labelStatus": "undetermined",
   "signals": [],
   "bundleShare": 0.0021,
   "outsidePoolShare": 0
