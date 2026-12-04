@@ -167,5 +167,25 @@
     },
     "explorer": "https://explorer.solana.com/tx/2utEeSiSCrH8qAM3q2BFVg5UjbDgeN5oVKpttADhvxDbiCTyPYRCkb9FT1NPuPfkPmu6j6AxJPcZxVkjfSjKyoKa?cluster=devnet",
     "accountsAfter": 0
+  },
+  "poisonPill": {
+    "label": "Poison pill: a paused Token-2022 account in the wallet does not block the Blink",
+    "at": "2026-12-04T09:48:54.287Z",
+    "wallet": "AR1Kvjcuh82hLBjsMxab3GrAojDuL41SMcHeLm2XHrjM",
+    "pausedMint": "9UsWwRDdErV94ouUhX6EhRHyGbi7jcCZUT2dxHkbVZQy",
+    "pauseSignature": "juiiPC9VCdqbkiTqxsY2mGCMXMgabWE8n5ssVe9NwHZPfUc1eypiFEG6KFWjwBGVtvvAMZzAuirSh6bwcY2GSgj",
+    "scanFlaggedPaused": true,
+    "accountsBefore": 4,
+    "blink": {
+      "status": 200,
+      "message": "Burns and closes 3 practice accounts on devnet and returns 0.002276 SOL of rent to you. 1 account was left out by the safety checks. Burning cannot be undone."
+    },
+    "burialSignature": "57egqh2uRhaCty28dc9HDkowhRWFVpPrec4tsUXv7YhKbgSvdLn8ytuP8fPfjN1Rc8Fom6ajX3CoYo1Ce5KqWpKB",
+    "burialOk": true,
+    "accountsAfter": 1,
+    "remainingIsThePausedOne": true,
+    "siteBuildOfPausedAccountOnly": {
+      "error": "Not eligible: H5ap… Skipped: the token's issuer has paused it, so it cannot be burned right now"
+    }
   }
 }
