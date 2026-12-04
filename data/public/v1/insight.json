@@ -1,29 +1,56 @@
 {
+ "frozen": true,
+ "versionId": "insight-v1-chain-agg-v1-n255",
+ "aggregateVersion": "chain-agg-v1-n255",
+ "aggregateFrozenAt": 1796379424,
  "label": "Headline candidates from the supply-path reads (joined with the case files)",
- "generatedAt": "2026-12-04T09:03:12.300Z",
+ "generatedAt": "2026-12-04T10:18:48.916Z",
  "cohort": 1879,
  "coverage": {
-  "tokensRead": 144,
-  "tokens": 144,
-  "share": 0.0768,
-  "top50ProfitShareCovered": 0.237,
+  "tokensRead": 255,
+  "tokens": 255,
+  "share": 0.1357,
+  "top50ProfitShareCovered": 0.4019,
   "casesWith250kPlusProfit": 307,
-  "of250kPlusCovered": 70
+  "of250kPlusCovered": 185
+ },
+ "chainCheck": {
+  "agrees": 135,
+  "disagrees": 85,
+  "notChecked": 35,
+  "note": "see chainCheck in each file; disagreement means the chain read points to launch-slot concentration, outside-pool transfer or a non-exchange funder cluster where the label assumes broad buying"
+ },
+ "bundledLaunch": {
+  "flagged": 94,
+  "readable": 249,
+  "multiSigner": 75,
+  "equalSlice": 49
+ },
+ "developerMismatchRate": {
+  "mismatch": 46,
+  "readable": 211,
+  "rate": 0.218,
+  "strongBasisOnly": {
+   "mismatch": 45,
+   "readable": 210,
+   "rate": 0.2143
+  },
+  "note": "readable = the listed developer and an on-chain creator were both available. strong = creator read from the pump.fun bonding-curve account; weak = pool-creation fee payer for other launch paths."
  },
  "launchSlotOrTransferProfit": {
-  "n": 140,
-  "shareOfTop50Profit": 0.2757,
+  "n": 255,
+  "shareOfTop50Profit": 0.2187,
   "ci95": {
-   "lo": 0.2011,
-   "hi": 0.3539
+   "lo": 0.1711,
+   "hi": 0.2671
   },
-  "shareOfCoveredTopWalletsProfit": 0.5155,
+  "shareOfCoveredTopWalletsProfit": 0.4524,
   "ci95Covered": {
-   "lo": 0.4108,
-   "hi": 0.6177
+   "lo": 0.3686,
+   "hi": 0.528
   },
   "definition": "Realized profit of covered top wallets (top 6 to 10 per case, ranked by profit) that first acquired supply in the launch slot or by wallet-to-wallet transfer, divided by the case's top-50 realized profit. A lower bound: the other 40+ wallets are not read.",
-  "sentence": "Across 140 covered dead tokens (144 read, 7.7% of the 1879-token cohort), wallets that got supply in the launch slot or by transfer took at least 28% of the top-50 realised profit (95% interval 20% to 35%), and 52% of the profit of the top wallets that were read (41% to 62%). The first figure is a lower bound: only the top 6 to 10 wallets per case are read. Coverage is partial and was not chosen at random."
+  "sentence": "Across 255 dead tokens read on chain (13.6% of the 1879-token cohort, holding 40.2% of all top-50 profit), wallets that got supply in the launch slot or by transfer took at least 21.9% of the top-50 realised profit (95% interval 17.1 to 26.7%), and 45.2% of the profit of the top wallets that were read (36.9 to 52.8%). The first figure is a lower bound: only the top 6 to 10 wallets per case are read. Coverage is partial and was not chosen at random."
  },
  "preHeldSupplyByStrictDeath": {
   "definition": "Pre-held supply: the share of supply held at creation by launch-slot bundle wallets (supply path, bundleShareCreation) is at least the threshold. 'Stopped' = strict death (pool under $1,000 and no day with $100 of volume in the last 7 days); the comparison group is every other covered token (collapsed but still trading).",
@@ -31,41 +58,41 @@
    {
     "threshold": 0.2,
     "stopped": {
-     "n": 11,
+     "n": 14,
      "k": 7,
-     "rate": 0.6363636363636364,
-     "lo": 0.35380117262012434,
-     "hi": 0.8483352901086686
+     "rate": 0.5,
+     "lo": 0.2679920230881164,
+     "hi": 0.7320079769118836
     },
     "collapsedButTrading": {
-     "n": 91,
-     "k": 46,
-     "rate": 0.5054945054945055,
-     "lo": 0.40464975238357964,
-     "hi": 0.6058941596544205
+     "n": 168,
+     "k": 89,
+     "rate": 0.5297619047619048,
+     "lo": 0.45446878609194,
+     "hi": 0.6037243883905216
     },
-    "fisherTwoSidedP": 0.5290196593565837
+    "fisherTwoSidedP": 0.9999999999999788
    },
    {
     "threshold": 0.5,
     "stopped": {
-     "n": 11,
+     "n": 14,
      "k": 6,
-     "rate": 0.5454545454545454,
-     "lo": 0.2800915357859759,
-     "hi": 0.7872872851236217
+     "rate": 0.42857142857142855,
+     "lo": 0.21380798780428648,
+     "hi": 0.6740935558247106
     },
     "collapsedButTrading": {
-     "n": 91,
-     "k": 41,
-     "rate": 0.45054945054945056,
-     "lo": 0.352397684603342,
-     "hi": 0.552707107054656
+     "n": 168,
+     "k": 76,
+     "rate": 0.4523809523809524,
+     "lo": 0.3790202664788051,
+     "hi": 0.5278706543492566
     },
-    "fisherTwoSidedP": 0.7503916346980652
+    "fisherTwoSidedP": 1
    }
   ],
-  "result": "Not supported on the tokens read so far: launch-slot bundles held at least half of supply at creation in 6 of 11 tokens that truly stopped (55%, 95% 28% to 79%) against 41 of 91 collapsed-but-trading tokens (45%); Fisher exact p = 0.75. Do not headline it.",
+  "result": "Not supported on the tokens read so far: launch-slot bundles held at least half of supply at creation in 6 of 14 tokens that truly stopped (43%, 95% 21% to 67%) against 76 of 168 collapsed-but-trading tokens (45%); Fisher exact p = 1.00. Do not headline it.",
   "caveat": "Covered tokens are those the supply read reached (largest profit first), not a random sample; the stopped group is small. This is a candidate finding, reported with its interval and the exact test, not a validated one."
  }
 }

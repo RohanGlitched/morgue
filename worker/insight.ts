@@ -34,7 +34,9 @@ function fisher(a: number, b: number, c: number, d: number) {
 const sup = J("data/public/v1/supply/index.json");
 const idx = J("data/public/v1/index.json");
 const cohort = (idx.cases ?? idx).length;
-const ls = sup.launchSlotOrTransferProfit;
+// the headline figure comes from the chain agent's FROZEN aggregate, never from the live index (which changes with every run)
+const agg = J("data/public/v1/supply/aggregate-frozen.json");
+const ls = agg;
 
 const rows: { mint: string; strict: boolean | null; bundle: number | null }[] = [];
 for (const f of readdirSync(path.join(ROOT, "data/public/v1/supply"))) {
@@ -65,12 +67,16 @@ if (existsSync(frozenPath) && JSON.parse(readFileSync(frozenPath, "utf8")).froze
 }
 const out = {
   frozen: true,
-  versionId: `insight-v1-${new Date().toISOString().slice(0, 10)}-supply${sup.generatedAt}-n${ls?.n}`,
-  supplyGeneratedAt: sup.generatedAt,
+  versionId: `insight-v1-${agg.version}`,
+  aggregateVersion: agg.version,
+  aggregateFrozenAt: agg.frozenAt,
   label: "Headline candidates from the supply-path reads (joined with the case files)",
   generatedAt: new Date().toISOString(),
   cohort,
-  coverage: { tokensRead: sup.tokensCovered, ...sup.coverageOfCohort },
+  coverage: { tokensRead: agg.n, ...agg.coverageOfCohort },
+  chainCheck: agg.chainCheck,
+  bundledLaunch: agg.bundledLaunch,
+  developerMismatchRate: agg.developerMismatchRate,
   launchSlotOrTransferProfit: {
     n: ls?.n,
     shareOfTop50Profit: ls?.shareOfTop50Profit,
@@ -79,7 +85,7 @@ const out = {
     ci95Covered: ls?.ci95BootstrapCoveredWallets,
     definition: ls?.definition,
     sentence: ls
-      ? `Across ${ls.n} covered dead tokens (${sup.tokensCovered} read, ${(100 * (sup.coverageOfCohort?.share ?? 0)).toFixed(1)}% of the ${cohort}-token cohort), wallets that got supply in the launch slot or by transfer took at least ${pct(ls.shareOfTop50Profit)} of the top-50 realised profit (95% interval ${pct(ls.ci95Bootstrap.lo)} to ${pct(ls.ci95Bootstrap.hi)}), and ${pct(ls.shareOfCoveredTopWalletsProfit)} of the profit of the top wallets that were read (${pct(ls.ci95BootstrapCoveredWallets.lo)} to ${pct(ls.ci95BootstrapCoveredWallets.hi)}). The first figure is a lower bound: only the top 6 to 10 wallets per case are read. Coverage is partial and was not chosen at random.`
+      ? `Across ${ls.n} dead tokens read on chain (${(100 * (agg.coverageOfCohort?.share ?? 0)).toFixed(1)}% of the ${cohort}-token cohort, holding ${(100 * (agg.coverageOfCohort?.top50ProfitShareCovered ?? 0)).toFixed(1)}% of all top-50 profit), wallets that got supply in the launch slot or by transfer took at least ${(100 * ls.shareOfTop50Profit).toFixed(1)}% of the top-50 realised profit (95% interval ${(100 * ls.ci95Bootstrap.lo).toFixed(1)} to ${(100 * ls.ci95Bootstrap.hi).toFixed(1)}%), and ${(100 * ls.shareOfCoveredTopWalletsProfit).toFixed(1)}% of the profit of the top wallets that were read (${(100 * ls.ci95BootstrapCoveredWallets.lo).toFixed(1)} to ${(100 * ls.ci95BootstrapCoveredWallets.hi).toFixed(1)}%). The first figure is a lower bound: only the top 6 to 10 wallets per case are read. Coverage is partial and was not chosen at random.`
       : null,
   },
   preHeldSupplyByStrictDeath: {

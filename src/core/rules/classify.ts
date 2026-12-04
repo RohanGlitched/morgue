@@ -151,7 +151,8 @@ export function decideV12(ind: Indicator[], mechanism: Features["mechanism"], wP
   const rounded: Partial<Record<CauseCode, number>> = {};
   for (const c of CAUSE_KEYS) if (post[c] >= 0.005) rounded[c] = Math.round(post[c] * 1000) / 1000;
   if (allBanned) {
-    return { code: "U", status: "undetermined", top: freeRanked[0], posterior: rounded, possible: [], reason: "No cause has its defining evidence met (a fast or slow fall was found, but no mechanism indicator is met).", indicators: ind };
+    const pullSell = ind.find((x) => x.id === "i13")?.met === true && ind.find((x) => x.id === "i1")?.met === false;
+    return { code: "U", status: "undetermined", top: freeRanked[0], posterior: rounded, possible: [], reason: pullSell ? "Part of the pool was pulled and the withdrawn tokens were sold into it within 60 seconds (a pull-and-sell), but the pull took under half of the pool, so no liquidity cause is assigned." : "No cause has its defining evidence met (a fast or slow fall was found, but no mechanism indicator is met).", indicators: ind };
   }
   const missingDefining = DEFINING[top].filter((id) => ind.find((x) => x.id === id)!.met == null);
   if (missingDefining.length) {

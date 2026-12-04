@@ -94,6 +94,25 @@ if (existsSync(P("data/public/v1/recall-probe.json")) && existsSync(P("data/publ
     enumerationTest: "A full enumeration-completeness test (compare the search with an independent list of graduations) was not run: no independent per-day list was available within the call budget.",
   };
 }
+if (existsSync(P("data/public/v1/supply/aggregate-frozen.json"))) {
+  const ag = J("data/public/v1/supply/aggregate-frozen.json");
+  const cc = ag.chainCheck;
+  const checkable = cc.agrees + cc.disagrees;
+  const w = wilson(cc.disagrees, checkable);
+  v.onChainSpotCheck = {
+    label: "On-chain spot check of the labels",
+    version: ag.version,
+    tokensRead: ag.n,
+    checkable,
+    agrees: cc.agrees,
+    disagrees: cc.disagrees,
+    notChecked: cc.notChecked,
+    disagreeRate: cc.disagrees / checkable,
+    disagreeWilson95: [w.lo, w.hi],
+    note: cc.note,
+    caveat: "Coverage is not random: tokens were read in order of profit, largest first, so this describes the bigger cases and not the whole cohort. 'Disagrees' means the chain read points to launch-slot concentration, an outside-pool transfer or a non-exchange funder cluster where the label assumes broad buying; it is not a count of wrong labels.",
+  };
+}
 writeFileSync(P("data/public/v1/validation.json"), JSON.stringify(v, null, 1));
 
 let mdPre = "";
