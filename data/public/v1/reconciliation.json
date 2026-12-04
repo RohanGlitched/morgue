@@ -1,0 +1,158 @@
+{
+ "rules": "1.1",
+ "checkedAt": "2026-12-04T03:05:47.524Z",
+ "claim": {
+  "source": "PoolScope live page /pullers, read on 4 Dec 2026",
+  "text": "99.6% of pullers are the token's developer (1,107 of 1,111), pools created from 1 Dec 2026",
+  "note": "Quoted as published; Morgue has not audited their data."
+ },
+ "populations": [
+  {
+   "tracker": "Live trackers that start on 1 Dec 2026 (PoolScope, halflife)",
+   "unit": "new pool or token followed forward from its first minute",
+   "filter": "for PoolScope: at least $12,500 of real quote-side liquidity",
+   "period": "1 Dec 2026 onward",
+   "sees": "pools that drain; attribution of the remover from liquidity_events"
+  },
+  {
+   "tracker": "Morgue",
+   "unit": "token that died and had real money in",
+   "filter": "PumpSwap and Meteora DAMM v2 pools, token-level death test, at least $25,000 bought by non-round-trip wallets among the 50 most profitable wallets, at least 100 holders at peak",
+   "period": "pools created 16 May to 15 Nov 2026",
+   "sees": "cause of death, including deaths with no liquidity event at all"
+  }
+ ],
+ "morgue": {
+  "n": 1921,
+  "casesWithRemovalEvent": {
+   "value": 0.12753774076002083,
+   "lo": 0.11336058941967068,
+   "hi": 0.1432015583887588,
+   "n": 1921,
+   "k": 245
+  },
+  "removerRole": {
+   "developer": {
+    "value": 0.20408163265306123,
+    "lo": 0.15836666638902108,
+    "hi": 0.2589330044460995,
+    "n": 245,
+    "k": 50
+   },
+   "firstProvider": {
+    "value": 0.5265306122448979,
+    "lo": 0.464083596845721,
+    "hi": 0.5881585016311303,
+    "n": 245,
+    "k": 129
+   },
+   "other": {
+    "value": 0.2693877551020408,
+    "lo": 0.21771169982680622,
+    "hi": 0.3281839057205636,
+    "n": 245,
+    "k": 66
+   },
+   "n": 245
+  },
+  "drainedPools": {
+   "n": 48,
+   "removerIsDeveloperAddress": {
+    "value": 0.7708333333333334,
+    "lo": 0.6346073579331621,
+    "hi": 0.8669217379114111,
+    "n": 48,
+    "k": 37
+   }
+  },
+  "removerIsDeveloperButAddressShared": {
+   "value": 0.04,
+   "lo": 0.011038884228173514,
+   "hi": 0.13460090793615148,
+   "n": 50,
+   "k": 2
+  },
+  "byOrigin": [
+   {
+    "origin": "pumpfun",
+    "n": 1701,
+    "removalEventRecorded": {
+     "value": 0.09112286890064668,
+     "lo": 0.07835246310256798,
+     "hi": 0.1057358914164712,
+     "n": 1701,
+     "k": 155
+    },
+    "drained": {
+     "value": 0.019988242210464434,
+     "lo": 0.014338684513516426,
+     "hi": 0.02780098689524777,
+     "n": 1701,
+     "k": 34
+    }
+   },
+   {
+    "origin": "pumpswap-manual",
+    "n": 112,
+    "removalEventRecorded": {
+     "value": 0.08035714285714286,
+     "lo": 0.04285057762827044,
+     "hi": 0.14569555337027976,
+     "n": 112,
+     "k": 9
+    },
+    "drained": {
+     "value": 0.03571428571428571,
+     "lo": 0.013974612297620398,
+     "hi": 0.08824663901992448,
+     "n": 112,
+     "k": 4
+    }
+   },
+   {
+    "origin": "damm-launchpad",
+    "n": 54,
+    "removalEventRecorded": {
+     "value": 0.8333333333333334,
+     "lo": 0.7126348566142432,
+     "hi": 0.9097560840063988,
+     "n": 54,
+     "k": 45
+    },
+    "drained": {
+     "value": 0.12962962962962962,
+     "lo": 0.06423720712333773,
+     "hi": 0.2442173032981712,
+     "n": 54,
+     "k": 7
+    }
+   },
+   {
+    "origin": "damm-other",
+    "n": 54,
+    "removalEventRecorded": {
+     "value": 0.6666666666666666,
+     "lo": 0.5336096349425522,
+     "hi": 0.7775858353677686,
+     "n": 54,
+     "k": 36
+    },
+    "drained": {
+     "value": 0.05555555555555555,
+     "lo": 0.019073268306186872,
+     "hi": 0.1510721441996239,
+     "n": 54,
+     "k": 3
+    }
+   }
+  ],
+  "developerAddressesOnThreeOrMoreDeaths": 59,
+  "largestDeathsPerDeveloperAddress": 27
+ },
+ "reading": [
+  "Among Morgue's 245 deaths with at least one recorded liquidity removal, the removing wallet is Coingecko's developer address in 20.4% (95% 15.8 to 25.9), the pool's first provider in 52.7% and another wallet in 26.9%.",
+  "Of the removals made by the developer address, 2 of 50 (4.0%) come from an address that Coingecko lists as developer on 3 or more Morgue tokens, which is how an address can match \"the developer\" across unrelated tokens.",
+  "The two populations differ on purpose: a tracker that follows well-funded new pools forward sees pools that drain; Morgue starts from tokens that died and had real money in, and finds that most pump.fun graduates have no liquidity event to attribute (their liquidity is locked at migration), so their deaths are sales, not withdrawals.",
+  "The figures are not in conflict until they are compared on one population; Morgue's origin split shows where removals happen at all."
+ ]
+}

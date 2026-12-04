@@ -1,0 +1,480 @@
+{
+ "rules": "1.1",
+ "thresholds": {
+  "deadReserveUsd": 1000,
+  "deadRecentVolumeUsd": 1000,
+  "deadQuietReserveUsd": 5000,
+  "quietDays": 14,
+  "breathFloorUsd": 100,
+  "breathPeakFraction": 0.005,
+  "collapseFraction": 0.1,
+  "recoveryCeiling": 0.3,
+  "suddenMin": 10,
+  "rapidMin": 1440,
+  "removalWindowSec": 172800,
+  "removalShareMin": 0.5,
+  "zeroBuyShareMin": 0.5,
+  "devShareMin": 0.25,
+  "earlyShareMin": 0.6,
+  "earlyBuyFraction": 0.1,
+  "windowSellMinUsd": 500,
+  "stampedeSellersMin": 20,
+  "stampedeTopShareMax": 0.15,
+  "fadedTopShareMax": 0.15,
+  "topWindowSellerFlag": 0.25,
+  "graduationNearMin": 60,
+  "graduationImmediateMin": 10,
+  "solDrop": -0.15,
+  "devHoldingFlag": 20,
+  "sharedDevMin": 3,
+  "washRatio": 10,
+  "holdMinHours": 72,
+  "notableMoneyInUsd": 25000,
+  "notableHoldersPeak": 100,
+  "roundTripMinTrades": 20,
+  "roundTripTolerance": 0.03
+ },
+ "causes": [
+  {
+   "code": "W1",
+   "name": "Liquidity withdrawn by the developer address or first liquidity provider",
+   "plain": "Half or more of what was left in the pool was taken out in one 48-hour window, by the address Coingecko lists as the developer or by whoever first added liquidity. The price then froze."
+  },
+  {
+   "code": "W2",
+   "name": "Liquidity withdrawn by another wallet",
+   "plain": "Same as W1, but the wallet that took the liquidity out is neither the developer address nor the first provider."
+  },
+  {
+   "code": "P",
+   "name": "Pre-held supply dumped",
+   "plain": "Wallets with no purchase recorded by Coingecko took at least half of all realized profit among the 50 most profitable wallets, and the price fell 90% within a day."
+  },
+  {
+   "code": "D",
+   "name": "Developer-address selling",
+   "plain": "The address Coingecko lists as the token's developer took a quarter or more of realized profit, or of large sells while the price collapsed."
+  },
+  {
+   "code": "E",
+   "name": "Early-wallet selling",
+   "plain": "Wallets that bought at under a tenth of the peak price took 60% or more of realized profit, and the price fell 90% within a day."
+  },
+  {
+   "code": "S",
+   "name": "Stampede",
+   "plain": "A fast fall driven by many sellers at once: 20 or more wallets sold $500 or more during the collapse and no single wallet dominated."
+  },
+  {
+   "code": "F",
+   "name": "Faded",
+   "plain": "No shock. Trading thinned out over days or weeks until nothing was left, with profits spread across many wallets."
+  },
+  {
+   "code": "U",
+   "name": "Undetermined",
+   "plain": "The evidence does not point clearly to one cause, or data needed for a call was missing. Shown and counted, never forced."
+  }
+ ],
+ "mechanisms": {
+  "sudden": {
+   "name": "Sudden collapse",
+   "plain": "Price fell 90% from its peak within 10 minutes and never recovered past 30%."
+  },
+  "rapid": {
+   "name": "Rapid decline",
+   "plain": "Price fell 90% from its peak within 24 hours and never recovered past 30%."
+  },
+  "slow": {
+   "name": "Slow decline",
+   "plain": "The fall took longer than a day, or trading simply stopped."
+  },
+  "drained": {
+   "name": "Drained",
+   "plain": "The pool was emptied by liquidity removals and the price froze: nothing traded above the threshold afterwards."
+  }
+ },
+ "conditions": {
+  "X1": "SOL fell 15% or more in the 7 days before the collapse",
+  "X2": "Mint authority still live",
+  "X3": "Freeze authority still live",
+  "X4": "Developer address held 20% or more at death",
+  "X5": "Developer address is shared with 3 or more tokens in the register",
+  "X6": "Copycat name of an older, larger token",
+  "X7": "Wash-like volume (peak daily volume 10 times the money put in by the 50 most profitable wallets)",
+  "X8": "Collapse within 10 minutes of graduating from the launchpad"
+ },
+ "origins": {
+  "pumpfun": {
+   "name": "pump.fun graduates",
+   "plain": "Bonding curve on pump.fun, then migrated to PumpSwap with the liquidity locked at migration."
+  },
+  "pumpswap-manual": {
+   "name": "Manual PumpSwap pools",
+   "plain": "PumpSwap pools created by hand, where the creator holds and can withdraw the liquidity."
+  },
+  "damm-launchpad": {
+   "name": "Meteora DAMM v2, launchpad graduates",
+   "plain": "Tokens that graduated from a launchpad bonding curve into a Meteora DAMM v2 pool."
+  },
+  "damm-other": {
+   "name": "Meteora DAMM v2, other pools",
+   "plain": "Meteora DAMM v2 pools created directly."
+  }
+ },
+ "priors": {
+  "W1": 0.18,
+  "W2": 0.05,
+  "P": 0.2,
+  "D": 0.07,
+  "E": 0.12,
+  "S": 0.18,
+  "F": 0.2
+ },
+ "indicators": [
+  {
+   "id": "i1",
+   "label": "Half or more of the pool's remaining liquidity removed in one 48-hour window",
+   "source": "liquidity_events + pool composition",
+   "p": {
+    "W1": 0.95,
+    "W2": 0.95,
+    "P": 0.1,
+    "D": 0.1,
+    "E": 0.08,
+    "S": 0.05,
+    "F": 0.05
+   }
+  },
+  {
+   "id": "i2",
+   "label": "Largest removal sent by the developer address or the first liquidity provider",
+   "source": "liquidity_events + token info",
+   "p": {
+    "W1": 0.92,
+    "W2": 0.08,
+    "P": 0.4,
+    "D": 0.5,
+    "E": 0.4,
+    "S": 0.3,
+    "F": 0.3
+   }
+  },
+  {
+   "id": "i3",
+   "label": "Wallets with no recorded purchase took half or more of realized profit",
+   "source": "top_traders",
+   "p": {
+    "W1": 0.25,
+    "W2": 0.25,
+    "P": 0.92,
+    "D": 0.25,
+    "E": 0.15,
+    "S": 0.1,
+    "F": 0.1
+   }
+  },
+  {
+   "id": "i4",
+   "label": "Developer address took a quarter or more of profit or of collapse-window sells",
+   "source": "top_traders + trades + token info",
+   "p": {
+    "W1": 0.3,
+    "W2": 0.1,
+    "P": 0.15,
+    "D": 0.92,
+    "E": 0.1,
+    "S": 0.05,
+    "F": 0.05
+   }
+  },
+  {
+   "id": "i5",
+   "label": "Wallets that bought under a tenth of the peak price took 60% or more of profit",
+   "source": "top_traders + day candles",
+   "p": {
+    "W1": 0.25,
+    "W2": 0.25,
+    "P": 0.35,
+    "D": 0.4,
+    "E": 0.92,
+    "S": 0.15,
+    "F": 0.1
+   }
+  },
+  {
+   "id": "i6",
+   "label": "Price fell 90% within 10 minutes",
+   "source": "minute candles",
+   "p": {
+    "W1": 0.5,
+    "W2": 0.5,
+    "P": 0.75,
+    "D": 0.45,
+    "E": 0.5,
+    "S": 0.45,
+    "F": 0.03
+   }
+  },
+  {
+   "id": "i7",
+   "label": "Price fell 90% within 24 hours",
+   "source": "minute + day candles",
+   "p": {
+    "W1": 0.75,
+    "W2": 0.75,
+    "P": 0.97,
+    "D": 0.75,
+    "E": 0.9,
+    "S": 0.97,
+    "F": 0.05
+   }
+  },
+  {
+   "id": "i8",
+   "label": "One wallet made 25% or more of collapse-window sells",
+   "source": "trades (range, sells ≥ $500)",
+   "p": {
+    "W1": 0.35,
+    "W2": 0.35,
+    "P": 0.55,
+    "D": 0.6,
+    "E": 0.55,
+    "S": 0.08,
+    "F": 0.3
+   }
+  },
+  {
+   "id": "i9",
+   "label": "20 or more wallets sold $500 or more in the collapse window",
+   "source": "trades (range, sells ≥ $500)",
+   "p": {
+    "W1": 0.25,
+    "W2": 0.25,
+    "P": 0.35,
+    "D": 0.3,
+    "E": 0.35,
+    "S": 0.92,
+    "F": 0.1
+   }
+  },
+  {
+   "id": "i10",
+   "label": "Price frozen after the largest removal (no real volume afterwards)",
+   "source": "liquidity_events + day candles",
+   "p": {
+    "W1": 0.92,
+    "W2": 0.92,
+    "P": 0.1,
+    "D": 0.1,
+    "E": 0.1,
+    "S": 0.1,
+    "F": 0.1
+   }
+  },
+  {
+   "id": "i11",
+   "label": "Collapse within 60 minutes of graduating from the launchpad",
+   "source": "token info (launchpad_details) + minute candles",
+   "p": {
+    "W1": 0.3,
+    "W2": 0.2,
+    "P": 0.65,
+    "D": 0.4,
+    "E": 0.4,
+    "S": 0.3,
+    "F": 0.03
+   }
+  },
+  {
+   "id": "i12",
+   "label": "One wallet took more than 15% of realized profit",
+   "source": "top_traders",
+   "p": {
+    "W1": 0.55,
+    "W2": 0.55,
+    "P": 0.8,
+    "D": 0.85,
+    "E": 0.75,
+    "S": 0.1,
+    "F": 0.1
+   }
+  }
+ ],
+ "gates": {
+  "P": "sudden or rapid only",
+  "E": "sudden or rapid only",
+  "S": "sudden or rapid only",
+  "F": "slow only",
+  "W1": "any",
+  "W2": "any",
+  "D": "any"
+ },
+ "verdictThresholds": {
+  "probable": 0.6,
+  "possible": 0.4
+ },
+ "causeKeys": [
+  "W1",
+  "W2",
+  "P",
+  "D",
+  "E",
+  "S",
+  "F"
+ ],
+ "changesFromV10": "docs/RULES-V1.1.md",
+ "preregistration": {
+  "memo": "morgue:prereg:v1:df13f1f2671e3d452f7b74f551e4cf70fb1351dc4f55c905ccacfb3924f8dd40",
+  "manifestSha256": "df13f1f2671e3d452f7b74f551e4cf70fb1351dc4f55c905ccacfb3924f8dd40",
+  "signature": "65LZ1m3KLnHHyfBXuUCkyByoXhac3UDqCu4D4a32kqC9Dz6ZBLpwY8cpdsEkvVxEqL8Uh42Ug3W5NbsN4DjhMT9r",
+  "cluster": "devnet",
+  "signer": "AbXKGHC3wmCUdiyqz2ax6EcCpr29M6N32HbEzEboAY5S",
+  "explorer": "https://explorer.solana.com/tx/65LZ1m3KLnHHyfBXuUCkyByoXhac3UDqCu4D4a32kqC9Dz6ZBLpwY8cpdsEkvVxEqL8Uh42Ug3W5NbsN4DjhMT9r?cluster=devnet",
+  "sentAt": "2026-12-03T20:26:31.082Z",
+  "files": [
+   {
+    "path": "docs/PREREGISTRATION.md",
+    "sha256": "c3ce762c3f40f3ef958e4c7b862f1bba362d4f12893b298d3da89ee10effbc4c"
+   },
+   {
+    "path": "docs/RULES-V1.1.md",
+    "sha256": "26c00bf1a31823f37506091e75e6817aa34f3245c1826af15d0b091bd3bef9a7"
+   },
+   {
+    "path": "src/core/causes.ts",
+    "sha256": "04bafd17d3bfa4722179bb0b6134426c0c7365cdc125adf01cf7f4cca3b541e0"
+   },
+   {
+    "path": "src/core/rules/features.ts",
+    "sha256": "184b3eefecb7c55ecaeb2d25d862b6cc55c7d3b27e354b8fe419433cdb809990"
+   },
+   {
+    "path": "src/core/rules/classify.ts",
+    "sha256": "e2b792a219a38500a4aa534f06d45456abd5be311fc8199e9f66ee39d9b15e09"
+   },
+   {
+    "path": "gold/public-cases.json",
+    "sha256": "7fa6d0d5ae9c52e9fb19f8a83c7ed077a0ff87c5ba2eef337469007f1f11fda9"
+   },
+   {
+    "path": "gold/public-eligibility.json",
+    "sha256": "6e21dedeb4d9436110ee0068ded9a5a7f93c928f2dce29e111b0a4191ab80ef8"
+   },
+   {
+    "path": "gold/split-public.json",
+    "sha256": "f6c6b5a3981ae4b4fa04df39e1099406bc55913b49ad70bb3bccf2069e72f765"
+   }
+  ]
+ },
+ "endpoints": [
+  {
+   "path": "/onchain/pools/megafilter",
+   "params": "networks=solana, dexes, sort=pool_created_at_desc, pool_created_hour_min/max, holder_count_min=300, page",
+   "field": "pool address, creation time, base and quote token",
+   "plan": "Analyst",
+   "use": "enumerate every PumpSwap and Meteora DAMM v2 pool by creation day",
+   "calls": 543
+  },
+  {
+   "path": "/onchain/networks/solana/tokens/multi/{mints}",
+   "params": "include_inactive_source=true, include=top_pools (30 mints per call)",
+   "field": "total_reserve_in_usd, last_trade_timestamp, launchpad_details",
+   "plan": "Paid",
+   "use": "token-level death screen",
+   "calls": 521
+  },
+  {
+   "path": "/onchain/networks/solana/tokens/{mint}/top_traders",
+   "params": "traders=max, include_address_label=true",
+   "field": "realized_pnl_usd, total_buy/sell_usd, total_buy_count, average_buy_price_usd",
+   "plan": "Analyst (beta)",
+   "use": "money in and out, profit shares, wallets with no purchase recorded",
+   "calls": 2980
+  },
+  {
+   "path": "/onchain/networks/solana/pools/{pool}/ohlcv/day",
+   "params": "limit=1000, include_empty_intervals=false, before_timestamp",
+   "field": "close, volume per day",
+   "plan": "Paid",
+   "use": "peak, daily collapse, last day with real volume",
+   "calls": 2518
+  },
+  {
+   "path": "/onchain/networks/solana/pools/{pool}/ohlcv/minute",
+   "params": "aggregate=1, limit=1000, before_timestamp",
+   "field": "close per minute",
+   "plan": "Paid",
+   "use": "time of collapse to the minute",
+   "calls": 3845
+  },
+  {
+   "path": "/onchain/networks/solana/tokens/{mint}/info",
+   "params": "",
+   "field": "developer_address, developer_holding_percentage, mint/freeze authority, holders, launchpad_details",
+   "plan": "Paid",
+   "use": "developer address, authorities, graduation record",
+   "calls": 2070
+  },
+  {
+   "path": "/onchain/networks/solana/tokens/{mint}/holders_chart",
+   "params": "days=max",
+   "field": "holders over time",
+   "plan": "Analyst (beta)",
+   "use": "holders at peak and at death",
+   "calls": 2063
+  },
+  {
+   "path": "/onchain/networks/solana/pools/{pool}/liquidity_events",
+   "params": "per_page=50, cursor",
+   "field": "kind, tx_from_address, quote/base amounts, volume_in_usd",
+   "plan": "Analyst",
+   "use": "who removed liquidity and how much",
+   "calls": 2113
+  },
+  {
+   "path": "/onchain/networks/solana/pools/{pool}",
+   "params": "include_composition=true",
+   "field": "quote_token_balance",
+   "plan": "Paid",
+   "use": "pool balance after the last removal (removal share)",
+   "calls": 311
+  },
+  {
+   "path": "/onchain/networks/solana/tokens/{mint}/trades/range",
+   "params": "from, to, trade_volume_in_usd_greater_than=500, per_page=100, cursor",
+   "field": "tx_from_address, kind, volume_in_usd, tx_hash",
+   "plan": "Analyst",
+   "use": "sellers during the collapse window",
+   "calls": 2591
+  },
+  {
+   "path": "/coins/solana/market_chart",
+   "params": "vs_currency=usd, days=240, interval=daily",
+   "field": "prices",
+   "plan": "Paid",
+   "use": "SOL drawdown condition and weekly SOL series",
+   "calls": 2
+  },
+  {
+   "path": "/onchain/wallets/{address}/pnl",
+   "params": "networks=solana",
+   "field": "per-token realized pnl",
+   "plan": "Analyst",
+   "use": "your graveyard: what a wallet put in and took out (live site only)",
+   "calls": 0
+  },
+  {
+   "path": "/key",
+   "params": "",
+   "field": "monthly call counter",
+   "plan": "Paid",
+   "use": "budget guard every 500 calls",
+   "calls": 40
+  }
+ ],
+ "attribution": {
+  "coingecko": "Data provided by Coingecko (https://www.coingecko.com/en/api)",
+  "geckoterminal": "On-chain data provided by GeckoTerminal (https://www.geckoterminal.com)"
+ }
+}

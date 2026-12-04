@@ -1,0 +1,16 @@
+{
+ "updatedAt": 1796353541,
+ "snapshotAt": 1796327627,
+ "rules": "1.1",
+ "cases": 1921,
+ "coingecko": {
+  "morgueCalls": 19618,
+  "morgueCeiling": 100000,
+  "account": {
+   "at": "2026-12-04T01:40:29.786Z",
+   "used": 30970,
+   "remaining": 469030,
+   "monthlyCredit": 500000
+  }
+ }
+}
