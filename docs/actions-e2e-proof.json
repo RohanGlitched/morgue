@@ -1,10 +1,10 @@
 {
   "label": "Solana Actions end to end, external signer, devnet",
-  "at": "2026-12-04T07:15:55.417Z",
+  "at": "2026-12-04T08:35:15.779Z",
   "site": "https://morgue-pi.vercel.app",
   "cluster": "devnet",
   "chain": "solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1",
-  "signer": "GwxZv6DX6x7weUvBhioV5XgLeeBVJhY1Q3QSxqWUsTXL",
+  "signer": "J8MCE2ru8ubHorjg7Gs4Cq3Bugh4J752cReuCDUGirX2",
   "signerNote": "A fresh keypair made for this run. It is not a treasury, funder or personal key.",
   "actionsJson": {
     "rules": [
@@ -37,45 +37,96 @@
       {
         "type": "transaction",
         "label": "Bury up to 8 practice tokens",
-        "href": "https://morgue-pi.vercel.app/api/actions/bury"
+        "href": "https://morgue-pi.vercel.app/api/actions/bury?order={order}&mint={mint}",
+        "parameters": [
+          {
+            "name": "order",
+            "label": "Which accounts first, if you hold more than 8",
+            "required": false,
+            "type": "select",
+            "options": [
+              {
+                "label": "Most rent back first",
+                "value": "rent-desc",
+                "selected": true
+              },
+              {
+                "label": "Least rent back first",
+                "value": "rent-asc"
+              }
+            ]
+          },
+          {
+            "name": "mint",
+            "label": "Only this token (paste its mint), or leave empty",
+            "required": false,
+            "type": "text"
+          }
+        ]
       },
       {
         "type": "external-link",
         "label": "Choose which tokens on the site",
         "href": "https://morgue-pi.vercel.app/wallet"
       }
+    ],
+    "parameters": [
+      {
+        "name": "order",
+        "label": "Which accounts first, if you hold more than 8",
+        "required": false,
+        "type": "select",
+        "options": [
+          {
+            "label": "Most rent back first",
+            "value": "rent-desc",
+            "selected": true
+          },
+          {
+            "label": "Least rent back first",
+            "value": "rent-asc"
+          }
+        ]
+      },
+      {
+        "name": "mint",
+        "label": "Only this token (paste its mint), or leave empty",
+        "required": false,
+        "type": "text"
+      }
     ]
   },
   "post": {
+    "url": "https://morgue-pi.vercel.app/api/actions/bury?order=rent-desc&mint=",
     "status": 200,
     "type": "transaction",
     "message": "Burns and closes 3 practice accounts on devnet and returns 0.002276 SOL of rent to you. Burning cannot be undone."
   },
-  "demoSetupSignature": "5ATZV9UtVjFWRqXUxZXZbKGUms1mu52b16bVG2pd8dY9W14Rz7EmfQyPfZKGiDx6cK1T8MAMwp4mfFpP32wtMw5q",
+  "demoSetupSignature": "62iV76VUVGYfUN6HupG37Qu7FHg293cABPYZZ6MjCcgMDaNwqqHftGKUP3vCZCs5xwSMvdKreqfaQWKVYvSB2d4V",
   "accountsBefore": [
     {
-      "account": "AY1TiSTxM8rF7HQWkiAwJZgKNZSrgdGwjruRLqQ4f1r5",
+      "account": "9tyWn9BLhWGe3iZ3f2TNWUF99yhwEPB7XffVC2sUjoCZ",
       "program": "spl",
       "lamports": 754475
     },
     {
-      "account": "HwqzshouXsQ1D7Y7XpwRUWg9W9j86A1oRHLgfSCSbRke",
+      "account": "Gx3SzwTMqsGvH6ottxGPEyXhJedenykTzBUnRJ68ngEe",
       "program": "spl",
       "lamports": 754475
     },
     {
-      "account": "5N2Nuw7yheyP8TQevLfZeRWcw7oRJ9f6Ytt5mrrNP8Kv",
+      "account": "H2fN6Qxs2xz3o9RzYEBZm17jyx62KRHSLHjniy3Gz2eX",
       "program": "token-2022",
       "lamports": 767350
     }
   ],
-  "burialSignature": "63SggxmWuUPmAZwWXBy7cBn8KmBqfDswc1ZF8X77dELty6zEtMRgN2WF1PrZjjWrDrqzmNsui9P69ufKfLgNv7oE",
-  "explorer": "https://explorer.solana.com/tx/63SggxmWuUPmAZwWXBy7cBn8KmBqfDswc1ZF8X77dELty6zEtMRgN2WF1PrZjjWrDrqzmNsui9P69ufKfLgNv7oE?cluster=devnet",
+  "burialSignature": "4JNXbtcAGP5RJDYjAEgFMTqGUKSTTj8rrkt1uzWxGV9eU6Xbn4GPWmQPhhojx6KDUwPfTaxQ8g86Co8FvqDxeZwG",
+  "explorer": "https://explorer.solana.com/tx/4JNXbtcAGP5RJDYjAEgFMTqGUKSTTj8rrkt1uzWxGV9eU6Xbn4GPWmQPhhojx6KDUwPfTaxQ8g86Co8FvqDxeZwG?cluster=devnet",
   "accountsAfter": 0,
   "balanceChangeLamports": 2271100,
   "siteFlow": {
     "label": "Site flow: POST /api/bury, decoded in the client, signed, PUT /api/bury with the server receipt",
-    "signer": "2zD8as9m7esT1hBfgVnUnkcoxCdRizrz958nC3phDG9Z",
+    "signer": "3TSiNooHz5PCypK8coKSfPseHrvSpU4GeJFMHjeeHTYo",
     "accountsBefore": 3,
     "clientDecode": {
       "ok": true,
@@ -84,11 +135,11 @@
       "lines": [
         "Set the compute limit to 200,000 units",
         "Set the priority fee to 1000 micro-lamports per unit",
-        "Burn the balance of token account BAw8…xGw8 (mint DL6P…DuQE)",
-        "Close token account BAw8…xGw8 and send its rent to you",
-        "Close token account ETy7…fre4 and send its rent to you",
-        "Burn the balance of token account 5FH9…mTY9 (mint FeoN…rjKs)",
-        "Close token account 5FH9…mTY9 and send its rent to you",
+        "Close token account 4pDT…WjSh and send its rent to you",
+        "Burn the balance of token account BSnG…2neN (mint DL6P…DuQE)",
+        "Close token account BSnG…2neN and send its rent to you",
+        "Burn the balance of token account 4Juw…wyY7 (mint FeoN…rjKs)",
+        "Close token account 4Juw…wyY7 and send its rent to you",
         "Write the memo \"morgue bury v1 cases=unlisted,unlisted,unlisted n=3\""
       ]
     },
@@ -109,12 +160,12 @@
     "relayed": {
       "status": 200,
       "response": {
-        "signature": "2oTMnGdvXVsUXpsWFECb4gmo5CW9NWARi5zTEZjaHZTTtknN51JWZJfz7utBwZaeWkjZCctViv7hEFpXGkN81aaX",
+        "signature": "2utEeSiSCrH8qAM3q2BFVg5UjbDgeN5oVKpttADhvxDbiCTyPYRCkb9FT1NPuPfkPmu6j6AxJPcZxVkjfSjKyoKa",
         "ok": true,
         "err": null
       }
     },
-    "explorer": "https://explorer.solana.com/tx/2oTMnGdvXVsUXpsWFECb4gmo5CW9NWARi5zTEZjaHZTTtknN51JWZJfz7utBwZaeWkjZCctViv7hEFpXGkN81aaX?cluster=devnet",
+    "explorer": "https://explorer.solana.com/tx/2utEeSiSCrH8qAM3q2BFVg5UjbDgeN5oVKpttADhvxDbiCTyPYRCkb9FT1NPuPfkPmu6j6AxJPcZxVkjfSjKyoKa?cluster=devnet",
     "accountsAfter": 0
   }
 }
