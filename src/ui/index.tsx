@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ReactNode, InputHTMLAttributes } from "react";
 import { BAND_OF, CAUSE_LABEL, colorVar } from "./causes";
 import type { VerdictCode } from "@/core/causes";
-import { pct, range } from "./fmt";
+import { pct, range, int } from "./fmt";
 
 type BtnProps = { href?: string; variant?: "primary" | "alt" | "ghost"; small?: boolean; children: ReactNode; className?: string; type?: "button" | "submit"; external?: boolean };
 export function Button({ href, variant = "primary", small, children, className = "", type = "button", external }: BtnProps) {
@@ -62,7 +62,7 @@ export function ShareRow({ label, sub, v, lo, hi, max, color, n }: { label: Reac
         <div className="fill" style={{ width: `${(v / max) * 100}%`, ["--cc" as string]: color }} />
         {lo != null && hi != null && <div className="wh" style={{ left: `${(lo / max) * 100}%`, width: `${((hi - lo) / max) * 100}%` }} />}
       </div>
-      <div className="val">{pct(v)}{lo != null && hi != null && <small> {range(lo, hi)}</small>}{n != null && <small> n={n}</small>}</div>
+      <div className="val">{pct(v)}{lo != null && hi != null && <small>{range(lo, hi)}</small>}{n != null && <small>n={int(n)}</small>}</div>
     </div>
   );
 }
@@ -73,7 +73,7 @@ export function SectionHead({ title, lead, eyebrow }: { title: string; lead?: Re
   return <div className="s-head">{eyebrow && <span className="eyebrow">{eyebrow}</span>}<h2>{title}</h2>{lead && <p>{lead}</p>}</div>;
 }
 export function Attribution({ children }: { children?: ReactNode }) {
-  return <p className="attribution">{children} <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">Data provided by Coingecko</a>.</p>;
+  return <p className="attribution">{children}, via the <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">Coingecko API</a>.</p>;
 }
 export { Nav } from "./Nav";
 export { Footer } from "./Footer";

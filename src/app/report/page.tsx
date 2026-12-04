@@ -62,6 +62,7 @@ export default async function Report() {
           <section className="rsec" id="summary">
             <h2>Summary</h2>
             <p className="lead">A token counts as dead when almost nothing is left in its pool and it has had no real trading for 14 days. For each one we ask what most probably killed it.</p>
+            {recon?.morgue?.casesWithRemovalEvent && <p className="note">Two removal counts, both true: {int(idx.cases.filter((c) => !c.pending && (c.code === "W1" || c.code === "W2")).length)} tokens are labelled liquidity removed, and {int(recon.morgue.casesWithRemovalEvent.k)} ({pct(recon.morgue.casesWithRemovalEvent.value, 1)}) had some liquidity removal recorded. A recorded removal does not by itself decide the cause; see the comparison with live trackers below.</p>}
             <div className="stat-row">
               <Stat value={pct(cs.F.value, 0)} label="slow fall: no 90% fall within a day of the peak" ci={range(cs.F.lo, cs.F.hi)} n={N} />
               <Stat value={pct(cs.S.value, 0)} label="fast fall, many sellers: 20 or more wallets sold at once" ci={range(cs.S.lo, cs.S.hi)} n={N} />
@@ -95,7 +96,7 @@ export default async function Report() {
           <section className="rsec" id="origin">
             <h2>How a token was launched changes how it dies</h2>
             <p className="lead">Pump.fun graduates and pools made by hand behave differently, so they are reported apart. Groups under 20 tokens are listed but not interpreted.</p>
-            <div className="tablewrap" tabIndex={0} role="region" aria-label="Table 2"><table className="t"><thead><tr><th>Origin</th><th className="n">n</th><th className="n">Faded</th><th className="n">Stampede</th><th className="n">Liquidity removed</th></tr></thead>
+            <div className="tablewrap" tabIndex={0} role="region" aria-label="Table 2"><table className="t"><thead><tr><th>Origin</th><th className="n">n</th><th className="n">Slow fall</th><th className="n">Fast fall</th><th className="n">Liquidity removed</th></tr></thead>
               <tbody>{org.map((o) => <tr key={o.origin}><td>{ORIGIN_LABEL[o.origin]}{o.n < 20 && <div className="faint small">too few to judge</div>}</td><td className="n">{o.n}</td><td className="n">{pct(o.csmf.F.value)}</td><td className="n">{pct(o.csmf.S.value)}</td><td className="n"><b>{pct(W(o.csmf))}</b><div className="faint small">{range((o.csmf.W1?.lo ?? 0) + (o.csmf.W2?.lo ?? 0), (o.csmf.W1?.hi ?? 0) + (o.csmf.W2?.hi ?? 0))}</div></td></tr>)}</tbody></table></div>
             <p className="note">The liquidity-removed interval adds the two sub-causes and is indicative only.</p>
           </section>
@@ -157,7 +158,7 @@ export default async function Report() {
                   <>
                     <h3 style={{ marginTop: 28, fontSize: 18 }}>What the {int(v12.fastCauses.n)} fast collapses looked like</h3>
                     <div className="bars" style={{ marginTop: 10 }}>
-                      {order.map((c) => { const x = v12.fastCauses.byCode[c]; if (!x) return null; return <ShareRow key={c} label={CAUSE_LABEL[c]} v={x.value} lo={x.lo} hi={x.hi} max={0.85} color={colorVar(c.charAt(0))} n={x.k} />; })}
+                      {order.map((c) => { const x = v12.fastCauses.byCode[c]; if (!x || x.k === 0 || c === "F") return null; return <ShareRow key={c} label={CAUSE_LABEL[c]} v={x.value} lo={x.lo} hi={x.hi} max={0.85} color={colorVar(c.charAt(0))} n={x.k} />; })}
                     </div>
                     <p className="note">{v12.fastCauses.note}</p>
                   </>
@@ -199,10 +200,11 @@ export default async function Report() {
                 <BarChart label="Deaths per week; weeks when SOL fell 10% or more are highlighted" height={190} bars={exc.weeks.map((w: any) => ({ v: w.deaths, key: w.week, tone: w.drawdown ? "hi" : undefined, title: `Week of ${d(w.week)}: ${w.deaths} deaths, ${Math.round(w.expected)} expected` }))} bands={wkBands}
                   xLabels={<><span>{d(exc.weeks[0].week)}</span><span>Deaths per week. Orange: SOL fell 10% or more that week</span><span>{d(exc.weeks[exc.weeks.length - 1].week)}</span></>} unit="deaths" />
                 <div className="kv" style={{ marginTop: 24 }}>
-                  {exc.drawdown && <Stat value={`${exc.drawdown.ratio.toFixed(2)}x`} label={`deaths relative to expected in ${exc.drawdown.weeks} SOL-drawdown ${exc.drawdown.weeks === 1 ? "week" : "weeks"}`} ci={exc.drawdown.lo != null && exc.drawdown.lo !== exc.drawdown.hi ? `95% interval ${exc.drawdown.lo.toFixed(2)} to ${exc.drawdown.hi.toFixed(2)}` : "one week, so no interval"} />}
+                  {exc.drawdown && exc.drawdown.weeks >= 2 && <Stat value={`${exc.drawdown.ratio.toFixed(2)}x`} label={`deaths relative to expected in ${exc.drawdown.weeks} SOL-drawdown weeks`} ci={exc.drawdown.lo != null && exc.drawdown.lo !== exc.drawdown.hi ? `95% interval ${exc.drawdown.lo.toFixed(2)} to ${exc.drawdown.hi.toFixed(2)}` : undefined} />}
                   {exc.other && <Stat value={`${exc.other.ratio.toFixed(2)}x`} label={`deaths relative to expected in the ${exc.other.weeks} other weeks`} ci={`95% interval ${exc.other.lo.toFixed(2)} to ${exc.other.hi.toFixed(2)}`} />}
-                  {exc.deathsPerBirth && <Stat value={`${exc.deathsPerBirth.drawdown.toFixed(1)} vs ${exc.deathsPerBirth.other.toFixed(1)}`} label="deaths per token launched that week, drawdown weeks versus the rest" />}
+                  {exc.deathsPerBirth && exc.drawdown?.weeks >= 2 && <Stat value={`${exc.deathsPerBirth.drawdown.toFixed(1)} vs ${exc.deathsPerBirth.other.toFixed(1)}`} label="deaths per token launched that week: drawdown weeks versus the rest" />}
                 </div>
+                {exc.drawdown && exc.drawdown.weeks < 2 && <p className="note">Only {exc.drawdown.weeks} week in the window had SOL fall 10% or more ({exc.drawdown.ratio.toFixed(2)}x the expected deaths), so no interval or comparison is drawn from it.</p>}
                 <p className="note">{exc.caveat} The cohort contains only tokens that collapsed, so a week with more launches has more deaths; the expected count uses the previous 28 days.</p>
               </>
             ) : <Pending what="Market weeks">The cohort does not yet carry enough weekly SOL prices to compare weeks.</Pending>}
