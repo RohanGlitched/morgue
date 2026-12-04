@@ -83,7 +83,7 @@
 .supply-cov { margin: 4px 0 14px; display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
 .supply-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
 .supply-card { border: 1px solid var(--line); border-radius: 14px; background: var(--surface); padding: 18px 20px; }
-.supply-card p { margin: 6px 0; }
+.supply-card p { margin: 6px 0; font-size: 15px; line-height: 1.5; }
 .supply-list { list-style: none; margin: 8px 0; padding: 0; display: grid; gap: 10px; }
 .supply-list li { display: grid; gap: 2px; font-size: 15px; }
 .supply-list li > span { color: var(--ink2); font-size: 13.5px; }

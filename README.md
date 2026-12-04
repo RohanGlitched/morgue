@@ -1,19 +1,30 @@
 # Morgue
 
-**How Solana memecoins die, and who was paid when they did.**
+**Live: https://morgue-pi.vercel.app**
 
-Morgue examines every notable dead token in a fixed window of Solana memecoin launches, records a cause of death for each from onchain evidence, and publishes the cause mix with confidence intervals. Every death gets a case file, a printable death certificate and a drawer in the wall. Anyone can scan a wallet for the dead tokens in it and bury them: burn the dust, close the accounts and get the rent back.
+![Morgue home page](docs/cover.png)
 
-Built for the Long Tail hackathon (Analytics, Data and Media track).
+**How Solana memecoins collapse, and who was paid when they did.** A cause-of-death study of 1,875 notable Solana memecoins (PumpSwap and Meteora DAMM v2 pools created 16 May to 15 Nov 2026), each with a case file, a probable cause, who took the profit, and a wallet check that shows the rent locked in dead token accounts.
+
+Built for the Long Tail hackathon (Analytics, Data and Media track), on Coingecko's onchain API.
+
+## Judges: 90 seconds
+
+1. **Home** (10 s). The headline is the finding: most collapses are fast, and most fast collapses are a stampede of sellers, not a pulled pool. Hover a dot in the chart for its case.
+2. **Report** (30 s), `/report`. Cause shares with intervals three ways, lifelines (time from birth to collapse per cause), who took the profit, and the limits.
+3. **Validation** (30 s), `/validation`. Misses first. The death test flags 36 of 60 near-miss tokens; the blind audit was done by three AI agents and is labelled that way.
+4. **A case file** (10 s), for example `/case/11mwXYNHsK5orsvHokxsYgRbpo145k6SbXTYYkYpump`, with the supply path card. Then `/wallet` with any Solana address.
+
+**It runs without a key.** The site reads the committed dataset in `data/public/v1`, so `npm install && npm run dev` works with no API key. The Coingecko key is only needed to re-run the worker or to price unknown tokens in a live wallet scan.
 
 ## What it does
 
-- **The report.** Cause fractions for the cohort (liquidity withdrawn, pre-held supply sold, developer selling, early buyers exiting, stampede, faded, undetermined), each with a 95% bootstrap interval, then cuts by origin, speed, hour, week, repeat developer addresses and what was left behind.
-- **The drawer wall.** One drawer per dead token. Open one to read the toe tag, the verdict and the evidence.
-- **Case files and certificates.** Vital signs, a findings checklist with every indicator and its source, who profited, the liquidity record, provenance and a correction route. The certificate carries a SHA-256 hash of its fields.
-- **Your graveyard.** Paste any Solana address (read-only) to see its dead tokens, the money put in and taken out, and the rent locked in their accounts.
-- **Burial.** Burn and close dead token accounts in batches of eight, from your own wallet. Burials run on devnet only for now; mainnet graveyards are read-only until the flow is reviewed.
-- **The coroner's manual.** The method, every cause and indicator, the probability table, the validation plan, the endpoint register and the limits.
+- **The report.** Cause shares for the cohort (liquidity pulled, pre-held supply sold, developer selling, early buyers, stampede pattern, faded pattern, undetermined), each with a 95% interval, then cuts by origin, speed, hour, week and what was left behind.
+- **Case files.** Vital signs, a checklist of every indicator with its source, who profited, the liquidity record, a supply path card, provenance and a correction route.
+- **Validation.** Cited public cases, alive and near-miss controls, and a blind audit, with the misses published first.
+- **Wallet check.** Paste any Solana address (read only) to see which token accounts are dead, how each died where we have a case, and the rent that closing them returns.
+- **Closing accounts.** Burn and close dead token accounts in batches of eight from your own wallet. Burials run on Solana devnet with practice tokens; your mainnet wallet is only read, never signed.
+- **Method.** Every threshold, indicator and limit.
 
 Morgue reports mechanisms, never intent. It does not name or accuse anyone.
 
@@ -32,7 +43,7 @@ Everything about a token's life and death comes from Coingecko's onchain (GeckoT
 | `/onchain/networks/solana/pools/{pool}/liquidity_events` | Liquidity added and removed, by whom, and how much was left |
 | `/onchain/networks/solana/pools/{pool}` | Pool composition, to size a removal against what remained |
 | `/onchain/networks/solana/tokens/{mint}/trades/range` | Sells in the collapse window: how many wallets, and who sold most |
-| `/onchain/wallets/{address}/pnl` | Your graveyard: what a wallet put in and took out |
+| `/onchain/wallets/{address}/pnl` | Wallet check: what a wallet put in and took out |
 | `/coins/solana/market_chart` | SOL price, for the weekly deaths-against-SOL chart |
 
 Data provided by [Coingecko](https://www.coingecko.com/en/api). On-chain data provided by [GeckoTerminal](https://www.geckoterminal.com).
