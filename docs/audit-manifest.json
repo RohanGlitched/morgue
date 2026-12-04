@@ -1,0 +1,15 @@
+{
+ "label": "Blind audit sample, rules v1.1",
+ "frozenAt": "2026-12-04T01:48:03.741Z",
+ "files": [
+  {
+   "path": "gold/audit-sample.json",
+   "sha256": "53b05436d71d57acaabcde0731dae454368e12ee4c5caf0f0f842944bf514702"
+  },
+  {
+   "path": "worker/audit.ts",
+   "sha256": "7e012b612898c6b5195e348e7b1526794c918810f1b843ca099b1a8145520443"
+  }
+ ],
+ "keySha256": "bc09aed2ff0c59354c1b0e170afc9a321f56668485466803fa96b5268f84adca"
+}
