@@ -45,9 +45,9 @@ const DEFAULT_ENDPOINTS = [
 export default async function CasePage({ params }: { params: Promise<{ mint: string }> }) {
   const { mint } = await params;
   const c = await getCase(mint);
-  if (!c) {
-    const rv: any = await getJson<any>("revived.json");
-    const hit = rv?.list?.find((x: any) => x.mint === mint);
+  const rv: any = await getJson<any>("revived.json");
+  const hit = rv?.list?.find((x: any) => x.mint === mint);
+  if (hit || !c) {
     if (!hit) notFound();
     return (
       <div className="wrap" style={{ paddingTop: 40, paddingBottom: 60 }}>
@@ -120,13 +120,13 @@ export default async function CasePage({ params }: { params: Promise<{ mint: str
           ) : determined ? (
             <>
               <p className="rec-cause"><CauseBadge code={v.top!} long /></p>
-              {isPattern ? <p className="rec-p"><b>Pattern</b> a description of how the fall looked, not a measured cause and not a score</p> : <p className="rec-p"><b>{pct(p, 0)}</b> {v.status === "possible" ? "possible: one of several, not enough to call it probable" : "rule score, uncalibrated: not a measured chance of being right"}</p>}
+              {isPattern ? <p className="muted"><b>A pattern, not a score:</b> it describes how the fall looked, not a measured cause.</p> : <p className="rec-p"><b>{pct(p, 0)}</b> {v.status === "possible" ? "possible: one of several, not enough to call it probable" : "rule score, uncalibrated: not a measured chance of being right"}</p>}
               <p className="muted">{CAUSES[v.top!].plain}</p>
             </>
           ) : (
             <>
               <p className="rec-cause"><CauseBadge code="U" long /></p>
-              <p className="rec-p"><b>Undetermined</b> no cause&rsquo;s defining test was met</p>
+              <p className="muted"><b>Undetermined:</b> no cause&rsquo;s defining test was met.</p>
               <p className="muted">{v.reason} Morgue shows these cases and counts them, and never forces a guess.</p>
             </>
           )}

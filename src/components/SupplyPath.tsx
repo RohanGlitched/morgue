@@ -16,7 +16,7 @@ export function ChainCheckBanner({ s }: { s: any }) {
   if (cc.agreesWithLabel !== false && !bundled) return null;
   return (
     <aside className="chain-check" role="note" aria-label="On-chain check">
-      {cc.agreesWithLabel === false && <><b>On-chain check: the chain disagrees with this label.</b> <span>{String(cc.reason).replace(/^./, (ch: string) => ch.toUpperCase())}</span> </>}
+      {cc.agreesWithLabel === false && <><b>On-chain check: the chain disagrees with this label.</b> <span>{String(cc.reason).replace(/^./, (ch: string) => ch.toUpperCase()).replace(/\.?$/, ".")}</span> </>}
       {bundled && <><b>Bundled launch.</b> <span>{String(bundled)}</span> </>}
       <a className="u" href="#supply">See the supply path</a>
     </aside>
