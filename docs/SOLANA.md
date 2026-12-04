@@ -21,7 +21,7 @@ The browser path signs with the visitor's own wallet. The server only builds and
 
 ## Pre-registration memo
 
-The frozen rules and gold split were hashed (sha256 over the files listed in `docs/prereg-manifest.json`) and the hash was written as a devnet Memo before any gold case was scored. See `docs/PREREGISTRATION.md` and `data/public/v1/preregistration.json`. This proves the hash existed at that time. It does not prove the rules are right.
+The frozen rules and gold split were hashed (sha256 over the files listed in `docs/prereg-manifest.json`) and the hash was written as a devnet Memo before any gold case was scored. See `docs/PREREGISTRATION.md` and `data/public/v1/preregistration.json`. The memo's block time is 2026-12-03T20:26:30Z (`docs/PREREGISTRATION.md` says 4 December, which is wrong and cannot be edited without breaking the anchored hash; see `docs/PREREGISTRATION-ERRATUM.md`). This proves the hash existed at that time. It does not prove the rules are right.
 
 ## Solana Actions and Blinks (spec 2.4)
 
@@ -34,6 +34,16 @@ The frozen rules and gold split were hashed (sha256 over the files listed in `do
 Every response carries `X-Action-Version: 2.4`, `X-Blockchain-Ids` (devnet genesis `solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1`, mainnet `solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp`) and permissive CORS with `Access-Control-Expose-Headers: X-Action-Version, X-Blockchain-Ids`. The cluster in use is stated in the card text.
 
 End to end proof, `docs/actions-e2e-proof.json`: a fresh external keypair fetched the card, POSTed its account, signed the returned transaction itself and sent it to devnet. Three accounts were closed, `accountsAfter` is 0, and the balance rose by 2,271,100 lamports. Signature `5a6vrXrT...PfBJ`.
+
+## Transaction safety
+
+- **Decoded before signing.** `src/core/burialDecode.ts` decodes every transaction the server returns, in the browser, before the wallet is asked to sign. It must contain only ComputeBudget limit and price (priority fee capped), BurnChecked and CloseAccount on the Token or Token-2022 programs with the signer as authority and every close sending the rent to the signer, an optional Token-2022 fee harvest, and one Morgue memo. No lookup tables, one signature, nothing else. The confirm screen shows that decoded list, not server text, and refuses to open otherwise.
+- **Receipt-gated relay.** `PUT /api/bury` sends a signed transaction only if it passes the same decoder and carries an HMAC receipt the server issued for those exact message bytes when it built them. The blockhash expires in about 90 seconds, so receipts are short-lived. Arbitrary transfers and memos are refused (unit tests in `src/core/burialDecode.test.ts`).
+- **Verified register.** `/register` lists a signature only after fetching the finalized transaction and running the decoder on it. SOL returned is the pre-balance of the closed accounts. Copying the register key into another transaction does not make it a burial.
+- **Value guard.** `/api/scan` prices every mint with a balance, case tokens included (Coingecko `tokens/multi`). `/api/bury` re-checks on mainnet: refuses accounts worth $5 or more unless explicitly allowed, tokens with $1,000 or more of 24-hour volume, and tokens that are neither in the register nor confirmed dead; if Coingecko cannot be reached it refuses. A case token with no market price is treated as worth $0 and the scan row says so (`valueSource: "no-market"`).
+- **Blink.** On devnet the case card says it is a devnet demonstration of practice tokens and links to the case file; it never claims to bury the real token. On mainnet the same endpoint buries exactly the signer's account of that mint.
+- **RPC.** Reads alternate between api.mainnet-beta.solana.com and solana-rpc.publicnode.com with retries and backoff, a per-attempt timeout and a 40-second budget. Morgue uses free public endpoints only.
+- **Headers.** CSP (`connect-src 'self'`, `frame-ancestors 'none'`), `nosniff`, `X-Frame-Options`, Referrer-Policy and Permissions-Policy on every response (`next.config.ts`).
 
 ## What is not claimed
 

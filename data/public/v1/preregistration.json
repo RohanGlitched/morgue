@@ -39,5 +39,8 @@
  "signer": "AbXKGHC3wmCUdiyqz2ax6EcCpr29M6N32HbEzEboAY5S",
  "signature": "65LZ1m3KLnHHyfBXuUCkyByoXhac3UDqCu4D4a32kqC9Dz6ZBLpwY8cpdsEkvVxEqL8Uh42Ug3W5NbsN4DjhMT9r",
  "explorer": "https://explorer.solana.com/tx/65LZ1m3KLnHHyfBXuUCkyByoXhac3UDqCu4D4a32kqC9Dz6ZBLpwY8cpdsEkvVxEqL8Uh42Ug3W5NbsN4DjhMT9r?cluster=devnet",
- "sentAt": "2026-12-03T20:26:31.082Z"
+ "sentAt": "2026-12-03T20:26:31.082Z",
+ "frozenAtUtc": "2026-12-03T20:26:29Z",
+ "memoBlockTimeUtc": "2026-12-03T20:26:30Z",
+ "erratum": "docs/PREREGISTRATION-ERRATUM.md: the freeze date inside PREREGISTRATION.md (4 December) is wrong; the chain says 3 December 20:26 UTC. The file is anchored, so it was not edited."
 }
