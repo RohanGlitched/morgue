@@ -26,6 +26,7 @@ export interface CgOptions {
   maxInFlight?: number;
   callCap?: number;
   runId?: string;
+  ledgerBatchMs?: number;
   log?: (msg: string) => void;
 }
 
@@ -57,8 +58,20 @@ export class Coingecko {
   cacheHits = 0;
   runId: string;
   private log: (m: string) => void;
+  private opts: { ledgerBatchMs?: number } = {};
+  private ledgerBuf: string[] = [];
+  private ledgerTimer: ReturnType<typeof setTimeout> | null = null;
+
+  async flushLedger() {
+    if (this.ledgerTimer) clearTimeout(this.ledgerTimer);
+    this.ledgerTimer = null;
+    if (!this.storage || !this.ledgerBuf.length) return;
+    const lines = this.ledgerBuf.splice(0);
+    await this.storage.append("private/ledger.jsonl", lines.join(String.fromCharCode(10)));
+  }
 
   constructor(o: CgOptions = {}) {
+    this.opts = { ledgerBatchMs: o.ledgerBatchMs };
     this.plan = o.plan ?? "pro";
     this.key = o.apiKey;
     this.storage = o.storage;
@@ -141,10 +154,12 @@ export class Coingecko {
       }
       const ms = Date.now() - t0;
       if (this.storage) {
-        await this.storage.append(
-          "private/ledger.jsonl",
-          JSON.stringify({ run: this.runId, t: new Date().toISOString(), status, ms, path: path.slice(0, 200) }),
-        );
+        const line = JSON.stringify({ run: this.runId, t: new Date().toISOString(), status, ms, path: path.slice(0, 200) });
+        if (this.opts.ledgerBatchMs) {
+          // object stores allow about one write per second per object: batch the ledger lines
+          this.ledgerBuf.push(line);
+          if (!this.ledgerTimer) this.ledgerTimer = setTimeout(() => void this.flushLedger(), this.opts.ledgerBatchMs);
+        } else await this.storage.append("private/ledger.jsonl", line);
       }
       if (status === 429 || status >= 500 || status === -1) {
         attempt++;

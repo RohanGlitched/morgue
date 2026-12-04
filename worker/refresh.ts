@@ -58,9 +58,12 @@ async function main() {
   });
   const idx = await getJSON<{ cases: IndexEntry[] }>(storage, "public/v1/index.json");
   const pending = new Set((idx?.cases ?? []).filter((c) => c.pending).map((c) => c.mint));
+  // a token is screened (top traders) once; later days only look at tokens never screened, alive-stage ones and pending cases
+  const screened = new Set<string>((await getJSON<{ mints: string[] }>(storage, "private/work/refresh-screened.json"))?.mints ?? []);
   const todo = underReserve.filter((m) => {
     const st = manifest.stages[m];
-    return st == null || st === "alive" || pending.has(m);
+    if (st === "examined") return pending.has(m);
+    return !screened.has(m) || st === "alive";
   });
   console.log(`${underReserve.length} under $${T.deadQuietReserveUsd}, ${todo.length} to screen or re-examine (${pending.size} pending)`);
   let admittedNew = 0;
@@ -69,6 +72,7 @@ async function main() {
     await pool(todo, 3, async (m) => {
       const p = byMint.get(m)!;
       const wasPending = pending.has(m);
+      screened.add(m);
       const tt = await cg.get(`/onchain/networks/solana/tokens/${m}/top_traders?traders=max&include_address_label=true`, wasPending ? { maxAgeSec: 3600 } : {});
       const l = traders(tt.body);
       const organic = (l ?? []).filter((t) => !isRoundTrip(t)).reduce((a, t) => a + t.buyUsd, 0);
@@ -81,8 +85,10 @@ async function main() {
       else if (stage === "examined") admittedNew++;
     });
   }
+  if (!dry) await putJSON(storage, "private/work/refresh-screened.json", { mints: [...screened] }, true);
   console.log(`new deaths examined ${admittedNew}, re-examined after hold ${reexamined}, calls ${cg.calls}`);
 
+  await cg.flushLedger();
   const k = (await cg.get("/key", { noCache: true })).body;
   await putJSON(storage, "private/work/key-last.json", { at: iso(nowSec()), used: k?.current_total_monthly_calls, remaining: k?.current_remaining_monthly_calls, monthlyCredit: k?.monthly_call_credit });
   if (dry) return;
@@ -93,6 +99,7 @@ async function main() {
     const r = spawnSync(process.execPath, [path.join(ROOT, "node_modules", "tsx", "dist", "cli.mjs"), script], { cwd: ROOT, stdio: "inherit", env: process.env });
     if (r.status !== 0) throw new Error(`${script} failed`);
   };
+  await cg.flushLedger();
   run("worker/classify.ts");
   run("worker/publish.ts");
   run("worker/rent.ts");

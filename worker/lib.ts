@@ -29,6 +29,7 @@ export function makeClient(runId: string) {
     maxInFlight: 4,
     callCap: Number(process.env.MORGUE_CALL_CAP || 40000),
     runId,
+    ledgerBatchMs: process.env.STORE_DRIVER === "gcs" ? 5000 : 0,
     log: (m) => console.log("  [cg]", m),
   });
 }
