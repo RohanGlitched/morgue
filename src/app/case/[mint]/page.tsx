@@ -45,7 +45,19 @@ const DEFAULT_ENDPOINTS = [
 export default async function CasePage({ params }: { params: Promise<{ mint: string }> }) {
   const { mint } = await params;
   const c = await getCase(mint);
-  if (!c) notFound();
+  if (!c) {
+    const rv: any = await getJson<any>("revived.json");
+    const hit = rv?.list?.find((x: any) => x.mint === mint);
+    if (!hit) notFound();
+    return (
+      <div className="wrap" style={{ paddingTop: 40, paddingBottom: 60 }}>
+        <span className="eyebrow">Case {hit.caseNo}</span>
+        <h1 style={{ marginTop: 8 }}>${hit.symbol}: recovered</h1>
+        <p className="lead" style={{ maxWidth: "60ch" }}>Recovered: left the cohort{hit.revivedAt ? ` on ${date(Date.parse(hit.revivedAt) / 1000)}` : ""}, pool back above $5,000{hit.reserveUsd ? ` (about $${Math.round(hit.reserveUsd).toLocaleString("en-US")})` : ""}. It no longer counts as collapsed and carries no verdict. The case number stays reserved.</p>
+        <p><Link className="u" href="/validation#recall">See the recovered tokens</Link> · <Link className="u" href="/cases">Browse the cases</Link></p>
+      </div>
+    );
+  }
   const supply = await getJson<any>(`supply/${mint}.json`);
   const x = c as any;
   const sym = withhold(c.symbol);

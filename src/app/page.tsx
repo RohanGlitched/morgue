@@ -14,7 +14,7 @@ import type { VerdictCode } from "@/core/causes";
 export const revalidate = 3600;
 
 export default async function Home() {
-  const [idx, r, validation] = await Promise.all([getIndex(), getReport(), loadOptional("validation.json")]);
+  const [idx, r, validation, insight] = await Promise.all([getIndex(), getReport(), loadOptional("validation.json"), loadOptional("insight.json")]);
   if (!r || !idx.cases.length) return <div className="wrap hero"><h1>Morgue</h1><Pending what="The dataset has not been published yet">Run the worker and publish step to fill this page.</Pending></div>;
   const live = idx.cases.filter((c) => !c.pending);
   const cases: AtlasCase[] = live.map((c) => ({ n: c.caseNo, m: c.mint, s: withhold(c.symbol), c: c.code, p: c.p ?? 0, pr: c.profit, d: c.diedAt, a: c.ageAtDeathHours }));
@@ -69,7 +69,8 @@ export default async function Home() {
         <div className="wrap">
           <div className="hero-top">
             <div>
-              <h1 className="find">{pct(fastPct, 0)} of collapsed Solana tokens lost 90% of their price {fastTxt}. Of those, {pct(fastStamp, 0)} showed a stampede pattern and only {pct(fastPull, 0)} had liquidity pulled.</h1>
+              <h1 className="find">{pct(fastPct, 0)} of collapsed Solana tokens lost 90% of their price {fastTxt}. Of those, {pct(fastStamp, 0)} showed a stampede pattern and only {pct(fastPull, 0)} had liquidity removed.</h1>
+              {insight?.launchSlotOrTransferProfit?.sentence && <p className="find2">{insight.launchSlotOrTransferProfit.sentence} <Link className="u" href="/report#supply">How this was measured</Link></p>}
               <div className="sub-links sl-d"><Link className="u" href="/report">Read the report</Link><Link className="u" href={`/case/${star.mint}`}>See a case file</Link></div>
             </div>
             <div>
@@ -160,12 +161,12 @@ export default async function Home() {
       <section className="s" id="origin">
         <div className="wrap">
           <SectionHead eyebrow="By origin" title="How a token was launched changes how it dies" lead={pf && man ? `Liquidity was pulled in ${pct(w(pf))} of pump.fun graduates and ${pct(w(man))} of pools made by hand on PumpSwap, so they are reported apart.` : undefined} />
-          <div className="keys"><span><i style={{ background: "var(--c-F)" }} />Faded</span><span><i style={{ background: "var(--c-S)" }} />Stampede</span><span><i style={{ background: "var(--c-W)" }} />Liquidity pulled</span><span><i style={{ background: "var(--line)" }} />Other causes</span></div>
+          <div className="keys"><span><i style={{ background: "var(--c-F)" }} />Faded</span><span><i style={{ background: "var(--c-S)" }} />Stampede</span><span><i style={{ background: "var(--c-W)" }} />Liquidity removed</span><span><i style={{ background: "var(--line)" }} />Other causes</span></div>
           <div style={{ maxWidth: 820 }}>
             {org.map((o) => { const F = o.csmf.F.value, S = o.csmf.S.value, W = w(o), O = Math.max(0, 1 - F - S - W), small = o.n < 20; return (
               <div className="originrow" key={o.origin}>
-                <div className="top"><span><b>{ORIGIN_LABEL[o.origin]}</b> <span className="faint">n = {o.n}{small ? ", too few to judge" : ""}</span></span><span><b>{pct(W)}</b> <span className="faint">liquidity pulled</span></span></div>
-                <div className="stack" role="img" aria-label={`${ORIGIN_LABEL[o.origin]}: faded ${pct(F, 0)}, stampede ${pct(S, 0)}, liquidity pulled ${pct(W, 0)}, other ${pct(O, 0)}`}>
+                <div className="top"><span><b>{ORIGIN_LABEL[o.origin]}</b> <span className="faint">n = {o.n}{small ? ", too few to judge" : ""}</span></span><span><b>{pct(W)}</b> <span className="faint">liquidity removed</span></span></div>
+                <div className="stack" role="img" aria-label={`${ORIGIN_LABEL[o.origin]}: faded ${pct(F, 0)}, stampede ${pct(S, 0)}, liquidity removed ${pct(W, 0)}, other ${pct(O, 0)}`}>
                   <div style={{ flex: F, background: "var(--c-F)" }} /><div style={{ flex: S, background: "var(--c-S)" }} /><div style={{ flex: W, background: "var(--c-W)" }} /><div style={{ flex: O, background: "var(--line)" }} />
                 </div>
               </div>); })}

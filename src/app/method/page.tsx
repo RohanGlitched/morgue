@@ -88,7 +88,7 @@ export default async function Method() {
                 {INDICATORS.map((i) => <tr key={i.id}><td><b>{i.id.replace("i", "")}.</b> {i.label}<div className="faint small">{i.source}</div></td>{CAUSE_KEYS.map((c) => <td key={c} className="n"><span className="cell" style={{ ["--a" as string]: i.p[c as CauseCode] }}>{i.p[c as CauseCode].toFixed(2)}</span></td>)}</tr>)}
                 <tr><td><b>Prior</b><div className="faint small">chance of each cause before any evidence</div></td>{CAUSE_KEYS.map((c) => <td key={c} className="n">{PRIOR[c as CauseCode].toFixed(2)}</td>)}</tr>
               </tbody></table></div>
-            <p className="note">W1 liquidity pulled by the developer or first provider, W2 by another wallet, P pre-held supply, D developer selling, E early buyers, S stampede, F faded.</p>
+            <p className="note">W1 liquidity removed by the developer or first provider, W2 by another wallet, P pre-held supply, D developer selling, E early buyers, S stampede, F faded.</p>
           </section>
 
           <section className="rsec" id="posterior">

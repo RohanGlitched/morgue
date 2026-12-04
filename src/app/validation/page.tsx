@@ -11,7 +11,7 @@ import "../method/method.css";
 export const revalidate = 3600;
 export const metadata: Metadata = { title: "Validation: testing the verdicts", description: "Misses first: cited public cases, alive controls, and a blind audit by three AI agents, with intervals and limits." };
 
-const TOC = [["why", "Why validate"], ["misses", "Misses first"], ["audit", "Blind audit"], ["percause", "Per cause"], ["controls", "Alive controls"], ["gold", "Cited public cases"], ["matrix", "Confusion"], ["limits", "Honest limits"]];
+const TOC = [["why", "Why validate"], ["misses", "Misses first"], ["audit", "Blind audit"], ["percause", "Per cause"], ["controls", "Alive controls"], ["gold", "Cited public cases"], ["matrix", "Confusion"], ["recall", "Is the cohort complete?"], ["limits", "Honest limits"]];
 
 type Est = { value?: number; lo?: number; hi?: number; n?: number } | number | null | undefined;
 const val = (x: Est): number | null => (typeof x === "number" ? x : x && typeof (x as any).value === "number" ? (x as any).value : x && typeof (x as any).kappa === "number" ? (x as any).kappa : null);
@@ -35,7 +35,7 @@ const kappaOk = (n?: number) => n != null && n >= 10;
 const outcomeName: Record<string, string> = { miss: "Wrong cause", undetermined: "Left undetermined", hit: "Match", soft: "Near match", "soft hit": "Near match" };
 
 export default async function Validation() {
-  const [v, idx] = await Promise.all([loadOptional("validation.json"), getIndex().catch(() => null)]);
+  const [v, idx, revived] = await Promise.all([loadOptional("validation.json"), getIndex().catch(() => null), loadOptional("revived.json")]);
   const byMint = new Map<string, { symbol: string; caseNo: string }>();
   for (const c of idx?.cases ?? []) byMint.set(c.mint, { symbol: withhold(c.symbol), caseNo: c.caseNo });
   const ref = (m: string, fallback?: string) => { const x = byMint.get(m); return x ? <Link className="u" prefetch={false} href={`/case/${m}`}>{`${x.symbol} (case ${x.caseNo})`}</Link> : <span title="Outside the cohort, so there is no case file">{fallback ?? short(m)}</span>; };
@@ -164,7 +164,7 @@ export default async function Validation() {
                 <p className="lead">For each cause the classifier assigned, how often the AI majority agreed. Small groups carry wide intervals, so read the interval before the percentage.</p>
                 <div className="tablewrap" tabIndex={0} role="region" aria-label="Per-cause agreement"><table className="t"><thead><tr><th>Classifier cause</th><th className="n">Cases</th><th className="n">Majority agrees</th><th className="n">Rate, 95% interval</th><th className="n">At least one auditor agrees</th></tr></thead>
                   <tbody>{labs.map((c) => <tr key={c.cause}><td><Lab code={c.cause} /></td><td className="n">{c.n}</td><td className="n">{c.majorityAgrees}</td><td className="n">{pc(c.majorityAgreement)}<div className="faint small">{ciText(c.majorityAgreement)}</div></td><td className="n">{c.atLeastOneAuditorAgrees}</td></tr>)}</tbody></table></div>
-                <p className="note">Read: Faded, Stampede and Developer selling are recognised by the auditors; Early buyers, Liquidity pulled by another wallet and Undetermined are not, which is where the rules are least reliable.</p>
+                <p className="note">Read: Faded, Stampede and Developer selling are recognised by the auditors; Early buyers, Liquidity removed by another wallet and Undetermined are not, which is where the rules are least reliable.</p>
               </>
             ) : <Pending what="Per-cause agreement not published">It is built from the blind audit.</Pending>}
             {rows(h).length > 0 && Array.isArray(h?.perCause) && (
@@ -231,6 +231,34 @@ export default async function Validation() {
             ) : <Pending what="Matrix not published">It is built from the held-out run.</Pending>}
             {(v?.changesAfterMisses ?? v?.changes)?.length > 0 && <div className="prose" style={{ marginTop: 18 }}><h3>Changes after misses</h3><ul>{(v.changesAfterMisses ?? v.changes).map((c: any, i: number) => <li key={i}><b>{c.date}.</b> {c.what}{c.rescore ? ` Re-score: ${c.rescore}.` : ""}</li>)}</ul></div>}
           </section>
+
+          {v?.recall && (() => {
+            const R = v.recall; const w = R.recallWilson95 as [number, number] | undefined;
+            return (
+              <section className="rsec" id="recall">
+                <h2>Coverage: is the cohort complete?</h2>
+                <p className="lead">No. The cohort is a sample of what the pool search lists, not a census of every token that died.</p>
+                <div className="kv">
+                  <Stat value={`${R.inCohort} of ${R.documentedDeadInWindow}`} label="documented dead tokens created in the window that are in the cohort" ci={w ? `Wilson 95% interval ${(w[0] * 100).toFixed(0)} to ${(w[1] * 100).toFixed(0)}%` : undefined} n={R.documentedDeadInWindow} />
+                </div>
+                <p className="note">{R.reading}</p>
+                {R.enumerationTest && <p className="note">{R.enumerationTest}</p>}
+                {R.missing?.length > 0 && (
+                  <details style={{ marginTop: 12 }}>
+                    <summary>The {R.missing.length} documented tokens checked</summary>
+                    <div className="tablewrap" tabIndex={0} role="region" aria-label="Recall check"><table className="t"><thead><tr><th>Token</th><th>In cohort</th><th>Why not</th></tr></thead><tbody>{R.missing.map((m: any) => <tr key={m.mint}><td>{m.name}</td><td>{m.inCohort ? "yes" : "no"}</td><td className="small">{m.removedBy}. {m.detail}</td></tr>)}</tbody></table></div>
+                  </details>
+                )}
+                {revived?.list?.length > 0 && (
+                  <>
+                    <h3 style={{ margin: "26px 0 8px", fontSize: 18 }}>Recovered tokens</h3>
+                    <p className="small muted" style={{ marginBottom: 10 }}>{revived.n} admitted tokens recovered above the death test and left the cohort. Their case numbers stay reserved.</p>
+                    <ul className="plain">{revived.list.map((x: any) => <li key={x.mint}><Link className="u" prefetch={false} href={`/case/${x.mint}`}>{x.symbol} (case {x.caseNo})</Link>{x.revivedAt ? <span className="faint">, recovered {x.revivedAt.slice(0, 10)}, pool reserve ${Math.round(x.reserveUsd).toLocaleString("en-US")}</span> : null}</li>)}</ul>
+                  </>
+                )}
+              </section>
+            );
+          })()}
 
           <section className="rsec" id="limits">
             <h2>Honest limits</h2>

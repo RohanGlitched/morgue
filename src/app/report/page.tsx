@@ -15,7 +15,7 @@ export const metadata: Metadata = { title: "Causes of death on Solana, May to No
 const TOC = [["summary", "Summary"], ["causes", "Causes of death"], ["origin", "By origin"], ["profit", "Who took the profit"], ["supply", "Who got in first"], ["speed", "Time to death"], ["market", "Market weeks"], ["rent", "Rent left behind"], ["admission", "Not admitted"], ["reconcile", "Versus live trackers"], ["limits", "Limits"], ["cite", "Cite this"]];
 
 export default async function Report() {
-  const [r, idx, recon, sup] = await Promise.all([getReport(), getIndex(), loadOptional("reconciliation.json"), loadOptional("supply/index.json")]);
+  const [r, idx, recon, sup, ins] = await Promise.all([getReport(), getIndex(), loadOptional("reconciliation.json"), loadOptional("supply/index.json"), loadOptional("insight.json")]);
   if (!r) return <div className="wrap page-head"><h1>Report</h1><Pending what="Not published yet">The dataset has not been generated.</Pending></div>;
   const N = idx.cases.filter((c) => !c.pending).length, cs = r.csmf, p: any = { ...r.profits, zeroBuyShare: r.profits.zeroBuyShare ?? (r.profits as any).zeroBuy };
   const snap = `${dtu(r.snapshotAt)}`;
@@ -65,7 +65,7 @@ export default async function Report() {
             <div className="stat-row">
               <Stat value={pct(cs.F.value, 0)} label="faded: trading thinned out with no shock" ci={range(cs.F.lo, cs.F.hi)} n={N} />
               <Stat value={pct(cs.S.value, 0)} label="stampede: many sellers at once" ci={range(cs.S.lo, cs.S.hi)} n={N} />
-              <Stat value={pct(W(cs), 0)} label="liquidity pulled by a wallet" ci={range((cs.W1?.lo ?? 0) + (cs.W2?.lo ?? 0), (cs.W1?.hi ?? 0) + (cs.W2?.hi ?? 0))} n={N} />
+              <Stat value={pct(W(cs), 0)} label="liquidity removed by a wallet" ci={range((cs.W1?.lo ?? 0) + (cs.W2?.lo ?? 0), (cs.W1?.hi ?? 0) + (cs.W2?.hi ?? 0))} n={N} />
               <Stat value={pct(p.zeroBuyShare.value, 0)} label="of realized profit went to wallets with no purchase recorded by Coingecko" ci={range(p.zeroBuyShare.lo, p.zeroBuyShare.hi)} n={N} />
             </div>
           </section>
@@ -95,9 +95,9 @@ export default async function Report() {
           <section className="rsec" id="origin">
             <h2>How a token was launched changes how it dies</h2>
             <p className="lead">Pump.fun graduates and pools made by hand behave differently, so they are reported apart. Groups under 20 tokens are listed but not interpreted.</p>
-            <div className="tablewrap" tabIndex={0} role="region" aria-label="Table 2"><table className="t"><thead><tr><th>Origin</th><th className="n">n</th><th className="n">Faded</th><th className="n">Stampede</th><th className="n">Liquidity pulled</th></tr></thead>
+            <div className="tablewrap" tabIndex={0} role="region" aria-label="Table 2"><table className="t"><thead><tr><th>Origin</th><th className="n">n</th><th className="n">Faded</th><th className="n">Stampede</th><th className="n">Liquidity removed</th></tr></thead>
               <tbody>{org.map((o) => <tr key={o.origin}><td>{ORIGIN_LABEL[o.origin]}{o.n < 20 && <div className="faint small">too few to judge</div>}</td><td className="n">{o.n}</td><td className="n">{pct(o.csmf.F.value)}</td><td className="n">{pct(o.csmf.S.value)}</td><td className="n"><b>{pct(W(o.csmf))}</b><div className="faint small">{range((o.csmf.W1?.lo ?? 0) + (o.csmf.W2?.lo ?? 0), (o.csmf.W1?.hi ?? 0) + (o.csmf.W2?.hi ?? 0))}</div></td></tr>)}</tbody></table></div>
-            <p className="note">The liquidity-pulled interval adds the two sub-causes and is indicative only.</p>
+            <p className="note">The liquidity-removed interval adds the two sub-causes and is indicative only.</p>
           </section>
 
           <section className="rsec" id="profit">
@@ -118,17 +118,20 @@ export default async function Report() {
           </section>
 
           {sup?.launchSlotOrTransferProfit && (() => {
-            const L = sup.launchSlotOrTransferProfit;
+            const L = ins?.launchSlotOrTransferProfit ? { ...sup.launchSlotOrTransferProfit, ...ins.launchSlotOrTransferProfit, ci95Bootstrap: ins.launchSlotOrTransferProfit.ci95, ci95BootstrapCoveredWallets: ins.launchSlotOrTransferProfit.ci95Covered } : sup.launchSlotOrTransferProfit;
+            const cov = ins?.coverage ?? { tokensRead: sup.tokensCovered, share: sup.coverageOfCohort?.share };
+            const coh = ins?.cohort ?? sup.tokensInCohort;
             return (
               <section className="rsec" id="supply">
                 <h2>Who got in first</h2>
-                <p className="lead">For {int(sup.tokensCovered)} of {int(sup.tokensInCohort)} tokens we read the first transactions on chain: the launch slot, the move to the pool, and where each top wallet's first tokens came from.</p>
+                {L.sentence ? <p className="lead">{L.sentence}</p> : null}
+                <p className="lead">For {int(cov.tokensRead)} of {int(coh)} tokens we read the first transactions on chain: the launch slot, the move to the pool, and where each top wallet's first tokens came from.</p>
                 <div className="kv">
                   <Stat value={pct(L.shareOfTop50Profit, 0)} label="of top-50 profit went to wallets that got their first tokens in the launch slot or by transfer from another wallet" ci={`95% interval ${pct(L.ci95Bootstrap.lo, 0)} to ${pct(L.ci95Bootstrap.hi, 0)}`} n={L.n} />
                   <Stat value={pct(L.shareOfCoveredTopWalletsProfit, 0)} label="of the profit of the wallets we could read" ci={`95% interval ${pct(L.ci95BootstrapCoveredWallets.lo, 0)} to ${pct(L.ci95BootstrapCoveredWallets.hi, 0)}`} n={L.n} />
                   {sup.bundles?.tokensWithCreationBundleOver50pct != null && <Stat value={int(sup.bundles.tokensWithCreationBundleOver50pct)} label="tokens where over half the supply was bought in one launch slot" n={sup.tokensCovered} />}
                 </div>
-                <p className="note">The first figure is a lower bound: only the top 6 to 10 wallets per token are read, not all 50. {sup.coverageOfCohort?.share != null ? `The ${int(sup.tokensCovered)} tokens are ${pct(sup.coverageOfCohort.share, 1)} of the cohort, so this describes the tokens read, not all of them.` : ""} On the chain check, {sup.chainCheck?.disagrees} of {int((sup.chainCheck?.agrees ?? 0) + (sup.chainCheck?.disagrees ?? 0))} checkable labels disagree with the supply path and carry a banner on their case page.</p>
+                <p className="note">The first figure is a lower bound: only the top 6 to 10 wallets per token are read, not all 50. {cov.share != null ? `The ${int(cov.tokensRead)} tokens are ${pct(cov.share, 1)} of the cohort, so this describes the tokens read, not all of them.` : ""} On the chain check, {sup.chainCheck?.disagrees} of {int((sup.chainCheck?.agrees ?? 0) + (sup.chainCheck?.disagrees ?? 0))} checkable labels disagree with the supply path and carry a banner on their case page.</p>
                 <Attribution>Solana transactions read from public RPC</Attribution>
               </section>
             );

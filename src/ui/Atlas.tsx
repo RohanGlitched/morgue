@@ -247,7 +247,7 @@ export function Atlas({ cases, rows, title, foot, calloutMint }: { cases: AtlasC
                 </tr>); })}
             </tbody>
           </table>
-          <p className="note">Shares weight each token by the probability of its cause. Liquidity pulled adds its two sub-causes; its interval is their sum and indicative only. <Link className="u" href="/report">Read the full report</Link>.</p>
+          <p className="note">Shares weight each token by the probability of its cause. Liquidity removed adds its two sub-causes; its interval is their sum and indicative only. <Link className="u" href="/report">Read the full report</Link>.</p>
         </div>
       )}
       {!table && (

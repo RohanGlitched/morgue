@@ -11,3 +11,4 @@
 .val-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
 
 .vt { margin: 10px 0 0; color: var(--ink2); font-size: 16px; line-height: 1.5; } .vt b { font: 600 34px/1.1 var(--display); color: var(--ink); letter-spacing: -0.02em; margin-right: 4px; }
+.find2 { margin: 18px 0 0; max-width: 62ch; font-size: 17px; line-height: 1.5; color: var(--ink2); padding-left: 14px; border-left: 3px solid var(--c-P); }
