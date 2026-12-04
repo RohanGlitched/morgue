@@ -13,7 +13,7 @@ const SORTS: [Sort, string][] = [
   ["died-desc", "Newest deaths first"],
   ["died-asc", "Oldest deaths first"],
   ["profit-desc", "Most profit taken first"],
-  ["p-desc", "Highest probability first"],
+  ["p-desc", "Highest rule score first"],
 ];
 const PROFIT: [string, string, number][] = [
   ["any", "Any amount", 0],
@@ -105,7 +105,7 @@ export function CasesExplorer({ initial, facets, rules, snapshotAt }: { initial:
     return f.sort(by[sort]);
   }, [cases, q, cause, origin, month, profit, sort]);
 
-  const total = facets.total;
+  const total = all ? all.length : facets.total;
   const filtered = q.trim() || cause !== "all" || origin !== "all" || month !== "all" || profit !== "any";
   const clear = () => {
     setQ("");
@@ -227,7 +227,7 @@ export function CasesExplorer({ initial, facets, rules, snapshotAt }: { initial:
                   <th scope="col">Token</th>
                   <th scope="col">Cause of death</th>
                   <th scope="col" className="r">
-                    Probability
+                    Rule score
                   </th>
                   <th scope="col">Origin</th>
                   <th scope="col">Died</th>

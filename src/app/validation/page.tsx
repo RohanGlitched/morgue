@@ -14,7 +14,7 @@ export const metadata: Metadata = { title: "Validation: testing the verdicts", d
 const TOC = [["why", "Why validate"], ["misses", "Misses first"], ["audit", "Blind audit"], ["percause", "Per cause"], ["controls", "Alive controls"], ["gold", "Cited public cases"], ["matrix", "Confusion"], ["limits", "Honest limits"]];
 
 type Est = { value?: number; lo?: number; hi?: number; n?: number } | number | null | undefined;
-const val = (x: Est): number | null => (typeof x === "number" ? x : x && typeof x.value === "number" ? x.value : null);
+const val = (x: Est): number | null => (typeof x === "number" ? x : x && typeof (x as any).value === "number" ? (x as any).value : x && typeof (x as any).kappa === "number" ? (x as any).kappa : null);
 const lo = (x: Est): number | null => (x && typeof x === "object" && typeof x.lo === "number" ? x.lo : null);
 const hi = (x: Est): number | null => (x && typeof x === "object" && typeof x.hi === "number" ? x.hi : null);
 const ci = (x: Est, dp = 0) => (lo(x) != null && hi(x) != null ? `95% interval ${(lo(x)! * 100).toFixed(dp)} to ${(hi(x)! * 100).toFixed(dp)}%` : undefined);
@@ -38,22 +38,25 @@ export default async function Validation() {
   const [v, idx] = await Promise.all([loadOptional("validation.json"), getIndex().catch(() => null)]);
   const byMint = new Map<string, { symbol: string; caseNo: string }>();
   for (const c of idx?.cases ?? []) byMint.set(c.mint, { symbol: withhold(c.symbol), caseNo: c.caseNo });
-  const ref = (m: string, fallback?: string) => { const x = byMint.get(m); return <Link className="u" href={`/case/${m}`}>{x ? `${x.symbol} (case ${x.caseNo})` : fallback ?? short(m)}</Link>; };
+  const ref = (m: string, fallback?: string) => { const x = byMint.get(m); return x ? <Link className="u" prefetch={false} href={`/case/${m}`}>{`${x.symbol} (case ${x.caseNo})`}</Link> : <span title="Outside the cohort, so there is no case file">{fallback ?? short(m)}</span>; };
 
   const h = v?.heldOut ?? null;
   const dev = v?.dev ?? null;
   const setB = v?.setB ?? null;
   const au = v?.blindAudit ?? null;
   const rows = (x: any) => (Array.isArray(x?.rows) ? x.rows : []);
-  const isMiss = (r: any) => r.outcome && r.outcome !== "hit";
+  const scored = (r: any) => r.outcome && r.outcome !== "not scored" && r.eligible !== false;
+  const isMiss = (r: any) => scored(r) && r.outcome !== "hit";
   const goldMisses = [
     ...rows(h).filter(isMiss).map((r: any) => ({ set: "Held-out", mint: r.mint, sym: r.symbol, gold: r.public_code, got: r.rules_code, outcome: r.outcome, src: r.source_urls ?? [], note: r.caseNote ?? r.public_cause })),
     ...rows(setB?.deadCandidates).filter(isMiss).map((r: any) => ({ set: "Set B", mint: r.mint, sym: r.symbol, gold: r.publicCode, got: r.rulesCode, outcome: r.outcome, src: r.sources ?? [], note: r.reason !== "Eligible" ? r.reason : undefined })),
     ...rows(dev).filter(isMiss).map((r: any) => ({ set: "Development", mint: r.mint, sym: r.symbol, gold: r.public_code, got: r.rules_code, outcome: r.outcome, src: r.source_urls ?? [], note: r.caseNote ?? r.public_cause })),
   ];
-  const goldHits = rows(h).length + rows(dev).length + rows(setB?.deadCandidates).filter((r: any) => r.eligible !== false).length - goldMisses.length;
+  const goldScored = [...rows(h), ...rows(dev), ...rows(setB?.deadCandidates)].filter(scored);
+  const goldHits = goldScored.filter((r: any) => r.outcome === "hit").length;
   const auMisses: any[] = (au?.missesFirst ?? []).filter((m: any) => !m.control);
   const auCtl: any[] = au?.controls?.calledDeadList ?? [];
+  const ctlStrict = auCtl.filter((m) => { const c: Record<string, number> = {}; (m.auditors as string[]).forEach((a) => { if (a !== "ALIVE") c[a] = (c[a] ?? 0) + 1; }); return Object.values(c).some((n) => n >= 2); }).length;
   const pairs: { pair: string; n: number }[] = au?.confusionClassifierToAuditorMajority ?? [];
   const labs = (au?.perCause ?? []) as any[];
   const kappaAll = au?.fleissKappaAllLabels, kappaDead = au?.fleissKappaDeadCauseOnly;
@@ -91,7 +94,7 @@ export default async function Validation() {
             )}
             <div className="stat-row">
               {au && <Stat value={pc(au.overall?.majorityAgreement)} label="of dead cases: the AI auditors' majority names the same cause as the classifier" ci={ci(au.overall?.majorityAgreement)} n={au.overall?.majorityAgreement?.n ?? au.deadCasesScored} />}
-              {au?.controls && <Stat value={`${au.controls.majorityCalledDead} of ${au.controls.n}`} label="alive controls the AI auditors called dead: the death test is not clean" ci={ci(au.controls.calledDeadRate)} />}
+              {au?.controls && <Stat value={`${ctlStrict} of ${au.controls.n}`} label={`alive controls where the auditors agreed on one dead label (${au.controls.majorityCalledDead} of ${au.controls.n} had two or more auditors say "not alive", with no agreed label)`} />}
               {setB?.aliveControls && <Stat value={`${setB.aliveControls.flaggedDead} of ${setB.aliveControls.n}`} label="clearly alive tokens the classifier itself flagged dead" ci={ci(setB.aliveControls.falsePositiveRate)} />}
               {h && <Stat value={pc(h.agreement)} label="held-out cited public cases the verdict matched" ci={ci(h.agreement)} n={h.n} />}
             </div>
@@ -105,15 +108,16 @@ export default async function Validation() {
             <h2>Misses first</h2>
             {v ? (
               <>
-                <p className="lead">{goldMisses.length} of the {goldMisses.length + goldHits} scorable cited public cases were wrong or left undetermined{goldHits ? `; ${goldHits} matched` : ""}. In the blind audit, {auMisses.length} of {au?.deadCasesScored ?? "the"} dead cases drew a majority that disagreed with the classifier.</p>
+                <p className="lead">{goldMisses.length} of the {goldScored.length} scored cited public cases were wrong or left undetermined; {goldHits} matched. In the blind audit, {auMisses.length} of {au?.deadCasesScored ?? "the"} dead cases drew a majority that disagreed with the classifier.</p>
                 {goldMisses.length ? (
                   <div className="tablewrap" tabIndex={0} role="region" aria-label="Misses against cited public cases"><table className="t"><thead><tr><th>Case</th><th>Set</th><th>Public account says</th><th>Morgue said</th><th>Why it matters</th></tr></thead>
                     <tbody>{goldMisses.map((m, i) => <tr key={m.mint ?? i}><td>{m.mint ? ref(m.mint, withhold(m.sym ?? short(m.mint))) : withhold(m.sym ?? "n/a")}</td><td>{m.set}</td><td><Lab code={m.gold} /></td><td><Lab code={m.got} /><div className="faint small">{outcomeName[m.outcome] ?? m.outcome}</div></td><td className="small">{m.note ? <>{m.note} </> : null}{(m.src as string[]).slice(0, 2).map((u, k) => <a key={k} className="u" href={u} target="_blank" rel="noopener">Source {k + 1}</a>)}</td></tr>)}</tbody></table></div>
                 ) : <Pending what="No gold misses listed">Either every scorable cited case matched, or the gold run has not published rows.</Pending>}
                 {auMisses.length > 0 && (
                   <details className="disclose" style={{ marginTop: 22 }}>
-                    <summary>Blind audit: the {auMisses.length} dead cases where the AI majority disagreed with the classifier</summary>
-                    <div className="tablewrap" tabIndex={0} role="region" aria-label="Blind audit misses"><table className="t"><thead><tr><th>Case</th><th>Classifier</th><th>Three auditors</th><th>Majority</th></tr></thead>
+                    <summary>Blind audit: the {auMisses.length} dead cases where the AI majority disagreed with the preregistered v1.1 classifier</summary>
+                    <p className="note" style={{ marginTop: 0 }}>The audit was run on v1.1 labels, so the classifier column shows v1.1. Under v1.2 agreement is about the same (see the post hoc note below).</p>
+                    <div className="tablewrap" tabIndex={0} role="region" aria-label="Blind audit misses"><table className="t"><thead><tr><th>Case</th><th>Classifier (v1.1)</th><th>Three auditors</th><th>Majority</th></tr></thead>
                       <tbody>{auMisses.map((m, i) => <tr key={m.mint ?? i}><td>{ref(m.mint)}</td><td><Lab code={m.classifier} /></td><td><span className="inl">{(m.auditors as string[]).map((a, k) => <Lab key={k} code={a} />)}</span></td><td><Lab code={m.majority} /></td></tr>)}</tbody></table></div>
                     <p className="note">None of the three auditors saw the classifier's verdict. The full audit, with each auditor's reason, is in the published audit file.</p>
                   </details>
@@ -178,7 +182,7 @@ export default async function Validation() {
             <p className="lead">Controls are tokens that are clearly still trading. A good death test never calls them dead. We ran them two ways.</p>
             <div className="stat-row">
               {setB?.aliveControls && <Stat value={`${setB.aliveControls.flaggedDead} of ${setB.aliveControls.n}`} label="flagged dead by the classifier's own death test" ci={ci(setB.aliveControls.falsePositiveRate)} />}
-              {au?.controls && <Stat value={`${au.controls.majorityCalledDead} of ${au.controls.n}`} label="called dead by the AI auditors' majority, on a different sample" ci={ci(au.controls.calledDeadRate)} />}
+              {au?.controls && <Stat value={`${ctlStrict} of ${au.controls.n}`} label={`on a different sample: auditors agreed on one dead label (${au.controls.majorityCalledDead} of ${au.controls.n} had two or more say "not alive")`} />}
               {near && <Stat value={`${near.falsePositives ?? near.flaggedDead ?? near.flagged ?? "n/a"} of ${near.n ?? "n/a"}`} label="near-miss controls (almost dead but still trading) flagged dead" ci={ci(near.falsePositiveRate ?? near.rate)} />}
             </div>
             <div className="prose" style={{ marginTop: 18 }}>
@@ -196,7 +200,7 @@ export default async function Validation() {
 
           <section className="rsec" id="gold">
             <h2>Cited public cases</h2>
-            <p className="lead">Cases whose cause a public source already described, with the mint resolved on Solscan. We never guess a mint and no model supplies a label.</p>
+            <p className="lead">Cases whose cause a public source already described, with the mint resolved on Solscan. We never guess a mint.</p>
             {v ? <div className="stat-row">
               <Stat value={v.candidates ?? "n/a"} label="cited public cases found" />
               <Stat value={v.eligible ?? "n/a"} label="that sit inside our cohort and can be scored" />
@@ -213,7 +217,7 @@ export default async function Validation() {
                 <div className="tablewrap" tabIndex={0} role="region" aria-label="Excluded cases"><table className="t"><thead><tr><th>Token</th><th>Reason</th></tr></thead><tbody>{v.excluded.map((e: any, i: number) => <tr key={e.mint ?? i}><td>{withhold(e.symbol ?? short(e.mint))}</td><td className="small">{e.reason}</td></tr>)}</tbody></table></div>
               </details>
             )}
-            <div className="prose" style={{ marginTop: 18 }}><p>The split and rules are pre-registered on devnet; see the <Link className="u" href="/method#prereg">method page</Link>.</p></div>
+            <div className="prose" style={{ marginTop: 18 }}><p>The split and rules are pre-registered on devnet; see the <Link className="u" prefetch={false} href="/method#prereg">method page</Link>.</p></div>
           </section>
 
           <section className="rsec" id="matrix">

@@ -108,23 +108,37 @@ export function wGate(f: Features, ind: Indicator[]): boolean {
   return ind.find((x) => x.id === "i1")!.met === true && f.removalAtOrBeforeCollapse === true && f.removerNetWithdrawer === true && f.removalSizeOk === true;
 }
 
+/**
+ * v1.2 amendment (Dec 4, after R2 review): a cause can only be assigned when its defining indicator is MET, not merely computable.
+ * Causes whose defining evidence is unmet are struck BEFORE the posterior is computed, so the hard verdict and the soft shares are one estimand.
+ * W1/W2: the four-part W gate. P: i3. D: i4. E: i5. S: i9. F: slow fall (gate) with i7 and i3 both known and unmet.
+ * If every cause is struck the verdict is U ("no defining evidence met").
+ */
+export function evidenceMet(c: CauseCode, f: Features, ind: Indicator[]): boolean {
+  const m = (id: string) => ind.find((x) => x.id === id)!.met;
+  if (c === "W1" || c === "W2") return wGate(f, ind);
+  if (c === "P") return m("i3") === true;
+  if (c === "D") return m("i4") === true;
+  if (c === "E") return m("i5") === true;
+  if (c === "S") return m("i9") === true;
+  return m("i7") === false && m("i3") === false;
+}
+
 export function classify(f: Features, version: RulesVersion = "1.2"): Verdict {
   const ind = indicators(f);
   const banned = new Set<CauseCode>();
-  let post = posteriors(f, ind, banned);
-  let ranked = [...CAUSE_KEYS].sort((a, b) => post[b] - post[a]);
-  let top = ranked[0];
-  if (version === "1.2" && (top === "W1" || top === "W2") && !wGate(f, ind)) {
-    banned.add("W1");
-    banned.add("W2");
-    post = posteriors(f, ind, banned);
-    ranked = [...CAUSE_KEYS].sort((a, b) => post[b] - post[a]);
-    top = ranked[0];
-  }
+  if (version === "1.2") for (const c of CAUSE_KEYS) if (!evidenceMet(c, f, ind)) banned.add(c);
+  // unconstrained ranking (v1.1 behaviour), used for the "would have been" label and for v1.1
+  const free = posteriors(f, ind, new Set());
+  const freeRanked = [...CAUSE_KEYS].sort((a, b) => free[b] - free[a]);
+  const allBanned = CAUSE_KEYS.every((c) => !allowed(c, f.mechanism) || banned.has(c));
+  const post = version === "1.2" && allBanned ? free : posteriors(f, ind, banned);
+  const ranked = [...CAUSE_KEYS].sort((a, b) => post[b] - post[a]);
+  const top = ranked[0];
   const rounded: Partial<Record<CauseCode, number>> = {};
   for (const c of CAUSE_KEYS) if (post[c] >= 0.005) rounded[c] = Math.round(post[c] * 1000) / 1000;
-  if (version === "1.2" && top === "S" && ind.find((x) => x.id === "i9")!.met === false) {
-    return { code: "U", status: "undetermined", top, posterior: rounded, possible: [], reason: "A fast fall with no identified mechanism: fewer than 20 wallets sold $500 or more.", indicators: ind };
+  if (version === "1.2" && allBanned) {
+    return { code: "U", status: "undetermined", top: freeRanked[0], posterior: rounded, possible: [], reason: "No cause has its defining evidence met (a fast or slow fall was found, but no mechanism indicator is met).", indicators: ind };
   }
   const missingDefining = DEFINING[top].filter((id) => ind.find((x) => x.id === id)!.met == null);
   if (missingDefining.length) {
@@ -142,7 +156,7 @@ export function classify(f: Features, version: RulesVersion = "1.2"): Verdict {
     status,
     top,
     posterior: rounded,
-    possible: status === "possible" ? ranked.slice(0, 2) : [],
+    possible: status === "possible" ? ranked.filter((c) => post[c] > 0).slice(0, 2) : [],
     reason,
     indicators: ind,
   };

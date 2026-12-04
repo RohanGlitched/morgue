@@ -10,7 +10,7 @@ export function causeSentence(c: Pick<CaseFile, "verdict" | "pending">): string 
   if (v.status === "undetermined") return "Undetermined";
   const p = v.top ? v.posterior[v.top] ?? 0 : 0;
   const name = v.top ? CAUSES[v.top].name : "Undetermined";
-  return `${v.status === "possible" ? "Possible" : "Probable"} cause: ${name} (probability ${p.toFixed(2)})`;
+  return `${v.status === "possible" ? "Possible" : "Probable"} cause: ${name} (rule score ${p.toFixed(2)}, uncalibrated)`;
 }
 
 export interface Citation {

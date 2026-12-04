@@ -17,7 +17,7 @@ export default async function Home() {
   if (!r || !idx.cases.length) return <div className="wrap hero"><h1>Morgue</h1><Pending what="The dataset has not been published yet">Run the worker and publish step to fill this page.</Pending></div>;
   const live = idx.cases.filter((c) => !c.pending);
   const cases: AtlasCase[] = live.map((c) => ({ n: c.caseNo, m: c.mint, s: withhold(c.symbol), c: c.code, p: c.p ?? 0, pr: c.profit, d: c.diedAt, a: c.ageAtDeathHours }));
-  const cs = r.csmf, N = r.n.admitted;
+  const cs = r.csmf, N = idx.cases.filter((c) => !c.pending).length;
   const sum = (k: string[], f: "value" | "lo" | "hi") => k.reduce((a, c) => a + (cs[c as VerdictCode]?.[f] ?? 0), 0);
   const rows: AtlasRow[] = BANDS.map((b) => {
     const meds = b.codes.map((c) => r.speed.ageMedianHoursByCause[c]).filter(Boolean) as { median: number; n: number }[];
@@ -52,12 +52,12 @@ export default async function Home() {
   const fastK: number | null = V?.speed?.fast?.k ?? null, slowK: number | null = V?.speed?.slow?.k ?? null;
   const fastBy = V?.fastCauses?.byCode ? Object.fromEntries(Object.entries(V.fastCauses.byCode).map(([c, x]: any) => [c, x.k])) as Record<string, number> : undefined;
   const fastS = fromCodes(fastBy, split(fastC)), slowS = fromCodes(V?.slowSummary?.byCode, split(slowC));
-  const fastN = fastK ?? fastC.length, slowN = slowK ?? slowC.length;
+  const fastN = fastS.reduce((a, x) => a + x.n, 0), slowN = slowS.reduce((a, x) => a + x.n, 0);
   const share = (list: ReturnType<typeof split>, k: string, tot: number) => (list.find((x) => x.b.k === k)?.n ?? 0) / Math.max(1, tot);
   const fastPct = V?.speed?.fast?.value ?? fastC.length / live.length, fastStamp = share(fastS, "S", fastN), fastPull = share(fastS, "W", fastN);
   const FAST_H2 = V?.speed?.cutHours ?? FAST_H;
   const fastTxt = FAST_H2 === 24 ? "within a day of their peak" : `within ${FAST_H2} hours of their peak`;
-  const citation = `Morgue, "Causes of death on Solana", ${r.preliminary ? "preliminary " : ""}cohort of ${N} tokens born ${born[0]} to ${born[1]}, rules v${r.rules}, data snapshot ${snap} UTC. Data provided by Coingecko.`;
+  const citation = `Morgue, "Causes of death on Solana", ${r.preliminary ? "preliminary " : ""}cohort of ${N} tokens born ${born[0]} to ${born[1]}, rules v${r.rules}, data snapshot ${snap}. Data provided by Coingecko.`;
   const vAvail = validation?.heldOut;
   const left = r.leftBehind; const rentSol: number = (left as any).rentSol ?? left.rentSolEstimate; const rentEst = (left as any).rentSol == null;
   const rentPer = rentEst && left.holdersAtDeath ? rentSol / left.holdersAtDeath : null;
@@ -78,15 +78,15 @@ export default async function Home() {
             </div>
           </div>
           <div className="speedbars" role="group" aria-label="Cause of death by speed of death">
-            {[{ t: `Fell ${fastTxt}`, n: fastN, s: fastS }, { t: FAST_H2 === 24 ? "Took longer than a day" : `Took longer than ${FAST_H2} hours`, n: slowN, s: slowS }].map((row) => (
-              <div className="sb-row" key={row.t}>
-                <div className="sb-t"><b>{row.t}</b><span>{int(row.n)} tokens</span></div>
-                <div className="sb-bar" role="img" aria-label={`${row.t}: ${row.s.map((x) => `${x.b.name} ${pct(x.n / row.n, 0)}`).join(", ")}`}>
-                  {row.s.map((x) => <div key={x.b.k} style={{ flex: x.n, background: x.b.k === "U" ? "var(--bg)" : colorVar(x.b.k), boxShadow: x.b.k === "U" ? "inset 0 0 0 1.5px var(--c-U)" : undefined }} title={`${x.b.name}: ${x.n}`}>{x.b.k !== "U" && x.n / row.n >= 0.07 && <span>{x.b.name} {pct(x.n / row.n, 0)}</span>}</div>)}
-                </div>
-              </div>))}
-            <div className="keys">{BANDS.map((b) => <span key={b.k}><i style={{ background: b.k === "U" ? "var(--bg)" : colorVar(b.k), boxShadow: b.k === "U" ? "inset 0 0 0 1.5px var(--c-U)" : undefined }} />{b.name}</span>)}</div>
-            <p className="sb-note">Each bar is 100% of its group, split by the most likely cause of each token. Stampede and faded are patterns of selling, not proven causes. {V?.deathDefinition?.short}  The report&rsquo;s shares weight every token by probability, so they differ by a point or two. <Link className="u" href="/report#causes">How causes are scored</Link>.</p>
+            <div className="sb-row">
+              <div className="sb-t"><b>The {int(fastN)} that fell {fastTxt}</b><span>split by most likely cause</span></div>
+              <div className="sb-bar" role="img" aria-label={`Causes of the fast collapses: ${fastS.map((x) => `${x.b.name} ${pct(x.n / fastN, 1)}`).join(", ")}`}>
+                {fastS.map((x) => <div key={x.b.k} style={{ flex: `${x.n} 0 0`, background: x.b.k === "U" ? "var(--bg)" : colorVar(x.b.k), boxShadow: x.b.k === "U" ? "inset 0 0 0 1.5px var(--c-U)" : undefined }} title={`${x.b.name}: ${x.n} (${pct(x.n / fastN, 1)})`}>{x.b.k === "S" && x.n / fastN >= 0.3 && <span>{x.b.name} {pct(x.n / fastN, 0)}</span>}</div>)}
+              </div>
+            </div>
+            <ul className="sb-vals">{fastS.filter((x) => x.b.k !== "S").map((x) => <li key={x.b.k}><i style={{ background: x.b.k === "U" ? "var(--bg)" : colorVar(x.b.k), boxShadow: x.b.k === "U" ? "inset 0 0 0 1.5px var(--c-U)" : undefined }} />{x.b.name} <b>{pct(x.n / fastN, 1)}</b></li>)}</ul>
+            <p className="sb-note"><b>The other {int(slowN)} ({pct(slowN / (fastN + slowN), 0)}) were slow</b>: no 90% fall within {V?.speed?.cutHours ?? 24} hours of the peak. They carry the faded pattern by definition and no cause is assigned to them, so they are not drawn as a bar.</p>
+            <p className="sb-note">The bar is drawn to scale: each segment is its exact share of the fast collapses. Stampede and faded are patterns of selling, not proven causes. {V?.deathDefinition?.short}  The report&rsquo;s shares weight every token by probability, so they differ by a point or two. <Link className="u" href="/report#causes">How causes are scored</Link>.</p>
           </div>
           <Atlas cases={cases} rows={rows} title={`${int(live.length)} notable tokens that stopped trading, placed by date of death and cause`} calloutMint={repP?.mint}
             foot={`${r.preliminary ? "Preliminary cohort. " : ""}Tokens created ${born[0]} to ${born[1]}; deaths ${first} to ${last}. Hollow dots are undetermined.`} />
@@ -101,7 +101,7 @@ export default async function Home() {
             <div>
               <span className="eyebrow">Cause of death</span>
               <h3>{pct(sorted[0].share, 0)} of dead tokens were {BANDS.find((b) => b.k === sorted[0].k)!.name.toLowerCase()}; {pct(sorted[1].share, 0)} were {BANDS.find((b) => b.k === sorted[1].k)!.name.toLowerCase()}</h3>
-              <p className="why">Each token gets a probability for every cause. A share is the sum of those probabilities across the cohort, so a token that is 90% one cause and 10% another counts that way.</p>
+              <p className="why">Each token gets a rule score for every cause. A share is the sum of those scores across the cohort, so a token that is 90% one cause and 10% another counts that way.</p>
               <p className="how">n = {N}. Bars show the estimate; whiskers show the 95% bootstrap interval from 2,000 resamples. <Link className="u" href="/report#causes">Full table</Link>.</p>
             </div>
             <div className="bars">

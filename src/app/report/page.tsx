@@ -17,7 +17,7 @@ const TOC = [["summary", "Summary"], ["causes", "Causes of death"], ["origin", "
 export default async function Report() {
   const [r, idx, recon] = await Promise.all([getReport(), getIndex(), loadOptional("reconciliation.json")]);
   if (!r) return <div className="wrap page-head"><h1>Report</h1><Pending what="Not published yet">The dataset has not been generated.</Pending></div>;
-  const N = r.n.admitted, cs = r.csmf, p: any = { ...r.profits, zeroBuyShare: r.profits.zeroBuyShare ?? (r.profits as any).zeroBuy };
+  const N = idx.cases.filter((c) => !c.pending).length, cs = r.csmf, p: any = { ...r.profits, zeroBuyShare: r.profits.zeroBuyShare ?? (r.profits as any).zeroBuy };
   const snap = `${dtu(r.snapshotAt)}`;
   const W = (c: any) => (c.W1?.value ?? 0) + (c.W2?.value ?? 0);
   const org = r.byOrigin;
@@ -72,7 +72,7 @@ export default async function Report() {
 
           <section className="rsec" id="causes">
             <h2>Causes of death</h2>
-            <p className="lead">Each token gets a probability for every cause. A share is the sum of those probabilities over the cohort. The whisker is a 95% bootstrap interval, 2,000 resamples, seeded so it can be reproduced.</p>
+            <p className="lead">Each token gets a rule score for every cause. A share is the sum of those scores over the cohort. The whisker is a 95% bootstrap interval, 2,000 resamples, seeded so it can be reproduced.</p>
             <div className="bars">
               {order.map((c) => <ShareRow key={c} label={CAUSE_LABEL[c]} sub={BANDS.find((b) => b.codes.includes(c))!.plain} v={cs[c].value} lo={cs[c].lo} hi={cs[c].hi} max={maxS} color={colorVar(c.charAt(0))} />)}
             </div>

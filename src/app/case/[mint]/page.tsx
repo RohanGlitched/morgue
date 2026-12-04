@@ -96,7 +96,7 @@ export default async function CasePage({ params }: { params: Promise<{ mint: str
 
       <section className="rec" aria-labelledby="cause-h" style={{ ["--cause" as any]: causeColor(determined ? v.top! : "U") }}>
         <div className="rec-main">
-          <h2 id="cause-h" className="rec-title">Probable cause</h2>
+          <h2 id="cause-h" className="rec-title">Most likely cause</h2>
           {c.pending ? (
             <>
               <p className="rec-cause">Held for examination</p>
@@ -105,7 +105,7 @@ export default async function CasePage({ params }: { params: Promise<{ mint: str
           ) : determined ? (
             <>
               <p className="rec-cause"><CauseBadge code={v.top!} long /></p>
-              <p className="rec-p"><b>{pct(p, 0)}</b> {v.status === "possible" ? "possible: one of several, not enough to call it probable" : "probability"}</p>
+              <p className="rec-p"><b>{pct(p, 0)}</b> {v.status === "possible" ? "possible: one of several, not enough to call it probable" : "rule score, uncalibrated: not a measured chance of being right"}</p>
               <p className="muted">{CAUSES[v.top!].plain}</p>
             </>
           ) : (
@@ -130,7 +130,7 @@ export default async function CasePage({ params }: { params: Promise<{ mint: str
           )}
           {posts.length > 1 && (
             <details className="fx-details">
-              <summary>How the probability splits across causes</summary>
+              <summary>How the rule score splits across causes</summary>
               <ProbabilityBar rows={posts} />
             </details>
           )}
