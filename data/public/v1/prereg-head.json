@@ -1,0 +1,61 @@
+{
+ "memo": "morgue:prereg:v1:df13f1f2671e3d452f7b74f551e4cf70fb1351dc4f55c905ccacfb3924f8dd40",
+ "rows": [
+  {
+   "path": "docs/PREREGISTRATION.md",
+   "anchored": "c3ce762c3f40f3ef958e4c7b862f1bba362d4f12893b298d3da89ee10effbc4c",
+   "head": "b8c96321a2386c0da533933bef94132eefb2d01ed1e9411180bbc6a4c9f7ca5f",
+   "same": false,
+   "why": "The v1.2 commit added a pointer to the v1.2 rules after the anchor; the frozen v1.1 text is in git at a31dfa7."
+  },
+  {
+   "path": "docs/RULES-V1.1.md",
+   "anchored": "26c00bf1a31823f37506091e75e6817aa34f3245c1826af15d0b091bd3bef9a7",
+   "head": "26c00bf1a31823f37506091e75e6817aa34f3245c1826af15d0b091bd3bef9a7",
+   "same": true,
+   "why": ""
+  },
+  {
+   "path": "src/core/causes.ts",
+   "anchored": "04bafd17d3bfa4722179bb0b6134426c0c7365cdc125adf01cf7f4cca3b541e0",
+   "head": "ee0b8422d81fc409278cb15218bb9db1d9343be20edabfa28f18d8007893b123",
+   "same": false,
+   "why": "v1.2 renamed the stampede and faded causes as patterns and removed the 'went to zero' wording."
+  },
+  {
+   "path": "src/core/rules/features.ts",
+   "anchored": "184b3eefecb7c55ecaeb2d25d862b6cc55c7d3b27e354b8fe419433cdb809990",
+   "head": "6a70edd4959734131b57bc45776465e56e91b16af23ebfe06cd6ac07d4c2b7d8",
+   "same": false,
+   "why": "v1.2 added the W1/W2 removal conditions and the collapsed-pool definition."
+  },
+  {
+   "path": "src/core/rules/classify.ts",
+   "anchored": "e2b792a219a38500a4aa534f06d45456abd5be311fc8199e9f66ee39d9b15e09",
+   "head": "59690e323d238243ad54aa0bb1e6e4901ed34205698692c8d972359a26fef67d",
+   "same": false,
+   "why": "v1.2 added the i9 gate for stampede, the W1/W2 four-condition gate and the rule-score wording."
+  },
+  {
+   "path": "gold/public-cases.json",
+   "anchored": "7fa6d0d5ae9c52e9fb19f8a83c7ed077a0ff87c5ba2eef337469007f1f11fda9",
+   "head": "7fa6d0d5ae9c52e9fb19f8a83c7ed077a0ff87c5ba2eef337469007f1f11fda9",
+   "same": true,
+   "why": ""
+  },
+  {
+   "path": "gold/public-eligibility.json",
+   "anchored": "6e21dedeb4d9436110ee0068ded9a5a7f93c928f2dce29e111b0a4191ab80ef8",
+   "head": "6e21dedeb4d9436110ee0068ded9a5a7f93c928f2dce29e111b0a4191ab80ef8",
+   "same": true,
+   "why": ""
+  },
+  {
+   "path": "gold/split-public.json",
+   "anchored": "f6c6b5a3981ae4b4fa04df39e1099406bc55913b49ad70bb3bccf2069e72f765",
+   "head": "f6c6b5a3981ae4b4fa04df39e1099406bc55913b49ad70bb3bccf2069e72f765",
+   "same": true,
+   "why": ""
+  }
+ ]
+}

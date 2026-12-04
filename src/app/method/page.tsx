@@ -12,13 +12,13 @@ import "../report/report.css";
 import "./method.css";
 
 export const revalidate = 3600;
-export const metadata: Metadata = { title: "Method: how a cause of death is decided", description: "Rules, thresholds, indicators and the probability table behind every Morgue verdict, with the pre-registration record." };
+export const metadata: Metadata = { title: "Method: how a cause of death is decided", description: "Rules, thresholds, indicators and the rule-score table behind every Morgue verdict, with the pre-registration record." };
 
 const TOC = [["overview", "Overview"], ["cohort", "Cohort and death"], ["causes", "The seven causes"], ["mechanisms", "Mechanisms"], ["indicators", "Twelve indicators"], ["posterior", "From indicators to a verdict"], ["conditions", "Contributing conditions"], ["prereg", "Pre-registration"], ["changes", "Rules versions"], ["limits", "Limits"]];
 const usdK = (n: number) => "$" + n.toLocaleString("en-US");
 
 export default async function Method() {
-  const [r, meta, preFile] = await Promise.all([getReport(), loadOptional("method.json"), loadOptional("preregistration.json")]);
+  const [r, meta, preFile, head] = await Promise.all([getReport(), loadOptional("method.json"), loadOptional("preregistration.json"), loadOptional("prereg-head.json")]);
   const pre = preFile ?? meta?.preregistration ?? null;
   return (
     <div className="wrap">
@@ -132,7 +132,12 @@ export default async function Method() {
                   <>
                     <h3 style={{ margin: "26px 0 8px", fontSize: 18 }}>What the memo commits to</h3>
                     <p className="small muted" style={{ marginBottom: 10 }}>The memo is the SHA-256 of a manifest listing these files and their hashes.</p>
-                    <div className="tablewrap" tabIndex={0} role="region" aria-label="Pre-registered files"><table className="t"><thead><tr><th>File</th><th>SHA-256</th></tr></thead><tbody>{pre.files.map((f: any) => <tr key={f.path}><td><code>{f.path}</code></td><td><code style={{ wordBreak: "break-all" }}>{f.sha256}</code></td></tr>)}</tbody></table></div>
+                    <div className="tablewrap" tabIndex={0} role="region" aria-label="Pre-registered files"><table className="t"><thead><tr><th>File</th><th>Anchored hash (3 Dec)</th><th>At HEAD</th><th>Why it differs</th></tr></thead><tbody>{pre.files.map((f: any) => { const h = head?.rows?.find((x: any) => x.path === f.path); return <tr key={f.path}><td><code>{f.path}</code></td><td><code className="code-inline">{f.sha256.slice(0, 12)}…</code></td><td>{h ? (h.same ? <span>same</span> : <code className="code-inline">{h.head.slice(0, 12)}…</code>) : "not computed"}</td><td className="small">{h ? (h.same ? "Unchanged since the anchor." : h.why) : ""}</td></tr>; })}</tbody></table></div>
+                    <div className="callbox" style={{ marginTop: 16 }}>
+                      <h3>Check it yourself</h3>
+                      <p>Clone the repository and run <code className="code-inline">node scripts/verify-prereg.mjs</code>. It hashes each file as it is now and compares it with the anchored hash in <code className="code-inline">data/public/v1/preregistration.json</code>. To read a frozen file, run <code className="code-inline">git show a31dfa7:docs/RULES-V1.1.md</code> and hash that. The manifest hash must equal the one in the memo above.</p>
+                      <p className="small muted" style={{ marginTop: 8 }}>The v1.1 rules and results stay published as the preregistered record: <Link className="u" href="https://github.com/RohanGlitched/morgue/blob/main/docs/RULES-V1.1.md" target="_blank">rules v1.1</Link>, <Link className="u" href="https://github.com/RohanGlitched/morgue/blob/main/docs/PREREGISTRATION.md" target="_blank">preregistration</Link>, <Link className="u" href="https://github.com/RohanGlitched/morgue/blob/main/docs/PREREGISTRATION-ERRATUM.md" target="_blank">erratum</Link> (the freeze date in the file is wrong; the chain says 3 December 20:26 UTC).</p>
+                    </div>
                   </>
                 ) : null}
               </>
@@ -142,7 +147,16 @@ export default async function Method() {
           <section className="rsec" id="changes">
             <h2>Rules versions</h2>
             <div className="prose">
-              <h3>v1.1 (current)</h3>
+              <h3>v1.2 (current, 5 December, after external review)</h3>
+              <ul>
+                <li><b>Collapsed</b> means the pool reserve is under $5,000 and trading is under 0.5% of the token's own peak for 14 days. It does not mean the pool is empty; most collapsed tokens still hold $1,500 to $4,600.</li>
+                <li><b>Pool removal (W1, W2)</b> needs four conditions at once: half or more of the remaining liquidity removed within 48 hours, the removal at or before the collapse, a remover who is a net withdrawer, and a removal of at least $1,000 and 10% of peak liquidity.</li>
+                <li><b>Stampede and faded are patterns, not causes.</b> A stampede needs 20 or more wallets selling $500 or more in the collapse window; a faded pattern is the absence of a 90% fall within 24 hours of the peak.</li>
+                <li>Cohort hygiene removes re-pooled old tokens and cases whose recorded peak is after the time of death.</li>
+                <li>The figure beside a label is an uncalibrated rule score from a hand-set table, not a probability.</li>
+                <li>v1.1 results stay visible next to v1.2, with the differences listed in <a className="u" href="https://github.com/RohanGlitched/morgue/blob/main/docs/RULES-V1.2.md" target="_blank" rel="noopener">docs/RULES-V1.2.md</a>.</li>
+              </ul>
+              <h3>v1.1 (preregistered)</h3>
               <ul>
                 <li>Round-trip wallets (many buys and sells with matching totals, typical of volume bots) are shown but excluded from money in, every profit share and the notability test.</li>
                 <li>Pre-held supply, early-buyer and stampede verdicts require a 90% fall within a day; fades require a slow decline.</li>
