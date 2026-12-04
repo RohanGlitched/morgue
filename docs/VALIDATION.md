@@ -122,6 +122,26 @@ v1.2 was written after these cases were scored, so this is not a test of v1.2.
 
 0 of 5 hits under v1.2.
 
+## Near-miss controls (set C, assembled Dec 4 after external review)
+
+The alive controls of set B sit far from the death screen (reserve at least $50,000 against a screen of under $5,000), so they cannot fail. Set C is the test that can: 60 tokens in the cohort roster with a reserve of $1,000 to under $5,000 that still trade (24h volume of at least $500), frozen and hashed before the death test was run (docs/setC-manifest.json, commit a8d33f2).
+
+**The death test called 36 of 60 dead (60% (95% CI 47 to 71%, n=60)).** Reading: the test's "real volume" floor is $100 or 0.5% of the token's own peak day, whichever is larger, so a token trading above $500 a day but below 0.5% of a large peak counts as dead. The median 24h volume of the 36 flagged tokens is about $1,150. Whether these are dead or merely dying is a matter of definition: the cohort's "dead" means "reserve under $5,000 and no day above the volume floor in 14 days", not "empty" and not "no trades". This is the most important caveat on the death test.
+
+Under the strict definition (reserve under $1,000 and no day with $100 or more of volume in the last 7 days) 0 of the 36 flagged controls are still flagged (0 of 60 overall). This is close to true by construction, because these controls hold at least $1,000 in the pool; the volume arm alone is met by 6 of the 36. So the strict definition does not flag tokens that are merely quiet, and the collapse definition is the one that is relative to each token's own peak.
+
+## Rules v1.2 on the same public cases (post hoc)
+
+v1.2 was written after these cases were scored, so this is not a test of v1.2.
+
+- null (set A, dev): public W1; v1.1 F; v1.2 F (probable): miss.
+- null (set A, held-out): public P; v1.1 U; v1.2 U (undetermined): miss.
+- LLAMA (set A, held-out): public D; v1.1 W2; v1.2 U (undetermined): miss.
+- PERCY (set A, dev): public D; v1.1 W2; v1.2 S (probable): miss.
+- MIKA (set B, n/a): public D; v1.1 S; v1.2 S (probable): miss.
+
+0 of 5 hits under v1.2.
+
 <!-- extras:start -->
 ## Gold set B (assembled Dec 4, after rules were frozen)
 

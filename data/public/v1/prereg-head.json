@@ -27,7 +27,7 @@
   {
    "path": "src/core/causes.ts",
    "anchored": "04bafd17d3bfa4722179bb0b6134426c0c7365cdc125adf01cf7f4cca3b541e0",
-   "head": "ee0b8422d81fc409278cb15218bb9db1d9343be20edabfa28f18d8007893b123",
+   "head": "76cd5dc0fecbbf88d1ef472b912dd70d30c4a732c0628aacbb9e4e3e601528bb",
    "same": false,
    "why": "Rules v1.2 renamed the stampede and faded causes as patterns and removed the 'went to zero' wording (docs/RULES-V1.2.md).",
    "frozenCopy": "docs/prereg-v1.1/causes.ts.txt",
@@ -37,7 +37,7 @@
   {
    "path": "src/core/rules/features.ts",
    "anchored": "184b3eefecb7c55ecaeb2d25d862b6cc55c7d3b27e354b8fe419433cdb809990",
-   "head": "aa1a15989e2c3d334a966d10509cc56c338e87a291d69348b912aeb41ba6c656",
+   "head": "8dd5deac595907fdfda4530d06176e894e61982b6ff29bba467feccc3e540d18",
    "same": false,
    "why": "Rules v1.2 added the W1/W2 removal conditions, the repooled and peak-after-death exclusions and the collapsed-pool and strict-death definitions.",
    "frozenCopy": "docs/prereg-v1.1/features.ts.txt",
@@ -47,7 +47,7 @@
   {
    "path": "src/core/rules/classify.ts",
    "anchored": "e2b792a219a38500a4aa534f06d45456abd5be311fc8199e9f66ee39d9b15e09",
-   "head": "418be1506b11ad56cecea21008ea0bebcfe81478ed5bb7b7d7a8a5a2723571cc",
+   "head": "ce5ab6ceab0043370753ab0c6b00d1b8e3128eaedf847b855b62fd3edb967f81",
    "same": false,
    "why": "Rules v1.2 added the S gate (20 sellers), the four-part W gate and rule-score wording; the Dec 4 amendment requires a cause's defining indicator to be met.",
    "frozenCopy": "docs/prereg-v1.1/classify.ts.txt",

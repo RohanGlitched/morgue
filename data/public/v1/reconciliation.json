@@ -1,6 +1,6 @@
 {
  "rules": "1.2",
- "checkedAt": "2026-12-04T08:56:42.108Z",
+ "checkedAt": "2026-12-04T10:39:03.057Z",
  "claim": {
   "source": "PoolScope live page /pullers (poolscope-eosin.vercel.app/pullers), read on 4 Dec 2026 at 08:40 UTC (the count grows every few minutes; an earlier read the same morning gave 1,907 of 1,912, a judge saw 1,945 of 1,950 at 08:15 UTC)",
   "text": "99.7% of pullers are the token's developer (1,953 of 1,958 with both known; 2,661 pools pulled by their provider since 1 Dec 2026)",
@@ -23,12 +23,12 @@
   }
  ],
  "morgue": {
-  "n": 1879,
+  "n": 1880,
   "casesWithRemovalEvent": {
-   "value": 0.12453432676955828,
-   "lo": 0.11036632501144844,
-   "hi": 0.14023441285505472,
-   "n": 1879,
+   "value": 0.12446808510638298,
+   "lo": 0.11030717718641889,
+   "hi": 0.14016053423208621,
+   "n": 1880,
    "k": 234
   },
   "removerRole": {
@@ -75,19 +75,19 @@
   "byOrigin": [
    {
     "origin": "pumpfun",
-    "n": 1676,
+    "n": 1677,
     "removalEventRecorded": {
-     "value": 0.09128878281622911,
-     "lo": 0.07841852380612921,
-     "hi": 0.10602832220018224,
-     "n": 1676,
+     "value": 0.09123434704830054,
+     "lo": 0.07837145908117756,
+     "hi": 0.10596565209854948,
+     "n": 1677,
      "k": 153
     },
     "drained": {
-     "value": 0.02028639618138425,
-     "lo": 0.01455308806030697,
-     "hi": 0.02821372097483817,
-     "n": 1676,
+     "value": 0.020274299344066785,
+     "lo": 0.01454438888264668,
+     "hi": 0.028196976462488806,
+     "n": 1677,
      "k": 34
     }
    },
@@ -146,7 +146,7 @@
     }
    }
   ],
-  "developerAddressesOnThreeOrMoreDeaths": 58,
+  "developerAddressesOnThreeOrMoreDeaths": 59,
   "largestDeathsPerDeveloperAddress": 27
  },
  "reading": [

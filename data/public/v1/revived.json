@@ -1,6 +1,6 @@
 {
  "label": "Admitted tokens that have recovered above the death test and left the cohort. Their case numbers stay reserved.",
- "n": 6,
+ "n": 5,
  "list": [
   {
    "mint": "3QS7ujjZbsGo9gi5YjZG2UFUML6xwEfujiSMsuus5xn8",
@@ -17,6 +17,13 @@
    "reserveUsd": 5172.01182539206
   },
   {
+   "mint": "CNohWHNTurS7PpB55czspwUJfpk9yy92uf1wXdweEGg9",
+   "symbol": "CATGPT",
+   "caseNo": "26-1879",
+   "revivedAt": "2026-12-04T10:24:14.000Z",
+   "reserveUsd": 5348.20998432334
+  },
+  {
    "mint": "E8TYqR58QyLvZLQb3pdNcZTXwWU2p9Ug5uocPfjUpump",
    "symbol": "frohorse",
    "caseNo": "26-0688",
@@ -29,20 +36,6 @@
    "caseNo": "26-1375",
    "revivedAt": "2026-12-04T08:47:48.000Z",
    "reserveUsd": 5152.135740914517
-  },
-  {
-   "mint": "GiRrLzdan5Gz31ngH4zgxk6ybYaryNVCSLdAJyn1pump",
-   "symbol": "SalaryCat",
-   "caseNo": "26-0325",
-   "revivedAt": "2026-12-04T08:47:45.000Z",
-   "reserveUsd": 5041.5306897371975
-  },
-  {
-   "mint": "HMYd9tosnUXuNHmq7pXmoePRVBLBBjA3JBfydq6upump",
-   "symbol": "SI276",
-   "caseNo": "26-1786",
-   "revivedAt": "2026-12-04T08:47:49.000Z",
-   "reserveUsd": 5057.7908605401635
   }
  ]
 }

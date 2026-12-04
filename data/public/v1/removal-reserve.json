@@ -2152,26 +2152,38 @@
  "WoTFwY5jbc16fjspn31Rm7zZjXWekQbj728ug8V7uCW": {
   "tx": "2KEKrbGD1GMqYxAvEFJaY7AXWN5hYRm1xpGMYC3UK66nutkTnqqggQbHZSQSNgTAkmP8bjpSkwmLkCKfxbE4JtDj",
   "t": 1789575561,
+  "quote": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+  "preQuote": 39470.800038,
+  "removedQuote": 5.007337000002735,
+  "share": 0.00012686180658061114,
   "txs": [
    {
     "tx": "2KEKrbGD1GMqYxAvEFJaY7AXWN5hYRm1xpGMYC3UK66nutkTnqqggQbHZSQSNgTAkmP8bjpSkwmLkCKfxbE4JtDj",
     "t": 1789575561,
-    "error": "transaction not readable"
+    "pre": 39470.800038,
+    "post": 39465.792701,
+    "fall": 5.007337000002735,
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
    }
-  ],
-  "error": "transaction not readable"
+  ]
  },
  "8SqYfYNm3g7TQJmm7EaxYJcDV9f5G3Y7t92DzbUQKFws": {
   "tx": "LTG5HTw35DENbdRK9BXZCNHcsqmhNwroQBaW9Bifhg1CBMn6eQHm32sWYByX1eaNdZmEyoSQhCoFLNo2mNejGsY",
   "t": 1789908873,
+  "quote": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+  "preQuote": 8.269924,
+  "removedQuote": 0.5650049999999993,
+  "share": 0.06832045856769656,
   "txs": [
    {
     "tx": "LTG5HTw35DENbdRK9BXZCNHcsqmhNwroQBaW9Bifhg1CBMn6eQHm32sWYByX1eaNdZmEyoSQhCoFLNo2mNejGsY",
     "t": 1789908873,
-    "error": "transaction not readable"
+    "pre": 8.269924,
+    "post": 7.704919,
+    "fall": 0.5650049999999993,
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
    }
-  ],
-  "error": "transaction not readable"
+  ]
  },
  "ATqKVVa4h5WqjAMqJdG3mjtWXsW5SshyyUY7dXdvSvRs": {
   "tx": "3hg5nUz5ctdm7AfgRH7uvjKDd89LhwoLwzpgtjnzNYcbRHrtVRXH3FUeyCwfoQsmGRh385wiWgx9xQXBGcy88AcD",

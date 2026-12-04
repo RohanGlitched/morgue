@@ -4,8 +4,8 @@
  "aggregateVersion": "chain-agg-v1-n255",
  "aggregateFrozenAt": 1796379424,
  "label": "Headline candidates from the supply-path reads (joined with the case files)",
- "generatedAt": "2026-12-04T10:18:48.916Z",
- "cohort": 1879,
+ "generatedAt": "2026-12-04T10:42:22.319Z",
+ "cohort": 1880,
  "coverage": {
   "tokensRead": 255,
   "tokens": 255,
@@ -50,7 +50,7 @@
    "hi": 0.528
   },
   "definition": "Realized profit of covered top wallets (top 6 to 10 per case, ranked by profit) that first acquired supply in the launch slot or by wallet-to-wallet transfer, divided by the case's top-50 realized profit. A lower bound: the other 40+ wallets are not read.",
-  "sentence": "Across 255 dead tokens read on chain (13.6% of the 1879-token cohort, holding 40.2% of all top-50 profit), wallets that got supply in the launch slot or by transfer took at least 21.9% of the top-50 realised profit (95% interval 17.1 to 26.7%), and 45.2% of the profit of the top wallets that were read (36.9 to 52.8%). The first figure is a lower bound: only the top 6 to 10 wallets per case are read. Coverage is partial and was not chosen at random."
+  "sentence": "Across 255 dead tokens read on chain (13.6% of the 1880-token cohort, holding 40.2% of all top-50 profit), wallets that got supply in the launch slot or by transfer took at least 21.9% of the top-50 realised profit (95% interval 17.1 to 26.7%), and 45.2% of the profit of the top wallets that were read (36.9 to 52.8%). The first figure is a lower bound: only the top 6 to 10 wallets per case are read. Coverage is partial and was not chosen at random."
  },
  "preHeldSupplyByStrictDeath": {
   "definition": "Pre-held supply: the share of supply held at creation by launch-slot bundle wallets (supply path, bundleShareCreation) is at least the threshold. 'Stopped' = strict death (pool under $1,000 and no day with $100 of volume in the last 7 days); the comparison group is every other covered token (collapsed but still trading).",

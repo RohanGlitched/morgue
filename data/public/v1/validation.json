@@ -8740,5 +8740,21 @@
   ],
   "reading": "Four of the five documented dead tokens in the window are not in the cohort. None was removed by a notability, death or exclusion screen: the pool search never returned them, with the 300-holder filter or without it. The cohort is therefore a lower bound of what died, and a sample of what the pool search lists, not a census. The cause shares describe that listed population.",
   "enumerationTest": "A full enumeration-completeness test (compare the search with an independent list of graduations) was not run: no independent per-day list was available within the call budget."
+ },
+ "onChainSpotCheck": {
+  "label": "On-chain spot check of the labels",
+  "version": "chain-agg-v1-n255",
+  "tokensRead": 255,
+  "checkable": 220,
+  "agrees": 135,
+  "disagrees": 85,
+  "notChecked": 35,
+  "disagreeRate": 0.38636363636363635,
+  "disagreeWilson95": [
+   0.32449710401115284,
+   0.4521305133663983
+  ],
+  "note": "see chainCheck in each file; disagreement means the chain read points to launch-slot concentration, outside-pool transfer or a non-exchange funder cluster where the label assumes broad buying",
+  "caveat": "Coverage is not random: tokens were read in order of profit, largest first, so this describes the bigger cases and not the whole cohort. 'Disagrees' means the chain read points to launch-slot concentration, an outside-pool transfer or a non-exchange funder cluster where the label assumes broad buying; it is not a count of wrong labels."
  }
 }
