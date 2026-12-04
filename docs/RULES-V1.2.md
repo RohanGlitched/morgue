@@ -45,3 +45,29 @@ The hand-set priors and indicator table, the 24 h fast and slow cut, the notabil
 - Cause shares by birth month (June births are 73% faded, October births 24%: right-censoring and a thin early frame, not a trend in how tokens die) and for tokens at least 28 days old at the snapshot.
 - Hour-of-day chi-square (the death hour is not uniform).
 - Rule-uncertainty and week-cluster intervals.
+
+## What "died" means: collapsed, not stopped (added Dec 5, after the near-miss test)
+
+The cohort's "dead" is a collapse, not a cessation. Exact sentence for the site: **Collapsed: the pool holds under $5,000 and the token has traded under 0.5% of its own peak day (at least $100) for 14 days. A collapsed token can still trade small amounts.** The near-miss test (gold set C) found 36 of 60 tokens with $1,000 to $5,000 in the pool that still trade above $500 a day called collapsed, because the volume floor is relative to each token's own peak.
+
+### Strict sensitivity (`report.json` under `v12.strictDeath`)
+
+Strict death: reserve under $1,000 and no UTC day with $100 or more of volume in the last 7 days. The $1,000 and $100 figures are the main test's own strict-arm reserve and volume floor; 7 days is half of its 14, enough to call a quiet week stopped without waiting a fortnight.
+
+| | Main (collapsed) | Strict subset |
+|---|---|---|
+| Cases | 1,875 | 106 (5.7%, CI 4.7 to 6.8) |
+| Fast (90% fall within 24 h) | 62.4% | 87.7% (80.1 to 92.7), n=106 |
+| Fast at 12 / 36 / 48 h | 49.0 / 71.9 / 75.0% | 84.9 / 89.6 / 90.6% |
+| Among fast: stampede pattern | 75% | 32% |
+| Among fast: P | 6% | 30% |
+| Among fast: E | 6% | 14% |
+| Among fast: D | 3% | 9% |
+| Among fast: undetermined | 8% | 15% |
+| Among fast: W1 | 1% | 0% |
+
+Reading: almost all of the cohort is collapsed rather than stopped; only about 6% has stopped trading by the strict test. Tokens that have stopped are overwhelmingly fast deaths and are far more often pre-held supply (P) or early-buyer (E) cases than stampedes. The slow "faded" pattern is nearly absent among strictly stopped tokens (13 of 106). The strict subset is small, so the cause shares there are wide. Near-miss controls re-tested under the strict definition: 0 of 36 still flagged (this is nearly true by construction, since those controls hold at least $1,000; see `docs/VALIDATION.md`).
+
+### Enumeration completeness (SPEC section 12, item 2): not done
+
+The test needs an independent count of the day's pump.fun graduations. The only independent enumerations (`/onchain/categories/pump-fun/pools`, `/dexes/pumpswap/pools`) cannot be addressed by creation day for the cohort window (page 200 reaches only about four hours back; the other is sorted by current activity), so it cannot be run within the call budget. The monthly cohort sizes rise from 77 (May) to 452 (October), and the report does not claim the early months are complete.

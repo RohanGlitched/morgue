@@ -179,5 +179,22 @@ export function v12Block(cases: CaseFile[], hours: number[], snapshotAt: number)
     clusterByWeek: { method: "Bootstrap that resamples whole calendar weeks of death, so deaths that cluster in a week are not treated as independent.", ...clusterBootstrap(cases, (c) => Math.floor(c.diedAt / (7 * DAY)), 2000) },
     scoreNote: "The 'probable 0.98' figure is an uncalibrated rule score from a hand-set naive-Bayes table with correlated indicators. It is not a frequency. The five public cases scored so far (none probable-and-right) show it should not be read as one.",
   };
-  return { label: "Rules v1.2, revised after external review, Dec 5", n, speed, fastCauses, slowSummary, censoring, hoursTest, uncertainty };
+  const sub = cases.filter((c) => c.strictDeath?.met);
+  const sf = sub.filter((c) => isFast(c, 24));
+  const strictDeath = {
+    definition: "Strict death (sensitivity): reserve under $1,000 AND no UTC day with $100 or more of volume in the last 7 days. $1,000 and $100 are the main test's own strict-arm reserve and its volume floor; 7 days is half the main test's 14, enough to call a quiet week stopped.",
+    meetsStrict: W(sub.length, n),
+    n: sub.length,
+    speed: { fast: W(sf.length, sub.length), slow: W(sub.length - sf.length, sub.length), sensitivity: cuts.map((h) => ({ hours: h, fast: W(sub.filter((c) => isFast(c, h)).length, sub.length) })) },
+    fastCauses: { n: sf.length, byCode: Object.fromEntries(CODES.map((k) => [k, W(sf.filter((c) => c.verdict.code === k).length, sf.length)])), csmf: csmf(sf, 2000, 51) },
+    allCauses: Object.fromEntries(CODES.map((k) => [k, W(sub.filter((c) => c.verdict.code === k).length, sub.length)])),
+    mainFast: speed.fast,
+  };
+  const deathDefinition = {
+    word: "collapsed",
+    sentence: "Collapsed: the pool holds under $5,000 and the token has traded under 0.5% of its own peak day (at least $100) for 14 days. A collapsed token can still trade small amounts.",
+    short: "Collapsed means reserve under $5k and trading under 0.5% of its own peak for 14 days; it does not mean the token stopped trading.",
+    notice: "Near-miss test (set C): of 60 tokens with $1k to $5k in the pool that still trade above $500 a day, the collapse test calls 36 collapsed. It measures collapse relative to the token's own peak, not cessation.",
+  };
+  return { label: "Rules v1.2, revised after external review, Dec 5", n, deathDefinition, strictDeath, speed, fastCauses, slowSummary, censoring, hoursTest, uncertainty };
 }

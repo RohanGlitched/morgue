@@ -45,12 +45,18 @@ export default async function Home() {
   const repP = reps.find((c) => BANDS.find((b) => b.k === "P")!.codes.includes(c.code));
   // speed split: fast deaths are those within the threshold of the pool's creation
   const FAST_H: number = (r as any).speedSplit?.thresholdHours ?? 24;
+  const V: any = (r as any).v12 ?? null;
   const fastC = live.filter((c) => c.ageAtDeathHours < FAST_H), slowC = live.filter((c) => c.ageAtDeathHours >= FAST_H);
   const split = (list: typeof live) => BANDS.map((b) => ({ b, n: list.filter((c) => b.codes.includes(c.code)).length })).filter((x) => x.n > 0);
-  const fastS = split(fastC), slowS = split(slowC);
+  const fromCodes = (m: Record<string, number> | undefined, fallback: ReturnType<typeof split>) => m ? BANDS.map((b) => ({ b, n: b.codes.reduce((a, c) => a + (m[c] ?? 0), 0) })).filter((x) => x.n > 0) : fallback;
+  const fastK: number | null = V?.speed?.fast?.k ?? null, slowK: number | null = V?.speed?.slow?.k ?? null;
+  const fastBy = V?.fastCauses?.byCode ? Object.fromEntries(Object.entries(V.fastCauses.byCode).map(([c, x]: any) => [c, x.k])) as Record<string, number> : undefined;
+  const fastS = fromCodes(fastBy, split(fastC)), slowS = fromCodes(V?.slowSummary?.byCode, split(slowC));
+  const fastN = fastK ?? fastC.length, slowN = slowK ?? slowC.length;
   const share = (list: ReturnType<typeof split>, k: string, tot: number) => (list.find((x) => x.b.k === k)?.n ?? 0) / Math.max(1, tot);
-  const fastPct = fastC.length / live.length, fastStamp = share(fastS, "S", fastC.length), fastPull = share(fastS, "W", fastC.length);
-  const fastTxt = FAST_H === 24 ? "within a day of launch" : `within ${FAST_H} hours of launch`;
+  const fastPct = V?.speed?.fast?.value ?? fastC.length / live.length, fastStamp = share(fastS, "S", fastN), fastPull = share(fastS, "W", fastN);
+  const FAST_H2 = V?.speed?.cutHours ?? FAST_H;
+  const fastTxt = FAST_H2 === 24 ? "within a day of their peak" : `within ${FAST_H2} hours of their peak`;
   const citation = `Morgue, "Causes of death on Solana", ${r.preliminary ? "preliminary " : ""}cohort of ${N} tokens born ${born[0]} to ${born[1]}, rules v${r.rules}, data snapshot ${snap} UTC. Data provided by Coingecko.`;
   const vAvail = validation?.heldOut;
   const left = r.leftBehind; const rentSol: number = (left as any).rentSol ?? left.rentSolEstimate; const rentEst = (left as any).rentSol == null;
@@ -62,7 +68,7 @@ export default async function Home() {
         <div className="wrap">
           <div className="hero-top">
             <div>
-              <h1 className="find">{pct(fastPct, 0)} of dead Solana tokens were dead {fastTxt}. Of those, {pct(fastStamp, 0)} were a stampede of sellers and only {pct(fastPull, 0)} had their liquidity pulled.</h1>
+              <h1 className="find">{pct(fastPct, 0)} of collapsed Solana tokens lost 90% of their price {fastTxt}. Of those, {pct(fastStamp, 0)} showed a stampede pattern and only {pct(fastPull, 0)} had liquidity pulled.</h1>
               <div className="sub-links sl-d"><Link className="u" href="/report">Read the report</Link><Link className="u" href={`/case/${star.mint}`}>See a case file</Link></div>
             </div>
             <div>
@@ -72,14 +78,15 @@ export default async function Home() {
             </div>
           </div>
           <div className="speedbars" role="group" aria-label="Cause of death by speed of death">
-            {[{ t: `Dead ${fastTxt}`, l: fastC, s: fastS }, { t: FAST_H === 24 ? "Took a day or longer" : `Took ${FAST_H} hours or longer`, l: slowC, s: slowS }].map((row) => (
+            {[{ t: `Fell ${fastTxt}`, n: fastN, s: fastS }, { t: FAST_H2 === 24 ? "Took longer than a day" : `Took longer than ${FAST_H2} hours`, n: slowN, s: slowS }].map((row) => (
               <div className="sb-row" key={row.t}>
-                <div className="sb-t"><b>{row.t}</b><span>{int(row.l.length)} tokens</span></div>
-                <div className="sb-bar" role="img" aria-label={`${row.t}: ${row.s.map((x) => `${x.b.name} ${pct(x.n / row.l.length, 0)}`).join(", ")}`}>
-                  {row.s.map((x) => <div key={x.b.k} style={{ flex: x.n, background: x.b.k === "U" ? "var(--bg)" : colorVar(x.b.k), boxShadow: x.b.k === "U" ? "inset 0 0 0 1.5px var(--c-U)" : undefined }} title={`${x.b.name}: ${x.n}`}>{x.n / row.l.length >= 0.07 && <span>{x.b.name} {pct(x.n / row.l.length, 0)}</span>}</div>)}
+                <div className="sb-t"><b>{row.t}</b><span>{int(row.n)} tokens</span></div>
+                <div className="sb-bar" role="img" aria-label={`${row.t}: ${row.s.map((x) => `${x.b.name} ${pct(x.n / row.n, 0)}`).join(", ")}`}>
+                  {row.s.map((x) => <div key={x.b.k} style={{ flex: x.n, background: x.b.k === "U" ? "var(--bg)" : colorVar(x.b.k), boxShadow: x.b.k === "U" ? "inset 0 0 0 1.5px var(--c-U)" : undefined }} title={`${x.b.name}: ${x.n}`}>{x.n / row.n >= 0.07 && <span>{x.b.name} {pct(x.n / row.n, 0)}</span>}</div>)}
                 </div>
               </div>))}
-            <p className="sb-note">Each bar is 100% of its group, split by the most likely cause of each token. The report&rsquo;s shares weight every token by probability, so they differ by a point or two. <Link className="u" href="/report#causes">How causes are scored</Link>.</p>
+            <div className="keys">{BANDS.map((b) => <span key={b.k}><i style={{ background: b.k === "U" ? "var(--bg)" : colorVar(b.k), boxShadow: b.k === "U" ? "inset 0 0 0 1.5px var(--c-U)" : undefined }} />{b.name}</span>)}</div>
+            <p className="sb-note">Each bar is 100% of its group, split by the most likely cause of each token. Stampede and faded are patterns of selling, not proven causes. {V?.deathDefinition?.short}  The report&rsquo;s shares weight every token by probability, so they differ by a point or two. <Link className="u" href="/report#causes">How causes are scored</Link>.</p>
           </div>
           <Atlas cases={cases} rows={rows} title={`${int(live.length)} notable tokens that stopped trading, placed by date of death and cause`} calloutMint={repP?.mint}
             foot={`${r.preliminary ? "Preliminary cohort. " : ""}Tokens created ${born[0]} to ${born[1]}; deaths ${first} to ${last}. Hollow dots are undetermined.`} />
@@ -106,9 +113,9 @@ export default async function Home() {
           <div className="finding">
             <div>
               <span className="eyebrow">Speed</span>
-              <h3>{pct(r.speed.ageBuckets.filter((b) => /Under 1 hour|1 to 24/.test(b.label)).reduce((a, b) => a + b.n, 0) / N, 0)} died within a day of launch</h3>
-              <p className="why">{r.speed.ageBuckets.filter((b) => /Under 1 hour|1 to 24/.test(b.label)).reduce((a, b) => a + b.n, 0)} of {N} tokens were less than a day old when they collapsed. Stampedes take hours, fades take days.</p>
-              <p className="how">Age at the collapse, from the pool's creation to the time of death.</p>
+              <h3>{pct(fastPct, 0)} fell 90% {fastTxt}</h3>
+              <p className="why">{int(fastN)} of {N} collapsed tokens lost 90% of their price within {V?.speed?.cutHours ?? 24} hours of their peak{V?.speed?.fast ? ` (95% interval ${range(V.speed.fast.lo, V.speed.fast.hi, 0)})` : ""}. Stampedes take hours, fades take days. The cut matters: at 12 hours the share is lower, at 48 hours higher, and the report shows all four.</p>
+              <p className="how">Bars: age at collapse, from the pool's creation to the time of death.</p>
             </div>
             <div className="bars">
               {r.speed.ageBuckets.map((b) => { const mx = Math.max(...r.speed.ageBuckets.map((x) => x.n)); return (

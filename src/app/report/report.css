@@ -43,3 +43,6 @@
 .ch { min-width: 0; } .ch-plot, .ch-x { min-width: 0; }
 .ch-x > span:nth-child(2):not(:last-child) { text-align: center; flex: 1; }
 @media (max-width: 520px) { .ch-x { flex-wrap: wrap; } }
+.ch-band.r span { left: auto; right: 4px; width: 210px; max-width: 70vw; }
+.ch-band span { white-space: normal; }
+.ch-plot { overflow: hidden; }

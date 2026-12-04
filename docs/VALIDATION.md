@@ -68,6 +68,8 @@ The alive controls of set B sit far from the death screen (reserve at least $50,
 
 **The death test called 36 of 60 dead (60% (95% CI 47 to 71%, n=60)).** Reading: the test's "real volume" floor is $100 or 0.5% of the token's own peak day, whichever is larger, so a token trading above $500 a day but below 0.5% of a large peak counts as dead. The median 24h volume of the 36 flagged tokens is about $1,150. Whether these are dead or merely dying is a matter of definition: the cohort's "dead" means "reserve under $5,000 and no day above the volume floor in 14 days", not "empty" and not "no trades". This is the most important caveat on the death test.
 
+Under the strict definition (reserve under $1,000 and no day with $100 or more of volume in the last 7 days) 0 of the 36 flagged controls are still flagged (0 of 60 overall). This is close to true by construction, because these controls hold at least $1,000 in the pool; the volume arm alone is met by 6 of the 36. So the strict definition does not flag tokens that are merely quiet, and the collapse definition is the one that is relative to each token's own peak.
+
 ## Rules v1.2 on the same public cases (post hoc)
 
 v1.2 was written after these cases were scored, so this is not a test of v1.2.

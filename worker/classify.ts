@@ -8,7 +8,7 @@
 import { RULES_VERSION } from "../src/core/causes";
 import { certificateHash } from "../src/core/certificate";
 import { classify } from "../src/core/rules/classify";
-import { extract, isNotable, T } from "../src/core/rules/features";
+import { extract, isNotable, strictDeath, T } from "../src/core/rules/features";
 import { getJSON, putJSON } from "../src/core/storage";
 import type { CaseFile, Evidence, IndexEntry, Trader, WalletRow } from "../src/core/types";
 import { storage } from "./lib";
@@ -195,6 +195,7 @@ async function main() {
       collapseAt: f.collapseAt,
       peakClose: f.peakClose,
       sol7d: f.sol7d,
+      strictDeath: strictDeath(e),
       pending: f.pending,
       missing: f.missing,
       retrievedAt: e.snapshotAt,

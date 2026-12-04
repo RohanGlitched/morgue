@@ -27,7 +27,7 @@ export function BarChart({ bars, label, height = 160, refLine, bands, xLabels, u
       <div className="ch-y" style={{ height }} aria-hidden="true">{ticks.map((t) => <span key={t} style={{ bottom: `${(t / top) * 100}%` }}>{t}</span>)}</div>
       <div className="ch-plot" style={{ height }} role="img" aria-label={label}>
         {ticks.map((t) => <i key={t} className="gl" style={{ bottom: `${(t / top) * 100}%` }} />)}
-        {bands?.map((b, i) => <div key={i} className="ch-band" style={{ left: `${(b.from / N) * 100}%`, width: `${((b.to - b.from) / N) * 100}%` }}><span>{b.text}</span></div>)}
+        {bands?.map((b, i) => <div key={i} className={"ch-band" + (b.to >= N ? " r" : "")} style={{ left: `${(b.from / N) * 100}%`, width: `${((b.to - b.from) / N) * 100}%` }}><span>{b.text}</span></div>)}
         <div className="ch-bars" style={{ gridTemplateColumns: `repeat(${N}, minmax(0, 1fr))` }}>
           {bars.map((b) => <div key={b.key} className={b.tone ?? ""} style={{ height: `${(b.v / top) * 100}%` }} title={b.title ?? `${b.v}${unit ? " " + unit : ""}`} />)}
         </div>

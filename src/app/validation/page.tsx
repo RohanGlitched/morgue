@@ -32,7 +32,7 @@ function Lab({ code }: { code: any }) {
 }
 /** Kappa with n this small is not an estimate. */
 const kappaOk = (n?: number) => n != null && n >= 10;
-const outcomeName: Record<string, string> = { miss: "Wrong cause", undetermined: "Left undetermined", hit: "Match", soft: "Near match" };
+const outcomeName: Record<string, string> = { miss: "Wrong cause", undetermined: "Left undetermined", hit: "Match", soft: "Near match", "soft hit": "Near match" };
 
 export default async function Validation() {
   const [v, idx] = await Promise.all([loadOptional("validation.json"), getIndex().catch(() => null)]);
@@ -45,7 +45,7 @@ export default async function Validation() {
   const setB = v?.setB ?? null;
   const au = v?.blindAudit ?? null;
   const rows = (x: any) => (Array.isArray(x?.rows) ? x.rows : []);
-  const isMiss = (r: any) => r.outcome && r.outcome !== "hit" && r.outcome !== "soft";
+  const isMiss = (r: any) => r.outcome && r.outcome !== "hit";
   const goldMisses = [
     ...rows(h).filter(isMiss).map((r: any) => ({ set: "Held-out", mint: r.mint, sym: r.symbol, gold: r.public_code, got: r.rules_code, outcome: r.outcome, src: r.source_urls ?? [], note: r.caseNote ?? r.public_cause })),
     ...rows(setB?.deadCandidates).filter(isMiss).map((r: any) => ({ set: "Set B", mint: r.mint, sym: r.symbol, gold: r.publicCode, got: r.rulesCode, outcome: r.outcome, src: r.sources ?? [], note: r.reason !== "Eligible" ? r.reason : undefined })),
@@ -64,7 +64,9 @@ export default async function Validation() {
     if (conf.matrix && conf.labels) { labels = conf.labels; matrix = conf.matrix; }
     else { const rk = Object.keys(conf); const all = Array.from(new Set([...rk, ...rk.flatMap((k) => Object.keys(conf[k] ?? {}))])); if (all.length) { labels = all; matrix = all.map((a) => all.map((b) => Number(conf[a]?.[b] ?? 0))); } }
   }
-  const near = setB?.nearMissControls ?? v?.nearMissControls ?? null;
+  const near = v?.nearMissControls ?? setB?.nearMissControls ?? null;
+  const nearList: any[] = Array.isArray(near?.falsePositivesListedFirst) ? near.falsePositivesListedFirst : [];
+  const av12 = v?.auditV12 ?? null, g12 = v?.v12OnGold ?? null;
   const ver = v?.version ?? v?.rules;
 
   return (
@@ -80,6 +82,13 @@ export default async function Validation() {
         <div>
           <section className="rsec" id="why">
             <h2>Why validate, and what each check can say</h2>
+            {near && val(near.falsePositiveRate) != null && (
+              <div className="callbox" style={{ marginBottom: 22 }}>
+                <h3>The main caveat: the death test is loose near its edge</h3>
+                <p>We assembled {near.n} tokens that sit just inside the death screen (under $5,000 in the pool) but still trade. The collapse test called <b>{near.falsePositives} of {near.n} ({pc(near.falsePositiveRate)}, {ci(near.falsePositiveRate)})</b> collapsed. So a token with a thin pool that still trades can be counted here. {near.note ?? ""}</p>
+                {nearList.length > 0 && <details className="disclose" style={{ marginTop: 10 }}><summary>The {nearList.length} near-miss tokens flagged collapsed</summary><div className="tablewrap" tabIndex={0} role="region" aria-label="Near-miss controls flagged"><table className="t"><thead><tr><th>Token</th><th>Stage</th><th className="n">Pool now</th></tr></thead><tbody>{nearList.map((x, i) => <tr key={x.mint ?? i}><td><a className="u" href={`https://solscan.io/token/${x.mint}`} target="_blank" rel="noopener">{withhold(x.name ?? short(x.mint))}</a></td><td>{x.stage}</td><td className="n">{typeof x.reserveNowUsd === "number" ? `$${Math.round(x.reserveNowUsd).toLocaleString("en-US")}` : "n/a"}</td></tr>)}</tbody></table></div></details>}
+              </div>
+            )}
             <div className="stat-row">
               {au && <Stat value={pc(au.overall?.majorityAgreement)} label="of dead cases: the AI auditors' majority names the same cause as the classifier" ci={ci(au.overall?.majorityAgreement)} n={au.overall?.majorityAgreement?.n ?? au.deadCasesScored} />}
               {au?.controls && <Stat value={`${au.controls.majorityCalledDead} of ${au.controls.n}`} label="alive controls the AI auditors called dead: the death test is not clean" ci={ci(au.controls.calledDeadRate)} />}
@@ -132,7 +141,14 @@ export default async function Validation() {
                       <tbody>{pairs.map((p) => { const [a, b] = p.pair.split(" -> "); return <tr key={p.pair} style={a === b ? undefined : { background: "var(--sunk)" }}><td><Lab code={a} /></td><td><Lab code={b} />{a !== b && <span className="faint small"> differs</span>}</td><td className="n">{p.n}</td></tr>; })}</tbody></table></div>
                   </>
                 )}
+                <p className="note"><b>The three auditors are AI agents of one model family</b>, so their kappa is agreement between copies of one kind of reader, not independent human reliability.</p>
                 {(au.caveats ?? []).map((c: string, i: number) => <p key={i} className="note">{c}</p>)}
+                {av12 && (
+                  <div className="callbox" style={{ marginTop: 22 }}>
+                    <h3>Post hoc: rules v1.2 against the same auditor labels</h3>
+                    <p>Agreement with the auditors was <b>{pc(av12.agreementV11)}</b> under preregistered v1.1 and <b>{pc(av12.agreementV12)}</b> under v1.2, on the same {av12.stillInCohort} cases still in the cohort ({ciText(av12.agreementV11)} and {ciText(av12.agreementV12)}). <b>v1.2 does not improve agreement.</b> {av12.caveat}</p>
+                  </div>
+                )}
               </>
             ) : <Pending what="Blind audit not published">It appears here with its kappa and its misses when the run is final.</Pending>}
           </section>
@@ -163,7 +179,7 @@ export default async function Validation() {
             <div className="stat-row">
               {setB?.aliveControls && <Stat value={`${setB.aliveControls.flaggedDead} of ${setB.aliveControls.n}`} label="flagged dead by the classifier's own death test" ci={ci(setB.aliveControls.falsePositiveRate)} />}
               {au?.controls && <Stat value={`${au.controls.majorityCalledDead} of ${au.controls.n}`} label="called dead by the AI auditors' majority, on a different sample" ci={ci(au.controls.calledDeadRate)} />}
-              {near && <Stat value={`${near.flaggedDead ?? near.flagged ?? "n/a"} of ${near.n ?? "n/a"}`} label="near-miss controls (almost dead but still trading) flagged dead" ci={ci(near.falsePositiveRate ?? near.rate)} />}
+              {near && <Stat value={`${near.falsePositives ?? near.flaggedDead ?? near.flagged ?? "n/a"} of ${near.n ?? "n/a"}`} label="near-miss controls (almost dead but still trading) flagged dead" ci={ci(near.falsePositiveRate ?? near.rate)} />}
             </div>
             <div className="prose" style={{ marginTop: 18 }}>
               <p>These are different tests and the numbers should not be merged. The classifier&rsquo;s 0 of 60 says its death rule did not fire on healthy tokens. The auditors&rsquo; 8 of 20 says that when an AI reads a thin, nearly silent token it often judges it dead, including tokens we would call alive. The controls in that audit were picked to be hard, so 40% is not a false-alarm rate for the cohort.</p>
@@ -189,6 +205,8 @@ export default async function Validation() {
             </div> : null}
             {h && <p className="note" style={{ marginTop: 16 }}>Held-out score: {h.hits ?? 0} of {h.n} matched, {h.undetermined ?? 0} left undetermined. The agreement kappa is <b>not estimable</b> at this size{h.kappa && kappaOk(h.kappa.n) ? `: ${Number(val(h.kappa)).toFixed(2)}` : ` (n = ${h.n ?? 2})`}, so we do not quote one.</p>}
             {setB?.deadCandidates?.note && <p className="note">{setB.deadCandidates.note}</p>}
+            {g12 && <p className="note"><b>Post hoc:</b> rules v1.2 matched {g12.hits} of {g12.n} of the same public cases. {g12.label}.</p>}
+            <p className="note">The preregistered v1.1 results stay published under <code>data/public/v1/rules-v1.1/</code>; what changed in v1.2 is in <code>docs/RULES-V1.2.md</code>.</p>
             {v?.excluded?.length > 0 && (
               <details className="disclose" style={{ marginTop: 14 }}>
                 <summary>{v.excluded.length} cited cases excluded, and why</summary>

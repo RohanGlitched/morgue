@@ -1,0 +1,499 @@
+{
+ "label": "Near-miss controls re-tested under the strict death definition",
+ "ranAt": "2026-12-04T07:22:52.000Z",
+ "definition": "reserve under $1,000 and no UTC day with $100 or more of volume in the last 7 days",
+ "n": 60,
+ "collapsedByMainTest": 36,
+ "stillFlaggedStrict": 0,
+ "stillFlaggedStrictRate": {
+  "value": 0,
+  "lo": 0,
+  "hi": 0.060171853034227174,
+  "n": 60
+ },
+ "strictFlaggedOfAll": 0,
+ "note": "The controls have reserve of $1,000 to under $5,000 by construction, so the reserve arm of the strict test fails them at the freeze date; any that pass it have since fallen under $1,000 or the reserve was re-read lower.",
+ "rows": [
+  {
+   "mint": "6ke1Spo4n6H2j3FRjAkusngLv6ovm9mibgPa9wHSpump",
+   "name": "TATE / SOL",
+   "collapsedByMainTest": true,
+   "strictDead": false,
+   "reserveUsd": 2719.296532116062,
+   "maxDailyVolume7d": 528.3358343628414
+  },
+  {
+   "mint": "E1PpVMPtWPhPUKL7DbF6f2eAmuwo3CHBkKusKk54pump",
+   "name": "ZELDA / SOL",
+   "collapsedByMainTest": true,
+   "strictDead": false,
+   "reserveUsd": 3415.7262269958214,
+   "maxDailyVolume7d": 1498.6270308332896
+  },
+  {
+   "mint": "FairDR2UmRqHxsVPdPcetePCjFaDqVYv3oQX9fcQTpTg",
+   "name": "FAIR / USDT",
+   "collapsedByMainTest": true,
+   "strictDead": false,
+   "reserveUsd": 4727.91363227188,
+   "maxDailyVolume7d": 0.6016335369575114
+  },
+  {
+   "mint": "aUWH9iX3BKKeMHP6aoAf2r2KPjLq8h9Kim2YC48pump",
+   "name": "MemeSeason / SOL",
+   "collapsedByMainTest": true,
+   "strictDead": false,
+   "reserveUsd": 3088.5418086464015,
+   "maxDailyVolume7d": 919.2289435432922
+  },
+  {
+   "mint": "8HJY9GTiEGgPoUAs3YSRiwLUukZKhKcH1ngqLB8qcBxx",
+   "name": "PUNCH / SOL",
+   "collapsedByMainTest": true,
+   "strictDead": false,
+   "reserveUsd": 4412.332222459504,
+   "maxDailyVolume7d": 608.3889434723702
+  },
+  {
+   "mint": "CSE6QUG33774zUESuj9ox8Kdnd5yFCVkagCmokRupump",
+   "name": "PFORGE / SOL",
+   "collapsedByMainTest": false,
+   "strictDead": false,
+   "reserveUsd": 3145.1757462409632,
+   "maxDailyVolume7d": 1236.5959686972774
+  },
+  {
+   "mint": "AjZ8JFAvMAdrRFG4yfuozGBnpEM4DKPg1JV5nuNqpump",
+   "name": "AI / SOL",
+   "collapsedByMainTest": true,
+   "strictDead": false,
+   "reserveUsd": 4221.249128720385,
+   "maxDailyVolume7d": 14921.507170419978
+  },
+  {
+   "mint": "2Ngvnnkwrwq5u4RYV5WYKJ2wiQoEkKaVCc4LuuhYSTNK",
+   "name": "STONKBLEND / SOL",
+   "collapsedByMainTest": true,
+   "strictDead": false,
+   "reserveUsd": 2089.2532622070235,
+   "maxDailyVolume7d": 0.5741653565249016
+  },
+  {
+   "mint": "EFYdWBh6hQJLduR4QYnLNKLMq93PLqjjU5WwhNPgpump",
+   "name": "GPU / SOL",
+   "collapsedByMainTest": true,
+   "strictDead": false,
+   "reserveUsd": 3721.001559822963,
+   "maxDailyVolume7d": 1.3799797317771014
+  },
+  {
+   "mint": "8SqYfYNm3g7TQJmm7EaxYJcDV9f5G3Y7t92DzbUQKFws",
+   "name": "DFC / USDC",
+   "collapsedByMainTest": true,
+   "strictDead": false,
+   "reserveUsd": 4928.00164304612,
+   "maxDailyVolume7d": 0.14200614734753159
+  },
+  {
+   "mint": "Cs8bPDCFzGHWi1aw5ziHqvqGANQ9KNaVPDdsH2a6pump",
+   "name": "Chada / SOL",
+   "collapsedByMainTest": false,
+   "strictDead": false,
+   "reserveUsd": 4432.329678764481,
+   "maxDailyVolume7d": 5129.482694316464
+  },
+  {
+   "mint": "5JHHcudrqibzuc4S9tGgthmfLNoRof4E3KWWGQsrpump",
+   "name": "Steve / SOL",
+   "collapsedByMainTest": false,
+   "strictDead": false,
+   "reserveUsd": 4008.10979699736,
+   "maxDailyVolume7d": 27132.961434731846
+  },
+  {
+   "mint": "CAMJCW5oNwSKtVbaS3GSqjwZ75MXKmgYgs7Bemui4dVq",
+   "name": "ZCATS / SOL",
+   "collapsedByMainTest": true,
+   "strictDead": false,
+   "reserveUsd": 2428.254385942089,
+   "maxDailyVolume7d": 1.640744353567411
+  },
+  {
+   "mint": "7fmHqRpJLgpVsJFTvrv24CEjkz9c4o5uVX4Zdur1hz35",
+   "name": "Dinger / SOL",
+   "collapsedByMainTest": true,
+   "strictDead": false,
+   "reserveUsd": 4628.256753765631,
+   "maxDailyVolume7d": 7121.6797484635035
+  },
+  {
+   "mint": "4QV31UeJJyUVWP2f1qgEz8gUPkf6WyPZyAmGdT8UD8Ld",
+   "name": "OP_CAT / SOL",
+   "collapsedByMainTest": false,
+   "strictDead": false,
+   "reserveUsd": 3855.984214883009,
+   "maxDailyVolume7d": 41409.316574577926
+  },
+  {
+   "mint": "BkSgxN7RUsUzpAwyHZ7TDNQ8meYQeyUr7HHtn75m6Amm",
+   "name": "PERSUASION / SOL",
+   "collapsedByMainTest": true,
+   "strictDead": false,
+   "reserveUsd": 2032.964798482141,
+   "maxDailyVolume7d": 1237.739284136925
+  },
+  {
+   "mint": "8rHoAfpdE89bi1SRRKaYUWfng3YpntoxZQyEQy9GPmZV",
+   "name": "MAGGIE / SOL",
+   "collapsedByMainTest": true,
+   "strictDead": false,
+   "reserveUsd": 3100.223121522412,
+   "maxDailyVolume7d": 1539.3744341900485
+  },
+  {
+   "mint": "BfFyJjCQikVMeG335GEHPrkYXvyv25EQhM7kUVnVWEzb",
+   "name": "CONDOM / SOL",
+   "collapsedByMainTest": true,
+   "strictDead": false,
+   "reserveUsd": 2142.725688535077,
+   "maxDailyVolume7d": 4080.4991954184397
+  },
+  {
+   "mint": "AUd3rULBqpeUMUcoguBc8afg68g2hjj7SegB9AJsKCyQ",
+   "name": "QUANTUM / SOL",
+   "collapsedByMainTest": false,
+   "strictDead": false,
+   "reserveUsd": 2901.076717214995,
+   "maxDailyVolume7d": 42843.273682567735
+  },
+  {
+   "mint": "39fNg98hhpyiRTGD8Gf8y5MwFVgJJZEnDyTMKdDZpump",
+   "name": "SEYONGPARK / SOL",
+   "collapsedByMainTest": true,
+   "strictDead": false,
+   "reserveUsd": 2645.359528710211,
+   "maxDailyVolume7d": 3082.821998319398
+  },
+  {
+   "mint": "4WHKbStzBeR1xxrorr9gBD2wcWV3BCHFnNq6noS6pWqX",
+   "name": "QC / SOL",
+   "collapsedByMainTest": false,
+   "strictDead": false,
+   "reserveUsd": 3733.4170453854854,
+   "maxDailyVolume7d": 71536.76991934593
+  },
+  {
+   "mint": "FU36e3gRF3oJUgef7Xn18JPUQRuN548S8PhL65rECaYV",
+   "name": "SARKA / SOL",
+   "collapsedByMainTest": false,
+   "strictDead": false,
+   "reserveUsd": 4987.488901732756,
+   "maxDailyVolume7d": 1724.569743144937
+  },
+  {
+   "mint": "8fpZM9y8UxmFQnXScNbzYKBpkeRJ4AzA6aDCdoRpump",
+   "name": "Ansum / SOL",
+   "collapsedByMainTest": false,
+   "strictDead": false,
+   "reserveUsd": 1928.9951773105884,
+   "maxDailyVolume7d": 725.7192492270018
+  },
+  {
+   "mint": "EKosQw4oJFbXmeJ4qRnbH1quGFRTc3Eok6nwnFKDpump",
+   "name": "startupSI / SOL",
+   "collapsedByMainTest": true,
+   "strictDead": false,
+   "reserveUsd": 2674.411049345041,
+   "maxDailyVolume7d": 9696.958954342654
+  },
+  {
+   "mint": "9LBeAW3McsaiNEjFHi1PLUvg4g3obginXq7WF4YXpump",
+   "name": "PKL / SOL",
+   "collapsedByMainTest": false,
+   "strictDead": false,
+   "reserveUsd": 3633.7872665083332,
+   "maxDailyVolume7d": 934.8181405532644
+  },
+  {
+   "mint": "1EwcGE6WrssiY2sKSadB5E5DE9WhPDQvBC6kev1EDGE",
+   "name": "1EDGE / SOL",
+   "collapsedByMainTest": false,
+   "strictDead": false,
+   "reserveUsd": 4328.660684796725,
+   "maxDailyVolume7d": 2224.597503735303
+  },
+  {
+   "mint": "BDYQgba7FVBpqaMyMcLW1ENP81VEYwGfCs6TsC5Fpump",
+   "name": "STEVE / SOL",
+   "collapsedByMainTest": false,
+   "strictDead": false,
+   "reserveUsd": 4099.349407453441,
+   "maxDailyVolume7d": 4987.694675353897
+  },
+  {
+   "mint": "GtV6g1ey2NERrcbvL5bdzrxRJQDfxpMaLU9oLtRipump",
+   "name": "CROW / SOL",
+   "collapsedByMainTest": true,
+   "strictDead": false,
+   "reserveUsd": 3743.9672124700874,
+   "maxDailyVolume7d": 1867.477993719895
+  },
+  {
+   "mint": "26d5rwV5emnGJSzr5CKpgq66LmYqqddk33ybUMioYLTU",
+   "name": "BASKET / USDC",
+   "collapsedByMainTest": true,
+   "strictDead": false,
+   "reserveUsd": 4409.773482761712,
+   "maxDailyVolume7d": 1497.114541867736
+  },
+  {
+   "mint": "7mS3UP5vh4GD5jA3XjCZyT2KVwBhLNanjRn17Wfpump",
+   "name": "Q/ACC / SOL",
+   "collapsedByMainTest": false,
+   "strictDead": false,
+   "reserveUsd": 1832.1598758788664,
+   "maxDailyVolume7d": 27738.83849080579
+  },
+  {
+   "mint": "5hz8ATWNFTSpmS61U3iy4jvVHx7puooTPCtsztdKpump",
+   "name": "SQI / SOL",
+   "collapsedByMainTest": true,
+   "strictDead": false,
+   "reserveUsd": 1571.2863612828107,
+   "maxDailyVolume7d": 623.1244346794961
+  },
+  {
+   "mint": "3dejiWxvpL6QH63rBE38fSrVbna8pVrKbmbPPDke7wuH",
+   "name": "PCAT / SOL",
+   "collapsedByMainTest": true,
+   "strictDead": false,
+   "reserveUsd": 4637.325175708169,
+   "maxDailyVolume7d": 4925.200382622093
+  },
+  {
+   "mint": "D4pi5eJNqT5mCzQcxAGfMavgVYLspfYkAQKKvQ8Xpump",
+   "name": "POINTLESS / SOL",
+   "collapsedByMainTest": true,
+   "strictDead": false,
+   "reserveUsd": 3921.4068120200986,
+   "maxDailyVolume7d": 554.4332861383049
+  },
+  {
+   "mint": "4yxnt3xAdyBFFbzMWJy9sjGEoiBNkjwdSQZ8ZyULpump",
+   "name": "MOGMAS / SOL",
+   "collapsedByMainTest": false,
+   "strictDead": false,
+   "reserveUsd": 3823.956577640988,
+   "maxDailyVolume7d": 1376.9069838565913
+  },
+  {
+   "mint": "BngAfLZxaWN2QvpFhRbUHydYGr8zA7YTSA178G8Epump",
+   "name": "PEACE / SOL",
+   "collapsedByMainTest": true,
+   "strictDead": false,
+   "reserveUsd": 3495.9330598761417,
+   "maxDailyVolume7d": 937.9913403032144
+  },
+  {
+   "mint": "Pmfm2RprxQRKZH1XWVsBUc2KgCTyzeDTSFbT1vJmogz",
+   "name": "MOGZ / SOL",
+   "collapsedByMainTest": false,
+   "strictDead": false,
+   "reserveUsd": 4124.255894203024,
+   "maxDailyVolume7d": 8969.27084823925
+  },
+  {
+   "mint": "Hk8Uiq8CeNdmZzu1aPaT7MhvujtJifFS9kKhfpXmpaid",
+   "name": "BOAR / SOL",
+   "collapsedByMainTest": true,
+   "strictDead": false,
+   "reserveUsd": 3974.1717048936644,
+   "maxDailyVolume7d": 1262.8483751775464
+  },
+  {
+   "mint": "547tWxWhym8U7Y7DvhGJktpkcs5eHeywvSYnhwvdpump",
+   "name": "fih / SOL",
+   "collapsedByMainTest": false,
+   "strictDead": false,
+   "reserveUsd": 4665.704037304295,
+   "maxDailyVolume7d": 9419.484073369875
+  },
+  {
+   "mint": "GaZb3DE2U3Jcjx7ddAVwobsBKnCaDoJWLbzTvJYhpump",
+   "name": "ANSUM / SOL",
+   "collapsedByMainTest": false,
+   "strictDead": false,
+   "reserveUsd": 4323.934958215213,
+   "maxDailyVolume7d": 1694.1859040166746
+  },
+  {
+   "mint": "3nTmaNvUd12oEd52rsjc8hZLqSjRm1yoEtCnZBDRpump",
+   "name": "VERITY / SOL",
+   "collapsedByMainTest": false,
+   "strictDead": false,
+   "reserveUsd": 4467.902986244585,
+   "maxDailyVolume7d": 915.2168330042955
+  },
+  {
+   "mint": "DNq98kymaw7GxhvLDTtrpUTBzi3L2KvnSedutZMyVhbm",
+   "name": "ALPENGLOW / SOL",
+   "collapsedByMainTest": false,
+   "strictDead": false,
+   "reserveUsd": 4719.650623485758,
+   "maxDailyVolume7d": 9587.769679413308
+  },
+  {
+   "mint": "8p7GCo3fWJ55LFQbhkBd8hCpw3ACk98PgK7Lsd6Upump",
+   "name": "Shitcoin / SOL",
+   "collapsedByMainTest": false,
+   "strictDead": false,
+   "reserveUsd": 2543.1459405622913,
+   "maxDailyVolume7d": 684.1142622210848
+  },
+  {
+   "mint": "2Fad8taWxbaso6u1Cb91oV14p6m4PR52Gwc7TJRPpump",
+   "name": "STRKT / SOL",
+   "collapsedByMainTest": true,
+   "strictDead": false,
+   "reserveUsd": 2454.467090260489,
+   "maxDailyVolume7d": 527.0899177821041
+  },
+  {
+   "mint": "FmuciqKXRRnKqhi7BNin5mYH6fm3oTrfVB5A5Fyrpump",
+   "name": "Marvin / SOL",
+   "collapsedByMainTest": true,
+   "strictDead": false,
+   "reserveUsd": 2900.3217574515675,
+   "maxDailyVolume7d": 1136.8294620479805
+  },
+  {
+   "mint": "9kXG537MZvtTBUieRvrye9KG93FbA25QAk7zf5oYpump",
+   "name": "blocus / SOL",
+   "collapsedByMainTest": true,
+   "strictDead": false,
+   "reserveUsd": 4000.8159165735233,
+   "maxDailyVolume7d": 694.7582004334901
+  },
+  {
+   "mint": "G12htnajjDC4HBUX1aoiVa8MfByD6D5fmSE13JVLpump",
+   "name": "bob / SOL",
+   "collapsedByMainTest": true,
+   "strictDead": false,
+   "reserveUsd": 2207.748369393433,
+   "maxDailyVolume7d": 8444.67324132141
+  },
+  {
+   "mint": "2KCpwx3djJYpMWFNZ3nntVsuNhXC3tc9o8DrVTcxpump",
+   "name": "Offchain / SOL",
+   "collapsedByMainTest": true,
+   "strictDead": false,
+   "reserveUsd": 915.564713057697,
+   "maxDailyVolume7d": 1150.9426288342715
+  },
+  {
+   "mint": "EW1b9rcLAJe634mgxb5r4bVYxDoGU37o7YazBzjTpump",
+   "name": "RM / SOL",
+   "collapsedByMainTest": true,
+   "strictDead": false,
+   "reserveUsd": 3078.239001688086,
+   "maxDailyVolume7d": 9326.97040804518
+  },
+  {
+   "mint": "3myTmnz8aNNuqebrrB5DSJrkYLPGfibGRwnH54Bv4hUC",
+   "name": "PQLN / SOL",
+   "collapsedByMainTest": false,
+   "strictDead": false,
+   "reserveUsd": 5177.603382495403,
+   "maxDailyVolume7d": 84704.69767441548
+  },
+  {
+   "mint": "2N5WjX4sy8W7vovpF4SVHStsYmdHre64aznmoUHApump",
+   "name": "Theo / SOL",
+   "collapsedByMainTest": true,
+   "strictDead": false,
+   "reserveUsd": 4656.33592396751,
+   "maxDailyVolume7d": 933.718743993834
+  },
+  {
+   "mint": "6UymExPNxsyZwWzaPVvgjWy315yjSSupB8CKFbyjUEp3",
+   "name": "RUNNER / SOL",
+   "collapsedByMainTest": true,
+   "strictDead": false,
+   "reserveUsd": 4639.439493319432,
+   "maxDailyVolume7d": 2.0483934894250817
+  },
+  {
+   "mint": "7cXWSNTq71PZREBmGCBvZirkNwoGokWBQz9fWferViiV",
+   "name": "ASTEROID / SOL",
+   "collapsedByMainTest": true,
+   "strictDead": false,
+   "reserveUsd": 4406.777467372784,
+   "maxDailyVolume7d": 1020.0023424012097
+  },
+  {
+   "mint": "6rg9GdCro19d2sz79mhix5pLJjSwn8RTCjZvG4Wecnj",
+   "name": "ZERODAY / SOL",
+   "collapsedByMainTest": true,
+   "strictDead": false,
+   "reserveUsd": 2901.3265608460747,
+   "maxDailyVolume7d": 2817.914806821637
+  },
+  {
+   "mint": "6mYcNBqiior9gYj4S4x2jDnd3JjggmGvax4wYhUphga",
+   "name": "One / SOL",
+   "collapsedByMainTest": true,
+   "strictDead": false,
+   "reserveUsd": 1850.9039425815276,
+   "maxDailyVolume7d": 1872.0967947215595
+  },
+  {
+   "mint": "6BeyohhmEkxxBsKsne2rLUjkVpx1uQ1jw4KVB9uTpump",
+   "name": "IGNORE / SOL",
+   "collapsedByMainTest": true,
+   "strictDead": false,
+   "reserveUsd": 3630.354025437993,
+   "maxDailyVolume7d": 987.1527059809049
+  },
+  {
+   "mint": "EFaQg27P3c3PHob2mFw4mHCUcWBHHDdatAEsXq2xpump",
+   "name": "SWAN / SOL",
+   "collapsedByMainTest": false,
+   "strictDead": false,
+   "reserveUsd": 3094.170581685824,
+   "maxDailyVolume7d": 12836.391405008922
+  },
+  {
+   "mint": "PeBVYRsRQZAiUoSnBXXhX5E9HUgBZyDURWrerYcYgiz",
+   "name": "agostino / SOL",
+   "collapsedByMainTest": true,
+   "strictDead": false,
+   "reserveUsd": 3092.352204536419,
+   "maxDailyVolume7d": 4692.571081803883
+  },
+  {
+   "mint": "HMTwjQPHbf82woGKMwDyPHAxgpwVj4boFQPMwk5Bpump",
+   "name": "Blackout / SOL",
+   "collapsedByMainTest": false,
+   "strictDead": false,
+   "reserveUsd": 4328.384789934576,
+   "maxDailyVolume7d": 3567.4019856984783
+  },
+  {
+   "mint": "AGmKjJwXiu5wCC7fiDPptetoMCa7rYsSaYX2Cqxqpump",
+   "name": "uzicat / SOL",
+   "collapsedByMainTest": false,
+   "strictDead": false,
+   "reserveUsd": 2317.0410754614736,
+   "maxDailyVolume7d": 9538.753418631117
+  },
+  {
+   "mint": "GCjgZ2X4XmSrLX7SVuiAVkA3c1ptXdtWiVQN4u1P9GeR",
+   "name": "GNOME / SOL",
+   "collapsedByMainTest": false,
+   "strictDead": false,
+   "reserveUsd": 3666.9735582102066,
+   "maxDailyVolume7d": 821.8880231958689
+  }
+ ],
+ "calls": 137
+}

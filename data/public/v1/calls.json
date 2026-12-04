@@ -1,6 +1,6 @@
 {
  "since": "2026-12-02T09:26:04.868Z",
- "total": 19816,
+ "total": 19822,
  "ceilingForMonth": 100000,
  "byEndpoint": {
   "/key": {
@@ -44,8 +44,8 @@
    "ok": 2115
   },
   "/onchain/networks/solana/tokens/{mint}/trades/range": {
-   "calls": 2599,
-   "ok": 2591
+   "calls": 2605,
+   "ok": 2597
   },
   "/onchain/networks/solana/pools/{pool}": {
    "calls": 311,

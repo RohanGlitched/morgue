@@ -2,7 +2,7 @@
  "version": "1.2",
  "preliminary": false,
  "rules": "1.2",
- "generatedAt": 1796368455,
+ "generatedAt": 1796368944,
  "snapshotAt": 1796327627,
  "cohort": {
   "born": [
@@ -1573,6 +1573,249 @@
  "v12": {
   "label": "Rules v1.2, revised after external review, Dec 5",
   "n": 1875,
+  "deathDefinition": {
+   "word": "collapsed",
+   "sentence": "Collapsed: the pool holds under $5,000 and the token has traded under 0.5% of its own peak day (at least $100) for 14 days. A collapsed token can still trade small amounts.",
+   "short": "Collapsed means reserve under $5k and trading under 0.5% of its own peak for 14 days; it does not mean the token stopped trading.",
+   "notice": "Near-miss test (set C): of 60 tokens with $1k to $5k in the pool that still trade above $500 a day, the collapse test calls 36 collapsed. It measures collapse relative to the token's own peak, not cessation."
+  },
+  "strictDeath": {
+   "definition": "Strict death (sensitivity): reserve under $1,000 AND no UTC day with $100 or more of volume in the last 7 days. $1,000 and $100 are the main test's own strict-arm reserve and its volume floor; 7 days is half the main test's 14, enough to call a quiet week stopped.",
+   "meetsStrict": {
+    "value": 0.05653333333333333,
+    "lo": 0.04695791210728174,
+    "hi": 0.06792216883888433,
+    "n": 1875,
+    "k": 106
+   },
+   "n": 106,
+   "speed": {
+    "fast": {
+     "value": 0.8773584905660378,
+     "lo": 0.8014136599029994,
+     "hi": 0.9269087860548132,
+     "n": 106,
+     "k": 93
+    },
+    "slow": {
+     "value": 0.12264150943396226,
+     "lo": 0.07309121394518682,
+     "hi": 0.1985863400970006,
+     "n": 106,
+     "k": 13
+    },
+    "sensitivity": [
+     {
+      "hours": 12,
+      "fast": {
+       "value": 0.8490566037735849,
+       "lo": 0.7687968479438426,
+       "hi": 0.904901414567134,
+       "n": 106,
+       "k": 90
+      }
+     },
+     {
+      "hours": 24,
+      "fast": {
+       "value": 0.8773584905660378,
+       "lo": 0.8014136599029994,
+       "hi": 0.9269087860548132,
+       "n": 106,
+       "k": 93
+      }
+     },
+     {
+      "hours": 36,
+      "fast": {
+       "value": 0.8962264150943396,
+       "lo": 0.8236781559332712,
+       "hi": 0.9410604123224321,
+       "n": 106,
+       "k": 95
+      }
+     },
+     {
+      "hours": 48,
+      "fast": {
+       "value": 0.9056603773584906,
+       "lo": 0.8349991318169067,
+       "hi": 0.9479474975877419,
+       "n": 106,
+       "k": 96
+      }
+     }
+    ]
+   },
+   "fastCauses": {
+    "n": 93,
+    "byCode": {
+     "W1": {
+      "value": 0,
+      "lo": 0,
+      "hi": 0.03966750321269624,
+      "n": 93,
+      "k": 0
+     },
+     "W2": {
+      "value": 0,
+      "lo": 0,
+      "hi": 0.03966750321269624,
+      "n": 93,
+      "k": 0
+     },
+     "P": {
+      "value": 0.3010752688172043,
+      "lo": 0.21726302699362607,
+      "hi": 0.400669205467339,
+      "n": 93,
+      "k": 28
+     },
+     "D": {
+      "value": 0.08602150537634409,
+      "lo": 0.04423306664795541,
+      "hi": 0.16065293063567482,
+      "n": 93,
+      "k": 8
+     },
+     "E": {
+      "value": 0.13978494623655913,
+      "lo": 0.08354722841739985,
+      "hi": 0.22460032766056404,
+      "n": 93,
+      "k": 13
+     },
+     "S": {
+      "value": 0.3225806451612903,
+      "lo": 0.23624944330246406,
+      "hi": 0.42298741267623446,
+      "n": 93,
+      "k": 30
+     },
+     "F": {
+      "value": 0,
+      "lo": 0,
+      "hi": 0.03966750321269624,
+      "n": 93,
+      "k": 0
+     },
+     "U": {
+      "value": 0.15053763440860216,
+      "lo": 0.0918417698592412,
+      "hi": 0.2369580979775895,
+      "n": 93,
+      "k": 14
+     }
+    },
+    "csmf": {
+     "W1": {
+      "value": 0.014947260891537731,
+      "lo": 0.010008096226318259,
+      "hi": 0.020557471612245904
+     },
+     "W2": {
+      "value": 0.004741377225571421,
+      "lo": 0.002763456758941277,
+      "hi": 0.007010524468097678
+     },
+     "P": {
+      "value": 0.29709947039444107,
+      "lo": 0.2240541860554904,
+      "hi": 0.3751284412544222
+     },
+     "D": {
+      "value": 0.09776289180696807,
+      "lo": 0.04952474728770906,
+      "hi": 0.14902586091792933
+     },
+     "E": {
+      "value": 0.12863114784072918,
+      "lo": 0.08229873430442299,
+      "hi": 0.18489311013604984
+     },
+     "S": {
+      "value": 0.3062802174321504,
+      "lo": 0.22370617886501676,
+      "hi": 0.38571932397707726
+     },
+     "F": {
+      "value": 0,
+      "lo": 0,
+      "hi": 0
+     },
+     "U": {
+      "value": 0.15053763440860216,
+      "lo": 0.08602150537634409,
+      "hi": 0.22580645161290322
+     }
+    }
+   },
+   "allCauses": {
+    "W1": {
+     "value": 0,
+     "lo": 0,
+     "hi": 0.03497275910589831,
+     "n": 106,
+     "k": 0
+    },
+    "W2": {
+     "value": 0,
+     "lo": 0,
+     "hi": 0.03497275910589831,
+     "n": 106,
+     "k": 0
+    },
+    "P": {
+     "value": 0.2641509433962264,
+     "lo": 0.18953867712253336,
+     "hi": 0.3552597941538338,
+     "n": 106,
+     "k": 28
+    },
+    "D": {
+     "value": 0.07547169811320754,
+     "lo": 0.03873683772096567,
+     "hi": 0.14190041057649513,
+     "n": 106,
+     "k": 8
+    },
+    "E": {
+     "value": 0.12264150943396226,
+     "lo": 0.07309121394518682,
+     "hi": 0.1985863400970006,
+     "n": 106,
+     "k": 13
+    },
+    "S": {
+     "value": 0.2830188679245283,
+     "lo": 0.2060246263173685,
+     "hi": 0.37518996725688925,
+     "n": 106,
+     "k": 30
+    },
+    "F": {
+     "value": 0.12264150943396226,
+     "lo": 0.07309121394518682,
+     "hi": 0.1985863400970006,
+     "n": 106,
+     "k": 13
+    },
+    "U": {
+     "value": 0.1320754716981132,
+     "lo": 0.08033205292577413,
+     "hi": 0.2095535622653586,
+     "n": 106,
+     "k": 14
+    }
+   },
+   "mainFast": {
+    "value": 0.624,
+    "lo": 0.6018427277891719,
+    "hi": 0.6456502140990018,
+    "n": 1875,
+    "k": 1170
+   }
+  },
   "speed": {
    "definition": "Fast: the price fell 90% within the stated hours of its peak (a drained pool counts as fast). Slow: no such fall. Cases timed from daily candles only can resolve no finer than a day, so the cut is coarse for them.",
    "cutHours": 24,
