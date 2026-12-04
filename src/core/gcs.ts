@@ -87,12 +87,23 @@ export class GcsStorage implements Storage {
   private async auth() {
     return { authorization: `Bearer ${await accessToken()}` };
   }
+  private async f(url: string, init: RequestInit & { signal?: any }, timeoutMs: number): Promise<Response> {
+    // retry transient network errors (stale keep-alive sockets after long idle gaps)
+    for (let a = 0; ; a++) {
+      try {
+        return await fetch(url, { ...init, signal: AbortSignal.timeout(timeoutMs) });
+      } catch (e) {
+        if (a >= 3) throw e;
+        await new Promise((r) => setTimeout(r, 500 * (a + 1)));
+      }
+    }
+  }
   private async readGen(key: string): Promise<{ text: string; gen: string } | null> {
     const n = this.name(key);
     const ttl = this.opts.cacheMs ?? 0;
     const c = this.cache.get(n);
     if (ttl && c && Date.now() - c.at < ttl) return c.text === null ? null : { text: c.text, gen: "0" };
-    const r = await fetch(`${this.base}/${encodeURIComponent(n)}?alt=media`, { headers: await this.auth(), signal: AbortSignal.timeout(20_000) });
+    const r = await this.f(`${this.base}/${encodeURIComponent(n)}?alt=media`, { headers: await this.auth() }, 20_000);
     if (r.status === 404) {
       if (ttl) this.cache.set(n, { at: Date.now(), text: null });
       return null;
@@ -113,7 +124,7 @@ export class GcsStorage implements Storage {
     const q = new URLSearchParams({ uploadType: "media", name: n });
     if (ifGen !== undefined) q.set("ifGenerationMatch", ifGen);
     const type = key.endsWith(".json") ? "application/json" : key.endsWith(".jsonl") ? "application/x-ndjson" : "text/plain; charset=utf-8";
-    const r = await fetch(`${this.upload}?${q}`, { method: "POST", headers: { ...(await this.auth()), "content-type": type, "cache-control": "no-store" }, body, signal: AbortSignal.timeout(60_000) });
+    const r = await this.f(`${this.upload}?${q}`, { method: "POST", headers: { ...(await this.auth()), "content-type": type, "cache-control": "no-store" }, body }, 60_000);
     if (r.status === 412) throw new PreconditionFailed(n);
     if (!r.ok) throw new Error(`GCS write ${n}: HTTP ${r.status}`);
     this.cache.delete(n);
