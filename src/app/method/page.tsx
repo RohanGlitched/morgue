@@ -35,7 +35,7 @@ export default async function Method() {
             <div className="steps" style={{ marginTop: 18 }}>
               <div><h3>Find the token</h3><p>Pools created on PumpSwap and Meteora DAMM v2 are listed day by day from Coingecko's onchain API. Only tokens where real money went in are kept.</p></div>
               <div><h3>Confirm it is dead</h3><p>Almost nothing left in the pool, and no real trading since. Side pools of living tokens do not count.</p></div>
-              <div><h3>Read the evidence</h3><p>Twelve indicators from candles, liquidity events, top traders and trades. Each is met, not met, or not computable.</p></div>
+              <div><h3>Read the evidence</h3><p>Twelve indicators from candles, liquidity events, top traders and trades. Each is met, not met, or missing data.</p></div>
               <div><h3>Score the causes</h3><p>The indicators give each cause a probability. If none is clear enough the verdict is undetermined, and we say so.</p></div>
             </div>
             <Attribution>All pool, price, liquidity and trader data</Attribution>
@@ -94,7 +94,7 @@ export default async function Method() {
           <section className="rsec" id="posterior">
             <h2>From indicators to a verdict</h2>
             <div className="prose">
-              <p>The probability of each cause is its prior multiplied by the table entries for every indicator that is met (or not met), then rescaled to add up to one. Each cause also has a defining indicator that must be computable, otherwise it cannot be called.</p>
+              <p>The probability of each cause is its prior multiplied by the table entries for every indicator that is met (or not met), then rescaled to add up to one. Each cause also has a defining indicator that must be met, otherwise it cannot be called.</p>
               <ul>
                 <li><b>Probable:</b> the top cause reaches 60% or more.</li>
                 <li><b>Possible:</b> the top cause is between 40% and 60%; the case page lists the top two.</li>
@@ -107,7 +107,7 @@ export default async function Method() {
               <tr><td>No purchase recorded: share of realized profit</td><td className="n">{T.zeroBuyShareMin * 100}% or more</td></tr>
               <tr><td>Developer address: share of profit or collapse sells</td><td className="n">{T.devShareMin * 100}% or more</td></tr>
               <tr><td>Early buyers: average buy under {T.earlyBuyFraction * 100}% of peak, share of profit</td><td className="n">{T.earlyShareMin * 100}% or more</td></tr>
-              <tr><td>Stampede: wallets selling {usdK(T.windowSellMinUsd)}+ in the collapse</td><td className="n">{T.stampedeSellersMin} or more, none above {T.stampedeTopShareMax * 100}%</td></tr>
+              <tr><td>Stampede: wallets selling {usdK(T.windowSellMinUsd)}+ in the collapse</td><td className="n">{T.stampedeSellersMin} or more</td></tr>
               <tr><td>Round-trip wallet (excluded from money figures)</td><td className="n">{T.roundTripMinTrades}+ buys and sells, totals within {T.roundTripTolerance * 100}%</td></tr>
             </tbody></table></div>
           </section>

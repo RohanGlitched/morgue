@@ -45,7 +45,7 @@ export default async function Home() {
   const examples = reps;
   const repP = reps.find((c) => BANDS.find((b) => b.k === "P")!.codes.includes(c.code));
   // speed split: fast deaths are those within the threshold of the pool's creation
-  const wCount = live.filter((c) => c.code === "W1" || c.code === "W2").length;
+  const rs: any = (r as any).removalSummary ?? null;
   const FAST_H: number = (r as any).speedSplit?.thresholdHours ?? 24;
   const V: any = (r as any).v12 ?? null;
   const fastC = live.filter((c) => c.ageAtDeathHours < FAST_H), slowC = live.filter((c) => c.ageAtDeathHours >= FAST_H);
@@ -71,7 +71,7 @@ export default async function Home() {
           <div className="hero-top">
             <div className="hero-a">
               <h1 className="find">{pct(fastPct, 0)} of collapsed Solana tokens lost 90% of their price {fastTxt}, and only {pct(fastPull, 0)} of those were labelled liquidity removed.</h1>
-              <p className="hero-sub">{int(wCount)} of {int(live.length)} tokens are labelled liquidity removed; {int(recon?.morgue?.casesWithRemovalEvent?.k ?? 0)} ({pct(recon?.morgue?.casesWithRemovalEvent?.value ?? 0, 1)}) had some liquidity removal recorded. <Link className="u" href="/report#reconcile">How these differ</Link></p>
+              <p className="hero-sub">{rs ? <>{int(rs.labelledLiquidityRemoved.k)} of {int(rs.n)} tokens are labelled liquidity removed; {int(rs.anyRecordedRemoval.k)} ({pct(rs.anyRecordedRemoval.value, 1)}) had some liquidity removal recorded{rs.poolsEmptiedByWithdrawals ? `, and ${int(rs.poolsEmptiedByWithdrawals.k)} pools are empty today after a removal` : ""}. </> : null}<Link className="u" href="/report#reconcile">How these differ</Link></p>
               <div className="sub-links"><Link className="u" href="/report">Read the report</Link><Link className="u" href={`/case/${star.mint}`}>See a case file</Link></div>
             </div>
             <div className="hero-b">

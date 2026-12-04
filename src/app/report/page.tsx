@@ -62,7 +62,7 @@ export default async function Report() {
           <section className="rsec" id="summary">
             <h2>Summary</h2>
             <p className="lead">A token counts as dead when almost nothing is left in its pool and it has had no real trading for 14 days. For each one we ask what most probably killed it.</p>
-            {recon?.morgue?.casesWithRemovalEvent && <p className="note">Two removal counts, both true: {int(idx.cases.filter((c) => !c.pending && (c.code === "W1" || c.code === "W2")).length)} tokens are labelled liquidity removed, and {int(recon.morgue.casesWithRemovalEvent.k)} ({pct(recon.morgue.casesWithRemovalEvent.value, 1)}) had some liquidity removal recorded. A recorded removal does not by itself decide the cause; see the comparison with live trackers below.</p>}
+            {(r as any).removalSummary && (() => { const rs = (r as any).removalSummary; return <p className="note">Three removal counts, all true: {int(rs.labelledLiquidityRemoved.k)} of {int(rs.n)} tokens are labelled liquidity removed ({pct(rs.labelledLiquidityRemoved.value, 1)}); {int(rs.anyRecordedRemoval.k)} ({pct(rs.anyRecordedRemoval.value, 1)}) had some liquidity removal recorded; {int(rs.poolsEmptiedByWithdrawals.k)} ({pct(rs.poolsEmptiedByWithdrawals.value, 1)}) have a pool that is empty today after a removal was the largest event. A recorded removal does not by itself decide the cause.</p>; })()}
             <div className="stat-row">
               <Stat value={pct(cs.F.value, 0)} label="slow fall: no 90% fall within a day of the peak" ci={range(cs.F.lo, cs.F.hi)} n={N} />
               <Stat value={pct(cs.S.value, 0)} label="fast fall, many sellers: 20 or more wallets sold at once" ci={range(cs.S.lo, cs.S.hi)} n={N} />
@@ -118,21 +118,21 @@ export default async function Report() {
             <Attribution>Wallet rankings and trades</Attribution>
           </section>
 
-          {sup?.launchSlotOrTransferProfit && (() => {
-            const L = ins?.launchSlotOrTransferProfit ? { ...sup.launchSlotOrTransferProfit, ...ins.launchSlotOrTransferProfit, ci95Bootstrap: ins.launchSlotOrTransferProfit.ci95, ci95BootstrapCoveredWallets: ins.launchSlotOrTransferProfit.ci95Covered } : sup.launchSlotOrTransferProfit;
-            const cov = ins?.coverage ?? { tokensRead: sup.tokensCovered, share: sup.coverageOfCohort?.share };
-            const coh = ins?.cohort ?? sup.tokensInCohort;
+          {ins?.launchSlotOrTransferProfit && (() => {
+            const L = { ...ins.launchSlotOrTransferProfit, ci95Bootstrap: ins.launchSlotOrTransferProfit.ci95, ci95BootstrapCoveredWallets: ins.launchSlotOrTransferProfit.ci95Covered };
+            const cov = ins.coverage;
+            const coh = ins.cohort;
             return (
               <section className="rsec" id="supply">
                 <h2>Who got in first</h2>
                 {L.sentence ? <p className="lead">{L.sentence}</p> : null}
                 <p className="lead">For {int(cov.tokensRead)} of {int(coh)} tokens we read the first transactions on chain: the launch slot, the move to the pool, and where each top wallet's first tokens came from.</p>
                 <div className="kv">
-                  <Stat value={pct(L.shareOfTop50Profit, 0)} label="of top-50 profit went to wallets that got their first tokens in the launch slot or by transfer from another wallet" ci={`95% interval ${pct(L.ci95Bootstrap.lo, 0)} to ${pct(L.ci95Bootstrap.hi, 0)}`} n={L.n} />
+                  <Stat value={pct(L.shareOfTop50Profit, 1)} label="of top-50 profit went to wallets that got their first tokens in the launch slot or by transfer from another wallet" ci={`95% interval ${pct(L.ci95Bootstrap.lo, 1)} to ${pct(L.ci95Bootstrap.hi, 1)}`} n={L.n} />
                   <Stat value={pct(L.shareOfCoveredTopWalletsProfit, 0)} label="of the profit of the wallets we could read" ci={`95% interval ${pct(L.ci95BootstrapCoveredWallets.lo, 0)} to ${pct(L.ci95BootstrapCoveredWallets.hi, 0)}`} n={L.n} />
-                  {sup.bundles?.tokensWithCreationBundleOver50pct != null && <Stat value={int(sup.bundles.tokensWithCreationBundleOver50pct)} label="tokens where over half the supply was bought in one launch slot" n={sup.tokensCovered} />}
+                  {ins.bundledLaunch && <Stat value={int(ins.bundledLaunch.flagged)} label="launches that look bundled: many wallets funded and buying in the same slot" n={ins.bundledLaunch.readable} />}
                 </div>
-                <p className="note">The first figure is a lower bound: only the top 6 to 10 wallets per token are read, not all 50. {cov.share != null ? `The ${int(cov.tokensRead)} tokens are ${pct(cov.share, 1)} of the cohort, so this describes the tokens read, not all of them.` : ""} On the chain check, {sup.chainCheck?.disagrees} of {int((sup.chainCheck?.agrees ?? 0) + (sup.chainCheck?.disagrees ?? 0))} checkable labels disagree with the supply path and carry a banner on their case page.</p>
+                <p className="note">The first figure is a lower bound: only the top 6 to 10 wallets per token are read, not all 50. {cov.share != null ? `The ${int(cov.tokensRead)} tokens are ${pct(cov.share, 1)} of the cohort, so this describes the tokens read, not all of them.` : ""} On the chain check, {int(ins.chainCheck.disagrees)} of {int(ins.chainCheck.agrees + ins.chainCheck.disagrees)} checkable labels disagree with the supply path; see <Link className="u" href="/validation#spot">the spot check</Link>.</p>
                 <Attribution>Solana transactions read from public RPC</Attribution>
               </section>
             );

@@ -4,14 +4,14 @@ import { loadOptional } from "@/ui/load";
 import { getIndex } from "@/server/data";
 import type { VerdictCode } from "@/core/causes";
 import { Stat, Pending, CauseBadge, Attribution } from "@/ui";
-import { pct, withhold } from "@/ui/fmt";
+import { pct, int, withhold } from "@/ui/fmt";
 import "../report/report.css";
 import "../method/method.css";
 
 export const revalidate = 3600;
 export const metadata: Metadata = { title: "Validation: testing the verdicts", description: "Misses first: cited public cases, alive controls, and a blind audit by three AI agents, with intervals and limits." };
 
-const TOC = [["why", "Why validate"], ["misses", "Misses first"], ["audit", "Blind audit"], ["percause", "Per cause"], ["controls", "Alive controls"], ["gold", "Cited public cases"], ["matrix", "Confusion"], ["recall", "Is the cohort complete?"], ["limits", "Honest limits"]];
+const TOC = [["why", "Why validate"], ["misses", "Misses first"], ["audit", "Blind audit"], ["percause", "Per cause"], ["controls", "Alive controls"], ["gold", "Cited public cases"], ["matrix", "Confusion"], ["recall", "Is the cohort complete?"], ["spot", "On-chain spot check"], ["limits", "Honest limits"]];
 
 type Est = { value?: number; lo?: number; hi?: number; n?: number } | number | null | undefined;
 const val = (x: Est): number | null => (typeof x === "number" ? x : x && typeof (x as any).value === "number" ? (x as any).value : x && typeof (x as any).kappa === "number" ? (x as any).kappa : null);
@@ -256,6 +256,20 @@ export default async function Validation() {
                     <ul className="plain">{revived.list.map((x: any) => <li key={x.mint}><Link className="u" prefetch={false} href={`/case/${x.mint}`}>{x.symbol} (case {x.caseNo})</Link>{x.revivedAt ? <span className="faint">, recovered {x.revivedAt.slice(0, 10)}, pool reserve ${Math.round(x.reserveUsd).toLocaleString("en-US")}</span> : null}</li>)}</ul>
                   </>
                 )}
+              </section>
+            );
+          })()}
+
+          {v?.onChainSpotCheck && (() => {
+            const O = v.onChainSpotCheck; const w = O.disagreeWilson95 as [number, number] | undefined;
+            return (
+              <section className="rsec" id="spot">
+                <h2>On-chain spot check of the labels</h2>
+                <p className="lead">For {int(O.tokensRead)} tokens we read the first transactions and compared them with the label.</p>
+                <div className="kv">
+                  <Stat value={`${int(O.disagrees)} of ${int(O.checkable)}`} label="checkable labels where the chain read points somewhere else" ci={w ? `Wilson 95% interval ${(w[0] * 100).toFixed(0)} to ${(w[1] * 100).toFixed(0)}%` : undefined} n={O.checkable} />
+                </div>
+                <p className="note">{O.caveat}</p>
               </section>
             );
           })()}
