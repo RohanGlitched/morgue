@@ -47,6 +47,21 @@ export const T = {
 
 const DAY = 86400;
 
+/**
+ * Strict death (v1.2 sensitivity). The cohort's main "died" is a COLLAPSE: reserve under $5,000 and trading under 0.5% of the token's own
+ * peak (floor $100) for 14 days. A collapsed token can still trade small amounts. The strict definition is absolute: reserve under $1,000
+ * (the main test's strict arm) AND no UTC day with $100 or more of volume in the last 7 days ($100 is the main test's volume floor; 7 days
+ * is half of its 14, so that one quiet week is enough to call it stopped without waiting a fortnight).
+ */
+export const STRICT = { reserveUsd: 1000, dailyVolumeUsd: 100, days: 7 } as const;
+export function strictDeath(e: Evidence) {
+  const from = e.snapshotAt - STRICT.days * 86400;
+  const vols = (e.day ?? []).filter((d) => d[0] >= from - 86400 + 1).map((d) => d[5]);
+  const maxDailyVolume7d = vols.length ? Math.max(...vols) : 0;
+  const reserveUsd = e.reserveNowUsd ?? null;
+  return { met: reserveUsd != null && reserveUsd < STRICT.reserveUsd && maxDailyVolume7d < STRICT.dailyVolumeUsd, reserveUsd, maxDailyVolume7d };
+}
+
 export function origin(e: Evidence): Origin {
   if (e.dex === "pumpswap") {
     if (e.launchpad?.completed && (e.launchpad.migratedPool === e.pool || e.mint.endsWith("pump"))) return "pumpfun";

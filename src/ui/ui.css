@@ -166,7 +166,7 @@ table.t th.n, .table th.r { text-align: right; }
 .toc h2 { font: 600 13.5px/1 var(--text); color: var(--ink3); margin-bottom: 10px; letter-spacing: 0; }
 .toc a { display: flex; align-items: center; min-height: 36px; text-decoration: none; color: var(--ink2); border-left: 2px solid var(--line); padding-left: 12px; }
 .toc a:hover { color: var(--ink); border-color: var(--ink); }
-@media (max-width: 980px) { .layout-toc { grid-template-columns: 1fr; } .toc { position: static; display: flex; flex-wrap: wrap; gap: 8px; } .toc h2 { width: 100%; } .toc a { border: 1px solid var(--line); border-radius: 99px; padding: 0 14px; min-height: 44px; background: var(--surface); } }
+@media (max-width: 980px) { .layout-toc { grid-template-columns: minmax(0, 1fr); } .toc { position: static; display: flex; flex-wrap: wrap; gap: 8px; } .toc h2 { width: 100%; } .toc a { border: 1px solid var(--line); border-radius: 99px; padding: 0 14px; min-height: 44px; background: var(--surface); } }
 .rsec { padding-top: clamp(40px, 5vw, 72px); }
 .rsec:first-child { padding-top: 0; }
 .rsec > h2 { font-size: clamp(24px, 2.4vw, 32px); margin-bottom: 10px; }

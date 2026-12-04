@@ -223,6 +223,8 @@ export interface CaseFile {
   collapseAt: number | null;
   peakClose: number | null;
   sol7d: number | null;
+  /** v1.2 sensitivity: a strict, absolute definition of cessation (see strictDeath in rules/features.ts) */
+  strictDeath?: { met: boolean; reserveUsd: number | null; maxDailyVolume7d: number };
   pending: boolean;
   missing: string[];
   retrievedAt: number;
