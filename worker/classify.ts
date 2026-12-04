@@ -258,7 +258,7 @@ async function main() {
     await putJSON(
       storage,
       "public/v1/rules-diff.json",
-      { label: "Rules v1.2 (revised after external review, Dec 5) against v1.1 on the same admitted cohort", n: rows.length, v11: cnt(rows.map((r) => v11.get(r.e.mint)!.code)), v12: cnt(rows.map((r) => r.v.code)), changed: rows.filter((r) => v11.get(r.e.mint)!.code !== r.v.code).length, transitions: Object.entries(trans).sort((a, b) => b[1] - a[1]).map(([k, n]) => ({ change: k, n })), exclusions: { repooledOldTokens: byRepool, peakAfterDeath: excludedV12.length - byRepool, list: excludedV12 } },
+      { label: "Rules v1.2 (revised after external review, Dec 4) against v1.1 on the same admitted cohort", n: rows.length, v11: cnt(rows.map((r) => v11.get(r.e.mint)!.code)), v12: cnt(rows.map((r) => r.v.code)), changed: rows.filter((r) => v11.get(r.e.mint)!.code !== r.v.code).length, transitions: Object.entries(trans).sort((a, b) => b[1] - a[1]).map(([k, n]) => ({ change: k, n })), exclusions: { repooledOldTokens: byRepool, peakAfterDeath: excludedV12.length - byRepool, list: excludedV12 } },
       true,
     );
     await putJSON(storage, "public/v1/exclusions.json", { label: "Cases removed in v1.2 (cohort hygiene)", rules: RULES_VERSION, list: excludedV12 }, true);

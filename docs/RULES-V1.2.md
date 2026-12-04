@@ -1,4 +1,4 @@
-# Rules v1.2: revised after external review, Dec 5 2026
+# Rules v1.2: revised after external review, Dec 4 2026
 
 v1.1 remains published, unchanged, as the preregistered result: `data/public/v1/rules-v1.1/` (index, report, funnel, method, reconciliation) and `docs/RULES-V1.1.md`. v1.2 is a revision written after five external reviews and after the blind audit. It is not preregistered. It was not tuned to the audit labels (see the post-hoc comparison in `docs/VALIDATION.md`: agreement did not improve). The classifier, thresholds and cohort were changed only where a review found the text and the code disagreed, or a number was an artefact.
 
@@ -46,7 +46,7 @@ The hand-set priors and indicator table, the 24 h fast and slow cut, the notabil
 - Hour-of-day chi-square (the death hour is not uniform).
 - Rule-uncertainty and week-cluster intervals.
 
-## What "died" means: collapsed, not stopped (added Dec 5, after the near-miss test)
+## What "died" means: collapsed, not stopped (added Dec 4, after the near-miss test)
 
 The cohort's "dead" is a collapse, not a cessation. Exact sentence for the site: **Collapsed: the pool holds under $5,000 and the token has traded under 0.5% of its own peak day (at least $100) for 14 days. A collapsed token can still trade small amounts.** The near-miss test (gold set C) found 36 of 60 tokens with $1,000 to $5,000 in the pool that still trade above $500 a day called collapsed, because the volume floor is relative to each token's own peak.
 

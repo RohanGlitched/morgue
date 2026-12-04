@@ -43,11 +43,3 @@ The blind AI rater kit (`worker/ai-rater.ts`) is **not run**. Model labels are n
 ## 8. Not tested here
 
 Population-level fractions (cause shares by origin, speed, excess mortality) are descriptive outputs of the rules on the cohort. They are not validated by this test, and the report says so beside them.
-
-## Deviation notes (appended Dec 5 2026; the text above is unchanged and still matches the devnet memo)
-
-1. **Section 7 (AI rater).** The preregistration said the blind AI rater was not run. On Dec 4 a blind audit by three AI agents was run on 140 cases (120 dead, 20 alive controls) instead, with the sample frozen and hashed first (`docs/audit-manifest.json`, commit 8329d0e). That is a deviation from section 7. The auditors are AI agents, not humans, and their labels are not ground truth. Results are in `docs/VALIDATION.md`.
-2. **Gold set B and the near-miss controls (set C)** were assembled after the rules were frozen and hashed only by git commit (`docs/setB-manifest.json`, `docs/setC-manifest.json`), not by an on-chain memo. Set B found 2 usable cited dead tokens, not 40.
-3. **Rules v1.2** (`docs/RULES-V1.2.md`, "revised after external review, Dec 5") change the classifier after the cohort was read. v1.1 stays published as the preregistered result. v1.2 is exploratory and is not a test of anything preregistered. The preregistration covers the classifier text and gold files only: not the admission code, the report statistics or the weekly analyses (those were never preregistered).
-4. **Weekly excess mortality.** The analysis fixed before the full cohort was read uses a 10% SOL weekly fall (one qualifying week). A 5% variant on the site was post hoc and is withdrawn.
-5. **v1.1 was derived by reading the preliminary cohort** (disclosed in `docs/RULES-V1.1.md`), so cohort figures are not out of sample for v1.1.

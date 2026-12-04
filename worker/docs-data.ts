@@ -56,7 +56,7 @@ async function main() {
       indicators: INDICATORS.map((d) => ({ id: d.id, label: d.label, source: d.source, p: d.p })),
       gates: { P: "sudden or rapid only", E: "sudden or rapid only", S: "sudden or rapid only, and 20 or more wallets sold $500 or more (v1.2); otherwise undetermined", F: "slow only", W1: "v1.2: half or more of the pool's remaining liquidity removed in 48 h, the removal at or before the collapse, a remover who is a net withdrawer, and a removal of at least $1,000 and 10% of peak liquidity", W2: "same as W1, remover is another wallet", D: "any" },
       v12: {
-        label: "Rules v1.2, revised after external review, Dec 5. v1.1 stays published as the preregistered result (data/public/v1/rules-v1.1/).",
+        label: "Rules v1.2, revised after external review, Dec 4. v1.1 stays published as the preregistered result (data/public/v1/rules-v1.1/).",
         changes: "docs/RULES-V1.2.md",
         deathTest: "Dead means: the pool reserve is under $5,000 and no day in the last 14 had real trading volume (or, in the stricter arm, reserve under $1,000 and under $1,000 traded in 14 days). It does not mean the pool is empty: most dead tokens still hold $1,500 to $4,600 in the pool.",
         holderFloor: "The megafilter prefilter is holder_count_min=300, so the effective floor on tokens is about 300 holders at the time of the screen; the 100-holder rule is a second check on the holder chart.",
@@ -92,7 +92,7 @@ async function main() {
   const rec = {
     rules: RULES_VERSION,
     checkedAt: new Date().toISOString(),
-    claim: { source: "PoolScope live page /pullers, figure as reported to Morgue on 5 Dec 2026 (the count grows every day; it was 1,107 of 1,111 on 4 Dec)", text: "99.7% of pullers are the token's developer (1,907 of 1,912), pools created from 1 Dec 2026", note: "Quoted as published; Morgue has not audited their data." },
+    claim: { source: "PoolScope live page /pullers (poolscope-eosin.vercel.app/pullers), read on 4 Dec 2026 at 08:40 UTC (the count grows every few minutes; an earlier read the same morning gave 1,907 of 1,912, a judge saw 1,945 of 1,950 at 08:15 UTC)", text: "99.7% of pullers are the token's developer (1,953 of 1,958 with both known; 2,661 pools pulled by their provider since 1 Dec 2026)", note: "Quoted as published; Morgue has not audited their data." },
     populations: [
       { tracker: "Live trackers that start on 1 Dec 2026 (PoolScope, halflife)", unit: "new pool or token followed forward from its first minute", filter: "for PoolScope: at least $12,500 of real quote-side liquidity", period: "1 Dec 2026 onward", sees: "pools that drain; attribution of the remover from liquidity_events" },
       { tracker: "Morgue", unit: "token that died and had real money in", filter: `PumpSwap and Meteora DAMM v2 pools, token-level death test, at least $${T.notableMoneyInUsd.toLocaleString("en-US")} bought by non-round-trip wallets among the 50 most profitable wallets, at least ${T.notableHoldersPeak} holders at peak`, period: "pools created 16 May to 15 Nov 2026", sees: "cause of death, including deaths with no liquidity event at all" },

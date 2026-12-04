@@ -1,5 +1,5 @@
 /**
- * Rules v1.2 report block (revised after external review, Dec 5). Pure: takes the analysed case files and returns the `v12` object that
+ * Rules v1.2 report block (revised after external review, Dec 4). Pure: takes the analysed case files and returns the `v12` object that
  * worker/publish.ts writes into report.json. No network calls.
  *  - the headline: the SPEED split (fast = a 90% fall within 24 h of the peak) with a sensitivity strip at 12/24/36/48 h
  *  - cause shares among fast deaths only; S and F are reported as patterns, not causes
@@ -196,5 +196,5 @@ export function v12Block(cases: CaseFile[], hours: number[], snapshotAt: number)
     short: "Collapsed means reserve under $5k and trading under 0.5% of its own peak for 14 days; it does not mean the token stopped trading.",
     notice: "Near-miss test (set C): of 60 tokens with $1k to $5k in the pool that still trade above $500 a day, the collapse test calls 36 collapsed. It measures collapse relative to the token's own peak, not cessation.",
   };
-  return { label: "Rules v1.2, revised after external review, Dec 5", n, deathDefinition, strictDeath, speed, fastCauses, slowSummary, censoring, hoursTest, uncertainty };
+  return { label: "Rules v1.2, revised after external review, Dec 4", n, deathDefinition, strictDeath, speed, fastCauses, slowSummary, censoring, hoursTest, uncertainty };
 }

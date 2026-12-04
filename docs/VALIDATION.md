@@ -62,7 +62,7 @@ None. Rules v1.1 are unchanged since the pre-registration.
 
 not computed: A misclassification-matrix correction needs tens of gold cases per cause. The cited public set has too few, so only raw cause fractions are published.
 
-## Near-miss controls (set C, assembled Dec 5 after external review)
+## Near-miss controls (set C, assembled Dec 4 after external review)
 
 The alive controls of set B sit far from the death screen (reserve at least $50,000 against a screen of under $5,000), so they cannot fail. Set C is the test that can: 60 tokens in the cohort roster with a reserve of $1,000 to under $5,000 that still trade (24h volume of at least $500), frozen and hashed before the death test was run (docs/setC-manifest.json, commit a8d33f2).
 
