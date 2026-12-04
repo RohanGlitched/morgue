@@ -54,7 +54,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ mint: s
     const demo = actionCluster() === "devnet";
     const { built, pick, cluster } = await buildActionBurial(account, demo ? undefined : mint);
     return NextResponse.json(
-      { type: "transaction", transaction: built.transactions[0], message: demo ? `Devnet demonstration: burns and closes ${pick.length} practice account${pick.length === 1 ? "" : "s"} and returns ${(built.lamportsReturned / 1e9).toFixed(6)} SOL of devnet rent to you. It does not touch ${mint.slice(0, 4)}… or anything on mainnet.` : `Burns and closes ${pick.length} account on ${cluster} and returns ${(built.lamportsReturned / 1e9).toFixed(6)} SOL of rent to you. Burning cannot be undone.` },
+      { type: "transaction", transaction: built.transactions[0], message: demo ? `Devnet demonstration: burns and closes ${pick.length} practice account${pick.length === 1 ? "" : "s"} and returns ${(built.lamportsReturned / 1e9).toFixed(6)} SOL of devnet rent to you. It does not touch ${mint.slice(0, 4)}â€¦ or anything on mainnet.` : `Burns and closes ${pick.length} account on ${cluster} and returns ${(built.lamportsReturned / 1e9).toFixed(6)} SOL of rent to you. Burning cannot be undone.` },
       { headers: actionHeaders() },
     );
   } catch (e) {

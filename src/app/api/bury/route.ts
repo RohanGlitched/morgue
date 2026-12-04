@@ -43,7 +43,7 @@ export async function POST(req: Request) {
       const v = vitals.get(a.mint);
       const c = reg.get(a.mint);
       const value = (v?.priceUsd ?? 0) * a.uiAmount;
-      const label = c?.symbol ?? a.mint.slice(0, 4) + "…";
+      const label = c?.symbol ?? a.mint.slice(0, 4) + "â€¦";
       if (!c && !(v && (v.reserveUsd ?? 0) < 1000 && (v.volume24h ?? 0) < 100)) refuse.push(`${label}: no Morgue case file and not confirmed dead by Coingecko`);
       else if ((v?.volume24h ?? 0) >= LIVE_VOLUME_USD) refuse.push(`${label}: traded $${Math.round(v!.volume24h!).toLocaleString("en-US")} in the last 24 hours, so it is not dead`);
       else if (value >= VALUE_GUARD_USD && !allow.has(a.pubkey)) refuse.push(`${label}: worth about $${value.toFixed(2)} now (limit $${VALUE_GUARD_USD}); sell it or allow it explicitly`);

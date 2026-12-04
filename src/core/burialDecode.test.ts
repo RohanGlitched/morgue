@@ -9,6 +9,7 @@ import {
   pipe,
   setTransactionMessageFeePayer,
   setTransactionMessageLifetimeUsingBlockhash,
+  type Address,
   type Instruction,
 } from "@solana/kit";
 import { getSetComputeUnitLimitInstruction, getSetComputeUnitPriceInstruction } from "@solana-program/compute-budget";
@@ -17,7 +18,7 @@ import { getTransferSolInstruction } from "@solana-program/system";
 import { getBurnCheckedInstruction, getCloseAccountInstruction } from "@solana-program/token";
 import { decodeBurial, verifyAll } from "./burialDecode";
 
-const OWNER = address("Stake11111111111111111111111111111111111111");
+const OWNER: Address = address("Stake11111111111111111111111111111111111111");
 const OTHER = address("Vote111111111111111111111111111111111111111");
 const ACCT = address("SysvarRent111111111111111111111111111111111");
 const MINT = address("SysvarC1ock11111111111111111111111111111111");
