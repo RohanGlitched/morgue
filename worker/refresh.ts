@@ -111,6 +111,8 @@ async function main() {
   };
   await cg.flushLedger();
   run("worker/classify.ts");
+  run("worker/removal-reserve.ts"); // reads only mints not yet read (public Solana RPC)
+  run("worker/classify.ts");
   run("worker/publish.ts");
   run("worker/rent.ts");
   run("worker/publish.ts");

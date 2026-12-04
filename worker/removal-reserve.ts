@@ -7,11 +7,9 @@
  * Output: public/v1/removal-reserve.json {mint: {tx, t, quote, preQuote, removedQuote, share, txs[], error?}}. Re-runs only read mints not yet read.
  * Usage: tsx worker/removal-reserve.ts [--all=1]
  */
-import { readFileSync, existsSync } from "node:fs";
-import path from "node:path";
 import { T } from "../src/core/rules/features";
 import { getJSON, putJSON } from "../src/core/storage";
-import { ROOT, storage } from "./lib";
+import { storage } from "./lib";
 
 const RPCS = [process.env.SOLANA_RPC_URL, "https://api.mainnet-beta.solana.com", "https://solana-rpc.publicnode.com"].filter((u): u is string => !!u);
 const QUOTES = new Set(["So11111111111111111111111111111111111111112", "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v", "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB"]);
@@ -50,16 +48,16 @@ function vaultFall(t: any): { pre: number; post: number; mint: string; fall: num
 }
 
 async function main() {
-  const idx = JSON.parse(readFileSync(path.join(ROOT, "data/public/v1/index.json"), "utf8")).cases as { mint: string }[];
+  const idx = ((await getJSON<{ cases: { mint: string }[] }>(storage, "public/v1/index.json"))?.cases ?? []) as { mint: string }[];
   const have = (await getJSON<Record<string, any>>(storage, "public/v1/removal-reserve.json")) ?? {};
   const all = process.argv.includes("--all=1");
   const out: Record<string, any> = { ...have };
   let n = 0;
   for (const c of idx) {
     if (!all && have[c.mint] && !have[c.mint].error) continue;
-    const cp = path.join(ROOT, "data/public/v1/cases", `${c.mint}.json`);
-    if (!existsSync(cp)) continue;
-    const rems = (JSON.parse(readFileSync(cp, "utf8")).evidence as any[]).filter((e) => e.label === "Liquidity removed").sort((a, b) => b.usd - a.usd);
+    const cf = await getJSON<any>(storage, `public/v1/cases/${c.mint}.json`);
+    if (!cf) continue;
+    const rems = (cf.evidence as any[]).filter((e) => e.label === "Liquidity removed").sort((a, b) => b.usd - a.usd);
     if (!rems.length) continue;
     const big = rems[0];
     const group = rems.filter((x) => big.t - x.t >= 0 && big.t - x.t <= T.removalWindowSec).sort((a, b) => a.t - b.t);

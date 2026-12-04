@@ -1,0 +1,5210 @@
+{
+ "Z4S3sHmJmcY44oBNFA4sJtM5Ks2dfSnniGQwi4GaX5v": {
+  "tx": "2sTuSifUBRoNW2tHrcrkJf85SZ6esfAUjSzfThHHUZ4rY3cQkPb9PFDPJjbG6CDtj7cis9ZAd41fC1X48kySUw2m",
+  "t": 1783032735,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 42.915398152,
+  "removedQuote": 1.9407715000000039,
+  "share": 0.04522319688439282,
+  "txs": [
+   {
+    "tx": "2sTuSifUBRoNW2tHrcrkJf85SZ6esfAUjSzfThHHUZ4rY3cQkPb9PFDPJjbG6CDtj7cis9ZAd41fC1X48kySUw2m",
+    "t": 1783032735,
+    "pre": 42.915398152,
+    "post": 40.974626652,
+    "fall": 1.9407715000000039,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "J4Y92jy5Lr9ho1aV41bhguytnzBbsPhZJahmaVszpump": {
+  "tx": "5ooD752TJQkwm7i2DfFBbPDHuZQPZySiiAeCNa8Jei9PaZRVwGgw5QpBwXeZAHr4PMN6CFzJTcNu8kUWBCa3QaB6",
+  "t": 1782772539,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 246.262481947,
+  "removedQuote": 13.633328750999993,
+  "share": 0.05536096543497895,
+  "txs": [
+   {
+    "tx": "5ooD752TJQkwm7i2DfFBbPDHuZQPZySiiAeCNa8Jei9PaZRVwGgw5QpBwXeZAHr4PMN6CFzJTcNu8kUWBCa3QaB6",
+    "t": 1782772539,
+    "pre": 246.262481947,
+    "post": 232.629153196,
+    "fall": 13.633328750999993,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "51xtAhpY7QAULARF8dAs33r7xX95Ja6WFwaVEULKpump": {
+  "tx": "4cgvsbBj9ctPNx44vfpkW5Y68b6HzdqUrndwTctCW6vFqRyF8RjrziiS94vAgFBsCAZ1qAkoNqqoC4yywtozCMeJ",
+  "t": 1783102467,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 138.842918983,
+  "removedQuote": 14.506881217,
+  "share": 0.10448412726598055,
+  "txs": [
+   {
+    "tx": "4cgvsbBj9ctPNx44vfpkW5Y68b6HzdqUrndwTctCW6vFqRyF8RjrziiS94vAgFBsCAZ1qAkoNqqoC4yywtozCMeJ",
+    "t": 1783102467,
+    "pre": 138.842918983,
+    "post": 124.336037766,
+    "fall": 14.506881217,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "CuGJf6cfDfMh4UxVgNJ5KFQ6v8Wv3qrqop6cFKsGpump": {
+  "tx": "2jjCcMnRx5srR6V4r5gm5VSWgGtNaeWVo1WkJETS2UfkkahoD3iUT2yd7ZE6tXoCfZH1XGb3kkQWbwv3g1G9R1bs",
+  "t": 1784413004,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 196.338395287,
+  "removedQuote": 0.014543225000011262,
+  "share": 0.0000740722413400218,
+  "txs": [
+   {
+    "tx": "2jjCcMnRx5srR6V4r5gm5VSWgGtNaeWVo1WkJETS2UfkkahoD3iUT2yd7ZE6tXoCfZH1XGb3kkQWbwv3g1G9R1bs",
+    "t": 1784413004,
+    "pre": 196.338395287,
+    "post": 196.323852062,
+    "fall": 0.014543225000011262,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "4wNsn7WNtct8kAhRyPX1qTovYPjFBiJFfoktDWt4pump": {
+  "tx": "2wcJKwbQ4BrfTu6fxA7wAzVZqSZ5v8fV7NAHFB2aXkEjcWkx2DZgB6xNAYMnWSEDWdV2EcCgX6WoKDuqBTmvmUPE",
+  "t": 1788074973,
+  "quote": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+  "preQuote": 7719.948299,
+  "removedQuote": 1181.8719709999996,
+  "share": 0.15309324949146264,
+  "txs": [
+   {
+    "tx": "2wcJKwbQ4BrfTu6fxA7wAzVZqSZ5v8fV7NAHFB2aXkEjcWkx2DZgB6xNAYMnWSEDWdV2EcCgX6WoKDuqBTmvmUPE",
+    "t": 1788074973,
+    "pre": 7719.948299,
+    "post": 6538.076328,
+    "fall": 1181.8719709999996,
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+   }
+  ]
+ },
+ "J9fVUSrsGYpuyXggAFJpf8WGkVsjqjCpBzyBxh6spump": {
+  "tx": "3fBSZA6Aqwsh4HHQnu6BtnyUS9VzJTMXygMWpwdFbrRPCVcRUXRzhNcKR61YJzN1Zeeg4H5a1cdRRUoMKNorFSrg",
+  "t": 1783447986,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 101.647069159,
+  "removedQuote": 0.04890840199999502,
+  "share": 0.0004811589985294189,
+  "txs": [
+   {
+    "tx": "3fBSZA6Aqwsh4HHQnu6BtnyUS9VzJTMXygMWpwdFbrRPCVcRUXRzhNcKR61YJzN1Zeeg4H5a1cdRRUoMKNorFSrg",
+    "t": 1783447986,
+    "pre": 101.647069159,
+    "post": 101.598160757,
+    "fall": 0.04890840199999502,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "2jz9E5JrEbxLg1RhU68aaSikDvpQurCEZz9BBF9rpump": {
+  "tx": "HXpyajqWBZcWgSee3HYg6zp4vCa8NLNwHM3jsLwRHgJ8yHsracRdbv3j256orajUqyuVANgxq1YDJRW1gX6Aamm",
+  "t": 1784049275,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 199.590194967,
+  "removedQuote": 2.9351058919999957,
+  "share": 0.014705661730954682,
+  "txs": [
+   {
+    "tx": "HXpyajqWBZcWgSee3HYg6zp4vCa8NLNwHM3jsLwRHgJ8yHsracRdbv3j256orajUqyuVANgxq1YDJRW1gX6Aamm",
+    "t": 1784049275,
+    "pre": 199.590194967,
+    "post": 196.655089075,
+    "fall": 2.9351058919999957,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "7mki412wXATW1T3m9YVw6Msxu1JcJtDuT72Ft4Qfpump": {
+  "tx": "2Qb59qraQ41c71kGCZHTMsopavNmJKoRgKXtuMSmv4VcXp698mrCUZXmzt1LLUfCkut2quiboxNZCjQrSQDcorv9",
+  "t": 1783941444,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 293.721535115,
+  "removedQuote": 0.13294026099998746,
+  "share": 0.00045260644898896405,
+  "txs": [
+   {
+    "tx": "65z6uADy7yRdWyNjBgHrtk4vkr3j3uBcnvU8a7oG4Yvb19GSySBGHWfgbUWBwcNK6Htx8saRZnhcSzTbUSUAWUsj",
+    "t": 1783937212,
+    "pre": 293.721535115,
+    "post": 293.658404236,
+    "fall": 0.06313087899997072,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "2Qb59qraQ41c71kGCZHTMsopavNmJKoRgKXtuMSmv4VcXp698mrCUZXmzt1LLUfCkut2quiboxNZCjQrSQDcorv9",
+    "t": 1783941444,
+    "pre": 407.880924089,
+    "post": 407.811114707,
+    "fall": 0.06980938200001674,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "6t4L25gvgdLUMsSUkb4JS5sBpcYyt3eYHoxdusCZpump": {
+  "tx": "4AKCQ1ztvTr34B1gvaMfyqTPZUUTgRinBcyFPbTgnk3Y1jCnFhaEmWVuk6zN5ixwpZwb7Fh2KtMTe4roDUf4mtZB",
+  "t": 1783878785,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 154.779017645,
+  "removedQuote": 0.8116992430000209,
+  "share": 0.005244245992449236,
+  "txs": [
+   {
+    "tx": "5dE9juFHZrANRVZZZ5hrVZsr8CohKABJsxqSRRg8TZg5XRae1rdYwYL2Toe3Xz63jhrq24GjtCSTBWoTbZCEewE5",
+    "t": 1783818751,
+    "pre": 154.779017645,
+    "post": 154.655480213,
+    "fall": 0.12353743200000622,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "4AKCQ1ztvTr34B1gvaMfyqTPZUUTgRinBcyFPbTgnk3Y1jCnFhaEmWVuk6zN5ixwpZwb7Fh2KtMTe4roDUf4mtZB",
+    "t": 1783878785,
+    "pre": 177.787379463,
+    "post": 177.099217652,
+    "fall": 0.6881618110000147,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "D4pi5eJNqT5mCzQcxAGfMavgVYLspfYkAQKKvQ8Xpump": {
+  "tx": "2QGUkyDsWUF4StHbK4jZE3YkiX9mobu4dELt1QYzgjV4P8WQpHPF6YQ6wZ62gKzRtSqRMmJbbZB4Tg78t6i9BVtN",
+  "t": 1784298839,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 72.317148544,
+  "removedQuote": 0.2863591380000088,
+  "share": 0.00395976810155587,
+  "txs": [
+   {
+    "tx": "2QGUkyDsWUF4StHbK4jZE3YkiX9mobu4dELt1QYzgjV4P8WQpHPF6YQ6wZ62gKzRtSqRMmJbbZB4Tg78t6i9BVtN",
+    "t": 1784298839,
+    "pre": 72.317148544,
+    "post": 72.030789406,
+    "fall": 0.2863591380000088,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "8B3UJbbPWfg2DLF7iWzm9WnXH9y5jhYUUoZaLhqvpump": {
+  "tx": "2YxpXRmj89iUR31PC7Akhf1C6sBfq3JUQe9kjmx6g1iJqNJETYDCNQ3wnbhahwDdquoAPkVjPX8JhmzVyqCJtpLo",
+  "t": 1787237649,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 100.802068279,
+  "removedQuote": 1.0925574199999915,
+  "share": 0.010838640899470542,
+  "txs": [
+   {
+    "tx": "2YxpXRmj89iUR31PC7Akhf1C6sBfq3JUQe9kjmx6g1iJqNJETYDCNQ3wnbhahwDdquoAPkVjPX8JhmzVyqCJtpLo",
+    "t": 1787237649,
+    "pre": 100.802068279,
+    "post": 99.709510859,
+    "fall": 1.0925574199999915,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "wobYcxYiABaM6qByXMuBdespq3DPLNuSYqUpMmBpump": {
+  "tx": "5FmPHcMtThznXT934j2PjXwYtmYM8VWC5R9ivSMLsZXnNsYBDKEwXcqcXGn6eHM1kCz4Tvt63ijdEaxPMZfNDzhC",
+  "t": 1784065904,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 1110.348361094,
+  "removedQuote": 0.3574023720000241,
+  "share": 0.0003218830995057119,
+  "txs": [
+   {
+    "tx": "5FmPHcMtThznXT934j2PjXwYtmYM8VWC5R9ivSMLsZXnNsYBDKEwXcqcXGn6eHM1kCz4Tvt63ijdEaxPMZfNDzhC",
+    "t": 1784065904,
+    "pre": 1110.348361094,
+    "post": 1109.990958722,
+    "fall": 0.3574023720000241,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "9oDndFiC7RW42vZcmSzacTKMWE9kgeqnzwXDGLSkpump": {
+  "tx": "49Td31YoARVe3JEQvd9amtbhTVC6LU8KA37x2QrfizoVQi3AhWuwrKeKmv3b6buVLwHaW2T1tUsqz24YA6pc6dJ2",
+  "t": 1784118303,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 350.548833691,
+  "removedQuote": 0.3943976540000449,
+  "share": 0.0011250861965431513,
+  "txs": [
+   {
+    "tx": "62YB1q48W6iWzSJiudtwL44gxaMU6kn3nMeYShHo2sGKDbxSeKrKF1vnifrdKCZZtbiVjcqbuJ7jo3JVrNi3Hx6g",
+    "t": 1784100303,
+    "pre": 350.548833691,
+    "post": 350.366762887,
+    "fall": 0.18207080400003406,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "49Td31YoARVe3JEQvd9amtbhTVC6LU8KA37x2QrfizoVQi3AhWuwrKeKmv3b6buVLwHaW2T1tUsqz24YA6pc6dJ2",
+    "t": 1784118303,
+    "pre": 348.909776092,
+    "post": 348.697449242,
+    "fall": 0.21232685000001084,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "3ME1VBnWV6qdCSrKNndCqteS6LHRoM4nFcV99AeHpump": {
+  "tx": "3NUxGSkWQ62Y4E3wzuyD1ab1zbz855J8H5EbTDhbJjxhA98diDGjuKKZVkvPeoArjxLxBZMNX1Ha8NfuK8G28Xst",
+  "t": 1784369947,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 279.572970351,
+  "removedQuote": 0.7039252420000253,
+  "share": 0.0025178587225948806,
+  "txs": [
+   {
+    "tx": "59mgxdpUsmMu1U8QePWy69NYwAMtjwU827wHLECszDaF1eEwpuVXVn4ziMLUkWetagaT7G13tmccPSUJ7NYdvCrw",
+    "t": 1784369642,
+    "pre": 279.572970351,
+    "post": 279.224669685,
+    "fall": 0.3483006660000001,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "3NUxGSkWQ62Y4E3wzuyD1ab1zbz855J8H5EbTDhbJjxhA98diDGjuKKZVkvPeoArjxLxBZMNX1Ha8NfuK8G28Xst",
+    "t": 1784369947,
+    "pre": 275.577737934,
+    "post": 275.222113358,
+    "fall": 0.35562457600002517,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "2mGS6WWuDy1xNQuCo7irzH3iT4SsSeSaA3oJ5NLqpump": {
+  "tx": "3fQLANuQmpZy5mKKs6NVckJeTVCPmNDqxs3YjFhRL7h1xVHn355aJA1uq1TL1BbBXPhhXQzd7cTHxaEVWnaTJNo5",
+  "t": 1784411373,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 396.108429749,
+  "removedQuote": 0.11129562299998952,
+  "share": 0.00028097261921568713,
+  "txs": [
+   {
+    "tx": "3fQLANuQmpZy5mKKs6NVckJeTVCPmNDqxs3YjFhRL7h1xVHn355aJA1uq1TL1BbBXPhhXQzd7cTHxaEVWnaTJNo5",
+    "t": 1784411373,
+    "pre": 396.108429749,
+    "post": 395.997134126,
+    "fall": 0.11129562299998952,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "3WjLscH2JsXLEFJZRA9z8ti8yRGxWGKbqymPd7UicRth": {
+  "tx": "64hi8wGwAXPudL4kt2FBa2ZwAt4zHAAnBnEqbn611aHhpXpZhLHGHKbieuhBuQ4Tmgk9dpCVDpMiMeFuLgyZ1474",
+  "t": 1783716738,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 466.744262489,
+  "removedQuote": 0.2836243020000211,
+  "share": 0.0006076653208066064,
+  "txs": [
+   {
+    "tx": "64hi8wGwAXPudL4kt2FBa2ZwAt4zHAAnBnEqbn611aHhpXpZhLHGHKbieuhBuQ4Tmgk9dpCVDpMiMeFuLgyZ1474",
+    "t": 1783716738,
+    "pre": 466.744262489,
+    "post": 466.460638187,
+    "fall": 0.2836243020000211,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "DLvuaz18bKnh1hEaCZsZ5NgJi7wYFm5RvgZVA2M5pump": {
+  "tx": "4PZwhmiKnriHCV8mDSvYxsXvyVx9KtxNi2JWBwMe5kXUoiuqurigM1rNSHi6JRLHNUfMK53FAVey9kq5en8AdmxB",
+  "t": 1784167081,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 382.149465823,
+  "removedQuote": 58.303377976000036,
+  "share": 0.15256694877340057,
+  "txs": [
+   {
+    "tx": "4PZwhmiKnriHCV8mDSvYxsXvyVx9KtxNi2JWBwMe5kXUoiuqurigM1rNSHi6JRLHNUfMK53FAVey9kq5en8AdmxB",
+    "t": 1784167081,
+    "pre": 382.149465823,
+    "post": 323.846087847,
+    "fall": 58.303377976000036,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "GEg3E1dPotfUSxEm6ft1NF8dT211YCibHJRcDtGwpump": {
+  "tx": "3878reMonHQZfTDwTdWbt8REDk3SoGhF4RSZsWrShGqsN8tR3TukdDFy9pysSCZm8FvgMya2sz8tTWFsfDkCzhDs",
+  "t": 1784549090,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 132.493812649,
+  "removedQuote": 0.17393845700001975,
+  "share": 0.0013128043757093329,
+  "txs": [
+   {
+    "tx": "3878reMonHQZfTDwTdWbt8REDk3SoGhF4RSZsWrShGqsN8tR3TukdDFy9pysSCZm8FvgMya2sz8tTWFsfDkCzhDs",
+    "t": 1784549090,
+    "pre": 132.493812649,
+    "post": 132.319874192,
+    "fall": 0.17393845700001975,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "2cAtqsRafKS7baN3mvJARhyZiMRdW4fZYNUUWUrCpump": {
+  "tx": "323ghgqv1z7nuTpachK7TWRrAxxaUFRXBmg9pC2RWxCJMepv63Zr62KCzxny4Xs8h9eBEj9Ssy2yCgJfR415z5eh",
+  "t": 1784552184,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 497.884821928,
+  "removedQuote": 0.20142414700001154,
+  "share": 0.00040455972572134334,
+  "txs": [
+   {
+    "tx": "323ghgqv1z7nuTpachK7TWRrAxxaUFRXBmg9pC2RWxCJMepv63Zr62KCzxny4Xs8h9eBEj9Ssy2yCgJfR415z5eh",
+    "t": 1784552184,
+    "pre": 497.884821928,
+    "post": 497.683397781,
+    "fall": 0.20142414700001154,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "BGuwU5SdeH93cT3WyN2K4e4vJuqyaFBAkzaZ2wtJUSoH": {
+  "tx": "fmMcjDBhfY7a4BnVX8U8cPU7dt9FpHLXWdffaeG2iRcMb4pCiw7ghHAbUCLGzLXSx2XhQgzu92HuErB9DtvJ5WF",
+  "t": 1784751484,
+  "quote": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+  "preQuote": 128648.525672,
+  "removedQuote": 2754.747396999999,
+  "share": 0.021412972924567005,
+  "txs": [
+   {
+    "tx": "51zCwA2Rgn1ZQ5uiJGC5PgyceMP7SrcU6if1W8ZV6adCJtn4PSd7AEXvnvpG86ABWXdvZeVg5PZqMKSYebof46k4",
+    "t": 1784736022,
+    "pre": 128648.525672,
+    "post": 128440.709147,
+    "fall": 207.816525000002,
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+   },
+   {
+    "tx": "3GFT7FgitPn6vsNGE3HnY1g53Wo3xfQFCFKv96nFkzAMfe44gM6dDbydgmh9isFfBLceGLAPbeJ71KeUixrdiHdY",
+    "t": 1784751115,
+    "pre": 124467.985269,
+    "post": 123905.065622,
+    "fall": 562.9196470000024,
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+   },
+   {
+    "tx": "2RZztCU4FXbSGm3SHJKwew9YF9UrAH9qPP41qdLhAcpAHBfzd7J2SZhrs35JcrMr9mQCDWb25VXHvfHcZsjKoQWc",
+    "t": 1784751314,
+    "pre": 87724.303567,
+    "post": 87300.61267,
+    "fall": 423.69089699999313,
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+   },
+   {
+    "tx": "fmMcjDBhfY7a4BnVX8U8cPU7dt9FpHLXWdffaeG2iRcMb4pCiw7ghHAbUCLGzLXSx2XhQgzu92HuErB9DtvJ5WF",
+    "t": 1784751484,
+    "pre": 80968.714223,
+    "post": 79408.393895,
+    "fall": 1560.3203280000016,
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+   }
+  ]
+ },
+ "4tnZ57E3oWjaZKSQY1iwgqiD8ivAGk5TambivhTYpump": {
+  "tx": "3XSHHNn39HrLPtSpzCaZdEcn5UGoYv3bNFBdgGYa73NjXMWJvSD6veUtr7Wy7wWnrML5gr5CCPM3bSuiYhb1m9hu",
+  "t": 1785101853,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 162.941015232,
+  "removedQuote": 0.05309701400000222,
+  "share": 0.0003258664733640035,
+  "txs": [
+   {
+    "tx": "3XSHHNn39HrLPtSpzCaZdEcn5UGoYv3bNFBdgGYa73NjXMWJvSD6veUtr7Wy7wWnrML5gr5CCPM3bSuiYhb1m9hu",
+    "t": 1785101853,
+    "pre": 162.941015232,
+    "post": 162.887918218,
+    "fall": 0.05309701400000222,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "HzdLSN25vVoPJQkdEV8nipBeVmKwc4RrHKYzCxhGpump": {
+  "tx": "2M37MVS9URZc9VbusxMgjosSNVwWtsEMZ43TmeBm9x5s257ro9ntqtwN8H1xGJAF5VZwu88Xn6aBDBPep1ktV9Ns",
+  "t": 1784887743,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 372.044966405,
+  "removedQuote": 1.9606590190000475,
+  "share": 0.005269951742515223,
+  "txs": [
+   {
+    "tx": "2M37MVS9URZc9VbusxMgjosSNVwWtsEMZ43TmeBm9x5s257ro9ntqtwN8H1xGJAF5VZwu88Xn6aBDBPep1ktV9Ns",
+    "t": 1784887743,
+    "pre": 372.044966405,
+    "post": 370.084307386,
+    "fall": 1.9606590190000475,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "HpvoL2t4WiS1iaicvGWihDZ4wsKTHRJwCsXHWo9dArMy": {
+  "tx": "4TgTB5sc3KYpjnqrWyyRymvvbxhJ5d1B9osF2ogzvYcojNXACKsdMNntfdnHuyKUutKB4gLRBqEPDbfYVKUkT5ZS",
+  "t": 1784585495,
+  "quote": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+  "preQuote": 63699.713906,
+  "removedQuote": 437.0935459999964,
+  "share": 0.0068617819327258505,
+  "txs": [
+   {
+    "tx": "gVW94M1WBDJY1Jb8KbyE9dshWwcWqxhgbocJFAHshZv5iadoBeUELhEehk3Z9NBRnFQpHxWdwnEDPMbi2oweE3Y",
+    "t": 1784454163,
+    "pre": 63699.713906,
+    "post": 63649.201537,
+    "fall": 50.5123689999964,
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+   },
+   {
+    "tx": "4TgTB5sc3KYpjnqrWyyRymvvbxhJ5d1B9osF2ogzvYcojNXACKsdMNntfdnHuyKUutKB4gLRBqEPDbfYVKUkT5ZS",
+    "t": 1784585495,
+    "pre": 64355.725933,
+    "post": 63969.144756,
+    "fall": 386.581177,
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+   }
+  ]
+ },
+ "DyrxUUW9ZHYDo3JVyXX4DBGxQeyagWerbrrGT5KqAAiF": {
+  "tx": "45dwRbnHrRUhHYkdTJvSrX2KxakgurRARwpudKeTqfj3Njxv75eTYnZAnt8dXyLZdUdYUhzm3D23YkLgX2GTdydR",
+  "t": 1785248284,
+  "quote": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+  "preQuote": 10197.731279,
+  "removedQuote": 1867.036556000001,
+  "share": 0.1830835217088682,
+  "txs": [
+   {
+    "tx": "395W58HcZxkXyoE4HkVNY6zH2HPGfPzM2cyURiJCjPUGNdBtnm9vajbM4ATj8RYgmwqsKJTsGXLVivk9UapqAs7R",
+    "t": 1785116205,
+    "pre": 10197.731279,
+    "post": 9615.83541,
+    "fall": 581.895869,
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+   },
+   {
+    "tx": "3A6eVGWNnm8m1Gp6xEzXbnQmRMex7btPy2Vb2w33vd7erNRaN2x3C5mE4SjMSKQYM5XCCM7jHkyfNoGqApy6yyNJ",
+    "t": 1785219970,
+    "pre": 11202.278615,
+    "post": 10845.361642,
+    "fall": 356.9169729999994,
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+   },
+   {
+    "tx": "45dwRbnHrRUhHYkdTJvSrX2KxakgurRARwpudKeTqfj3Njxv75eTYnZAnt8dXyLZdUdYUhzm3D23YkLgX2GTdydR",
+    "t": 1785248284,
+    "pre": 9264.790822,
+    "post": 8336.567108,
+    "fall": 928.2237140000016,
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+   }
+  ]
+ },
+ "NTFSzFdqyjt4babasFp6RxsQj8QLs6xYYKcQMnhmBe7": {
+  "tx": "2HFJwEb6FQUcqHvTu37ALuC2G8w7LSG4BgvrYYSiqvKLALLAaKMJv73uJEgzGibPPJ4JbdZDo4k5gdqffDxiD4NC",
+  "t": 1783648368,
+  "quote": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+  "preQuote": 67079.647141,
+  "removedQuote": 53.95746199999121,
+  "share": 0.0008043790374533988,
+  "txs": [
+   {
+    "tx": "2HFJwEb6FQUcqHvTu37ALuC2G8w7LSG4BgvrYYSiqvKLALLAaKMJv73uJEgzGibPPJ4JbdZDo4k5gdqffDxiD4NC",
+    "t": 1783648368,
+    "pre": 67079.647141,
+    "post": 67025.689679,
+    "fall": 53.95746199999121,
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+   }
+  ]
+ },
+ "2vBS6D5mTPbQHChbZevmJ3Ck4uyrmdhbt1LkbyLopump": {
+  "tx": "53WmE18LmrQKXHM84hrdxjkX6fDiRK72KDgrHhQAcMeJwHCGCzmAby8EAyQxkhvb5h6VLX6rTeUXVmUgi7bNgGZA",
+  "t": 1785017539,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 207.290620943,
+  "removedQuote": 1.3111251779999975,
+  "share": 0.006325057892322711,
+  "txs": [
+   {
+    "tx": "53WmE18LmrQKXHM84hrdxjkX6fDiRK72KDgrHhQAcMeJwHCGCzmAby8EAyQxkhvb5h6VLX6rTeUXVmUgi7bNgGZA",
+    "t": 1785017539,
+    "pre": 207.290620943,
+    "post": 205.979495765,
+    "fall": 1.3111251779999975,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "G9j8WWDeJXZdvwQgP82ooDuHmpc3Gy8NCSins71Lpump": {
+  "tx": "kmaYaKjog4civGT3jh8NHbZGzSHQigNx8mogSdN2gLYHjmx6peVmvttcZNgHX6RZZfarmpnXVZ2sDzDU5pj6zWm",
+  "t": 1785111383,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 176.373727456,
+  "removedQuote": 0.2837259880000147,
+  "share": 0.0016086635583000641,
+  "txs": [
+   {
+    "tx": "kmaYaKjog4civGT3jh8NHbZGzSHQigNx8mogSdN2gLYHjmx6peVmvttcZNgHX6RZZfarmpnXVZ2sDzDU5pj6zWm",
+    "t": 1785111383,
+    "pre": 176.373727456,
+    "post": 176.090001468,
+    "fall": 0.2837259880000147,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "2FCerziZbakcdDbuQNgEWPxGRPYGmBzMxEJKkqJEpump": {
+  "tx": "4V3Zooj7kaNxYbeisPmLhV44kLCeeveuuuWR7noFc4uP34B6iCVJj7fMCD4Raaqq76nCMsgeDMpU6yvmWbDoM8CH",
+  "t": 1784978979,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 171.668496032,
+  "removedQuote": 1.5277000009999995,
+  "share": 0.008899128473259457,
+  "txs": [
+   {
+    "tx": "4V3Zooj7kaNxYbeisPmLhV44kLCeeveuuuWR7noFc4uP34B6iCVJj7fMCD4Raaqq76nCMsgeDMpU6yvmWbDoM8CH",
+    "t": 1784978979,
+    "pre": 171.668496032,
+    "post": 170.140796031,
+    "fall": 1.5277000009999995,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "75KWXZ8kj1VfaJCyTeZvvrK8KfKen7Q6Dgi3dhggdoge": {
+  "tx": "3VT4mUBdKeSKctMCYwYwNgFTycbYQozMmrLJGryohirMBdcJNhCWfziwPzNTHxDFzzGRdXnHXNesGVUEc8RYRjhb",
+  "t": 1785128389,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 232.553979576,
+  "removedQuote": 3.6682473040000048,
+  "share": 0.015773745565171894,
+  "txs": [
+   {
+    "tx": "5ovWxSFPWVRE3cAaPZ126N4f3mkg4VSF126TvZ8sVkiPC3u4zaKEtgqc5QtoHdGYWjSnNdsRsQmQdS7FDnn1FB1Q",
+    "t": 1785100085,
+    "pre": 232.553979576,
+    "post": 232.018662202,
+    "fall": 0.5353173739999875,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "2P1gUoG2LiPrdZC7muVZo56fepjNmtxLJJYKRuW1xA9ekZdAUi6urrsqfAgWkEvB4h41v4YKRCTWy5yLJUnbnzoG",
+    "t": 1785100729,
+    "pre": 230.019336498,
+    "post": 229.639238896,
+    "fall": 0.3800976020000064,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "3VT4mUBdKeSKctMCYwYwNgFTycbYQozMmrLJGryohirMBdcJNhCWfziwPzNTHxDFzzGRdXnHXNesGVUEc8RYRjhb",
+    "t": 1785128389,
+    "pre": 330.577542075,
+    "post": 327.824709747,
+    "fall": 2.752832328000011,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "VorF8e4oBGC3Pn9JgWHXEUbVU3ck3Fkvzr5y8B3Zq2h": {
+  "tx": "4yHaks9cL9H8p62uHyxpqcfj9zKxHGjZV7gYj51x1qQGL2j49c2AUMZ58PfH5qdqSEJsTXo8F3ky1n8TSxYizdDg",
+  "t": 1784991080,
+  "quote": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+  "preQuote": 179319.967254,
+  "removedQuote": 782.9527069999895,
+  "share": 0.004366232712339092,
+  "txs": [
+   {
+    "tx": "4yHaks9cL9H8p62uHyxpqcfj9zKxHGjZV7gYj51x1qQGL2j49c2AUMZ58PfH5qdqSEJsTXo8F3ky1n8TSxYizdDg",
+    "t": 1784991080,
+    "pre": 179319.967254,
+    "post": 178537.014547,
+    "fall": 782.9527069999895,
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+   }
+  ]
+ },
+ "ppD2YACYxh36zS2yDWwMiCkqfQgTukJ9P2a2jMQpump": {
+  "tx": "Kto1hczxKXrEctX2v1cXqYhEtrpHwkak9dMbfAQg2YiV3AL7RxYYXqLxwUAoNiZFaqAkCxwYVnLQFHmpEJXRRjX",
+  "t": 1785436349,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 218.109986745,
+  "removedQuote": 1.0305263419999733,
+  "share": 0.004724801268292211,
+  "txs": [
+   {
+    "tx": "Kto1hczxKXrEctX2v1cXqYhEtrpHwkak9dMbfAQg2YiV3AL7RxYYXqLxwUAoNiZFaqAkCxwYVnLQFHmpEJXRRjX",
+    "t": 1785436349,
+    "pre": 218.109986745,
+    "post": 217.079460403,
+    "fall": 1.0305263419999733,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "USoXepg4Yb14nf9akPfRwe6fGjodRDTDCenf6DR5irs": {
+  "tx": "35WJWjHvMJoTx8v2aNAFceLHXfdh5Cg2N7XxU8KZBzAR4UCTQ9gURBaTfUN7gB3Pvzc7XVs81qSyVhLEZmSrb4aU",
+  "t": 1785379643,
+  "quote": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+  "preQuote": 65265.509408,
+  "removedQuote": 1255.1061659999905,
+  "share": 0.019230772537970023,
+  "txs": [
+   {
+    "tx": "5X8LbTq7esQNBGYQ4NZWrBVG7ZcyXptqwT4sGe9wSEAo98EZxuhtMFavg5c6bQwfkE4JHdHy1sdYiJt6hkEmrjXB",
+    "t": 1785248909,
+    "pre": 65265.509408,
+    "post": 65112.483745,
+    "fall": 153.02566300000035,
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+   },
+   {
+    "tx": "3sKbyvASp61iyQffVUP6HCZpFPguHgywcYwdRBdN5Kkki3yefsKgd4jxnAyBPY54xzEkHXGxQEKD3REGrmE2CwcP",
+    "t": 1785265604,
+    "pre": 65663.568758,
+    "post": 65602.987758,
+    "fall": 60.580999999991036,
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+   },
+   {
+    "tx": "35WJWjHvMJoTx8v2aNAFceLHXfdh5Cg2N7XxU8KZBzAR4UCTQ9gURBaTfUN7gB3Pvzc7XVs81qSyVhLEZmSrb4aU",
+    "t": 1785379643,
+    "pre": 67102.610831,
+    "post": 66061.111328,
+    "fall": 1041.499502999999,
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+   }
+  ]
+ },
+ "AYJ1tYQZZJ1gmZhURYuXLwG9bygUcgBnYPzriLpxpump": {
+  "tx": "5BAbyFknWBLHXnPNXP15ncu6BBGdXokSCqWasYVQbxxeqhZhKZmL2Bmob1qTcMixkC2An2mgUK84iPTqhKnEfAQm",
+  "t": 1785490420,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 2303.297542885,
+  "removedQuote": 0.01435740499982785,
+  "share": 0.000006233413066487473,
+  "txs": [
+   {
+    "tx": "5BAbyFknWBLHXnPNXP15ncu6BBGdXokSCqWasYVQbxxeqhZhKZmL2Bmob1qTcMixkC2An2mgUK84iPTqhKnEfAQm",
+    "t": 1785490420,
+    "pre": 2303.297542885,
+    "post": 2303.28318548,
+    "fall": 0.01435740499982785,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "23LGuH8WeZYVXRUSvqHcxzAZpSZT1PzTG8yYJfXPpump": {
+  "tx": "3yhN8VBsLg3bMfnFFq7pbEbfjzZCuzKzv3fZgSFiA91jGD8GiS69HqYYEkPrKvsK71uC1yX4z3RRTBTk25M6zKdd",
+  "t": 1784880630,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 300.285987519,
+  "removedQuote": 8.078134642999999,
+  "share": 0.026901470527288158,
+  "txs": [
+   {
+    "tx": "3yhN8VBsLg3bMfnFFq7pbEbfjzZCuzKzv3fZgSFiA91jGD8GiS69HqYYEkPrKvsK71uC1yX4z3RRTBTk25M6zKdd",
+    "t": 1784880630,
+    "pre": 300.285987519,
+    "post": 292.207852876,
+    "fall": 8.078134642999999,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "EV169nnxWHQGvDFiz999BUt8XDpcRLmwqkciytRQGFg2": {
+  "tx": "4KxRME6H5FJdR2AsLbMQAV85SaCHMvDMwHVJi64VeBZbgWvDtESmXK2JTrydHeKKgFgdXT3nssn9vbPXSKpXzoBg",
+  "t": 1785553976,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 197.526285229,
+  "removedQuote": 11.058081850999969,
+  "share": 0.055982837110412416,
+  "txs": [
+   {
+    "tx": "2zHdYFaE1jxVd1nGvwDNLJiFgKAcQieWYKHhPorP8uHpcgbCj2gmA9aUJLvrQrYUzZbasZjWDtE1qrRb7cp56m3y",
+    "t": 1785534721,
+    "pre": 197.526285229,
+    "post": 196.581938863,
+    "fall": 0.9443463659999907,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "4f7RR6qvoPewUHkE3TusV4E9RxyB9YtcnwjMGHHjyi1YjEjcSampS2mwH6JNw9MtzyZStZ6RakBkpfFczgd9iatq",
+    "t": 1785538721,
+    "pre": 190.384049314,
+    "post": 188.546155914,
+    "fall": 1.837893400000013,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "7PPbwfhKTt5cBujuc9NENv2p6LizptAj7VoKkC6msnsdxXjkqtrhTFGTaDfEkNUfvPHS1ETMTyRhCVSSYDLkPrs",
+    "t": 1785540815,
+    "pre": 398.16370723,
+    "post": 397.092162336,
+    "fall": 1.0715448939999987,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "3PfY9u2e139i6V9UVfJhgUrU7NVVC6UUxdnNZu7kFu7cBmTUWVZx4t1qhW7h6dGaDSWupVM2bkFMJv5Swo17ua78",
+    "t": 1785543696,
+    "pre": 455.680520966,
+    "post": 454.68585546,
+    "fall": 0.9946655059999898,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "4KxRME6H5FJdR2AsLbMQAV85SaCHMvDMwHVJi64VeBZbgWvDtESmXK2JTrydHeKKgFgdXT3nssn9vbPXSKpXzoBg",
+    "t": 1785553976,
+    "pre": 519.590787353,
+    "post": 513.381155668,
+    "fall": 6.209631684999977,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "ETEEXPnv6mmC3mxtCd7GaNTwxMardyZrcUGqY75Lpump": {
+  "tx": "MHCAVUauATYPnNw71fxAwYyfyY9yomNouCSdp4K3sLdY7F32DFvy8VtB4U1zenFUh5cp4F7HLDh92uKrq3D67qC",
+  "t": 1785433153,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 241.542409674,
+  "removedQuote": 0.0694053560000043,
+  "share": 0.0002873423184511486,
+  "txs": [
+   {
+    "tx": "MHCAVUauATYPnNw71fxAwYyfyY9yomNouCSdp4K3sLdY7F32DFvy8VtB4U1zenFUh5cp4F7HLDh92uKrq3D67qC",
+    "t": 1785433153,
+    "pre": 241.542409674,
+    "post": 241.473004318,
+    "fall": 0.0694053560000043,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "42dZuV3YwxJonjqLLTyhK4phKRJSQ3UFKjTzmDeYpump": {
+  "tx": "4CcF65XSsMzYVKfZhetSx1bEF3PnBwn6WCTyWBE9pSd2dUsAxYLfnpPtT3aWK4etrVn6qrtqS5nWSJ4Bz8CDwx9o",
+  "t": 1785848088,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 13.24504705,
+  "removedQuote": 0.006927806000000203,
+  "share": 0.0005230488026088365,
+  "txs": [
+   {
+    "tx": "4CcF65XSsMzYVKfZhetSx1bEF3PnBwn6WCTyWBE9pSd2dUsAxYLfnpPtT3aWK4etrVn6qrtqS5nWSJ4Bz8CDwx9o",
+    "t": 1785848088,
+    "pre": 13.24504705,
+    "post": 13.238119244,
+    "fall": 0.006927806000000203,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "8TLxeYnnWpMFiC9npbh7XzyHpLtTYmw6DCuHBJjppump": {
+  "tx": "5D3hdT92bVtPP5KgwM9yaGxmauZnC8npiA442uNGoqvMubSw9DgcTPeY1DE1dYUzdCy8JJtvon9QXweT7cW7hJPn",
+  "t": 1785644145,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 320.458187978,
+  "removedQuote": 6.081578614000023,
+  "share": 0.018977760101475494,
+  "txs": [
+   {
+    "tx": "BYheJcuTsKkRQQSZV7dBJe9YdUhdM4hXuBLtJpg8QWPNujuyMu4P9s2v1qjjVP825y6PJY6gvmo2crtRLkypL9F",
+    "t": 1785641554,
+    "pre": 320.458187978,
+    "post": 318.753066338,
+    "fall": 1.7051216400000158,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "5Smk5r74Ahr2nBp5sQCoz5wbAdZKMa6ft8aziofgCKx8NPMbgYPPbBqCaFPc7W8vsEvtrYKotXn49ggoh9q8e7ui",
+    "t": 1785643061,
+    "pre": 349.242010197,
+    "post": 347.249560686,
+    "fall": 1.992449511000018,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "5D3hdT92bVtPP5KgwM9yaGxmauZnC8npiA442uNGoqvMubSw9DgcTPeY1DE1dYUzdCy8JJtvon9QXweT7cW7hJPn",
+    "t": 1785644145,
+    "pre": 389.98780221,
+    "post": 387.603794747,
+    "fall": 2.384007462999989,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "8izw4XNQk4RuJtH88wc1EKQ4RLqGiUqKXZUTS51Apump": {
+  "tx": "2UPFUkyW9BC24kX9yuy8HSaN27Jn91GLgJjgTsEKX1AVpMFqvY3ihUvLuXdNCBExBVasmybSUzEWjKa6G8xtYjBv",
+  "t": 1785587192,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 221.910076606,
+  "removedQuote": 0.11027642399997717,
+  "share": 0.0004969419401164567,
+  "txs": [
+   {
+    "tx": "2UPFUkyW9BC24kX9yuy8HSaN27Jn91GLgJjgTsEKX1AVpMFqvY3ihUvLuXdNCBExBVasmybSUzEWjKa6G8xtYjBv",
+    "t": 1785587192,
+    "pre": 221.910076606,
+    "post": 221.799800182,
+    "fall": 0.11027642399997717,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "8Byg9wi43TNzgJpYta6UXxPz3LPe8v6ZwvmWWoWQpump": {
+  "tx": "2w2iPFAcdWEjmV5mspxzAAsUaANtavizQf3B1JZyHJkfjYL7FfLNPaujGQHdjFQbem1AvYeESnR3vKAJvps4cY3D",
+  "t": 1785617633,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 374.857279936,
+  "removedQuote": 3.0612435650000407,
+  "share": 0.008166424206894667,
+  "txs": [
+   {
+    "tx": "4jw41NF6SMGYtm91idVidwQ8S7Mj4A4ExPLQWjuv9hEVYG9sCAJXGDHNZP9QRz4vDwtnRKFZKwLmxAWzcB4RC5Qr",
+    "t": 1785612007,
+    "pre": 374.857279936,
+    "post": 374.311529602,
+    "fall": 0.5457503339999903,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "4G8WhNgkmrKMrGqvEFM4EUaY9DXXj8yrRLqup4toLHbvV2uoNHGspRAHCQnLGfvdTXKeNgryq8QCVGT5SWLareiz",
+    "t": 1785616298,
+    "pre": 366.757807442,
+    "post": 365.509519009,
+    "fall": 1.2482884330000275,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "2w2iPFAcdWEjmV5mspxzAAsUaANtavizQf3B1JZyHJkfjYL7FfLNPaujGQHdjFQbem1AvYeESnR3vKAJvps4cY3D",
+    "t": 1785617633,
+    "pre": 372.796799564,
+    "post": 371.529594766,
+    "fall": 1.267204798000023,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "AA3VLt3muGJiXedDaMnkcst3pfjrg1JBxgHVSdSbpump": {
+  "tx": "5N6Hg6A6KHmiYyr45MUPhDF6CNUGc3ETvFcoXGgVsoRNn3UCRCPLotPgEPQttnbCo8dujVPouRkct7kcnNoi5pfV",
+  "t": 1786092118,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 441.480632807,
+  "removedQuote": 0.00273889599998256,
+  "share": 0.000006203887093683474,
+  "txs": [
+   {
+    "tx": "5N6Hg6A6KHmiYyr45MUPhDF6CNUGc3ETvFcoXGgVsoRNn3UCRCPLotPgEPQttnbCo8dujVPouRkct7kcnNoi5pfV",
+    "t": 1786092118,
+    "pre": 441.480632807,
+    "post": 441.477893911,
+    "fall": 0.00273889599998256,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "AoRPrSYKamhkuQzuPQv8gz2gzPmESyqzLvwnzUhBabdF": {
+  "tx": "qHeSSC2oLMr4WWbruvU7J825DJcy4dD32VbwjZVFNsTk5f2vXWepD31k3R5iNmMJKoTLhFU59bBXh87D3FESinV",
+  "t": 1785254863,
+  "quote": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+  "preQuote": 33224.643557,
+  "removedQuote": 18.97507400000177,
+  "share": 0.0005711144490518986,
+  "txs": [
+   {
+    "tx": "qHeSSC2oLMr4WWbruvU7J825DJcy4dD32VbwjZVFNsTk5f2vXWepD31k3R5iNmMJKoTLhFU59bBXh87D3FESinV",
+    "t": 1785254863,
+    "pre": 33224.643557,
+    "post": 33205.668483,
+    "fall": 18.97507400000177,
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+   }
+  ]
+ },
+ "JDq1j3nvTVzqX2vqVRndiDWVsUSUANikK1hiAY23oGEw": {
+  "tx": "5qs4FPiwQHfy93GnGzqcmBnazBpjvds9hqz2UtB1DQ9kDLL8E2SuHk4ZJDMCNo6dyQM1Lu8vdhJpBSHhUzndYzmM",
+  "t": 1785952052,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 180.645088285,
+  "removedQuote": 8.08225214800001,
+  "share": 0.0447410567579275,
+  "txs": [
+   {
+    "tx": "5Es5eYd7cmw4khJwD6urnX3gkb8JvGQDrpxAbmNGW1Kj4pMgmqhene5KUUkb6G3r6ZHcBLzSx5qJyscSqc1qhTZf",
+    "t": 1785949995,
+    "pre": 180.645088285,
+    "post": 179.848982251,
+    "fall": 0.7961060340000188,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "5qs4FPiwQHfy93GnGzqcmBnazBpjvds9hqz2UtB1DQ9kDLL8E2SuHk4ZJDMCNo6dyQM1Lu8vdhJpBSHhUzndYzmM",
+    "t": 1785952052,
+    "pre": 142.581973511,
+    "post": 135.295827397,
+    "fall": 7.28614611399999,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "J7o48eA9qftqHpod2CsUbBH4q1Tzq3doTRXFDA4wpump": {
+  "tx": "4h2cyzbpgDYmxamdC3b9TvN2X4454PA4dudpXchqUcfNA23JKBPvJCeduCAJ3gdLkP8VWQu5qcuug1LX72thovfb",
+  "t": 1786456462,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 407.233131524,
+  "removedQuote": 0.15202158099998542,
+  "share": 0.0003733035679859121,
+  "txs": [
+   {
+    "tx": "4h2cyzbpgDYmxamdC3b9TvN2X4454PA4dudpXchqUcfNA23JKBPvJCeduCAJ3gdLkP8VWQu5qcuug1LX72thovfb",
+    "t": 1786456462,
+    "pre": 407.233131524,
+    "post": 407.081109943,
+    "fall": 0.15202158099998542,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "6Quog29HQ5tA5BdnCv3FWpW8WEpdxCsxEpt2TGCZpump": {
+  "tx": "4C1PWucGjUmrZFingx9PsxxPtxtVsABCQAqd4e1QsU2Gg6Dq8RE2dTwzjENAA8VpAWpqkakiA9dYpb1mFqcBFVBZ",
+  "t": 1785405608,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 287.476864717,
+  "removedQuote": 0.4940002360000335,
+  "share": 0.0017183999710249404,
+  "txs": [
+   {
+    "tx": "4C1PWucGjUmrZFingx9PsxxPtxtVsABCQAqd4e1QsU2Gg6Dq8RE2dTwzjENAA8VpAWpqkakiA9dYpb1mFqcBFVBZ",
+    "t": 1785405608,
+    "pre": 287.476864717,
+    "post": 286.982864481,
+    "fall": 0.4940002360000335,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "38Yai6pCdeXkixtHUxFutsWK2vKNLZfPa8tW2HAhpump": {
+  "tx": "5zW1EA8R2EoEq8P8zDmPNPtvTGsfHYyucMSpBWxN6864ncreXCdqdbrCwBAEgeTZopziRoDAVvchSBMPCXwVxmD3",
+  "t": 1786576677,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 14.15422727,
+  "removedQuote": 0.0000318319999994543,
+  "share": 0.000002248939443477955,
+  "txs": [
+   {
+    "tx": "5zW1EA8R2EoEq8P8zDmPNPtvTGsfHYyucMSpBWxN6864ncreXCdqdbrCwBAEgeTZopziRoDAVvchSBMPCXwVxmD3",
+    "t": 1786576677,
+    "pre": 14.15422727,
+    "post": 14.154195438,
+    "fall": 0.0000318319999994543,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "6R9y1meSvBL2Yg22e9ziPWjp9sLR9krziGhwf2vkTNoS": {
+  "tx": "3npeTLkRYTVYPBah2V6un36aa9nBFabQKEjrHLLQDxxHbhn5Vmz6w41ytDYizefyiwMyFxastBgHA2Lof43C9XkU",
+  "t": 1785609307,
+  "quote": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+  "preQuote": 66306.488058,
+  "removedQuote": 1770.0497040000046,
+  "share": 0.02669496991684579,
+  "txs": [
+   {
+    "tx": "3npeTLkRYTVYPBah2V6un36aa9nBFabQKEjrHLLQDxxHbhn5Vmz6w41ytDYizefyiwMyFxastBgHA2Lof43C9XkU",
+    "t": 1785609307,
+    "pre": 66306.488058,
+    "post": 64536.438354,
+    "fall": 1770.0497040000046,
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+   }
+  ]
+ },
+ "GJaxyLPuZh5U2U4LgAVdGGC6KYRVXZp8t91P2vzaCHAM": {
+  "tx": "5coyVsWSzhpX6bNEduGjh3DSJYUawEKryx64F2oJHzWorDeNPXmUcE3xBSKB6s9PduUaX96pKjEQJLnXr7YqsPyF",
+  "t": 1786590272,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 609.10801774,
+  "removedQuote": 74.13891330800004,
+  "share": 0.1217171850455702,
+  "txs": [
+   {
+    "tx": "BfysHypiTwSmBeJyh3efaZ9qNR8ebcVz9NFuyW5cDqA91stD5ZJGq8Kf1syv4r3A5EH1KsGWnGDjcW6YpYXs7q4",
+    "t": 1786579804,
+    "pre": 609.10801774,
+    "post": 603.490901712,
+    "fall": 5.617116028000055,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "3wwxWbFJUaGfytChr732MTJKFtUJdTWrrCZn8JDcVYcqqh1zTMeFE9xauAmqs5XqwoaoZSXUx4q5DpzwkWtu3UJt",
+    "t": 1786580400,
+    "pre": 662.732224604,
+    "post": 634.651609655,
+    "fall": 28.080614948999937,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "3rsfRaGrph8UWPecpwQLX7GATvtjNBarY9dw9HjUNE2MgV9HZpHNtzXSEtsdi9dDxTKe1dfhbZaTNebFw3eRdZk9",
+    "t": 1786580575,
+    "pre": 578.740021379,
+    "post": 575.193671174,
+    "fall": 3.546350205000067,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "5coyVsWSzhpX6bNEduGjh3DSJYUawEKryx64F2oJHzWorDeNPXmUcE3xBSKB6s9PduUaX96pKjEQJLnXr7YqsPyF",
+    "t": 1786590272,
+    "pre": 752.150909708,
+    "post": 715.256077582,
+    "fall": 36.89483212599998,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "CG45yk1pb9sPm3Xi2Zw7WsyX5KiEQmpD2Cxqkw4Upump": {
+  "tx": "fE6QK1KZZPQqRkmnpAeSMaHfWNW2wAzYFV98URHibbtt61mNCNhn3ZTm9V6eF18MST8zSx3RDvts3s8NCXy3ZMp",
+  "t": 1786893282,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 236.383238238,
+  "removedQuote": 0.039358426999996254,
+  "share": 0.00016650261369365214,
+  "txs": [
+   {
+    "tx": "fE6QK1KZZPQqRkmnpAeSMaHfWNW2wAzYFV98URHibbtt61mNCNhn3ZTm9V6eF18MST8zSx3RDvts3s8NCXy3ZMp",
+    "t": 1786893282,
+    "pre": 236.383238238,
+    "post": 236.343879811,
+    "fall": 0.039358426999996254,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "EeB76LHyVZPMRvTpLcxJqqfSz4gg9f9XgsUmFybcpump": {
+  "tx": "4foeBwAm35iUCE3Z4fsvkrLWRo7FszwgQTPt4Y1NDHGf1Ao4wTEfW5QVnaXRALdEB9XNGAEh4mqTsvaDpY12TFCt",
+  "t": 1786769303,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 516.495701601,
+  "removedQuote": 156.35477973699994,
+  "share": 0.30272232518555625,
+  "txs": [
+   {
+    "tx": "4foeBwAm35iUCE3Z4fsvkrLWRo7FszwgQTPt4Y1NDHGf1Ao4wTEfW5QVnaXRALdEB9XNGAEh4mqTsvaDpY12TFCt",
+    "t": 1786769303,
+    "pre": 516.495701601,
+    "post": 360.140921864,
+    "fall": 156.35477973699994,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "9KcrdRf26ZA71VHp3Lc7BgxgT3PVhXnbPXHMmCNREZVc": {
+  "tx": "46obfBzv3NCapp8g3GSZcsQwy2cH7Zr2TKUAdDCZy6yqFLWKvaD32gpwYt2ySBeWRp1dLPNMRRMat5k54zhDSEyY",
+  "t": 1787010890,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 125.886861979,
+  "removedQuote": 0.04036576200000752,
+  "share": 0.0003206511097777717,
+  "txs": [
+   {
+    "tx": "46obfBzv3NCapp8g3GSZcsQwy2cH7Zr2TKUAdDCZy6yqFLWKvaD32gpwYt2ySBeWRp1dLPNMRRMat5k54zhDSEyY",
+    "t": 1787010890,
+    "pre": 125.886861979,
+    "post": 125.846496217,
+    "fall": 0.04036576200000752,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "8qsXKEF12KwAnFU5YdRuzopfKj1HJ73D8QK8hYtSPabh": {
+  "tx": "THBopn4xh5YCCKTnDYdj4fEFm32qh1UXZHR7xTViZQdTRg2E9rctnyS5zLyxUdJ34gGAdTK3cAkFySoNSJM6RUT",
+  "t": 1786271769,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 178.671903792,
+  "removedQuote": 1.9459878619999813,
+  "share": 0.010891403856452962,
+  "txs": [
+   {
+    "tx": "46fVeCEC2pgUQTiGeZdc5zmiP1u9zDpUyBNQMdBAExdW2fj2PNndTMuiLEc4eXM5oMTsW2RgzRiadmyp1Pg2MUF5",
+    "t": 1786241267,
+    "pre": 178.671903792,
+    "post": 178.47534309,
+    "fall": 0.1965607019999993,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "THBopn4xh5YCCKTnDYdj4fEFm32qh1UXZHR7xTViZQdTRg2E9rctnyS5zLyxUdJ34gGAdTK3cAkFySoNSJM6RUT",
+    "t": 1786271769,
+    "pre": 181.300428443,
+    "post": 179.551001283,
+    "fall": 1.749427159999982,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "DLYQBXkRo43Ct96fd9Cr7y5tZP5yQKUBLMTZU92epump": {
+  "tx": "5soEvbUQAWuL3Cy3HMeosUSLP59s5YyyPLiLX6tKfSZ4z2Mh8FhaD53rsUdJT2xV5uhGcgSXPBPsMnXA2TfaRWQo",
+  "t": 1787068742,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 498.700122777,
+  "removedQuote": 0.031817081999975017,
+  "share": 0.00006380002840745725,
+  "txs": [
+   {
+    "tx": "5soEvbUQAWuL3Cy3HMeosUSLP59s5YyyPLiLX6tKfSZ4z2Mh8FhaD53rsUdJT2xV5uhGcgSXPBPsMnXA2TfaRWQo",
+    "t": 1787068742,
+    "pre": 498.700122777,
+    "post": 498.668305695,
+    "fall": 0.031817081999975017,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "9Pb3VCc44uVb9MsNshQrDyrdq3hqTyLRMVsTJpjdpump": {
+  "tx": "yRUfUqE3qhtNgRPvQapJjGNKY8cB9smYEBd3W1jHhAv9mv2HuahrY2uRMTTAxdSXWepmykXBResuNr4KkBNaaDp",
+  "t": 1787493098,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 29.157786479,
+  "removedQuote": 0.00040684599999707416,
+  "share": 0.000013953253971802437,
+  "txs": [
+   {
+    "tx": "yRUfUqE3qhtNgRPvQapJjGNKY8cB9smYEBd3W1jHhAv9mv2HuahrY2uRMTTAxdSXWepmykXBResuNr4KkBNaaDp",
+    "t": 1787493098,
+    "pre": 29.157786479,
+    "post": 29.157379633,
+    "fall": 0.00040684599999707416,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "DTGWeDVPAvr7TdY7sdbfjz2bi4QihVMMn9KhyKH1pump": {
+  "tx": "4zLXV5G5HsbupdJHLyxE54D8MiaZRqSiV8FCU9P1NDkkJ1V5nT2x8YqszwX3Tn1McKMZvruSr4U2m85tb976EK2u",
+  "t": 1787032300,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 113.89072919,
+  "removedQuote": 0.012047863000006487,
+  "share": 0.00010578440480355034,
+  "txs": [
+   {
+    "tx": "4zLXV5G5HsbupdJHLyxE54D8MiaZRqSiV8FCU9P1NDkkJ1V5nT2x8YqszwX3Tn1McKMZvruSr4U2m85tb976EK2u",
+    "t": 1787032300,
+    "pre": 113.89072919,
+    "post": 113.878681327,
+    "fall": 0.012047863000006487,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "HKBWBhuW2jBHTLmJYFBwUBZkdzp6ji8ydjAwxP1aUSPo": {
+  "tx": "3LLTThB3tPJBM5u6FdnnLKx48NiprPhn6QPF8RdXPkAF2iLgtwhEna7yJ5yddgba3akDXkCd17hfBxWDBEKxJbCi",
+  "t": 1786659001,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 390.422609537,
+  "removedQuote": 66.56953510200003,
+  "share": 0.17050635254178662,
+  "txs": [
+   {
+    "tx": "3LLTThB3tPJBM5u6FdnnLKx48NiprPhn6QPF8RdXPkAF2iLgtwhEna7yJ5yddgba3akDXkCd17hfBxWDBEKxJbCi",
+    "t": 1786659001,
+    "pre": 390.422609537,
+    "post": 323.853074435,
+    "fall": 66.56953510200003,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "XTAL9rJpwoPokY1p2KqGcuBULuKJ1BXiQYDNXEq7KoX": {
+  "tx": "22Ujz1AEu6F15hHpjdDM9hR5eW1ETzAuJCfGdXKc2oR3f5LXhiKMqWBYoAtHjCA6eQWBAehYkkM4UsgLAxBsBUcS",
+  "t": 1786130774,
+  "quote": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+  "preQuote": 30506.501082,
+  "removedQuote": 4.874885999997787,
+  "share": 0.00015979826683152975,
+  "txs": [
+   {
+    "tx": "22Ujz1AEu6F15hHpjdDM9hR5eW1ETzAuJCfGdXKc2oR3f5LXhiKMqWBYoAtHjCA6eQWBAehYkkM4UsgLAxBsBUcS",
+    "t": 1786130774,
+    "pre": 30506.501082,
+    "post": 30501.626196,
+    "fall": 4.874885999997787,
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+   }
+  ]
+ },
+ "LFEJTxJ9yi6ojGDFpjbGfABLbH55Fc3oEK8syJJpump": {
+  "tx": "45uMdYUJHVuoYR7Yuzqtjz2woPWeLrke3yGzRApYpBAJbYLtdAr8XGAvYdqz6EnSPmvvocRFrV71J1KudwZzGKzk",
+  "t": 1787009915,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 576.897366396,
+  "removedQuote": 0.04536592700003439,
+  "share": 0.00007863777795250642,
+  "txs": [
+   {
+    "tx": "45uMdYUJHVuoYR7Yuzqtjz2woPWeLrke3yGzRApYpBAJbYLtdAr8XGAvYdqz6EnSPmvvocRFrV71J1KudwZzGKzk",
+    "t": 1787009915,
+    "pre": 576.897366396,
+    "post": 576.852000469,
+    "fall": 0.04536592700003439,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "6HjvVo8yHNR4fLH3E2fXDACPvsc8mAtuuRRJagmQpump": {
+  "tx": "4GgzbFUhiVti47YAGmWAv356LY4CXKgzPUYDXCo8R96L84BjqjRtzUpH7f3vMA8vPxLbhHgky74EQj3Xu3SxHQMt",
+  "t": 1787007391,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 153.275858246,
+  "removedQuote": 0.04137339700000098,
+  "share": 0.0002699276811981621,
+  "txs": [
+   {
+    "tx": "4GgzbFUhiVti47YAGmWAv356LY4CXKgzPUYDXCo8R96L84BjqjRtzUpH7f3vMA8vPxLbhHgky74EQj3Xu3SxHQMt",
+    "t": 1787007391,
+    "pre": 153.275858246,
+    "post": 153.234484849,
+    "fall": 0.04137339700000098,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "461C1ngHZtzTvMWT8gL7C2JLaYg2VQvaYj8aDFqhEni1": {
+  "tx": "5WWZNbmgv4PU8GP4Js5jPoH5MABgM3FnrXcQ85Hjc9NkoqTh6LMVkTGhiv6t4vs5fgPm5BYmjV8QL651qNMY2SRw",
+  "t": 1787409390,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 115.086047844,
+  "removedQuote": 0.0057453930000122,
+  "share": 0.00004992258494965543,
+  "txs": [
+   {
+    "tx": "5WWZNbmgv4PU8GP4Js5jPoH5MABgM3FnrXcQ85Hjc9NkoqTh6LMVkTGhiv6t4vs5fgPm5BYmjV8QL651qNMY2SRw",
+    "t": 1787409390,
+    "pre": 115.086047844,
+    "post": 115.080302451,
+    "fall": 0.0057453930000122,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "BaBeW6hdxDSenERN6JcxLY9v27YnZqaAQYWuscUjpump": {
+  "tx": "43x3sVpKhA1HYgqSuPFmKPjqZ37nziQ9rdzjcPRPT9KBLCtHCFmfqYWNGVPboeKawpzCTCHmACVNqzySpjHLV7p2",
+  "t": 1787424170,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 140.982718749,
+  "removedQuote": 0.03039932499999054,
+  "share": 0.00021562447702623956,
+  "txs": [
+   {
+    "tx": "43x3sVpKhA1HYgqSuPFmKPjqZ37nziQ9rdzjcPRPT9KBLCtHCFmfqYWNGVPboeKawpzCTCHmACVNqzySpjHLV7p2",
+    "t": 1787424170,
+    "pre": 140.982718749,
+    "post": 140.952319424,
+    "fall": 0.03039932499999054,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "2sLKA6PzFVjeTUaiKBCkDbDiS8MuoZAeXxZMgs9Apump": {
+  "tx": "xpbrd3X226v76VqLyYNvDL7TVZT4tfFTHR6zoKkLCmBxFBzr3dsvuZkBFa1A2rPf2pT9X1t774jeKqsZ4P5D8VE",
+  "t": 1787753526,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 109.137278533,
+  "removedQuote": 0.09028736099999435,
+  "share": 0.0008272825034087141,
+  "txs": [
+   {
+    "tx": "xpbrd3X226v76VqLyYNvDL7TVZT4tfFTHR6zoKkLCmBxFBzr3dsvuZkBFa1A2rPf2pT9X1t774jeKqsZ4P5D8VE",
+    "t": 1787753526,
+    "pre": 109.137278533,
+    "post": 109.046991172,
+    "fall": 0.09028736099999435,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "2hXHY3DnN7HUGySZEmBsLFKSqLB8nj3aE8wwq44wpump": {
+  "tx": "233e6vNCk2UFsPTmT8jkWBfkRKBnpYpTxqSoxApzgGNDUiQhvTBCvMXrNgZJHhVmRds1Gr79eKMm5xWffxYnb5At",
+  "t": 1787356443,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 522.404052661,
+  "removedQuote": 115.51710709400004,
+  "share": 0.2211259780730716,
+  "txs": [
+   {
+    "tx": "233e6vNCk2UFsPTmT8jkWBfkRKBnpYpTxqSoxApzgGNDUiQhvTBCvMXrNgZJHhVmRds1Gr79eKMm5xWffxYnb5At",
+    "t": 1787356443,
+    "pre": 522.404052661,
+    "post": 406.886945567,
+    "fall": 115.51710709400004,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "6Hebn672FvMSq61mo4HYq86QgLHgBUm6y8A9bXGppump": {
+  "tx": "8naMhoHoj5owMBTDXhHeTotMUjpGEzF63xcfiJk6Lsb2umo46y91sbqj8deXSkf4ofqo1zQt4TMi1Nee1sN8FDt",
+  "t": 1787640738,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 539.133400794,
+  "removedQuote": 0.1987385559999666,
+  "share": 0.0003686259387885774,
+  "txs": [
+   {
+    "tx": "8naMhoHoj5owMBTDXhHeTotMUjpGEzF63xcfiJk6Lsb2umo46y91sbqj8deXSkf4ofqo1zQt4TMi1Nee1sN8FDt",
+    "t": 1787640738,
+    "pre": 539.133400794,
+    "post": 538.934662238,
+    "fall": 0.1987385559999666,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "BYjWxjxx34SZnYC8Sh5Nd6u1wgUE22ko7z7CHXN5H8Ce": {
+  "tx": "2AmDHZ2zLM1WBZqhGtSF7Y3CdxguPpT4YesD18yT7G3xcNhW5ehqScLSfNkzYLBxR6bFYWeNhGx8TePxd3JBs3ha",
+  "t": 1787793294,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 193.831124994,
+  "removedQuote": 193.83112499199999,
+  "share": 0.9999999999896817,
+  "txs": [
+   {
+    "tx": "2AmDHZ2zLM1WBZqhGtSF7Y3CdxguPpT4YesD18yT7G3xcNhW5ehqScLSfNkzYLBxR6bFYWeNhGx8TePxd3JBs3ha",
+    "t": 1787793294,
+    "pre": 193.831124994,
+    "post": 2e-9,
+    "fall": 193.83112499199999,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "3AJnXMDfdn5J8zvSVAe79e8vgVk1XxekaF4vAfPKe4rH": {
+  "tx": "65vY4NTd9UJ5oN7MbdsxPZnEVcXa73W2i3sqZkUo1V5mkxLGCYBed63c9t2faGV7Yxj8uqLjXJyBLCenFcV6mpv1",
+  "t": 1787796579,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 192.080281071,
+  "removedQuote": 192.080281069,
+  "share": 0.9999999999895877,
+  "txs": [
+   {
+    "tx": "65vY4NTd9UJ5oN7MbdsxPZnEVcXa73W2i3sqZkUo1V5mkxLGCYBed63c9t2faGV7Yxj8uqLjXJyBLCenFcV6mpv1",
+    "t": 1787796579,
+    "pre": 192.080281071,
+    "post": 2e-9,
+    "fall": 192.080281069,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "NtDaaTE8nPf2jJKC8qxkSykskrq9FDeSustuTfzu6GC": {
+  "tx": "2dsvJ3XXJBgh2jnRayoN4znkbVc5Gje3cnPwkmCZKx3wbGWQw9PBVsHRpp4LyrPmH7YioUhQhbt3JtkUABDPYc2j",
+  "t": 1789731970,
+  "quote": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+  "preQuote": 2293.779948,
+  "removedQuote": 10.49095299999999,
+  "share": 0.004573652764358367,
+  "txs": [
+   {
+    "tx": "2dsvJ3XXJBgh2jnRayoN4znkbVc5Gje3cnPwkmCZKx3wbGWQw9PBVsHRpp4LyrPmH7YioUhQhbt3JtkUABDPYc2j",
+    "t": 1789731970,
+    "pre": 2293.779948,
+    "post": 2283.288995,
+    "fall": 10.49095299999999,
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+   }
+  ]
+ },
+ "GE8q5h6eSx5qf67A3DDatSPCtoLsqQqR58zuQmohpump": {
+  "tx": "5QfYJz5CMgx4QJeZ1hg8DCBLqrH2AKzYQaLMkU4hNMcqBmCRkEHCNdNZ8bnWGqoX5KVgSjmeTgcPo8voCphV9djm",
+  "t": 1788022878,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 599.803470235,
+  "removedQuote": 95.27836287599996,
+  "share": 0.15884930248681353,
+  "txs": [
+   {
+    "tx": "5QfYJz5CMgx4QJeZ1hg8DCBLqrH2AKzYQaLMkU4hNMcqBmCRkEHCNdNZ8bnWGqoX5KVgSjmeTgcPo8voCphV9djm",
+    "t": 1788022878,
+    "pre": 599.803470235,
+    "post": 504.525107359,
+    "fall": 95.27836287599996,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "VJdpSDDLof7HuZiNmsRUSL4YCncsk1FGiVoHyAJpump": {
+  "tx": "21VRSnP5BGgNxQwXQmVc4H82oYUmWx3iURhhodTFQzUyfKYkUAybWXZW22D7NaLduKjt4Bkq7yv6x3PUpkb3WoLa",
+  "t": 1788192232,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 1295.815626048,
+  "removedQuote": 0.6991244509999888,
+  "share": 0.0005395246337105766,
+  "txs": [
+   {
+    "tx": "21VRSnP5BGgNxQwXQmVc4H82oYUmWx3iURhhodTFQzUyfKYkUAybWXZW22D7NaLduKjt4Bkq7yv6x3PUpkb3WoLa",
+    "t": 1788192232,
+    "pre": 1295.815626048,
+    "post": 1295.116501597,
+    "fall": 0.6991244509999888,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "CSLP8Vp7u9hrXQi7crPXqCp7BaJaG4JrNxqvR3jDpump": {
+  "tx": "5NMXd2DoAbXDznH5QXoszSUG7cJmLY8dJtYt7Ufab8noS8oYqNw3mrodayGhA1zDhsW8xpj6i1AG855HRHpwZvX",
+  "t": 1788178584,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 120.302121374,
+  "removedQuote": 0.7480082299999964,
+  "share": 0.006217747629524826,
+  "txs": [
+   {
+    "tx": "5NMXd2DoAbXDznH5QXoszSUG7cJmLY8dJtYt7Ufab8noS8oYqNw3mrodayGhA1zDhsW8xpj6i1AG855HRHpwZvX",
+    "t": 1788178584,
+    "pre": 120.302121374,
+    "post": 119.554113144,
+    "fall": 0.7480082299999964,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "7TBkWkqohDZEoCAh1ykErGKyZzgFUEjxTv75xQeAvTeP": {
+  "tx": "3TuX7mCyFK2DMZwADsAeJA33r8mgWqqFEK9LSNE9E1jDp1XJ7aSLXF87X9WkTR4zycHJVw3vUgFFyvPHqZ7jNSyo",
+  "t": 1788145102,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 854.865894311,
+  "removedQuote": 27.687005480999915,
+  "share": 0.032387542496726845,
+  "txs": [
+   {
+    "tx": "JvSdPXsMygQt5mZPF4ibCBCRNL3PhM6LvsPugfotz2gZwFP1RVB6cvMUbeCyW7MuLj9bn67jejo6ZpQHYVSVkDS",
+    "t": 1788137601,
+    "pre": 854.865894311,
+    "post": 849.979814036,
+    "fall": 4.88608027500004,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "DdjXszfW3R7Yvo5hVrVYFYsvtwmhT24thtn4XZvpemUqatqnr8H6JVSeiahnPxWY6MS9bUSHfcVvCYD71v6FVVe",
+    "t": 1788138010,
+    "pre": 876.404903428,
+    "post": 871.468744398,
+    "fall": 4.936159029999999,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "3KxpAdth4K3q7MmfyKygzuB3xP9DxtwDZxN3dTQD5K5XGH2FGMSM2sfp4VMTpGuPxAnDrcYKCWGLgxo5ipw5NEoz",
+    "t": 1788140241,
+    "pre": 761.821058078,
+    "post": 752.076537528,
+    "fall": 9.744520549999947,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "3TuX7mCyFK2DMZwADsAeJA33r8mgWqqFEK9LSNE9E1jDp1XJ7aSLXF87X9WkTR4zycHJVw3vUgFFyvPHqZ7jNSyo",
+    "t": 1788145102,
+    "pre": 751.105831776,
+    "post": 742.98558615,
+    "fall": 8.120245625999928,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "DsAt1Hyn5T4u34rSbPHgSysGBYUF4qV5oPRxtrACHyHW": {
+  "tx": "3pD8yPNGbRRC3S4yA8JWgUxQLkrrSN7zRPKjVoQWZ9jKQbVNP62s5cHL3AkTAck1fct5RZLSAmtxSR9F8SgTw1XH",
+  "t": 1788236347,
+  "quote": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+  "preQuote": 126450.822212,
+  "removedQuote": 69.817670000004,
+  "share": 0.0005521329856040937,
+  "txs": [
+   {
+    "tx": "3pD8yPNGbRRC3S4yA8JWgUxQLkrrSN7zRPKjVoQWZ9jKQbVNP62s5cHL3AkTAck1fct5RZLSAmtxSR9F8SgTw1XH",
+    "t": 1788236347,
+    "pre": 126450.822212,
+    "post": 126381.004542,
+    "fall": 69.817670000004,
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+   }
+  ]
+ },
+ "C1JVw9Eecb13VRiVyV4QpXFpQNaJjmXWAXoFaGynpump": {
+  "tx": "3374R729x6gH7mH1WbMZwiTqUgUeMDcLx6eqQibt4QaQa3P1kuqHz9BAdkq1rwNgsQbri9i6YWs1FbNGfo6ATXRY",
+  "t": 1788423219,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 156.836745058,
+  "removedQuote": 0.25593602899999723,
+  "share": 0.0016318626665284925,
+  "txs": [
+   {
+    "tx": "3374R729x6gH7mH1WbMZwiTqUgUeMDcLx6eqQibt4QaQa3P1kuqHz9BAdkq1rwNgsQbri9i6YWs1FbNGfo6ATXRY",
+    "t": 1788423219,
+    "pre": 156.836745058,
+    "post": 156.580809029,
+    "fall": 0.25593602899999723,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "Bo3sVJY52FNDBxT3uDN92FcL277fXriy1Un7dXuQpump": {
+  "tx": "4akGjqTYbvvbcg8anbU2oVJ3hsLakiWPREwPDVqcHeEBqdF8D2oJruscmN4urfu4nke3TbkBuxWTeuYTy2ADwtbM",
+  "t": 1786610326,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 79.115933934,
+  "removedQuote": 0.06442026300000236,
+  "share": 0.0008142514383226893,
+  "txs": [
+   {
+    "tx": "4akGjqTYbvvbcg8anbU2oVJ3hsLakiWPREwPDVqcHeEBqdF8D2oJruscmN4urfu4nke3TbkBuxWTeuYTy2ADwtbM",
+    "t": 1786610326,
+    "pre": 79.115933934,
+    "post": 79.051513671,
+    "fall": 0.06442026300000236,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "CgypxZcmmZMVQMERA6D59hkh8maPEnj31pYRKM9cpump": {
+  "tx": "MWDiudXzuKAvgVjuGN851TETNRyn1iGMpjrhDsk8YATeqLQPDUFe9wBaFSk6H1cTSdFckVJ1BW4m7gcrP4U8fv8",
+  "t": 1788403877,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 335.021738658,
+  "removedQuote": 1.3066765859999805,
+  "share": 0.003900274027691899,
+  "txs": [
+   {
+    "tx": "MWDiudXzuKAvgVjuGN851TETNRyn1iGMpjrhDsk8YATeqLQPDUFe9wBaFSk6H1cTSdFckVJ1BW4m7gcrP4U8fv8",
+    "t": 1788403877,
+    "pre": 335.021738658,
+    "post": 333.715062072,
+    "fall": 1.3066765859999805,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "DyKoCHKYn69hd2nW1rjRfScYdGz1YK4YahoN3ak8pump": {
+  "tx": "2rbEFULnycmNTz7ov7iMKVP4S1wQjUv1wtVtTUs2GMX2kM7kPGLNyZS6sBZ3atW2Q1cVbjWeLdjPT6DuwdkgkH4G",
+  "t": 1786108134,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 171.189052082,
+  "removedQuote": 1.468544995000002,
+  "share": 0.00857849831598206,
+  "txs": [
+   {
+    "tx": "2rbEFULnycmNTz7ov7iMKVP4S1wQjUv1wtVtTUs2GMX2kM7kPGLNyZS6sBZ3atW2Q1cVbjWeLdjPT6DuwdkgkH4G",
+    "t": 1786108134,
+    "pre": 171.189052082,
+    "post": 169.720507087,
+    "fall": 1.468544995000002,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "27b3yPhPVJQzCSDtML8XTNVYQcNa2urnMZXgzGhfpump": {
+  "tx": "5M8VZjrgXdSX1Z7936uTD6FTyRuXBbdhBADPMP87d1jEib5bZLGPJjuYFHmsTPZHqjRLt5Ya9eGGsPHLS8xazFx3",
+  "t": 1787609897,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 218.572900152,
+  "removedQuote": 0.7059986869999761,
+  "share": 0.0032300376053436197,
+  "txs": [
+   {
+    "tx": "5M8VZjrgXdSX1Z7936uTD6FTyRuXBbdhBADPMP87d1jEib5bZLGPJjuYFHmsTPZHqjRLt5Ya9eGGsPHLS8xazFx3",
+    "t": 1787609897,
+    "pre": 218.572900152,
+    "post": 217.866901465,
+    "fall": 0.7059986869999761,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "EpkUue8SvNBiYW1XKPPBPKm5tPAL1mqwKqab9KwApump": {
+  "tx": "4Buznt51GudvhpuiePpiDpmM5VHB2JLmWqf7Zd6PHTNHA7D8REkVy72Z65AEteUkYs3z6GcNUowj5vaduAwnAqY9",
+  "t": 1787904728,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 144.913318954,
+  "removedQuote": 2.0172982230000116,
+  "share": 0.013920723350766431,
+  "txs": [
+   {
+    "tx": "4Buznt51GudvhpuiePpiDpmM5VHB2JLmWqf7Zd6PHTNHA7D8REkVy72Z65AEteUkYs3z6GcNUowj5vaduAwnAqY9",
+    "t": 1787904728,
+    "pre": 144.913318954,
+    "post": 142.896020731,
+    "fall": 2.0172982230000116,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "GC7bXNsDkg7rGDgbbihbMhfVwsipSigJVCFUK7Kcpump": {
+  "tx": "2P2EPfzBe6qPTuA2jzFBiMafWaL6hmB4mRYzhtoit1kZXfYrNvwM6UHCavN7W1wtxwQUhcLy81YwT8DxRWrvSZ2x",
+  "t": 1789145553,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 42.29191632,
+  "removedQuote": 0.161996840999997,
+  "share": 0.0038304445647308755,
+  "txs": [
+   {
+    "tx": "2P2EPfzBe6qPTuA2jzFBiMafWaL6hmB4mRYzhtoit1kZXfYrNvwM6UHCavN7W1wtxwQUhcLy81YwT8DxRWrvSZ2x",
+    "t": 1789145553,
+    "pre": 42.29191632,
+    "post": 42.129919479,
+    "fall": 0.161996840999997,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "9RdsqgqtfkFkteNcWSu27wDGKcn6A9hTXoVet6TfS5H4": {
+  "tx": "2fkwXBBvFZnjd46zits8koWmreUSP1WAaJc6AyZHFNPey6QfCMAJpV4WTPTzCTpgGCfNwxtVLyyy9Nk8joW9RKaY",
+  "t": 1789007701,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 107.480370576,
+  "removedQuote": 0.012086948999993297,
+  "share": 0.00011245726950156489,
+  "txs": [
+   {
+    "tx": "2fkwXBBvFZnjd46zits8koWmreUSP1WAaJc6AyZHFNPey6QfCMAJpV4WTPTzCTpgGCfNwxtVLyyy9Nk8joW9RKaY",
+    "t": 1789007701,
+    "pre": 107.480370576,
+    "post": 107.468283627,
+    "fall": 0.012086948999993297,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "7MYegHoqDGhWdvrnxeuiAEndgG6qcs1N3W5v6SXspump": {
+  "tx": "2BgqPEeVvkJ7JjzBMbAKDGHAMErwi2jxB7u5e3b5c591t3ZyTqc4YxYCWuUgaLSsFY7jCRCo6tDrGJKszh1Wia44",
+  "t": 1785609808,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 163.827912883,
+  "removedQuote": 0.05601491200002329,
+  "share": 0.00034191311489164313,
+  "txs": [
+   {
+    "tx": "2BgqPEeVvkJ7JjzBMbAKDGHAMErwi2jxB7u5e3b5c591t3ZyTqc4YxYCWuUgaLSsFY7jCRCo6tDrGJKszh1Wia44",
+    "t": 1785609808,
+    "pre": 163.827912883,
+    "post": 163.771897971,
+    "fall": 0.05601491200002329,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "EjAuFtMEP6LQDgLb11JU9bkcskhFYbgd9Q5NRXJppump": {
+  "tx": "56bYh7yacX3SRAKHWxBjR4298qHtDhiZSABvspJxUPFNw3B83EepFZZ3HUMCsuAzcvKf671jhnQxCaKhK1nF6T3k",
+  "t": 1787606157,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 250.934965174,
+  "removedQuote": 0.35262649500000975,
+  "share": 0.0014052505387421642,
+  "txs": [
+   {
+    "tx": "4338mcTBwfspE7Lo7kyESG2eazmcbgWgpoms54jzMt2k1k1fVD3kSfAsFwbDbWpGYCNJ4wRPTVZchrVDQNddKQsc",
+    "t": 1787537428,
+    "pre": 250.934965174,
+    "post": 250.841760833,
+    "fall": 0.09320434100001762,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "4mpjqDgddbHBaEokCjge5kzoVzZBAW3LHHFXfRrqNYH5yJT7vbsTKe3MyfvuTRmBpn8HB2mKi1unPPXpLkStMeoy",
+    "t": 1787557552,
+    "pre": 238.452558212,
+    "post": 238.34122497,
+    "fall": 0.11133324200000061,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "56bYh7yacX3SRAKHWxBjR4298qHtDhiZSABvspJxUPFNw3B83EepFZZ3HUMCsuAzcvKf671jhnQxCaKhK1nF6T3k",
+    "t": 1787606157,
+    "pre": 268.146732826,
+    "post": 267.998643914,
+    "fall": 0.14808891199999152,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "J7ePNotqozFqwxWXmsHezWyQUnHBnqtriRgrX76fpump": {
+  "tx": "398oVkhSrX3XyZzJ7qwZa4DozNj7mPvgjbLomfema3WfHW9AJaV2GMugUBGJtBrnuF3BkDFaZsbaSXFHktyuA8hL",
+  "t": 1788039127,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 259.54337407,
+  "removedQuote": 0.9658720539999877,
+  "share": 0.003721428287125094,
+  "txs": [
+   {
+    "tx": "5rej7arJK3NUg1EkqWj2vFHfYDmc9y7ooebHYzmQmZ3nzLEFa88rCCyshqmLR2mnodQhjofmAAqxSffwjPUGqDRX",
+    "t": 1788038561,
+    "pre": 259.54337407,
+    "post": 259.070557111,
+    "fall": 0.4728169589999993,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "398oVkhSrX3XyZzJ7qwZa4DozNj7mPvgjbLomfema3WfHW9AJaV2GMugUBGJtBrnuF3BkDFaZsbaSXFHktyuA8hL",
+    "t": 1788039127,
+    "pre": 258.939488656,
+    "post": 258.446433561,
+    "fall": 0.49305509499998834,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "3jSL5nnnYcRLmTqFmwvY1Mikh42fQsT7p7NvXPYzanon": {
+  "tx": "4roKtCqGFa26QeBSbQzHA3bbV9rK4ypY2G4nmyNWhnN8xLtDprwezrcLhg4jHFeGWuViH8tE5jPhqdU4YSqfb9eL",
+  "t": 1789959968,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 424.74091877,
+  "removedQuote": 0.022898111000017707,
+  "share": 0.00005391077239821385,
+  "txs": [
+   {
+    "tx": "4roKtCqGFa26QeBSbQzHA3bbV9rK4ypY2G4nmyNWhnN8xLtDprwezrcLhg4jHFeGWuViH8tE5jPhqdU4YSqfb9eL",
+    "t": 1789959968,
+    "pre": 424.74091877,
+    "post": 424.718020659,
+    "fall": 0.022898111000017707,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "DWAi7YhCF59EfLUm9nZwdwJfAyExzqvZCvyax9KakHry": {
+  "tx": "3QzJobpeMzUEMahyJaxTnCPgvAMWqttVE44GeWz2gLfXAX4XHsu12F7S7zkmJAve2Y8Uk4HbSssgQtHakmeWNiaG",
+  "t": 1789140958,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 0.203930144,
+  "removedQuote": 0.158522941,
+  "share": 0.7773394256025239,
+  "txs": [
+   {
+    "tx": "3QzJobpeMzUEMahyJaxTnCPgvAMWqttVE44GeWz2gLfXAX4XHsu12F7S7zkmJAve2Y8Uk4HbSssgQtHakmeWNiaG",
+    "t": 1789140958,
+    "pre": 0.203930144,
+    "post": 0.045407203,
+    "fall": 0.158522941,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "A1TJ3cWdzwcjZMm9Pcb3E51iNjV5eZE3SpZXUrboMARA": {
+  "tx": "PZYjFtx3g7sbYw2FAdft84w7quWjzkopbMgqVAKcuLXLrQQBJVed5s3PAZJCioqK92MDU3ntu7ncZafyyY7X97X",
+  "t": 1787585439,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 315.065703921,
+  "removedQuote": 38.19207786199999,
+  "share": 0.12121940721157108,
+  "txs": [
+   {
+    "tx": "41tASPPFdFFFh4ni5N6twkoanQiB7SvGgG3q8sMAVgzvU184QdEcx9cYauoSzPRZTsHAJUTDJUL3FwRecQNBdkwX",
+    "t": 1787438976,
+    "pre": 315.065703921,
+    "post": 314.237045869,
+    "fall": 0.8286580520000371,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "3xWc1vaj3ytWGDE7oKps4bGXaMAyVz9j46rMW2upm2zzHkrEYbovHsQ6r1s4K8FWLQ2rrUxrXc3gjhEG84ncJjq9",
+    "t": 1787523358,
+    "pre": 257.259909635,
+    "post": 238.622781938,
+    "fall": 18.637127696999983,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "2Nc9AkaqgaagaCXt2Pc5UYqYgm1junXn1QKjZqghkwni18UYzi7GmcY3Pxp6dGWwfnUguJPdgR7R3rv9HpKKPvzM",
+    "t": 1787579252,
+    "pre": 254.701341752,
+    "post": 254.607547116,
+    "fall": 0.09379463599998417,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "2itQyLreGQenxn3vqGi4GCrvGtXi5pQ1uXpeWSJ6pF6G3bYKP4QmYmR9wpPduLCSJwWwQWB7hbRtGULNRoWN3wdA",
+    "t": 1787579254,
+    "pre": 254.517716608,
+    "post": 254.423955694,
+    "fall": 0.09376091400000064,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "2aGRejqHhd4kWmr3FoQCRQBJJLXskVJeRnBwb6rZuCzcPH1Qb67LioCKGNoQs83Qm3eNqqg9TxQpvfZXN9jiJ3Ha",
+    "t": 1787579296,
+    "pre": 254.534158282,
+    "post": 254.436188082,
+    "fall": 0.09797019999999179,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "PZYjFtx3g7sbYw2FAdft84w7quWjzkopbMgqVAKcuLXLrQQBJVed5s3PAZJCioqK92MDU3ntu7ncZafyyY7X97X",
+    "t": 1787585439,
+    "pre": 239.275740367,
+    "post": 220.834974004,
+    "fall": 18.440766362999994,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "5KGs4UpLsbEfHCXEDGWNcYb3WsLUvcBJSGzoTTvkpump": {
+  "tx": "8NojLeCjPSF7UPrYM6YhR7JKSqNWmEBgrnJWGWgKZCrUv2Kpc348Z1buqEQScDPzzVdNMHACM2zSfkpFFHPxm2a",
+  "t": 1789402359,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 210.441059211,
+  "removedQuote": 0.16030339100001356,
+  "share": 0.0007617495920284472,
+  "txs": [
+   {
+    "tx": "8NojLeCjPSF7UPrYM6YhR7JKSqNWmEBgrnJWGWgKZCrUv2Kpc348Z1buqEQScDPzzVdNMHACM2zSfkpFFHPxm2a",
+    "t": 1789402359,
+    "pre": 210.441059211,
+    "post": 210.28075582,
+    "fall": 0.16030339100001356,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "6UymExPNxsyZwWzaPVvgjWy315yjSSupB8CKFbyjUEp3": {
+  "tx": "KZ52TugQZL7eG2RixMKFNBner4e26fYewcNBNK1zqFtqWqBiuit1ZzFAvLJ4n12CwxAFtNsQtigDSktSv9DB33z",
+  "t": 1788880132,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 0.165029765,
+  "removedQuote": 0.159168873,
+  "share": 0.9644858489618524,
+  "txs": [
+   {
+    "tx": "KZ52TugQZL7eG2RixMKFNBner4e26fYewcNBNK1zqFtqWqBiuit1ZzFAvLJ4n12CwxAFtNsQtigDSktSv9DB33z",
+    "t": 1788880132,
+    "pre": 0.165029765,
+    "post": 0.005860892,
+    "fall": 0.159168873,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "3nkVw4JwdDLGM23Wzqpy2ptAPV5YgMnokEBgijDBpump": {
+  "tx": "dbakj9qQMcBoXtAgVyTgBjBJJQWqfPbjVDwM65d5JGgEZTotf3qShypVkBmT2LpyKYeVWzWZKiWPkXJU5RULNJF",
+  "t": 1789407803,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 423.035940007,
+  "removedQuote": 0.5628940270000271,
+  "share": 0.0013306056856320833,
+  "txs": [
+   {
+    "tx": "5dW8BnoJ7sFLJPpynSuLcDjbmidsrRLgRTgeUGQWkgc1GJpgzCy2Nn99gLU5Epca7W9mM8aXiJsiqXRCy2vg68GE",
+    "t": 1789402864,
+    "pre": 423.035940007,
+    "post": 422.860836665,
+    "fall": 0.17510334199999988,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "xZe68soCrCEihbKmv9WMxDKKE27yP7kj8RcrYPwgjKbyYsSdeR3vw95nVL1MHciqByvQuduTaYV3ZfjF145vAFv",
+    "t": 1789407475,
+    "pre": 544.976937133,
+    "post": 544.805729994,
+    "fall": 0.17120713899998918,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "dbakj9qQMcBoXtAgVyTgBjBJJQWqfPbjVDwM65d5JGgEZTotf3qShypVkBmT2LpyKYeVWzWZKiWPkXJU5RULNJF",
+    "t": 1789407803,
+    "pre": 643.522479219,
+    "post": 643.305895673,
+    "fall": 0.21658354600003804,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "8HKQfbm1Unb4aLcgrXCvP2DBLfk2wtcJ2AtR7grzpcvg": {
+  "tx": "1k6qcY4aTaL8AzgCq9XRDPRYovCq7L2BerzdCSAGsLd57aurDkDR2LMXhrYgCXkVVDXoCu4ZQZLauHbsvUSAG8x",
+  "t": 1786844209,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 8.955045578,
+  "removedQuote": 11.353420542,
+  "share": 1,
+  "txs": [
+   {
+    "tx": "dw5NUCmV9Tcso96TGqZkecLyvKRjXQq2GLUeHnxsBZ3vpEtZ8nrSUF315Xn1azTGGwkasrjA333g5fyNm7LaA1q",
+    "t": 1786841099,
+    "pre": 8.955045578,
+    "post": 7.895735063,
+    "fall": 1.059310515,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "51gQkKvDvPDGvKXKQHRxKHbSFv6fCo1s496wshJUdG6oCEqMTiXcn9MdfqXHDfe7FCpVQP75bE4oqPFJ4LwQb7Lf",
+    "t": 1786842670,
+    "pre": 9.431603569,
+    "post": 8.373385201,
+    "fall": 1.0582183680000004,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "4hSodHUuend64nMUPYnV3BMHHLfmRHEJ7XXnVfL4XWTQas1nVRD72vwAfohXGVGqkNef9RTFSMAG5xzAcgY6wi9K",
+    "t": 1786843851,
+    "pre": 19.395882257,
+    "post": 18.647564053,
+    "fall": 0.7483182040000003,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "1k6qcY4aTaL8AzgCq9XRDPRYovCq7L2BerzdCSAGsLd57aurDkDR2LMXhrYgCXkVVDXoCu4ZQZLauHbsvUSAG8x",
+    "t": 1786844209,
+    "pre": 19.314731583,
+    "post": 10.827158128,
+    "fall": 8.487573455,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "H22aquDouZNFyfykwnXmY5Y9z5sMQtLFy5tUKR99pump": {
+  "tx": "5danb16bYHRj4rJYyg5gSabphgZVcabqhfPZMDqPGpkWZYqGuVeHDCQoK4imkDn7yH5PhPGQZ1hTRxK3djogpX8k",
+  "t": 1789439081,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 344.963053557,
+  "removedQuote": 0.18740841999999702,
+  "share": 0.000543270991103488,
+  "txs": [
+   {
+    "tx": "5danb16bYHRj4rJYyg5gSabphgZVcabqhfPZMDqPGpkWZYqGuVeHDCQoK4imkDn7yH5PhPGQZ1hTRxK3djogpX8k",
+    "t": 1789439081,
+    "pre": 344.963053557,
+    "post": 344.775645137,
+    "fall": 0.18740841999999702,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "6rHkNb7HCtkpvdnVJsBCZHH5dw3AndqEjfmbEGhooR7t": {
+  "tx": "5erKvpq2btc9xA4PKs8us7BM5qv2rpVQE1etAKXvJE3vYo8YdGUwsAU4a4W1fnnJyKHS4D41hdBksXmkwV51xVTR",
+  "t": 1789596053,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 204.959924044,
+  "removedQuote": 42.30531106999999,
+  "share": 0.20640772222826376,
+  "txs": [
+   {
+    "tx": "5erKvpq2btc9xA4PKs8us7BM5qv2rpVQE1etAKXvJE3vYo8YdGUwsAU4a4W1fnnJyKHS4D41hdBksXmkwV51xVTR",
+    "t": 1789596053,
+    "pre": 204.959924044,
+    "post": 162.654612974,
+    "fall": 42.30531106999999,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "FZrn97qRKda2SEvWVw1EKkeku6LUs3NJxDPz7xyg2cra": {
+  "tx": "2vRBsZAuAMfSuL8x5jguLbAv9yquxiUt181CLQM4GD9TGWUrhooVECRvEgPucRC5PNNjrRu3Lr9WFMb56fnLGf9w",
+  "t": 1789522593,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 69.709254006,
+  "removedQuote": 0.3543104949999929,
+  "share": 0.00508268952310832,
+  "txs": [
+   {
+    "tx": "2vRBsZAuAMfSuL8x5jguLbAv9yquxiUt181CLQM4GD9TGWUrhooVECRvEgPucRC5PNNjrRu3Lr9WFMb56fnLGf9w",
+    "t": 1789522593,
+    "pre": 69.709254006,
+    "post": 69.354943511,
+    "fall": 0.3543104949999929,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "7qVyANei9jYf173z4FBKcmKp3nXDDBKiXAWh7aT2perk": {
+  "tx": "4JmeViTcr7bF25jZ2bPcshHL3C2htTpRSWVYxVyLDmfZFuXYuuSruZLPEBRVCnKw24SWytZoFNmWG8XQz1Z9q1jA",
+  "t": 1789702788,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 485.284064266,
+  "removedQuote": 0.1833206969999992,
+  "share": 0.00037775956496176056,
+  "txs": [
+   {
+    "tx": "4JmeViTcr7bF25jZ2bPcshHL3C2htTpRSWVYxVyLDmfZFuXYuuSruZLPEBRVCnKw24SWytZoFNmWG8XQz1Z9q1jA",
+    "t": 1789702788,
+    "pre": 485.284064266,
+    "post": 485.100743569,
+    "fall": 0.1833206969999992,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "DgAEy7sL4FWyqguDvYA5a3YzE2VnhTeL5iEjCi79pump": {
+  "tx": "3MD5Q2ioPj3Y6JUw6d7ZV8sutadZe3UgbfT1fMKwZRkfRHqgxkZHgVAEGaGm9VcwDo7yikNQJqDqcnQwgQqjzwWM",
+  "t": 1789867251,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 230.931042465,
+  "removedQuote": 0.0771399239999937,
+  "share": 0.0003340387813461027,
+  "txs": [
+   {
+    "tx": "3MD5Q2ioPj3Y6JUw6d7ZV8sutadZe3UgbfT1fMKwZRkfRHqgxkZHgVAEGaGm9VcwDo7yikNQJqDqcnQwgQqjzwWM",
+    "t": 1789867251,
+    "pre": 230.931042465,
+    "post": 230.853902541,
+    "fall": 0.0771399239999937,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "GgT4FpomaanrjKCvSeQzix8TiPXNQKWwfAANFm8282Vf": {
+  "tx": "4q9WkofgRXPb1E1DDKPRJuQCrkFVRazdb8H62EhcEaaN1pVy4hQ3cMNRU5fmTQDifCCaFjgEe9EEhWLHWyzvWPJZ",
+  "t": 1789946538,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 97.988416192,
+  "removedQuote": 0.06060886900000639,
+  "share": 0.0006185309586109489,
+  "txs": [
+   {
+    "tx": "4q9WkofgRXPb1E1DDKPRJuQCrkFVRazdb8H62EhcEaaN1pVy4hQ3cMNRU5fmTQDifCCaFjgEe9EEhWLHWyzvWPJZ",
+    "t": 1789946538,
+    "pre": 97.988416192,
+    "post": 97.927807323,
+    "fall": 0.06060886900000639,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "8e1sqPsXchqMoY4oVBME9Fq2WZasicG162GkDoACuSWs": {
+  "tx": "3P2EG9vhugvbWUaYYX9fNRnEDrkQo5Ww7WwoZoZyTeZiSzp8j9gYTVuZetDJLikpfEueG8NBWywYSTUUsmc1G8ya",
+  "t": 1788722590,
+  "quote": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+  "preQuote": 114835.099928,
+  "removedQuote": 387.8310419999907,
+  "share": 0.0033772865808725325,
+  "txs": [
+   {
+    "tx": "3P2EG9vhugvbWUaYYX9fNRnEDrkQo5Ww7WwoZoZyTeZiSzp8j9gYTVuZetDJLikpfEueG8NBWywYSTUUsmc1G8ya",
+    "t": 1788722590,
+    "pre": 114835.099928,
+    "post": 114447.268886,
+    "fall": 387.8310419999907,
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+   }
+  ]
+ },
+ "FvMLDEUDKUr9C34e8Nynz5Aqfdk34a2RBKQxygLpfomo": {
+  "tx": "62CEsbiTGKEVoiguMcJKZVziasVaESEjxmTrbBzC7t2vmtpuXC1agxoRWuHNvjv9yUUA4GvG2AQWfYxemckc6X6M",
+  "t": 1789998942,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 615.84538127,
+  "removedQuote": 2.485515644999964,
+  "share": 0.004035941034215957,
+  "txs": [
+   {
+    "tx": "3e7DtKEkvGjy3uPvyR4JBcHFAdVT6GL8EJgg4hRBtMMpC7TSKbLyhombzMYNcL2GJkMANXBbtRBgxAf4PkUP13jy",
+    "t": 1789997490,
+    "pre": 615.84538127,
+    "post": 615.260153051,
+    "fall": 0.5852282189999869,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "b7t4ugHE4YG1VhbPgpu62h17QBvzHNyEmGiduiVvGCofuoiQK3igj49GgKYs2n9GuaVVb4kA9ZCkqei28TqZW2u",
+    "t": 1789997572,
+    "pre": 588.503095459,
+    "post": 588.240280054,
+    "fall": 0.26281540499996936,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "62CEsbiTGKEVoiguMcJKZVziasVaESEjxmTrbBzC7t2vmtpuXC1agxoRWuHNvjv9yUUA4GvG2AQWfYxemckc6X6M",
+    "t": 1789998942,
+    "pre": 688.281850002,
+    "post": 686.644377981,
+    "fall": 1.6374720210000078,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "2Lt9MAeEdVyVCviZnEsDj9H3qn8KGjExaGud6yHT5ekj": {
+  "tx": "2ApM7xvHQKx4iKbVhXwXnk3c7QyaT6xcX1pUDCp4NR7RUvzrcFcyQULootCDUfFigToDEFeiM7qKDxfDjVKQdLJj",
+  "t": 1788994267,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 19.079454292,
+  "removedQuote": 4.957778860000001,
+  "share": 0.2598490912855298,
+  "txs": [
+   {
+    "tx": "2t1VD7eqZiUZsgTxyC8MLBgbVBBy1pf6ebFg68kcPygDgHeoQaGtNJ2eEmJxhzqp7SKDkE22XgBL6oFt7Cb1wUkK",
+    "t": 1788994066,
+    "pre": 19.079454292,
+    "post": 16.506542615,
+    "fall": 2.5729116770000005,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "2ApM7xvHQKx4iKbVhXwXnk3c7QyaT6xcX1pUDCp4NR7RUvzrcFcyQULootCDUfFigToDEFeiM7qKDxfDjVKQdLJj",
+    "t": 1788994267,
+    "pre": 13.565053079,
+    "post": 11.180185896,
+    "fall": 2.384867183000001,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "WoTFwY5jbc16fjspn31Rm7zZjXWekQbj728ug8V7uCW": {
+  "tx": "2KEKrbGD1GMqYxAvEFJaY7AXWN5hYRm1xpGMYC3UK66nutkTnqqggQbHZSQSNgTAkmP8bjpSkwmLkCKfxbE4JtDj",
+  "t": 1789575561,
+  "txs": [
+   {
+    "tx": "2KEKrbGD1GMqYxAvEFJaY7AXWN5hYRm1xpGMYC3UK66nutkTnqqggQbHZSQSNgTAkmP8bjpSkwmLkCKfxbE4JtDj",
+    "t": 1789575561,
+    "error": "transaction not readable"
+   }
+  ],
+  "error": "transaction not readable"
+ },
+ "8SqYfYNm3g7TQJmm7EaxYJcDV9f5G3Y7t92DzbUQKFws": {
+  "tx": "LTG5HTw35DENbdRK9BXZCNHcsqmhNwroQBaW9Bifhg1CBMn6eQHm32sWYByX1eaNdZmEyoSQhCoFLNo2mNejGsY",
+  "t": 1789908873,
+  "txs": [
+   {
+    "tx": "LTG5HTw35DENbdRK9BXZCNHcsqmhNwroQBaW9Bifhg1CBMn6eQHm32sWYByX1eaNdZmEyoSQhCoFLNo2mNejGsY",
+    "t": 1789908873,
+    "error": "transaction not readable"
+   }
+  ],
+  "error": "transaction not readable"
+ },
+ "ATqKVVa4h5WqjAMqJdG3mjtWXsW5SshyyUY7dXdvSvRs": {
+  "tx": "3hg5nUz5ctdm7AfgRH7uvjKDd89LhwoLwzpgtjnzNYcbRHrtVRXH3FUeyCwfoQsmGRh385wiWgx9xQXBGcy88AcD",
+  "t": 1790340769,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 0.341478944,
+  "removedQuote": 0.09737105600000001,
+  "share": 0.2851451244970466,
+  "txs": [
+   {
+    "tx": "3hg5nUz5ctdm7AfgRH7uvjKDd89LhwoLwzpgtjnzNYcbRHrtVRXH3FUeyCwfoQsmGRh385wiWgx9xQXBGcy88AcD",
+    "t": 1790340769,
+    "pre": 0.341478944,
+    "post": 0.244107888,
+    "fall": 0.09737105600000001,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "2Ngvnnkwrwq5u4RYV5WYKJ2wiQoEkKaVCc4LuuhYSTNK": {
+  "tx": "3L6P6FtATg7nQZydvQeMEK5p9EcgaHR4jVELAkrnC5DgzQfHDx8hBWh1NDEicGiis2YBPSqyH2k97exT8t2vrCH2",
+  "t": 1790286179,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 0.30308369,
+  "removedQuote": 0.005202395000000026,
+  "share": 0.01716487944303445,
+  "txs": [
+   {
+    "tx": "3L6P6FtATg7nQZydvQeMEK5p9EcgaHR4jVELAkrnC5DgzQfHDx8hBWh1NDEicGiis2YBPSqyH2k97exT8t2vrCH2",
+    "t": 1790286179,
+    "pre": 0.30308369,
+    "post": 0.297881295,
+    "fall": 0.005202395000000026,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "CMuvWQ6qQbSt7NUQdPGcVKCoDgETieuqS68qu6BaeVgR": {
+  "tx": "48dCsXb2Fs2V5a1C3418myj27Xr8VEnV9AyWfEWgD19cf7zwKDPWZ61yihvsNnK2Egmy6ujwuSpc6iJs8rpnZ7dW",
+  "t": 1790392480,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 272.496077791,
+  "removedQuote": 1.7741983000000232,
+  "share": 0.006510913163898102,
+  "txs": [
+   {
+    "tx": "48dCsXb2Fs2V5a1C3418myj27Xr8VEnV9AyWfEWgD19cf7zwKDPWZ61yihvsNnK2Egmy6ujwuSpc6iJs8rpnZ7dW",
+    "t": 1790392480,
+    "pre": 272.496077791,
+    "post": 270.721879491,
+    "fall": 1.7741983000000232,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "QrevJp2pxTYFe39SiZfGJ3koUffLtuSNdxLf2ymV8Y5": {
+  "tx": "5ktMLEeUVB7qagzQnnZJ2HmB6vpWJWok5DC99b5sCXbrt8PYkW7H3QCGcNdtizTvx4kTh443bsFW7aJwZbwnpR23",
+  "t": 1790170078,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 241.751597839,
+  "removedQuote": 20.714197909999996,
+  "share": 0.0856838097252002,
+  "txs": [
+   {
+    "tx": "Bkg7SRaot9VGHD719wYtHR46LsG4s8QC7kicK8KRVwhURefPvHnYkC1mQTAVGRHk7vnVQQRvJv9rphJsPXeknBg",
+    "t": 1790168701,
+    "pre": 241.751597839,
+    "post": 241.03330126,
+    "fall": 0.7182965789999969,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "LhWyP8ZQMaxm3wnmhFRZpu2eUhhRFyqmgVwiDfrWLCE7coLwpn9qHfgk9q3MHeXwm5jjkc5bLJp6hFge6YVeRJb",
+    "t": 1790169917,
+    "pre": 267.900794841,
+    "post": 267.043328638,
+    "fall": 0.8574662030000013,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "5ktMLEeUVB7qagzQnnZJ2HmB6vpWJWok5DC99b5sCXbrt8PYkW7H3QCGcNdtizTvx4kTh443bsFW7aJwZbwnpR23",
+    "t": 1790170078,
+    "pre": 253.393477516,
+    "post": 234.255042388,
+    "fall": 19.138435127999998,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "DRKGYsGALqr5p2aTcGLK9zqiPB5wk7JV78bJv4mPpump": {
+  "tx": "5tVVkWBK4VdKFANeCUDJvQ2Y21uADi7rivEpXYLxXYp8ZrjFvYz4QM3inV1qwYeaTatmuN8zRxeWV3ha8WFJ6zRw",
+  "t": 1790594168,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 69.879578209,
+  "removedQuote": 0.06474837199999683,
+  "share": 0.0009265707329592567,
+  "txs": [
+   {
+    "tx": "5tVVkWBK4VdKFANeCUDJvQ2Y21uADi7rivEpXYLxXYp8ZrjFvYz4QM3inV1qwYeaTatmuN8zRxeWV3ha8WFJ6zRw",
+    "t": 1790594168,
+    "pre": 69.879578209,
+    "post": 69.814829837,
+    "fall": 0.06474837199999683,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "6UTgBWACzB1zX2GA2uEvVn6325XE99wNvkVTXv5qpump": {
+  "tx": "QPeHQGPuQCfdpPVY8B9fTmKcMbQfXiG6rz3ZfeEhT9kfvhFFvHXNDQyudBcHmBb3qKUhbDJj2CT8SwqaiBZkfJS",
+  "t": 1790495267,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 231.816727392,
+  "removedQuote": 0.5346087479999824,
+  "share": 0.0023061698524281375,
+  "txs": [
+   {
+    "tx": "QPeHQGPuQCfdpPVY8B9fTmKcMbQfXiG6rz3ZfeEhT9kfvhFFvHXNDQyudBcHmBb3qKUhbDJj2CT8SwqaiBZkfJS",
+    "t": 1790495267,
+    "pre": 231.816727392,
+    "post": 231.282118644,
+    "fall": 0.5346087479999824,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "5kcJz9yt7y2xdYccwnkU2mDS3x8zBNQiYtPk6DPWBiZr": {
+  "tx": "5euobyujxQGLrKxtFVEVY1KVGQRq2RoWiVZLzE8CXPuaDnMy1X15CVo7uN3EGVEdrNfPaW8EgA289XixnrQLi4kh",
+  "t": 1790438095,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 180.380305689,
+  "removedQuote": 0.12258434299999976,
+  "share": 0.0006795882872676339,
+  "txs": [
+   {
+    "tx": "5euobyujxQGLrKxtFVEVY1KVGQRq2RoWiVZLzE8CXPuaDnMy1X15CVo7uN3EGVEdrNfPaW8EgA289XixnrQLi4kh",
+    "t": 1790438095,
+    "pre": 180.380305689,
+    "post": 180.257721346,
+    "fall": 0.12258434299999976,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "HaYRgD7rjwj1AwoWjafokj4196sufYm4vKFamLZVpump": {
+  "tx": "2gKWUjc2Pd8yvA79cGX6mt4t2CGWdkfTJ7tr7ztoVK9SSjtx13mtQCGziUtHvjDDWVrfx7wAErVaQJEZkoT8WkSK",
+  "t": 1790160208,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 346.432202493,
+  "removedQuote": 0.006962263999980678,
+  "share": 0.00002009704626151594,
+  "txs": [
+   {
+    "tx": "2gKWUjc2Pd8yvA79cGX6mt4t2CGWdkfTJ7tr7ztoVK9SSjtx13mtQCGziUtHvjDDWVrfx7wAErVaQJEZkoT8WkSK",
+    "t": 1790160208,
+    "pre": 346.432202493,
+    "post": 346.425240229,
+    "fall": 0.006962263999980678,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "TTwA29nT5v7Vti9xdvYrhMnHxo7mXNbx8aLcFLjpump": {
+  "tx": "5FTxZNb8u5obXLW3gW3eUNTcD9shH2Gn3iEHfCERZtbrdCeWL8XMC1r2rcxskNbjrwmimScNXwAsvmWt6wbsQCC1",
+  "t": 1790585196,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 32.986496262,
+  "removedQuote": 0.059503218999999774,
+  "share": 0.0018038659979946604,
+  "txs": [
+   {
+    "tx": "5FTxZNb8u5obXLW3gW3eUNTcD9shH2Gn3iEHfCERZtbrdCeWL8XMC1r2rcxskNbjrwmimScNXwAsvmWt6wbsQCC1",
+    "t": 1790585196,
+    "pre": 32.986496262,
+    "post": 32.926993043,
+    "fall": 0.059503218999999774,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "BM2k8mJUbMthHoioykyUm2NjMrXvLBYhoXruwYLpump": {
+  "tx": "3tU96DYrfXZdHycCc7jwRXTEqiCS3x1LHCQK1TLLBe1RBjZcDw2sWbk1b8r9scDczxXuRtabrvpLphLQF5jBaXSZ",
+  "t": 1790604722,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 422.830816417,
+  "removedQuote": 0.11974527500004228,
+  "share": 0.0002831990251201282,
+  "txs": [
+   {
+    "tx": "5xGGqf2Zidq6aBLHQFc6wh1sXXQmKPxsF8BmAeLCbF5yEu6PME2AEp7v7uMNBCwu9f5CcXBEbEkpyuQPwUYMrcEf",
+    "t": 1790584987,
+    "pre": 422.830816417,
+    "post": 422.820065656,
+    "fall": 0.010750760999997055,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "2aKsdUaeQK6UXAZ6DRR9SGpDhxnsKLfmt6jC2KgmnPfFRFfi76etgvPxxz6XNVBHLtXZHEFQrouaBfiGBmZCcP8w",
+    "t": 1790600164,
+    "pre": 322.380008979,
+    "post": 322.34085623,
+    "fall": 0.03915274900003851,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "3tU96DYrfXZdHycCc7jwRXTEqiCS3x1LHCQK1TLLBe1RBjZcDw2sWbk1b8r9scDczxXuRtabrvpLphLQF5jBaXSZ",
+    "t": 1790604722,
+    "pre": 252.858245176,
+    "post": 252.788403411,
+    "fall": 0.06984176500000672,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "AP5YnCZRFHayveJ1zSSWeGpB1Hps4v8pLJ6ASmXLMD6M": {
+  "tx": "5D7VQSg9DNxp9fnQkUp2EPvPMxdxYEMxvCgbp6aV2wJwVWYsw8kJVMkF1aiW1UCfsPXxS8thtrEUyXX6mkYaczs4",
+  "t": 1790285461,
+  "quote": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+  "preQuote": 22.121263,
+  "removedQuote": 0.9179069999999996,
+  "share": 0.04149433059043688,
+  "txs": [
+   {
+    "tx": "5D7VQSg9DNxp9fnQkUp2EPvPMxdxYEMxvCgbp6aV2wJwVWYsw8kJVMkF1aiW1UCfsPXxS8thtrEUyXX6mkYaczs4",
+    "t": 1790285461,
+    "pre": 22.121263,
+    "post": 21.203356,
+    "fall": 0.9179069999999996,
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+   }
+  ]
+ },
+ "5PiBn5JdjJDnRGziiSfsu2affgBR3DyTTCR3CHpcode": {
+  "tx": "2zmTAKvUB36GeQ1L8puyvRHibkQApTb7S7Y2QJzxFYsUexN5S7hZcPeZ6qmdsZAyUJdp1gX6WNHcAodPDps82aX5",
+  "t": 1789996255,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 104.893495546,
+  "removedQuote": 1.943478361000004,
+  "share": 0.01852811130836717,
+  "txs": [
+   {
+    "tx": "2zmTAKvUB36GeQ1L8puyvRHibkQApTb7S7Y2QJzxFYsUexN5S7hZcPeZ6qmdsZAyUJdp1gX6WNHcAodPDps82aX5",
+    "t": 1789996255,
+    "pre": 104.893495546,
+    "post": 102.950017185,
+    "fall": 1.943478361000004,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "DVdVsMUC8RyZcWtd6jn7BnyTd7dHEh7k4C5zsM9PCMtd": {
+  "tx": "4BsPvEP8G4j87pFoqrputvb4xqZVmrQTgFq6podprnQWVBKn6CV2qzUVEtzSMWoyiFRbStHLPaW9raGtt6QphNMu",
+  "t": 1790326826,
+  "quote": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+  "preQuote": 83836.894043,
+  "removedQuote": 245.2684569999983,
+  "share": 0.0029255432205563337,
+  "txs": [
+   {
+    "tx": "4j2m22EjtzzNrNH7L43yYMnud9e1peqzmxPbFEec77KXgC1TtJJtJoJBDpoogp3eDsSKFgCwv7ymBuV4AgyLtqbm",
+    "t": 1790266834,
+    "pre": 83836.894043,
+    "post": 83759.964445,
+    "fall": 76.92959799998789,
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+   },
+   {
+    "tx": "2kTqRCaJd7VX1jmRJ9PyPzm7ZxTmRFAgcZSWtKDGTynBVZ8MXXe4SZH1FA88eKZtdP4bfY1maSvsaK6pcqYXS9UT",
+    "t": 1790270991,
+    "pre": 83890.068012,
+    "post": 83807.546169,
+    "fall": 82.52184300000954,
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+   },
+   {
+    "tx": "4BsPvEP8G4j87pFoqrputvb4xqZVmrQTgFq6podprnQWVBKn6CV2qzUVEtzSMWoyiFRbStHLPaW9raGtt6QphNMu",
+    "t": 1790326826,
+    "pre": 88366.185945,
+    "post": 88280.368929,
+    "fall": 85.81701600000088,
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+   }
+  ]
+ },
+ "2KfbhUBYFMUoJgocJ8Wh2SEuuizuw1Bi7SK4Q5FER47H": {
+  "tx": "4qdjNQrBdTNPFGxEtmji58n6nLGfGnkEVxhYsnFJnzvtX99uHwGpp6dmk5gzAYPZDnzpU2v89bsiP5d6d1fm1aSx",
+  "t": 1790719291,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 0.536528343,
+  "removedQuote": 0.5204176269999999,
+  "share": 0.9699722927778299,
+  "txs": [
+   {
+    "tx": "4qdjNQrBdTNPFGxEtmji58n6nLGfGnkEVxhYsnFJnzvtX99uHwGpp6dmk5gzAYPZDnzpU2v89bsiP5d6d1fm1aSx",
+    "t": 1790719291,
+    "pre": 0.536528343,
+    "post": 0.016110716,
+    "fall": 0.5204176269999999,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "B2or5WpZMW1MYzKqyicAzXTpgb6Rp4Bsc9vkRxn5LiDN": {
+  "tx": "39KzXKi6B5UAwM4Zf644nCPVPyXkSWVxTDC9fdni9DikJ33yznCAKpdYWtN1jNpxHFAk12k9RUafrDERnzdjkpbW",
+  "t": 1788739252,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 4.178844633,
+  "removedQuote": 1.9063746349999997,
+  "share": 0.4561965812142219,
+  "txs": [
+   {
+    "tx": "39KzXKi6B5UAwM4Zf644nCPVPyXkSWVxTDC9fdni9DikJ33yznCAKpdYWtN1jNpxHFAk12k9RUafrDERnzdjkpbW",
+    "t": 1788739252,
+    "pre": 4.178844633,
+    "post": 2.272469998,
+    "fall": 1.9063746349999997,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "AcgB3riCTGBzQ626TRmEm1f6ikeFvxi4mL36piDXV6ug": {
+  "tx": "26b1wXYuvy6WQrupb1mkwbVoYDZyR3jZonm5ZaJQkdESWKnogvDr4CxvJSsPbv9tBbSAJbENE4v74VzVEDmQN2vh",
+  "t": 1790811589,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 653.438576997,
+  "removedQuote": 18.042392846999974,
+  "share": 0.02761145956505535,
+  "txs": [
+   {
+    "tx": "5MeKFhVjaq2f2Vq6RQaJPWcd8mvwPUG7wsh21oFoPVvbJoqJ3ox8uw6wvHqankg3ZzxyfY2aDQ9BYRTvqBFRUPqR",
+    "t": 1790811463,
+    "pre": 653.438576997,
+    "post": 651.884479267,
+    "fall": 1.5540977300000804,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "26b1wXYuvy6WQrupb1mkwbVoYDZyR3jZonm5ZaJQkdESWKnogvDr4CxvJSsPbv9tBbSAJbENE4v74VzVEDmQN2vh",
+    "t": 1790811589,
+    "pre": 716.668830162,
+    "post": 700.180535045,
+    "fall": 16.488295116999893,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "3W3K5i4T2vARM1UzJHh48dw4uNhjtg3Wk8GS2inmNUZV": {
+  "tx": "5tc2hHyinRWgT7g69JY91sH8zVyuSJrunqeX4XYZ6PeLWBF9dc7Vyfgj6SvfZU5RbE91DSYr1wPadfGmb5aXYpEg",
+  "t": 1789762459,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 700.916618256,
+  "removedQuote": 38.23018406500006,
+  "share": 0.05454312691304605,
+  "txs": [
+   {
+    "tx": "4MqugUfDayvMqYQJB3UuEm5YVvRYBbbimUcAUtXgfgckWmxCMTPooiEnX5XZz9W6VHUKu2V2mJZR3sckYUZHYAjd",
+    "t": 1789681902,
+    "pre": 700.916618256,
+    "post": 698.727324945,
+    "fall": 2.1892933110000286,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "5tnmqYH4ezrz38MWeNHhLUherUqo35JqbaLY6EYsbEZzYor6CDHS4vJsdV8rb5fZz2dojW56oJPGhEgw1sSei1he",
+    "t": 1789682382,
+    "pre": 894.096919826,
+    "post": 888.832237807,
+    "fall": 5.26468201900002,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "2ziAtmEahxdb7wb85Ws4Ca5LHZBUy9ufHYECAc4s5xqT2sg57JSVQcwSVjyvL2PpHE44MaVSgSCH1sQJr5xazaVy",
+    "t": 1789682733,
+    "pre": 968.388674062,
+    "post": 964.075218908,
+    "fall": 4.313455153999939,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "4XbTgFr9xyEpG8tmHrkxpJVd89a82TeG5ecS5KKrWGXsJJ9UCHPiqmPwK7CCVMiSNTRBEQKJiRgtPLBtxNMkG6cS",
+    "t": 1789683751,
+    "pre": 1054.924573099,
+    "post": 1049.982511729,
+    "fall": 4.942061370000147,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "3Bpce97NxdjUwYUnzJK8UW3NNP1EtkRCRiEomVXpBnHy2e9TivX61WgVZJyLGLfuqejS9YUXcHiiqHbV7r1dyBe1",
+    "t": 1789683805,
+    "pre": 1071.33014628,
+    "post": 1066.051113444,
+    "fall": 5.279032835999942,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "2ZYS3g4rGYobSsAa57d4GUmJQxnNm9fZuhbcvsDrfN5VhMkqxL2KuE857TxLtFzMhVKQb2hioEWPAihFTiUdyQfP",
+    "t": 1789724780,
+    "pre": 281.52524273,
+    "post": 276.637097868,
+    "fall": 4.88814486199999,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "5tc2hHyinRWgT7g69JY91sH8zVyuSJrunqeX4XYZ6PeLWBF9dc7Vyfgj6SvfZU5RbE91DSYr1wPadfGmb5aXYpEg",
+    "t": 1789762459,
+    "pre": 344.589133237,
+    "post": 333.235618724,
+    "fall": 11.353514512999993,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "8oMvxgcBJtDGNSc8kogCEEFxSvvi7x6jHRfSWaiWpump": {
+  "tx": "22ebyCgtku64KciR1wDYt7YxEpyh2NhNaDPJu86eGbP85XAkggmNDXsijvjNpt2BjiwpF2vkSBWFxTvHVMb9Wvdj",
+  "t": 1790913465,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 302.811107785,
+  "removedQuote": 0.3083663529999967,
+  "share": 0.001018345579379938,
+  "txs": [
+   {
+    "tx": "22ebyCgtku64KciR1wDYt7YxEpyh2NhNaDPJu86eGbP85XAkggmNDXsijvjNpt2BjiwpF2vkSBWFxTvHVMb9Wvdj",
+    "t": 1790913465,
+    "pre": 302.811107785,
+    "post": 302.502741432,
+    "fall": 0.3083663529999967,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "46YzZrL66v9Ddo4zxFxwTXCe3i34gGjWNyiHSdE6swap": {
+  "tx": "2ginG4rcB9YB958R7nUEoRfwRdrXayLu6UEVR2sTsCeiDKqvkHUrfVGkFLYWud5TatpbWT8sCBmA2kRc5VPgPQPr",
+  "t": 1791091236,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 208.695278407,
+  "removedQuote": 5.590964124000067,
+  "share": 0.02679008440764291,
+  "txs": [
+   {
+    "tx": "4mahpoFyDfbse6227pGPsWmCdoDSwLPkgmf2t4CzMm7Ndbc41dToGWDvYmKQ1pRbfdWAddK1t4RHDp726kXPYvUy",
+    "t": 1790992445,
+    "pre": 208.695278407,
+    "post": 207.36791195,
+    "fall": 1.3273664569999823,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "3jHnLsEHtd5JocuSavocuQpPpNsjkDjiheWw8tkdjT2aRx3YvdKzeCXv6UoNHh9awKL8yT1QoHGL7Bo4EmdLdP1a",
+    "t": 1790993491,
+    "pre": 249.304531214,
+    "post": 249.164025975,
+    "fall": 0.14050523900002077,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "5RvFmLjohfcrMWcp9VPtKfEDycHjFe1qGK83cvzC761ghAaH7LZ3BrAXQtAgDLhkGDo5fbaxzFPQ2y37sU6u1yY1",
+    "t": 1790994386,
+    "pre": 259.621727381,
+    "post": 258.592267275,
+    "fall": 1.0294601060000446,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "4mTEHMBqAZkiKRRwhz6vkVGxdGxhX4wMtmPPY5r2euwjoxVZvgzaWmoMwwEY2igf8Jq7ZNRZZJrEYk1ZFPipubJy",
+    "t": 1790994855,
+    "pre": 261.551384334,
+    "post": 261.315113099,
+    "fall": 0.2362712350000038,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "Xb5t9ZWhDL8s62MrAPCjK99j4zJuGxgyWASQ3u8i2iWcY1ToJ3KdZsEtfTJQGJmhrz2WPEB8BAxQ2ii6JVGYBaS",
+    "t": 1791010736,
+    "pre": 234.418962551,
+    "post": 234.152273488,
+    "fall": 0.26668906300000117,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "3ATGjyWwT8iu7WQ2hB57rBrbQxrbA5E6oVkSkmftSWqiJHxUdRRHkVtyFUZxh9Au4fywM5ZnaD1m9rFq3w3PecAe",
+    "t": 1791030585,
+    "pre": 163.543666804,
+    "post": 163.069866105,
+    "fall": 0.47380069900000876,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "2ginG4rcB9YB958R7nUEoRfwRdrXayLu6UEVR2sTsCeiDKqvkHUrfVGkFLYWud5TatpbWT8sCBmA2kRc5VPgPQPr",
+    "t": 1791091236,
+    "pre": 175.480738709,
+    "post": 173.363867384,
+    "fall": 2.1168713250000053,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "HmkiLg8BQnXMexzKJYFsMjbq82sFcqFXXfJ78CYypump": {
+  "tx": "58SZLmVhbkVGvfxcqFU41PCteTCi1ixXkUnyQ2ALgE5emuTUQvXtRGsCrMB1Qc1CAi8y94bxFoji77UgppdR5vCz",
+  "t": 1791060780,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 158.665385345,
+  "removedQuote": 0.08111718600000017,
+  "share": 0.0005112468975108842,
+  "txs": [
+   {
+    "tx": "58SZLmVhbkVGvfxcqFU41PCteTCi1ixXkUnyQ2ALgE5emuTUQvXtRGsCrMB1Qc1CAi8y94bxFoji77UgppdR5vCz",
+    "t": 1791060780,
+    "pre": 158.665385345,
+    "post": 158.584268159,
+    "fall": 0.08111718600000017,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "H7wJ1wbbdu4ZCom6yegVaJxWBvdjLQ3NaNZbJsb8vAni": {
+  "tx": "4u7HWxJ85954GCXLM7JyroRkzkC6FDZpZTnXTpg5GpS1wpUJ7MXvhPFEqm2pX9HtDyaShzrHY4u3QcwjfHo19CLk",
+  "t": 1791142188,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 607.228224305,
+  "removedQuote": 1.850814464999985,
+  "share": 0.003047971736027793,
+  "txs": [
+   {
+    "tx": "4u7HWxJ85954GCXLM7JyroRkzkC6FDZpZTnXTpg5GpS1wpUJ7MXvhPFEqm2pX9HtDyaShzrHY4u3QcwjfHo19CLk",
+    "t": 1791142188,
+    "pre": 607.228224305,
+    "post": 605.37740984,
+    "fall": 1.850814464999985,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "26d5rwV5emnGJSzr5CKpgq66LmYqqddk33ybUMioYLTU": {
+  "tx": "Q67KwekipF4cBK8xbYfd4C99bSSyBi7xYT4PAnHwdpRxpRFEt3PHd6WLzXt9E2UHJd6gXN8vie7Q9pvWBnd1Q79",
+  "t": 1789997342,
+  "quote": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+  "preQuote": 11947.557007,
+  "removedQuote": 4976.424817000003,
+  "share": 0.4165223747486073,
+  "txs": [
+   {
+    "tx": "35n83d9miMC1RAcCP7xqRLQYFxzwxHrgaf1oruZv9g3uDwxFv6GVwxuwHScimt4KKda6U1c5UapTF1gefk3DWVuA",
+    "t": 1789942039,
+    "pre": 11947.557007,
+    "post": 11858.860007,
+    "fall": 88.69700000000012,
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+   },
+   {
+    "tx": "LHDHoHfBvem3JPfbNZg7sr8PkeTpYk6KgTxu4GE7GooCC7cwGxXyqWr8khEKqX5aVHP8oP9ffabEdG31Fku2962",
+    "t": 1789952562,
+    "pre": 16937.560548,
+    "post": 14965.567433,
+    "fall": 1971.9931150000011,
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+   },
+   {
+    "tx": "Q67KwekipF4cBK8xbYfd4C99bSSyBi7xYT4PAnHwdpRxpRFEt3PHd6WLzXt9E2UHJd6gXN8vie7Q9pvWBnd1Q79",
+    "t": 1789997342,
+    "pre": 20063.090903,
+    "post": 17147.356201,
+    "fall": 2915.7347020000016,
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+   }
+  ]
+ },
+ "DtUntDyWcRpzTVt8JiW8fXvUt3WDGGw6kdiD7fjNMFzJ": {
+  "tx": "3p6FA3aYWYvu1QmgzJ6e1j2yVyrWwtuaDhVEtDyKmgh9ZQ1qYfJM6YqhZpU4cUC3PfeU4bQ4KVNFxTxmTe5QuqqM",
+  "t": 1789085185,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 1.050089954,
+  "removedQuote": 1.333572056,
+  "share": 1,
+  "txs": [
+   {
+    "tx": "D22pHwJQWBr2WDDoyURpVNjiF2p3XUPEXQzvjaNSgvdhxxCQ3rUAddth3A5RFz5e1opY4FxtGsFY4rWn9rtaDSx",
+    "t": 1789084419,
+    "pre": 1.050089954,
+    "post": 1.033913473,
+    "fall": 0.01617648100000002,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "3p6FA3aYWYvu1QmgzJ6e1j2yVyrWwtuaDhVEtDyKmgh9ZQ1qYfJM6YqhZpU4cUC3PfeU4bQ4KVNFxTxmTe5QuqqM",
+    "t": 1789085185,
+    "pre": 1.362093271,
+    "post": 0.044697696,
+    "fall": 1.317395575,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "8qfyGBXhN43m8nWcLeTVZVdCVyH554F5gpEWFBAYpump": {
+  "tx": "2KM34fwNEz9p6Gj5mQ3vqLG2spx7wDXaxQEJGKGWxY357nn6HDKqLZ9AudPps4iRCX4SsdKwjDzZ324SpuARijcq",
+  "t": 1791221977,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 122.732794932,
+  "removedQuote": 0.0737330040000046,
+  "share": 0.0006007604083395665,
+  "txs": [
+   {
+    "tx": "2KM34fwNEz9p6Gj5mQ3vqLG2spx7wDXaxQEJGKGWxY357nn6HDKqLZ9AudPps4iRCX4SsdKwjDzZ324SpuARijcq",
+    "t": 1791221977,
+    "pre": 122.732794932,
+    "post": 122.659061928,
+    "fall": 0.0737330040000046,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "2AVjqmGbMqg7rSyHVv2deVdggsBgBtu1Bi69BUvE5WRv": {
+  "tx": "47RYpbXpuWy4Jv25ZM4WVmTxhPvQ198no94PhtDyonuTYmM6r4Cn2FWuoPy9vGkDbSbvTbSwtrNmPv1ZXHWm6BqP",
+  "t": 1791061059,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 849.476973644,
+  "removedQuote": 21.45300136500009,
+  "share": 0.02525436478045212,
+  "txs": [
+   {
+    "tx": "2LiZfVRvgB3xj1MBBPPWD59s7NHTKp2G7zNcEGhZHwNyxtJqaZ4t5vwM4xz43pDcTdAE4q4AWTcKwHPVw7Y4cs7Q",
+    "t": 1791055032,
+    "pre": 849.476973644,
+    "post": 843.555929748,
+    "fall": 5.921043896000015,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "2gFXHvCA6pZjd2WtvAAycXymBovPibxCDsrg2dRc6bFP7vdiYjMYz31KzUveyZP8Gre4LNcXzSZr9huo1YXprWyj",
+    "t": 1791055239,
+    "pre": 877.65295932,
+    "post": 875.738440571,
+    "fall": 1.9145187490000808,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "47RYpbXpuWy4Jv25ZM4WVmTxhPvQ198no94PhtDyonuTYmM6r4Cn2FWuoPy9vGkDbSbvTbSwtrNmPv1ZXHWm6BqP",
+    "t": 1791061059,
+    "pre": 769.004979675,
+    "post": 755.387540955,
+    "fall": 13.617438719999996,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "GYFLuEAZMDdpUsTmyGdHstuXQC3JB9ZqtZbfktpppump": {
+  "tx": "54sS7tPARUUuuTPHJVbfstHfgRA6csrCiy9Devyp9kZhiCfLR681rWBNFgoErPp8zgBULs1W6hzQGX7cd1K4ieXp",
+  "t": 1791274762,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 16.036590249,
+  "removedQuote": 0.020731967999999767,
+  "share": 0.0012927915272570214,
+  "txs": [
+   {
+    "tx": "54sS7tPARUUuuTPHJVbfstHfgRA6csrCiy9Devyp9kZhiCfLR681rWBNFgoErPp8zgBULs1W6hzQGX7cd1K4ieXp",
+    "t": 1791274762,
+    "pre": 16.036590249,
+    "post": 16.015858281,
+    "fall": 0.020731967999999767,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "EHwZjQen7jjfU3SVSHrpkWZCGqRRyTYq3gWbHQXojB3A": {
+  "tx": "22aNJ1sq4zPJv4ZypEoWqRTUFS4ZfsZRBp4sz4SbDCXHCqTRxWeAhGLSnUBvtraic1N9npq2yZH3bDDiBj3jikhi",
+  "t": 1791238984,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 148.630932634,
+  "removedQuote": 0.9279113500000165,
+  "share": 0.0062430567685730345,
+  "txs": [
+   {
+    "tx": "22aNJ1sq4zPJv4ZypEoWqRTUFS4ZfsZRBp4sz4SbDCXHCqTRxWeAhGLSnUBvtraic1N9npq2yZH3bDDiBj3jikhi",
+    "t": 1791238984,
+    "pre": 148.630932634,
+    "post": 147.703021284,
+    "fall": 0.9279113500000165,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "BQxzR4pLkDw46gzbrkRjFuUSsgvN5BhTWHh6EXUwf3F": {
+  "tx": "2pojSaT2V8wL9TDTWGo3JQ6dJoSAw7ZZRBu4zxhazLcuK9qTsGDNx7jZJfG1Rvoa6nCn9yeS2sU6M2Y5MU5pajkB",
+  "t": 1791301330,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 437.526521532,
+  "removedQuote": 8.468554089000122,
+  "share": 0.019355521716369246,
+  "txs": [
+   {
+    "tx": "5buyAtSyoWcVJRCGmnaQnL49HwgchRPKNKJ48nKZVasrJk99vZQk7wYfKhiW9ZpZDw1tfS2H1rWkRGuPzVMhUezu",
+    "t": 1791299180,
+    "pre": 437.526521532,
+    "post": 437.087364075,
+    "fall": 0.4391574570000216,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "ufQj8PYQecU6is1o2EQFPCUyZorX9vvMGy4FBJysMuoRnMiKHuMB4i3wKKYRHexQJKZYhgTTX7hG6HQnptatqPe",
+    "t": 1791299279,
+    "pre": 439.050404428,
+    "post": 437.940554246,
+    "fall": 1.1098501820000024,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "5jE2DsTxB3Fd8E4WZcdoVMWPUiZBjphHYiRYKqr4W3CdGSFrTbk3xYB3j3a6pL9ceyA5bJwLPmpBrSMUfn1yiqYT",
+    "t": 1791300401,
+    "pre": 720.594497583,
+    "post": 720.061696082,
+    "fall": 0.5328015009999945,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "4iWYkxKwd1DRLtvSU4wYz2mYjF9D5i5dsaL2MeMjc6L3tcCAFh48oo2p7d9xMYvhGhfVnoAY91NcnnDEXCT8z6JU",
+    "t": 1791301168,
+    "pre": 842.4046593,
+    "post": 842.103801258,
+    "fall": 0.3008580420000726,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "2pojSaT2V8wL9TDTWGo3JQ6dJoSAw7ZZRBu4zxhazLcuK9qTsGDNx7jZJfG1Rvoa6nCn9yeS2sU6M2Y5MU5pajkB",
+    "t": 1791301330,
+    "pre": 828.411533525,
+    "post": 822.325646618,
+    "fall": 6.085886907000031,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "8cp1WhUDxTbfX8nDe1kAB1ogPUyQvUSKgzFz365LbQyZ": {
+  "tx": "i2GT6zcNmCrg3NNYQZKDTev8wxVca1nRhVnbT3u7HphkWzBRhQCNKh7Rd9QkSdUhZN6HZjQA2yJhMQiNpEJ25uU",
+  "t": 1791342608,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 99.549789909,
+  "removedQuote": 0.05088424499999178,
+  "share": 0.000511143670383492,
+  "txs": [
+   {
+    "tx": "i2GT6zcNmCrg3NNYQZKDTev8wxVca1nRhVnbT3u7HphkWzBRhQCNKh7Rd9QkSdUhZN6HZjQA2yJhMQiNpEJ25uU",
+    "t": 1791342608,
+    "pre": 99.549789909,
+    "post": 99.498905664,
+    "fall": 0.05088424499999178,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "9Bgjx6N4g38ERqKzA3THJxHWKFTVY1FKaeftGryGpump": {
+  "tx": "4MX3AsgoRb1A3LkE4zpTmXe3K6aR9g3Qkt9Edfh7tNYfoG8UEk4EWXhnGfrvdNtYkNTW9qFKEcbdEJco2xWANPfN",
+  "t": 1791405237,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 331.260398449,
+  "removedQuote": 0.010040506999985155,
+  "share": 0.000030310013050144193,
+  "txs": [
+   {
+    "tx": "4MX3AsgoRb1A3LkE4zpTmXe3K6aR9g3Qkt9Edfh7tNYfoG8UEk4EWXhnGfrvdNtYkNTW9qFKEcbdEJco2xWANPfN",
+    "t": 1791405237,
+    "pre": 331.260398449,
+    "post": 331.250357942,
+    "fall": 0.010040506999985155,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "wsosWQDzBHibcjJefnfjd7VHQcReZQhhUNTxxgmEhar": {
+  "tx": "2XsZFh7EJZfaZ2vqLctmzPTSR5AxdUTnkpQEoshCBAShMCzCRZGxACuXThWudYVxWrGa9Q45cdLaefPw6zpmaLne",
+  "t": 1790326850,
+  "quote": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+  "preQuote": 36551.702801,
+  "removedQuote": 220.62532900000224,
+  "share": 0.006035979505555792,
+  "txs": [
+   {
+    "tx": "5b2Z7fCDmnnnbPATFyRH65ZKf3pSUpid4bghsoHpEUWoVC5x9PBH22q8njVh2h6hc733Bz7jUGV96M3isZEbTWjg",
+    "t": 1790247110,
+    "pre": 36551.702801,
+    "post": 36499.467852,
+    "fall": 52.23494899999787,
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+   },
+   {
+    "tx": "2KD1hG4wxdgTLd8J13iYUkm4Fws79dWBKu8UkRtQdAtNn8o8W6ZYc2A7EMrWEB2UkZw63Zjda3yPpPETbADunfov",
+    "t": 1790270824,
+    "pre": 36548.574989,
+    "post": 36465.855711,
+    "fall": 82.71927800000412,
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+   },
+   {
+    "tx": "2XsZFh7EJZfaZ2vqLctmzPTSR5AxdUTnkpQEoshCBAShMCzCRZGxACuXThWudYVxWrGa9Q45cdLaefPw6zpmaLne",
+    "t": 1790326850,
+    "pre": 37018.631528,
+    "post": 36932.960426,
+    "fall": 85.67110200000025,
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+   }
+  ]
+ },
+ "JCsKWhELRJ8MhEZjUDdCL49mntw8fx27bKAgCMgSGhcQ": {
+  "tx": "4ek7WYc4F3vraWXjGgYPtdvnu4mf3hNrwU8kLKYHn2YgCNKXztiCMXph3EiHNnr2XR3qxPBxkagUTayDVe56THxr",
+  "t": 1791236869,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 230.962310482,
+  "removedQuote": 2.519346127999995,
+  "share": 0.010908040029311795,
+  "txs": [
+   {
+    "tx": "4ek7WYc4F3vraWXjGgYPtdvnu4mf3hNrwU8kLKYHn2YgCNKXztiCMXph3EiHNnr2XR3qxPBxkagUTayDVe56THxr",
+    "t": 1791236869,
+    "pre": 230.962310482,
+    "post": 228.442964354,
+    "fall": 2.519346127999995,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "5A4aH4BMaZ66sw8qRA1hyB4TwxpvFRvv8eHwMFXsggan": {
+  "tx": "2au7uRXa2FeZ3h3EAP4Re3jvnd89NNEyC3NHbzVhNk1Cqwa4DUAMggRacMpGZejLjock7p8XJc6zhdyHC1D9WjEg",
+  "t": 1791552852,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 177.023115702,
+  "removedQuote": 0.009925507000019707,
+  "share": 0.000056068988282458344,
+  "txs": [
+   {
+    "tx": "2au7uRXa2FeZ3h3EAP4Re3jvnd89NNEyC3NHbzVhNk1Cqwa4DUAMggRacMpGZejLjock7p8XJc6zhdyHC1D9WjEg",
+    "t": 1791552852,
+    "pre": 177.023115702,
+    "post": 177.013190195,
+    "fall": 0.009925507000019707,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "2bHz7Uq8arFttDotBgGFsVKXxN2n7hM39Cktna69pump": {
+  "tx": "4taAgRMeeMQ6Z1ekcerCnB8mgEevV87x1hVKxPrkHoKDsAUaskfdWwRnGfbHod3z9Un39eSM11JkboALS3Xav19R",
+  "t": 1790974474,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 108.564572813,
+  "removedQuote": 0.04975882099999751,
+  "share": 0.00045833387182120584,
+  "txs": [
+   {
+    "tx": "4taAgRMeeMQ6Z1ekcerCnB8mgEevV87x1hVKxPrkHoKDsAUaskfdWwRnGfbHod3z9Un39eSM11JkboALS3Xav19R",
+    "t": 1790974474,
+    "pre": 108.564572813,
+    "post": 108.514813992,
+    "fall": 0.04975882099999751,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "FFPSq1ByV2XdPTj2UkSPRe14NoQydUkarBLeNfXd1gdj": {
+  "tx": "3ikWnwBgoGrSnWkFXYiqTHdnnxrvexrXqXNEGn9a39P6GqwcYvBUVRTVBb7hVHYssbadfYEkgZe9bZMxmXqVdk1c",
+  "t": 1791268067,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 83.83031264,
+  "removedQuote": 0.3156013140000056,
+  "share": 0.0037647636524430067,
+  "txs": [
+   {
+    "tx": "3ikWnwBgoGrSnWkFXYiqTHdnnxrvexrXqXNEGn9a39P6GqwcYvBUVRTVBb7hVHYssbadfYEkgZe9bZMxmXqVdk1c",
+    "t": 1791268067,
+    "pre": 83.83031264,
+    "post": 83.514711326,
+    "fall": 0.3156013140000056,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "9vHPLDY6wa9ZkNBNZoWcv2AABdiNj97tpHc3u56npump": {
+  "tx": "4ru8tJcvXkBSEypUQSt97K89NbXPC83aryLcw7mWucVM4pqmiFf7Diau6Kc9dYTo2KyxvtAYC9iyDQAi5tZQaMSs",
+  "t": 1791560224,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 326.983608381,
+  "removedQuote": 0.0447511259999942,
+  "share": 0.0001368604567720421,
+  "txs": [
+   {
+    "tx": "4ru8tJcvXkBSEypUQSt97K89NbXPC83aryLcw7mWucVM4pqmiFf7Diau6Kc9dYTo2KyxvtAYC9iyDQAi5tZQaMSs",
+    "t": 1791560224,
+    "pre": 326.983608381,
+    "post": 326.938857255,
+    "fall": 0.0447511259999942,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "BQAeeSowpwEx8Km8GcporcbuLKq4a7EQceH3F2qZpump": {
+  "tx": "2YNLivYD84aBJD7f9ggg3Xo5Fm86BPqXvF7UsPCZtvUzkFVmbTSY3enGo93vUenyuyk4jdCbcgZ7yMVgybGGSTxm",
+  "t": 1791736022,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 30.859256015,
+  "removedQuote": 0.04788566499999902,
+  "share": 0.0015517439881480896,
+  "txs": [
+   {
+    "tx": "2YNLivYD84aBJD7f9ggg3Xo5Fm86BPqXvF7UsPCZtvUzkFVmbTSY3enGo93vUenyuyk4jdCbcgZ7yMVgybGGSTxm",
+    "t": 1791736022,
+    "pre": 30.859256015,
+    "post": 30.81137035,
+    "fall": 0.04788566499999902,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "8PGyHCKvSUjezHkV7KLwMacnmSJLe1YbRM1zvDVApump": {
+  "tx": "2jKTCWXGzVuj9MhzRgkTzN3zQPh34HpSPaSA7pRSdmXHHJCU8i1VZ13yhhJF5Q5UzAssWnRG1iJUzC6KdSngNCVG",
+  "t": 1791836988,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 10.908189988,
+  "removedQuote": 0.00040146499999949015,
+  "share": 0.00003680399777058688,
+  "txs": [
+   {
+    "tx": "2jKTCWXGzVuj9MhzRgkTzN3zQPh34HpSPaSA7pRSdmXHHJCU8i1VZ13yhhJF5Q5UzAssWnRG1iJUzC6KdSngNCVG",
+    "t": 1791836988,
+    "pre": 10.908189988,
+    "post": 10.907788523,
+    "fall": 0.00040146499999949015,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "9oXA1VWKNiYDYa6VKHBFFBBvZdvuhw1b2eD5Aka7YrVt": {
+  "tx": "63JXWVD5HeAFrgsTJZq2eANWAymkSb8XCbzFvKcfCiKEn5Teb82NDymaRb5Z7qaRyLtF2qjZeiuEgyqc9srHzQfd",
+  "t": 1789125427,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 33.065282109,
+  "removedQuote": 19.503830594,
+  "share": 0.5898582848833845,
+  "txs": [
+   {
+    "tx": "4RrwyuxwFXSp1fwX7v1fkKkogWZwQE12Y7xCSKRkPvNRPb4XSrNA3L1dnhdcgjbbMnwZTeEPdedD7QWqT45RtHcX",
+    "t": 1789123230,
+    "pre": 33.065282109,
+    "post": 30.3878736,
+    "fall": 2.677408509000003,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "2ki7QDcCUawevuRX1dc6zLoTh2Y5P4WBwBbCgSiPwWiRhxBDZdmdZXcitvy6ULCacu78StqMEf4YaRYZcho5u2hv",
+    "t": 1789123256,
+    "pre": 30.3878736,
+    "post": 28.379817219,
+    "fall": 2.0080563809999994,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "4FBVL9X7GhJFmHrv8SVmS7RKKpXvFD8sJGvacidJaR57gUnLJteCJB46giXMAmrTVmrrXZwZBTAQeCjM3PgJi4ro",
+    "t": 1789123514,
+    "pre": 30.742512907,
+    "post": 27.195845848,
+    "fall": 3.546667058999997,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "4jf366GLzSLJD5kc3w1LhnsM3CmB6Md9VwndTxWrLgXVBdwtwmBske47q63i5Z9zCDhYsrBnhdPX8a9CfN7izWsi",
+    "t": 1789123562,
+    "pre": 27.195845848,
+    "post": 22.824135737,
+    "fall": 4.371710111000002,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "63JXWVD5HeAFrgsTJZq2eANWAymkSb8XCbzFvKcfCiKEn5Teb82NDymaRb5Z7qaRyLtF2qjZeiuEgyqc9srHzQfd",
+    "t": 1789125427,
+    "pre": 24.424623971,
+    "post": 17.524635437,
+    "fall": 6.8999885339999985,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "DUcjrSmisJATtaQY3K7LvKmCr357uWkjoSGRFnNEpump": {
+  "tx": "3R3pGFT6yAADmK2zBVdBnoBdCqt8JfzgqjyKER6tMNRtiWCfvUD5WmRDzZojbV21jFbaK8W3ty7YqkQoRdx8DvNf",
+  "t": 1788307827,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 133.968758393,
+  "removedQuote": 0.3121391450000033,
+  "share": 0.002329939821374898,
+  "txs": [
+   {
+    "tx": "3R3pGFT6yAADmK2zBVdBnoBdCqt8JfzgqjyKER6tMNRtiWCfvUD5WmRDzZojbV21jFbaK8W3ty7YqkQoRdx8DvNf",
+    "t": 1788307827,
+    "pre": 133.968758393,
+    "post": 133.656619248,
+    "fall": 0.3121391450000033,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "Gq8LFQFCdxj1MoVp5yS71c9MkoQcY2k3aZt5bTBBpump": {
+  "tx": "2sBPwSZMambBjpYu48LEVJyxx4xjySv5UXLRQcg6cxByrgJN52MHknPLauvxZnSAcskFVoAgpRY8HZRJoqbxgatN",
+  "t": 1791898582,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 285.493531335,
+  "removedQuote": 0.0888209780000011,
+  "share": 0.0003111138020699249,
+  "txs": [
+   {
+    "tx": "2sBPwSZMambBjpYu48LEVJyxx4xjySv5UXLRQcg6cxByrgJN52MHknPLauvxZnSAcskFVoAgpRY8HZRJoqbxgatN",
+    "t": 1791898582,
+    "pre": 285.493531335,
+    "post": 285.404710357,
+    "fall": 0.0888209780000011,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "JEANoF17YFK3CtoUypFKLoXeLi8kqtX5K9RSk6KGPdzu": {
+  "tx": "4WpfRvAB53ix92M2jwt4rgDJ9xjMZDHUwZuvnxPgEngcGyjTWpVpTr6M1EaacNbNs5BKepwuS3hKaS8htMKYTtmk",
+  "t": 1791902530,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 261.234996249,
+  "removedQuote": 61.11581322700002,
+  "share": 0.23394956305450965,
+  "txs": [
+   {
+    "tx": "4WpfRvAB53ix92M2jwt4rgDJ9xjMZDHUwZuvnxPgEngcGyjTWpVpTr6M1EaacNbNs5BKepwuS3hKaS8htMKYTtmk",
+    "t": 1791902530,
+    "pre": 261.234996249,
+    "post": 200.119183022,
+    "fall": 61.11581322700002,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "FzPujTgKNJVim7YYa5HYHngGtf19QwV6ACJ1zDLWpump": {
+  "tx": "82cwojvPK94wbCcgQ5bqa5vYmdut7wHz6JZ2nuUTBH6fkDDDdPsBCGqtpE6KWG9GRNXyd5RaU4MJwzYBfcm2rg4",
+  "t": 1791309420,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 193.022102386,
+  "removedQuote": 0.445414736999993,
+  "share": 0.0023075841133947737,
+  "txs": [
+   {
+    "tx": "4N43WrYpRsDSBkwuSJeLJjCeAxZqkGRGZXQhKjgF5FJ47pCGhZSiVToGEv8PeMy1pPB2Wut8Rq4uvattKa9bDj4w",
+    "t": 1791309095,
+    "pre": 193.022102386,
+    "post": 192.91548728,
+    "fall": 0.10661510599999247,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "82cwojvPK94wbCcgQ5bqa5vYmdut7wHz6JZ2nuUTBH6fkDDDdPsBCGqtpE6KWG9GRNXyd5RaU4MJwzYBfcm2rg4",
+    "t": 1791309420,
+    "pre": 204.347826506,
+    "post": 204.009026875,
+    "fall": 0.33879963100000055,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "7QB5fMj9RGZEfPgbRbJrqmAyyrHA8QCYMtWi87PKpump": {
+  "tx": "5HzKzwQZ45m8qesRgJbVrVoyumnAcu8G8t4i2tuWMwr1UWPaniyLHGXqSgkW8BHrA4Qfv481GP76Q9sbRifKkjnR",
+  "t": 1791998701,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 279.106009965,
+  "removedQuote": 89.33662256400001,
+  "share": 0.32008132886569823,
+  "txs": [
+   {
+    "tx": "5HzKzwQZ45m8qesRgJbVrVoyumnAcu8G8t4i2tuWMwr1UWPaniyLHGXqSgkW8BHrA4Qfv481GP76Q9sbRifKkjnR",
+    "t": 1791998701,
+    "pre": 279.106009965,
+    "post": 189.769387401,
+    "fall": 89.33662256400001,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "HMSEBM5uL74NHVLDkEt7fq2FLKVCzZkXkpnBf7eNpump": {
+  "tx": "4AAozM7VXywivUwEH6TL1amnk1hYAfcqSaJaxJh8xogYSbtvUEz5wFRkbUNyrYcLSv7JeyWPgCsRpjvrVdqkHMqo",
+  "t": 1792002375,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 286.042283526,
+  "removedQuote": 85.84577575899999,
+  "share": 0.3001156846491088,
+  "txs": [
+   {
+    "tx": "4AAozM7VXywivUwEH6TL1amnk1hYAfcqSaJaxJh8xogYSbtvUEz5wFRkbUNyrYcLSv7JeyWPgCsRpjvrVdqkHMqo",
+    "t": 1792002375,
+    "pre": 286.042283526,
+    "post": 200.196507767,
+    "fall": 85.84577575899999,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "BwfhQdmN6ChQSvMagZTMtL15JCL9skyEpm1ukB57pump": {
+  "tx": "3PSFBdmFpX9yZiYU5kLgurNZAtMNYJQmaqBT8Wvh7WCmuB7MQMfGB5htKaxp1v7TmP314At6dZ56SBesSumdSZwX",
+  "t": 1792066930,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 441.36339538,
+  "removedQuote": 168.871772571,
+  "share": 0.382613905771698,
+  "txs": [
+   {
+    "tx": "3PSFBdmFpX9yZiYU5kLgurNZAtMNYJQmaqBT8Wvh7WCmuB7MQMfGB5htKaxp1v7TmP314At6dZ56SBesSumdSZwX",
+    "t": 1792066930,
+    "pre": 441.36339538,
+    "post": 272.491622809,
+    "fall": 168.871772571,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "8FnBBoqYdVAps3Ekpvhr48sNkxsPVKq8iyzWDrYYpump": {
+  "tx": "3eSnYqx2pZ7PAwWBpynBnt64rHmRwLi95g6XxEoPpE8udCS59da3zbLRunSQwG7RzokJkZfosFWZKbExE5Javnhe",
+  "t": 1792174129,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 107.935940931,
+  "removedQuote": 155.46490886,
+  "share": 1,
+  "txs": [
+   {
+    "tx": "4MXomjKTcQ63sdEBz2se1pfFBGAbAtSkgryQvQdLe5miHZ9b6tUo7Ky1QiBHah5LDwjoCo7XZyhXjLcFAetyFiqG",
+    "t": 1792171113,
+    "pre": 107.935940931,
+    "post": 97.413982191,
+    "fall": 10.521958740000002,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "5R7kxnHFvv65CqKAPNSJCJXjoY9ZWhbM1za6Vj1EpaX9r6bM5JJr21rRXf5qQrqZ9fuyDw8y4NRFTK5cKsGvraGa",
+    "t": 1792173678,
+    "pre": 355.142896726,
+    "post": 345.258532319,
+    "fall": 9.884364407000021,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "3eSnYqx2pZ7PAwWBpynBnt64rHmRwLi95g6XxEoPpE8udCS59da3zbLRunSQwG7RzokJkZfosFWZKbExE5Javnhe",
+    "t": 1792174129,
+    "pre": 342.542582897,
+    "post": 207.483997184,
+    "fall": 135.05858571299999,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "DTsfJ3GM8SeXBv6zH9GMANDRnWrLqEn9eb9XXULppump": {
+  "tx": "4rvSsboiQGnJbzy9Ag4ckPLn2tZeJPxo9XFdrKnyxSQenjbhSzVVFno3SivS9xEYW4Fy284B8LTGAVo1hGncMGWj",
+  "t": 1792186672,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 469.680127455,
+  "removedQuote": 175.515808031,
+  "share": 0.37369221683286175,
+  "txs": [
+   {
+    "tx": "4rvSsboiQGnJbzy9Ag4ckPLn2tZeJPxo9XFdrKnyxSQenjbhSzVVFno3SivS9xEYW4Fy284B8LTGAVo1hGncMGWj",
+    "t": 1792186672,
+    "pre": 469.680127455,
+    "post": 294.164319424,
+    "fall": 175.515808031,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "HmqnR7WAWeZgGNF5QbcF74aTfzCAtxcgtsjTEbLHfart": {
+  "tx": "3NnXiY7YgWkoKjgZpeDPucjRavqvdqBtjS6efTmfupjvv9keYk9Pgi9SkBp7esVJh9t7KvwaVWrohhTjPSuZkGGM",
+  "t": 1792211249,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 246.024372691,
+  "removedQuote": 0.23875903399999743,
+  "share": 0.0009704690286920165,
+  "txs": [
+   {
+    "tx": "3NnXiY7YgWkoKjgZpeDPucjRavqvdqBtjS6efTmfupjvv9keYk9Pgi9SkBp7esVJh9t7KvwaVWrohhTjPSuZkGGM",
+    "t": 1792211249,
+    "pre": 246.024372691,
+    "post": 245.785613657,
+    "fall": 0.23875903399999743,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "rVWG97Yj6ZbuF9zeQo8TosQG6mUcUeL8BocfHu3pump": {
+  "tx": "5vbPyYv7Smewj4CoH7HRTudoNf1qHMU17VwTwVaMe7Mx9SosesHPtxKepkxz68G165ztTYctwNGYgvCmXtyRBAzJ",
+  "t": 1792220232,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 324.935775384,
+  "removedQuote": 0.17118930300000557,
+  "share": 0.0005268404280744367,
+  "txs": [
+   {
+    "tx": "5vbPyYv7Smewj4CoH7HRTudoNf1qHMU17VwTwVaMe7Mx9SosesHPtxKepkxz68G165ztTYctwNGYgvCmXtyRBAzJ",
+    "t": 1792220232,
+    "pre": 324.935775384,
+    "post": 324.764586081,
+    "fall": 0.17118930300000557,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "Diy4Q5aiNEcdn7CWhuwYtuoHtHD9rKBTHCa9hi4qpump": {
+  "tx": "3Q29qSAnLPfnLCAcbX1YJfUFTJjUHNdEPRpucfJo1jWHg3TSneCoNLNvaDfTvT21XXcxSPstbYagaEYAxMNVn2eV",
+  "t": 1792084396,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 241.255310721,
+  "removedQuote": 0.21121185199999104,
+  "share": 0.0008754702699342741,
+  "txs": [
+   {
+    "tx": "3Q29qSAnLPfnLCAcbX1YJfUFTJjUHNdEPRpucfJo1jWHg3TSneCoNLNvaDfTvT21XXcxSPstbYagaEYAxMNVn2eV",
+    "t": 1792084396,
+    "pre": 241.255310721,
+    "post": 241.044098869,
+    "fall": 0.21121185199999104,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "3XEqNHe3jHTRWAZCTHbb1UwpSfNbJL9oU1ErsM86pump": {
+  "tx": "GQhURKubA7GuW6VgQZGGYHFdj9sD5oZmJL4BLghh7wonwFRNZ27ktBaHXGZRsn5zaPcNZZHBpFXXpFs651nKkkV",
+  "t": 1792297810,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 377.77961574,
+  "removedQuote": 0.4086342760000008,
+  "share": 0.0010816737033298165,
+  "txs": [
+   {
+    "tx": "3Zc9b3PyJ7myMRp9UTXEm9LLb5ZJHULLyDp6yDLo3oTuT4TFVaKaUaZzDYQhzMmkqsrUX4FMVUhUkVHGWqBcRnP2",
+    "t": 1792239028,
+    "pre": 377.77961574,
+    "post": 377.649838655,
+    "fall": 0.12977708500000062,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "GQhURKubA7GuW6VgQZGGYHFdj9sD5oZmJL4BLghh7wonwFRNZ27ktBaHXGZRsn5zaPcNZZHBpFXXpFs651nKkkV",
+    "t": 1792297810,
+    "pre": 122.345008225,
+    "post": 122.066151034,
+    "fall": 0.27885719100000017,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "6vwkHvvoJujaPy6SWdjqE2fFc1V3AW6pj6KTh9jipump": {
+  "tx": "33WHHP2CGZmk7byd59YUHRAJUHSpBwSBNy7C3XX5t7tqiWeQ8cwEToSHBTZpKVbSV1R8UiAAJZQNUTEEnrCrpUAj",
+  "t": 1792336561,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 177.621549712,
+  "removedQuote": 0.24191775399998505,
+  "share": 0.0013619842546821403,
+  "txs": [
+   {
+    "tx": "33WHHP2CGZmk7byd59YUHRAJUHSpBwSBNy7C3XX5t7tqiWeQ8cwEToSHBTZpKVbSV1R8UiAAJZQNUTEEnrCrpUAj",
+    "t": 1792336561,
+    "pre": 177.621549712,
+    "post": 177.379631958,
+    "fall": 0.24191775399998505,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "9ioR1eGM3ciCs2XZVsvyn5vr4u2M2JufeNQfVa7MiXRC": {
+  "tx": "4RaxdxX6U1CzpipjDRFkB4oug11Rixne9GHXy4xpdc4R5rfRtDBCqP6Sdjdb1qKqArLrqHeKM9BSjuC3NHe8jafZ",
+  "t": 1792403422,
+  "quote": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+  "preQuote": 59848.622682,
+  "removedQuote": 535.876958000008,
+  "share": 0.008953872854306766,
+  "txs": [
+   {
+    "tx": "2aWmAF7q8e54PRzKXr6pWYEcs2Jjvh1EefCYPPLaipktAiYH2qYP5JRFZUaV3Z3ZmCSWUSRYBjkgDDsiXPUWwjss",
+    "t": 1792282597,
+    "pre": 59848.622682,
+    "post": 59843.523269,
+    "fall": 5.099413000003551,
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+   },
+   {
+    "tx": "4RaxdxX6U1CzpipjDRFkB4oug11Rixne9GHXy4xpdc4R5rfRtDBCqP6Sdjdb1qKqArLrqHeKM9BSjuC3NHe8jafZ",
+    "t": 1792403422,
+    "pre": 55073.79344,
+    "post": 54543.015895,
+    "fall": 530.7775450000045,
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+   }
+  ]
+ },
+ "AEPBdj3RViMJKCHM1xiVaM1VNuP7VbZRSN68gu5xpump": {
+  "tx": "3BBFFEWLKjrady2L8bGTTf9ou1Gx9dyvj99YgbqF3yBkvZfETXHduuQYppTvfQ7YorRGyHYwP1bH4afirfmxJ49z",
+  "t": 1791747260,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 127.866908118,
+  "removedQuote": 0.10321266399999729,
+  "share": 0.0008071882359488124,
+  "txs": [
+   {
+    "tx": "3BBFFEWLKjrady2L8bGTTf9ou1Gx9dyvj99YgbqF3yBkvZfETXHduuQYppTvfQ7YorRGyHYwP1bH4afirfmxJ49z",
+    "t": 1791747260,
+    "pre": 127.866908118,
+    "post": 127.763695454,
+    "fall": 0.10321266399999729,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "CLrFZt7o6bE3xFXkYQHVkQBoRZXidZ82xAixUnfoogym": {
+  "tx": "4hLJSRgfwFzAVDZ8nZMnMpZig1NYria7vRhuiQKg7dRptY8kXvnNPcT2abQADjEH2e9E8a1hKCpKFq2yFgqmhpp5",
+  "t": 1791937085,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 358.365191257,
+  "removedQuote": 2.3769999520000056,
+  "share": 0.006632898534766873,
+  "txs": [
+   {
+    "tx": "4hLJSRgfwFzAVDZ8nZMnMpZig1NYria7vRhuiQKg7dRptY8kXvnNPcT2abQADjEH2e9E8a1hKCpKFq2yFgqmhpp5",
+    "t": 1791937085,
+    "pre": 358.365191257,
+    "post": 355.988191305,
+    "fall": 2.3769999520000056,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "ijsLxSsvoH2ianECZivsdK7hhaM9fPp4LCuKUnspump": {
+  "tx": "EcaVcr5hoVfUtRjZrFtnMpS1aEeRhcx3T812Hbfp7oZrTZh9DyCLRBLkefw2kxSgeug33trZCjxheDaYck9mJ1h",
+  "t": 1792492149,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 292.681161811,
+  "removedQuote": 120.42638223899999,
+  "share": 0.4114592872798756,
+  "txs": [
+   {
+    "tx": "EcaVcr5hoVfUtRjZrFtnMpS1aEeRhcx3T812Hbfp7oZrTZh9DyCLRBLkefw2kxSgeug33trZCjxheDaYck9mJ1h",
+    "t": 1792492149,
+    "pre": 292.681161811,
+    "post": 172.254779572,
+    "fall": 120.42638223899999,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "J2qYrnmRdw8nyx8rFG5D94X2KPGvwzVi594paCkppump": {
+  "tx": "s7WyM4DQ9PvTS94R5VSafGoEvrErjSXP6MRMn2XiuZcPeBYnVuZUgea9hdVGUGt3Ujg5Ht13FQwhSvixPJTE5KW",
+  "t": 1792528692,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 371.498981613,
+  "removedQuote": 138.686200866,
+  "share": 0.3733151575916646,
+  "txs": [
+   {
+    "tx": "s7WyM4DQ9PvTS94R5VSafGoEvrErjSXP6MRMn2XiuZcPeBYnVuZUgea9hdVGUGt3Ujg5Ht13FQwhSvixPJTE5KW",
+    "t": 1792528692,
+    "pre": 371.498981613,
+    "post": 232.812780747,
+    "fall": 138.686200866,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "CdDoJoeXAURFxfT1DMft6vbbxQKJsAyGw3qWaXWhpump": {
+  "tx": "2YZ6qASYmc6L2hUGDRmqFJ6z6dwgQ3aniiEd7PJS9dJ5ZiJ7PmKadHckNFhcj3X2EHjJVwK2cfJrwC7NkRwRnXEM",
+  "t": 1792537493,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 312.566157258,
+  "removedQuote": 121.06347452599996,
+  "share": 0.3873211213524666,
+  "txs": [
+   {
+    "tx": "2YZ6qASYmc6L2hUGDRmqFJ6z6dwgQ3aniiEd7PJS9dJ5ZiJ7PmKadHckNFhcj3X2EHjJVwK2cfJrwC7NkRwRnXEM",
+    "t": 1792537493,
+    "pre": 312.566157258,
+    "post": 191.502682732,
+    "fall": 121.06347452599996,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "4tieigPJCAQbw1C9wBLtg9QZGgPFeuyibRD6Hi2spump": {
+  "tx": "4hLsWqyQ6eSyNNjDzuv6dUWBnQaum5WNc4SewuC6as6PsCoJ3mJCnfiadsxHTSRGTUyjSe5zBBQbvMdYSPCuPjeg",
+  "t": 1792574621,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 413.065886561,
+  "removedQuote": 149.40205918500004,
+  "share": 0.36169062623121484,
+  "txs": [
+   {
+    "tx": "4hLsWqyQ6eSyNNjDzuv6dUWBnQaum5WNc4SewuC6as6PsCoJ3mJCnfiadsxHTSRGTUyjSe5zBBQbvMdYSPCuPjeg",
+    "t": 1792574621,
+    "pre": 413.065886561,
+    "post": 263.663827376,
+    "fall": 149.40205918500004,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "Eb2i5vHczEoXzt3uDkMGcscLZX6qii4yySJqcGCRpump": {
+  "tx": "2tE8MXgPppKxzwi8YFotWGKrNAtcnDWrASnVGgg5f9Dm4ZYSRPV6GVSXHucGBBXHqjjPovwmjpCoBeDWmppUtHm8",
+  "t": 1792583966,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 384.496623596,
+  "removedQuote": 69.01372558700001,
+  "share": 0.1794911095487653,
+  "txs": [
+   {
+    "tx": "2tE8MXgPppKxzwi8YFotWGKrNAtcnDWrASnVGgg5f9Dm4ZYSRPV6GVSXHucGBBXHqjjPovwmjpCoBeDWmppUtHm8",
+    "t": 1792583966,
+    "pre": 384.496623596,
+    "post": 315.482898009,
+    "fall": 69.01372558700001,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "DUSTYFwWQhfYXC9zqx59K3T9cnKvWNm9LtUqNnY1AWQm": {
+  "tx": "2cLZTtPC54Q5BdqLihQq7iQwjXDEyRDSviDTX6RhKfYiPPfLgtnmu5ot112coh3FdE7411n8dVpL1rgAEsaykSHD",
+  "t": 1792600354,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 301.330071593,
+  "removedQuote": 117.613258973,
+  "share": 0.3903137126382052,
+  "txs": [
+   {
+    "tx": "2cLZTtPC54Q5BdqLihQq7iQwjXDEyRDSviDTX6RhKfYiPPfLgtnmu5ot112coh3FdE7411n8dVpL1rgAEsaykSHD",
+    "t": 1792600354,
+    "pre": 301.330071593,
+    "post": 183.71681262,
+    "fall": 117.613258973,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "HqmFi85adLD8BQA7en1HfajdAfzVFps5REgQaYuw6Ax8": {
+  "tx": "YMM8eYKi9VDVNWws194P4E7xg7oz96kDgfbqBQmFKB29fsK5xHCnhdMycTjQk6J8yL8Zx5ZSLFisWG89ZsL2LpS",
+  "t": 1792462124,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 490.661701835,
+  "removedQuote": 28.500643114000013,
+  "share": 0.058086137571797335,
+  "txs": [
+   {
+    "tx": "5xc7cXSEiiU9nNk69btV7vnE1pR7mHMQU42vo7BD59FkWvZvS5nHqSmky3K9CsTesDBcvsVfGvh5aX9BSAM6UMim",
+    "t": 1792387823,
+    "pre": 490.661701835,
+    "post": 487.675053348,
+    "fall": 2.986648486999968,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "5jkT51F7ZzjxswUSpSuQZZAySGh4ao6ncXbQ4iimCQ6v5K9fHRDRAKM3aftyPxiyoSoPEg5HnkwbvjywHyKR3cTi",
+    "t": 1792431235,
+    "pre": 641.669054113,
+    "post": 637.417963785,
+    "fall": 4.251090328000032,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "Sg5Hkx1nHNwzaJVS4Y7cAGvJUDwxtNJAb2qxfStzdFDbTKt1SDYvQyp6YatQUsQTy3U4qbYwd38NgNYdRMusauD",
+    "t": 1792450890,
+    "pre": 640.138689782,
+    "post": 637.422214914,
+    "fall": 2.7164748679999775,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "YMM8eYKi9VDVNWws194P4E7xg7oz96kDgfbqBQmFKB29fsK5xHCnhdMycTjQk6J8yL8Zx5ZSLFisWG89ZsL2LpS",
+    "t": 1792462124,
+    "pre": 416.343185622,
+    "post": 397.796756191,
+    "fall": 18.546429431000035,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "6qJB5Bwsw5ZBJdhKfMSK844jdQa18EAZuBgvDGE4pump": {
+  "tx": "45msCrjYgrvZUzL6eqVhfGEqeVgh1umURN9reBZruUnPcZffAG9Ur2sByZ955DAvDPjfgSTycdfU7AEqAqTS4yG1",
+  "t": 1792649553,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 16.46295689,
+  "removedQuote": 3.8186884070000016,
+  "share": 0.2319564117500402,
+  "txs": [
+   {
+    "tx": "53dAxnfmMXJh2yoYF3WBq41jLskyVxyBhaxqEXG5qTS8Tfs9PiHLQ9igHpvzNfuy4cbk4tbJnt9nYPnidQnMEA3o",
+    "t": 1792649537,
+    "pre": 16.46295689,
+    "post": 14.99423058,
+    "fall": 1.468726310000001,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "45msCrjYgrvZUzL6eqVhfGEqeVgh1umURN9reBZruUnPcZffAG9Ur2sByZ955DAvDPjfgSTycdfU7AEqAqTS4yG1",
+    "t": 1792649553,
+    "pre": 14.99423058,
+    "post": 12.644268483,
+    "fall": 2.3499620970000006,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "B28EEeqoZ8NhCtkXLmNkWQp2NUp9mixH54V4etaLpump": {
+  "tx": "4LhKZ8yfzD6bYVZ1wbQDgKA7ijv8paURmHnyFUXN1aP8hp8LVsde3GnZvTgbwZ4zVkzLBwSBMcJRwLfHnLa97EXP",
+  "t": 1792651208,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 118.388165651,
+  "removedQuote": 0.03574575099999322,
+  "share": 0.0003019368600183331,
+  "txs": [
+   {
+    "tx": "4LhKZ8yfzD6bYVZ1wbQDgKA7ijv8paURmHnyFUXN1aP8hp8LVsde3GnZvTgbwZ4zVkzLBwSBMcJRwLfHnLa97EXP",
+    "t": 1792651208,
+    "pre": 118.388165651,
+    "post": 118.3524199,
+    "fall": 0.03574575099999322,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "5vSf2wnmuqV54mQqyxzdbPahwAXxJnvycm7w3B7gpump": {
+  "tx": "3gCs3Nqw7YMtnKeRck41teKw3Yeo5B6N4Dq5AoiZ1399QWUgikaQQExWNtrD5Zw2wqUcP9HjQX7rddmHww52zjhJ",
+  "t": 1792670853,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 43.088918466,
+  "removedQuote": 15.059700654000004,
+  "share": 0.3495028696504207,
+  "txs": [
+   {
+    "tx": "3gCs3Nqw7YMtnKeRck41teKw3Yeo5B6N4Dq5AoiZ1399QWUgikaQQExWNtrD5Zw2wqUcP9HjQX7rddmHww52zjhJ",
+    "t": 1792670853,
+    "pre": 43.088918466,
+    "post": 28.029217812,
+    "fall": 15.059700654000004,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "roAcHsquApzVNWPGUvorogh8YUxLvLuhfKbY7KjzsGm": {
+  "tx": "5iMeqqEu7GF9EL7kdUwLRGLEdroDrDxtzjmHrBTjKMdrCXevV9FLEofcddGg6ChQPiWybYKdSwfsPE1hRjTt3GMX",
+  "t": 1792676632,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 322.92219109,
+  "removedQuote": 132.03410536500002,
+  "share": 0.40887281521077457,
+  "txs": [
+   {
+    "tx": "5iMeqqEu7GF9EL7kdUwLRGLEdroDrDxtzjmHrBTjKMdrCXevV9FLEofcddGg6ChQPiWybYKdSwfsPE1hRjTt3GMX",
+    "t": 1792676632,
+    "pre": 322.92219109,
+    "post": 190.888085725,
+    "fall": 132.03410536500002,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "Bnq4KRE1i1gcvFjqPaPNtkFs2ZojsPGEoAaPTkvGpump": {
+  "tx": "52FUYjBu6nE2TgobowV2thsBkKcu71BMLKCX6Q1KhMdazUdEZ3RikvzR914F9zxtSgEmVHjWfhr1sk1SjcaUjGFc",
+  "t": 1792679314,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 524.805536777,
+  "removedQuote": 279.89377548200014,
+  "share": 0.5333285490868066,
+  "txs": [
+   {
+    "tx": "2NsMQeL7zhmM9BV6yXdCKni4daQMbhNgeUyc2j6ePMpKZPKBow4L1fj73vQun2h5oHsgZGMBdNTz9bLrcgiV8sQH",
+    "t": 1792677059,
+    "pre": 524.805536777,
+    "post": 524.587712941,
+    "fall": 0.21782383600009325,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "52FUYjBu6nE2TgobowV2thsBkKcu71BMLKCX6Q1KhMdazUdEZ3RikvzR914F9zxtSgEmVHjWfhr1sk1SjcaUjGFc",
+    "t": 1792679314,
+    "pre": 598.130853501,
+    "post": 318.454901855,
+    "fall": 279.67595164600004,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "7u4JmWrWG41kYkKpyqbuYJR4uZhE7oLCUMCGfNkNCFWq": {
+  "tx": "58WMhyvqRCsF7yuNvM7NbmKCDZz9MzphXhchi45YC1N2VrAKLqdTyH3wyyNJS1ydDB7w98wBrUt86dCnnKMoQpVR",
+  "t": 1792635519,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 144.830172031,
+  "removedQuote": 0.08519115299998248,
+  "share": 0.0005882141255880567,
+  "txs": [
+   {
+    "tx": "58WMhyvqRCsF7yuNvM7NbmKCDZz9MzphXhchi45YC1N2VrAKLqdTyH3wyyNJS1ydDB7w98wBrUt86dCnnKMoQpVR",
+    "t": 1792635519,
+    "pre": 144.830172031,
+    "post": 144.744980878,
+    "fall": 0.08519115299998248,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "5uyemNHMGBaXxZW7SomVrnY2sfWLmiQ38W6PybNypump": {
+  "tx": "2EzpvAFyZouVma7of32U7nxLdZbSE2CBq1MsrQ1e9iHTxK9y43V6mHUNc6ceCHMCaMNpdXWT7UMvUgmi4oMTY2ki",
+  "t": 1792699628,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 48.267009189,
+  "removedQuote": 2.6835032110000014,
+  "share": 0.055597047674782574,
+  "txs": [
+   {
+    "tx": "2EzpvAFyZouVma7of32U7nxLdZbSE2CBq1MsrQ1e9iHTxK9y43V6mHUNc6ceCHMCaMNpdXWT7UMvUgmi4oMTY2ki",
+    "t": 1792699628,
+    "pre": 48.267009189,
+    "post": 45.583505978,
+    "fall": 2.6835032110000014,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "2LSQcdPsYvp1jqkth71xDPYRd7VcPYJX2972nj9spump": {
+  "tx": "3UsyjqHtf57vVDYpEtpJ2SrQgpWM58hKkzU1iV3PoHMJJpSTJDxFtyd7bLedzkZmuRV93RVZmUmpR9fSASujdBYa",
+  "t": 1792723166,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 17.996125582,
+  "removedQuote": 5.030320405000001,
+  "share": 0.2795224106477343,
+  "txs": [
+   {
+    "tx": "3UsyjqHtf57vVDYpEtpJ2SrQgpWM58hKkzU1iV3PoHMJJpSTJDxFtyd7bLedzkZmuRV93RVZmUmpR9fSASujdBYa",
+    "t": 1792723166,
+    "pre": 17.996125582,
+    "post": 12.965805177,
+    "fall": 5.030320405000001,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "4C8xh6tW9wbeG7vX2DwmPJasXL7fQ6dUiNMCneu8pump": {
+  "tx": "2bUr12LfyWvzN5RkZfZDBK76TJU1qxJ52xQ6dzc8bLDsNGy9iTUTbQYj7C9pmfEjDwoqBmaGmZe2ehfoFuzUMi97",
+  "t": 1792729261,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 40.010270674,
+  "removedQuote": 14.078009594999997,
+  "share": 0.3518598939183972,
+  "txs": [
+   {
+    "tx": "2bUr12LfyWvzN5RkZfZDBK76TJU1qxJ52xQ6dzc8bLDsNGy9iTUTbQYj7C9pmfEjDwoqBmaGmZe2ehfoFuzUMi97",
+    "t": 1792729261,
+    "pre": 40.010270674,
+    "post": 25.932261079,
+    "fall": 14.078009594999997,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "HbVPTLRijQg9PWyu66ZLwug5ERuyXw4p3c3Rfx9hpump": {
+  "tx": "Xh2MPEaDjqNUqqkh2nc7dMCq1gRFtoPgbQw7RimziRQBMxVRXmnqHsGk5uhBL1bPLNbCL1emmZrgXmirp3UtXah",
+  "t": 1792743864,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 285.029838577,
+  "removedQuote": 6.248279596999996,
+  "share": 0.021921492950332078,
+  "txs": [
+   {
+    "tx": "3e9exkBmZ7Le5c1DkV1ej1KvXGNRhtAtEjRPmCg8ySDXNH8Bwn2gb6kYiKhCcSAg3hx1FVsumcJNVQCpFRSuaE69",
+    "t": 1792740920,
+    "pre": 285.029838577,
+    "post": 285.005479759,
+    "fall": 0.024358817999996063,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "Xh2MPEaDjqNUqqkh2nc7dMCq1gRFtoPgbQw7RimziRQBMxVRXmnqHsGk5uhBL1bPLNbCL1emmZrgXmirp3UtXah",
+    "t": 1792743864,
+    "pre": 28.435691592,
+    "post": 22.211770813,
+    "fall": 6.223920779,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "9xJtKxAcipy5K11nDgEAokNQ3AgGMGNT36zXebNipump": {
+  "tx": "5LdxXSrc1sE75C1ma7U2MuxpUQ86vxymZTgeDSQW4hSjpj3dDFt3Aw7FWayuBK3e74tK75r1FGdnREiEPEXfUbtM",
+  "t": 1792745758,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 43.842266342,
+  "removedQuote": 3.2025023760000053,
+  "share": 0.0730460043059424,
+  "txs": [
+   {
+    "tx": "5LdxXSrc1sE75C1ma7U2MuxpUQ86vxymZTgeDSQW4hSjpj3dDFt3Aw7FWayuBK3e74tK75r1FGdnREiEPEXfUbtM",
+    "t": 1792745758,
+    "pre": 43.842266342,
+    "post": 40.639763966,
+    "fall": 3.2025023760000053,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "7HYZgusu6h3DoNpa3a1A9vgWthnFXLQcdNaRadyepump": {
+  "tx": "KuZ5P6n9s3kDaxL63mkfBsG8SHpNA3eY8CVFzJg9ZdgadC21DPm8GX42JVJ61SaoDAg5yrBYXb5Eh5EreqdrQEz",
+  "t": 1792751986,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 67.789245987,
+  "removedQuote": 29.683438115,
+  "share": 0.437878275275291,
+  "txs": [
+   {
+    "tx": "KuZ5P6n9s3kDaxL63mkfBsG8SHpNA3eY8CVFzJg9ZdgadC21DPm8GX42JVJ61SaoDAg5yrBYXb5Eh5EreqdrQEz",
+    "t": 1792751986,
+    "pre": 67.789245987,
+    "post": 38.105807872,
+    "fall": 29.683438115,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "GorDnf8Xfp9bWm9XCuzi7NXy7i5x5MRYZecrVbrWxVoA": {
+  "tx": "C8tu2UAEgmZRSp68mKAQBB84djwLN3wsKGDLY7y89jkWJTHCQpxVJx3yQALSunA3HYEKR1BVRqJpMpvX28c6LpW",
+  "t": 1792839206,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 39.772697527,
+  "removedQuote": 16.755753901,
+  "share": 0.42128784173176154,
+  "txs": [
+   {
+    "tx": "C8tu2UAEgmZRSp68mKAQBB84djwLN3wsKGDLY7y89jkWJTHCQpxVJx3yQALSunA3HYEKR1BVRqJpMpvX28c6LpW",
+    "t": 1792839206,
+    "pre": 39.772697527,
+    "post": 23.016943626,
+    "fall": 16.755753901,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "55Y5KxC1h3mPbhsiByRfrqxnQFyA8N6RuZnEcimv9ump": {
+  "tx": "hAJhSAsTe85ofFSdHa7HrZyjsUWTwTPG42CdLwDqcvTMcgGY3ngeiWEmCXLVcUotcS9idVWXovjQzzXU3a7aLFA",
+  "t": 1792859394,
+  "quote": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+  "preQuote": 1685.536928,
+  "removedQuote": 108.66125499999998,
+  "share": 0.06446684922467624,
+  "txs": [
+   {
+    "tx": "4GcFZkUKQBFpmuGK5vGmpUZ8h55jpuJn8oRTt3J358tGyEJ5xbHgfN3hCCHhqgHQBxFe3PwzNpvSuK36qQPMGTB3",
+    "t": 1792843859,
+    "pre": 1685.536928,
+    "post": 1679.756809,
+    "fall": 5.780119000000013,
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+   },
+   {
+    "tx": "hAJhSAsTe85ofFSdHa7HrZyjsUWTwTPG42CdLwDqcvTMcgGY3ngeiWEmCXLVcUotcS9idVWXovjQzzXU3a7aLFA",
+    "t": 1792859394,
+    "pre": 3142.220579,
+    "post": 3039.339443,
+    "fall": 102.88113599999997,
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+   }
+  ]
+ },
+ "8JVtwRnDiDmjV2pSRTmqzPtXZyNdgUkpijrufgYJRARA": {
+  "tx": "5aGuyuPbbk2oCrAgSEB35bZmqi5gV6hgz6Yoj32CUw2xqBmr9LN89LgbUoN1DkyYcfeBV4LTUeycDyXr6NdowgEJ",
+  "t": 1786539685,
+  "quote": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+  "preQuote": 2001.119799,
+  "removedQuote": 3419.4475520000005,
+  "share": 1,
+  "txs": [
+   {
+    "tx": "57rqsviVWheN9iyg8shhkKbyLQN7LL77yssMy1Bz954VC8Nvxq7BhU78PfwrHCsAL2vqQnsnFJNpRyNrqeonDyGL",
+    "t": 1786492281,
+    "pre": 2001.119799,
+    "post": 1383.343826,
+    "fall": 617.775973,
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+   },
+   {
+    "tx": "Gj17G9vmuhX1ZVUnZtUoVne2xwhZcErqegu9MPah3L97Gm7gN4bf93iwGBQ4WGbAQdjdNtpanVeMazkhMi4hbrK",
+    "t": 1786492285,
+    "pre": 1380.9193,
+    "post": 1281.73904,
+    "fall": 99.18026000000009,
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+   },
+   {
+    "tx": "4oE6F5PqdBbgshioSfQkikuS2LuLTTYsAm8aJJn9EYYSLhB17YLNSQkyWTwD1wNmkbDtDU5wV9KnSu8V9QQ49yGt",
+    "t": 1786492295,
+    "pre": 1269.260154,
+    "post": 1107.207562,
+    "fall": 162.052592,
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+   },
+   {
+    "tx": "3iyoYoyjH9t1jEDQQzWiJYpeFMBBU2UHJBNRyZ33BVV8pv7ykXNzjKmvWsrvbjUkFWVsqiefZGW3NV8x9Gx3w7Lr",
+    "t": 1786498945,
+    "pre": 586.6381,
+    "post": 465.158726,
+    "fall": 121.479374,
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+   },
+   {
+    "tx": "47UerczYJXoTDvurj4T4UjMaYhFZdhmS5t36yidESWweKxMoV37qCyeYFXxYQYE3h3byAho2hyvPJwtx6DUpw6RV",
+    "t": 1786505031,
+    "pre": 732.616535,
+    "post": 399.186688,
+    "fall": 333.429847,
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+   },
+   {
+    "tx": "3sFg7Eum4guhr89SrzxSkVYvz2CtDXWSBQFHnbnbHh8D136wm5Y81qJAdiUTkhPpEAECCL9WPzwk8JAPWajaQJzF",
+    "t": 1786519942,
+    "pre": 453.074761,
+    "post": 283.072099,
+    "fall": 170.00266200000004,
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+   },
+   {
+    "tx": "5gyXgS34hTWJePeJ2xBedojT3JU1qhLxpUPVJpABpqW9ra2MDsyzX6v9QnCL6x5en8qzQi9L6Yi9RrZXz4QcTFQ1",
+    "t": 1786530004,
+    "pre": 1196.64967,
+    "post": 404.849416,
+    "fall": 791.800254,
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+   },
+   {
+    "tx": "5aGuyuPbbk2oCrAgSEB35bZmqi5gV6hgz6Yoj32CUw2xqBmr9LN89LgbUoN1DkyYcfeBV4LTUeycDyXr6NdowgEJ",
+    "t": 1786539685,
+    "pre": 1436.413188,
+    "post": 312.686598,
+    "fall": 1123.72659,
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+   }
+  ]
+ },
+ "hJfZT5YVfEDG2WjEwTxeKro2skB1CHhj97xXX4Bpump": {
+  "tx": "5EgCMkC2zc1NntsgiX7ygNxrRmFZDKFiKzadntUQAhedvQcNGC1wJx1h81Pmg4uXNwtmYV6fAbtQeQCpaQz9g5v3",
+  "t": 1792999304,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 343.199986828,
+  "removedQuote": 227.97145940000001,
+  "share": 0.6642525295732352,
+  "txs": [
+   {
+    "tx": "5EgCMkC2zc1NntsgiX7ygNxrRmFZDKFiKzadntUQAhedvQcNGC1wJx1h81Pmg4uXNwtmYV6fAbtQeQCpaQz9g5v3",
+    "t": 1792999304,
+    "pre": 343.199986828,
+    "post": 115.228527428,
+    "fall": 227.97145940000001,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "4wYiX21uJQj5MUPVDAHeVAbqCaEYVisEkHpWcKpApump": {
+  "tx": "3UcyFcsx7AhXerBSuskzLiNykYVEW22ZiN68ipJaJXgnsXQXuQpZACAaKgLn6t9Jbv3RRtaSL6SifsKihS1KvfJm",
+  "t": 1793027604,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 317.402525701,
+  "removedQuote": 73.150524985,
+  "share": 0.23046610868468442,
+  "txs": [
+   {
+    "tx": "3UcyFcsx7AhXerBSuskzLiNykYVEW22ZiN68ipJaJXgnsXQXuQpZACAaKgLn6t9Jbv3RRtaSL6SifsKihS1KvfJm",
+    "t": 1793027604,
+    "pre": 317.402525701,
+    "post": 244.252000716,
+    "fall": 73.150524985,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "Fj886GvHFyxQhunb4pw7WLRPRASNh25LT8Zpv8qqr3Ab": {
+  "tx": "4aZ6Bv4crMQxsSHzRXfbp6SZ5kvm97tKKX1kxShxXXLCraAurY8UDDS7EoBh7yyULMignNWKmMxXe1DX1SuHxjpe",
+  "t": 1790620242,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 213.780163532,
+  "removedQuote": 15.679391883999983,
+  "share": 0.07334353021791468,
+  "txs": [
+   {
+    "tx": "4aZ6Bv4crMQxsSHzRXfbp6SZ5kvm97tKKX1kxShxXXLCraAurY8UDDS7EoBh7yyULMignNWKmMxXe1DX1SuHxjpe",
+    "t": 1790620242,
+    "pre": 213.780163532,
+    "post": 198.100771648,
+    "fall": 15.679391883999983,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "9f96ndkQBr4q7qFcETc2u5JqsF6M1F2TsbzbMCL7pQFj": {
+  "tx": "3UWZvjtVQxUM4ovGbH2rpH8gw4DorUV6gVdoaQGByiWHnYVZD1y192RgBrQeQK2JL7k4fozWScwayFwwt4WPUKen",
+  "t": 1792521126,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 380.09887867,
+  "removedQuote": 2.662709379999967,
+  "share": 0.007005307117234931,
+  "txs": [
+   {
+    "tx": "5ar1AgtDtSn5ef1uXPkc6kDbdW1kKnCw2Zh6N3dZWmkkqysBu6MGuRHXrA61ySQxUS1EPwWcMvYFtYjDDBA95oL6",
+    "t": 1792512468,
+    "pre": 380.09887867,
+    "post": 379.070644882,
+    "fall": 1.028233787999966,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "5sBRUt5zwhQAJ8LAxwUbVif2aNroAgeirejY1rMrLHpKJzRqJue27UZkidJguNmeiMLteXDCxMyH1R7WVnED8pUV",
+    "t": 1792512598,
+    "pre": 422.950557083,
+    "post": 422.745662532,
+    "fall": 0.20489455099999532,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "2zprwvZUqYb35QfcHsUf8XXeawnxMGbsfLdM1EMcFnqB5n5jgMkZzse8eFUvXitKUEjEtojH1ZsgbXCrdLNGz6xn",
+    "t": 1792512648,
+    "pre": 416.346300798,
+    "post": 416.151693205,
+    "fall": 0.19460759300000063,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "45BSqzxHLvPk5Eq69XXcGUGu1sRoMzbvCZgrZJvrCtLaznz1ChCh3ARpyEYn2v32Sz4tPTJZ9utFKcyzoqfomV3i",
+    "t": 1792514415,
+    "pre": 302.953752725,
+    "post": 302.68552403,
+    "fall": 0.2682286950000048,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "3UWZvjtVQxUM4ovGbH2rpH8gw4DorUV6gVdoaQGByiWHnYVZD1y192RgBrQeQK2JL7k4fozWScwayFwwt4WPUKen",
+    "t": 1792521126,
+    "pre": 242.920484149,
+    "post": 241.953739396,
+    "fall": 0.9667447530000004,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "EFLwx1cVeLoFx15eRzfei3yCYBHXFZefuzwi4R7Cpump": {
+  "tx": "4orws9nxGBUP9Bm9Sq5Za22SdEkm32E87Eie54QqBef3UVw8e16x8xQB76TcJw2oQKbTxBoSnF8mNTgfxikN3uBp",
+  "t": 1793194223,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 53.481359164,
+  "removedQuote": 19.737681861999995,
+  "share": 0.3690572223767652,
+  "txs": [
+   {
+    "tx": "4orws9nxGBUP9Bm9Sq5Za22SdEkm32E87Eie54QqBef3UVw8e16x8xQB76TcJw2oQKbTxBoSnF8mNTgfxikN3uBp",
+    "t": 1793194223,
+    "pre": 53.481359164,
+    "post": 33.743677302,
+    "fall": 19.737681861999995,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "2ay4jNY3JxfuXJzhZ8DrAKkGzpirgD7Dv2ccL9zmpump": {
+  "tx": "2BWtCCNVE8s7AWFNs3678fCv2ggSBSBrckL81dw6yK8u8hwc26APBX1eoX4U8e6KjAbZynPX8rWMwDcrSmL3hKMs",
+  "t": 1792129608,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 229.851642799,
+  "removedQuote": 0.11771421099999202,
+  "share": 0.0005121312580868974,
+  "txs": [
+   {
+    "tx": "2BWtCCNVE8s7AWFNs3678fCv2ggSBSBrckL81dw6yK8u8hwc26APBX1eoX4U8e6KjAbZynPX8rWMwDcrSmL3hKMs",
+    "t": 1792129608,
+    "pre": 229.851642799,
+    "post": 229.733928588,
+    "fall": 0.11771421099999202,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "CZiwA6eLUthZFLvTVEWG9v1K9Pc7p3eiBKRba2G7pump": {
+  "tx": "5ZNA7ALjCx7USLgQ2GXmEucKbXFpHcKcV8jbRy5MYtCztb7XZV5dGuvSrwYL1EWKYATKiFkxe8cyzCe4facSsmdw",
+  "t": 1791581859,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 167.417756677,
+  "removedQuote": 2.4427358709999965,
+  "share": 0.014590661823959213,
+  "txs": [
+   {
+    "tx": "5ZNA7ALjCx7USLgQ2GXmEucKbXFpHcKcV8jbRy5MYtCztb7XZV5dGuvSrwYL1EWKYATKiFkxe8cyzCe4facSsmdw",
+    "t": 1791581859,
+    "pre": 167.417756677,
+    "post": 164.975020806,
+    "fall": 2.4427358709999965,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "B41bvvrSQfgCvFNh5245pBQmNcrraZH3YaQZ9JvBpump": {
+  "tx": "2gDcP3ZtewziTdirMZSw69qjPRLrti6oX79LJg1ZJa8T1ZrVNCVTWkSJxfMG1L1HnKcZj7umV8vgug8cGhHzAbfj",
+  "t": 1793296568,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 52.256321833,
+  "removedQuote": 16.160652385,
+  "share": 0.30925736481503574,
+  "txs": [
+   {
+    "tx": "2gDcP3ZtewziTdirMZSw69qjPRLrti6oX79LJg1ZJa8T1ZrVNCVTWkSJxfMG1L1HnKcZj7umV8vgug8cGhHzAbfj",
+    "t": 1793296568,
+    "pre": 52.256321833,
+    "post": 36.095669448,
+    "fall": 16.160652385,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "BzvqcbkCCF2fuTc99Ngb9UHNSVKXuZN9nBH9uwNQpump": {
+  "tx": "64dSa7m88vBb2bPnVvRTNuuh92yYebAuNvWPfs8iAkNyS5qjVcCpgUz2X5ctBnbykPZUq3iSLCxVjtyZJV1GRN9S",
+  "t": 1793300114,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 302.438666065,
+  "removedQuote": 149.402392501,
+  "share": 0.4939923669313186,
+  "txs": [
+   {
+    "tx": "64dSa7m88vBb2bPnVvRTNuuh92yYebAuNvWPfs8iAkNyS5qjVcCpgUz2X5ctBnbykPZUq3iSLCxVjtyZJV1GRN9S",
+    "t": 1793300114,
+    "pre": 302.438666065,
+    "post": 153.036273564,
+    "fall": 149.402392501,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "5h6eVq4SCz7zF9FTQj7t8bvzrHwEntcJLU2WoGmTpump": {
+  "tx": "PoTQuju7LfyQ8HCWiu6ENjKeYcgr18PSHXgfNb7zZk4LZ6hucyemN9ZTxGfYPa4txuFhVFMb1diqy7MF6vXCbFR",
+  "t": 1793301654,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 11.94916107,
+  "removedQuote": 1.2387760659999998,
+  "share": 0.10367054714076256,
+  "txs": [
+   {
+    "tx": "PoTQuju7LfyQ8HCWiu6ENjKeYcgr18PSHXgfNb7zZk4LZ6hucyemN9ZTxGfYPa4txuFhVFMb1diqy7MF6vXCbFR",
+    "t": 1793301654,
+    "pre": 11.94916107,
+    "post": 10.710385004,
+    "fall": 1.2387760659999998,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "HpgdePPyTAwWVL51QxfPWABrLAjmAGVtpXji2aAxfgan": {
+  "tx": "49JsxNbfggSDqKPBtU2ubTAUgX8i5C2L1soNDX48ywchVJHBHRKvTDZU81XZfq228Q9ki3TJM1HEkijmcXChsQeu",
+  "t": 1789670061,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 189.817185972,
+  "removedQuote": 1.553506077999998,
+  "share": 0.008184222466711504,
+  "txs": [
+   {
+    "tx": "49JsxNbfggSDqKPBtU2ubTAUgX8i5C2L1soNDX48ywchVJHBHRKvTDZU81XZfq228Q9ki3TJM1HEkijmcXChsQeu",
+    "t": 1789670061,
+    "pre": 189.817185972,
+    "post": 188.263679894,
+    "fall": 1.553506077999998,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "Ewyifvp8X9NxeaKawXamGXBFDisuMfcFfcdvSZ8opump": {
+  "tx": "2CzUnCp9tX1VK39SBBzfmbQzjqMmnR8c52x1uEF8D2kbNxREwRRdsNKXbrKAuMBee1D5UBx7qC1hUp3QjaHjNVDw",
+  "t": 1793485336,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 124.776020841,
+  "removedQuote": 0.009502905000005057,
+  "share": 0.00007615970549433092,
+  "txs": [
+   {
+    "tx": "2CzUnCp9tX1VK39SBBzfmbQzjqMmnR8c52x1uEF8D2kbNxREwRRdsNKXbrKAuMBee1D5UBx7qC1hUp3QjaHjNVDw",
+    "t": 1793485336,
+    "pre": 124.776020841,
+    "post": 124.766517936,
+    "fall": 0.009502905000005057,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "G4qw17ba3LB9uV7yPGCWUv5rN7k8fSDhXNvrSQAgpump": {
+  "tx": "3n1WLNZwVnT2wh4YhHYmsJFaPF8MqvZh7XaXdSuRaRJryDWcgq1KdqEK7hJmh2mbm1ydAHPHbeEyZC6W7DrrBChh",
+  "t": 1793552447,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 32.405426183,
+  "removedQuote": 9.560068405000003,
+  "share": 0.29501443218220186,
+  "txs": [
+   {
+    "tx": "3n1WLNZwVnT2wh4YhHYmsJFaPF8MqvZh7XaXdSuRaRJryDWcgq1KdqEK7hJmh2mbm1ydAHPHbeEyZC6W7DrrBChh",
+    "t": 1793552447,
+    "pre": 32.405426183,
+    "post": 22.845357778,
+    "fall": 9.560068405000003,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "ne85aLQhZyExdrC7EQuLUwvD36iH3Dk5yJFEi9Ppump": {
+  "tx": "5XubHEKmT7hhUMqVdKui9RBARHFuJ2x2qd25dZvvV7QaYmWAbxfi3dnDtPCxsP7MeDxi1nGrL187GVero8Vh4mH4",
+  "t": 1793562826,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 24.237676274,
+  "removedQuote": 4.215082376999998,
+  "share": 0.17390620822514904,
+  "txs": [
+   {
+    "tx": "5XubHEKmT7hhUMqVdKui9RBARHFuJ2x2qd25dZvvV7QaYmWAbxfi3dnDtPCxsP7MeDxi1nGrL187GVero8Vh4mH4",
+    "t": 1793562826,
+    "pre": 24.237676274,
+    "post": 20.022593897,
+    "fall": 4.215082376999998,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "35fWL6pdJqpconRZPrawUAQegw1QF3p2tgN7mzhTpump": {
+  "tx": "5VeD242kKJqkeAFjysiF8n943BhAdQaTsGDZbkGGFmPxBWXByPoANCDHJPJMbdMz3uXFdbanGnRdT5rX6J7zpKcc",
+  "t": 1793374064,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 312.700502358,
+  "removedQuote": 0.004285355999968488,
+  "share": 0.0000137043463878492,
+  "txs": [
+   {
+    "tx": "5VeD242kKJqkeAFjysiF8n943BhAdQaTsGDZbkGGFmPxBWXByPoANCDHJPJMbdMz3uXFdbanGnRdT5rX6J7zpKcc",
+    "t": 1793374064,
+    "pre": 312.700502358,
+    "post": 312.696217002,
+    "fall": 0.004285355999968488,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "9R4e2SFi5zHDSdWhDXsKHsjAQdV3NiBV8V3Kf2Jspump": {
+  "tx": "42aTGgnkpz5jgxYVW3NfDutwdyFUkRSo9jN2bumFhAT12ttVHASJ8GokuLPMe7YwEwgGCsbFPEmstsX9gWrHWVYk",
+  "t": 1793612851,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 265.394595477,
+  "removedQuote": 154.216816515,
+  "share": 0.5810849924725199,
+  "txs": [
+   {
+    "tx": "42aTGgnkpz5jgxYVW3NfDutwdyFUkRSo9jN2bumFhAT12ttVHASJ8GokuLPMe7YwEwgGCsbFPEmstsX9gWrHWVYk",
+    "t": 1793612851,
+    "pre": 265.394595477,
+    "post": 111.177778962,
+    "fall": 154.216816515,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "4KvyfVsNXj9cL1ariVxAmVea91WU64sXHcwzmUKJGVgQ": {
+  "tx": "2sJoT1kQ9nG2yP8VQbhHQAbiAN5f45uLQPJsW5SiMbrYbdWs1tQPwpaPTT6XiKUC3czAqKuBQUgyD3zMXfWjjWvX",
+  "t": 1793638993,
+  "quote": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+  "preQuote": 4966.138783,
+  "removedQuote": 14.860760999999911,
+  "share": 0.0029924175802075867,
+  "txs": [
+   {
+    "tx": "2sJoT1kQ9nG2yP8VQbhHQAbiAN5f45uLQPJsW5SiMbrYbdWs1tQPwpaPTT6XiKUC3czAqKuBQUgyD3zMXfWjjWvX",
+    "t": 1793638993,
+    "pre": 4966.138783,
+    "post": 4951.278022,
+    "fall": 14.860760999999911,
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+   }
+  ]
+ },
+ "8s4bNqEztH1JP7mkU747uMr7AckCQdiV47FDqYnDpump": {
+  "tx": "5etz7gVJ5xfTpnuZHQyzwB8ejYx1L8GZdP35XXwMcFZrBdMLmJEAmt3cGTESrzv3njzvnTsEPi4k8dHivmQwfyqV",
+  "t": 1793583510,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 924.986647087,
+  "removedQuote": 0.11641211100004512,
+  "share": 0.0001258527475684694,
+  "txs": [
+   {
+    "tx": "5etz7gVJ5xfTpnuZHQyzwB8ejYx1L8GZdP35XXwMcFZrBdMLmJEAmt3cGTESrzv3njzvnTsEPi4k8dHivmQwfyqV",
+    "t": 1793583510,
+    "pre": 924.986647087,
+    "post": 924.870234976,
+    "fall": 0.11641211100004512,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "9rZR9nCQbaiBvotWVpifN8z1vckVFshnsATuAJrXpump": {
+  "tx": "2ESWgsDosKMLPRv4SAno1p6A7nEYvxse5V6Gakxu6toPNgV392y1nre7Q7pV814Nk3rLpqkkxrFEkQxdCHBe4H6Z",
+  "t": 1793829656,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 62.0371719,
+  "removedQuote": 0.0444169079999952,
+  "share": 0.0007159724829428468,
+  "txs": [
+   {
+    "tx": "2ESWgsDosKMLPRv4SAno1p6A7nEYvxse5V6Gakxu6toPNgV392y1nre7Q7pV814Nk3rLpqkkxrFEkQxdCHBe4H6Z",
+    "t": 1793829656,
+    "pre": 62.0371719,
+    "post": 61.992754992,
+    "fall": 0.0444169079999952,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "EVQtaC7JhakRZr4deKv8nbhqs9YaRt3eVDxt6DyQo6ea": {
+  "tx": "prfYysCzc1cstFJuGGGrjyS3Ca7bGyHm2ketog2ykLhnTbcQztDiRAyjeYVMwvizwptsprbTfbnrmfik93DFiGf",
+  "t": 1792715771,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 161.869951798,
+  "removedQuote": 6.781365332000014,
+  "share": 0.0418939108628548,
+  "txs": [
+   {
+    "tx": "3hv4GFp2djiNRNsWxejKMeHAd8e89krWxa87m1AaNZfNNeQQ9DQmEegdYMAUvYvZYRjCroz7TmUDiP1ocmhuBpEj",
+    "t": 1792619313,
+    "pre": 161.869951798,
+    "post": 161.31629378,
+    "fall": 0.553658017999993,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "5ouHJUQzfkT8ajKfu5HS86oQHMesrad5kkF1n1mMRkfzEWmDNs5akjry2QgeDq4kHxkRo6FCb6RZ9BVe3rqvyuBa",
+    "t": 1792621415,
+    "pre": 148.917960757,
+    "post": 148.313496082,
+    "fall": 0.6044646750000027,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "5udUKvzd7HxuVuWbDuMmwiDUwr7fWEkJRzfGDsrDwGz3CqBWyjFNhdUW6dp2UPVuKMF3rWQX3PQWYCzZDNWbVDeP",
+    "t": 1792622425,
+    "pre": 240.320947684,
+    "post": 239.614913021,
+    "fall": 0.706034662999997,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "5CJ6ugVqcocindLCY3guV3zN7sVPNnZRb2fPr626mhppt1nznhSKSp5TsEd9UvixCtSHuYhaYDPPgXcZ6xnY5NK9",
+    "t": 1792622762,
+    "pre": 193.876399837,
+    "post": 193.334712076,
+    "fall": 0.5416877610000199,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "2czoGzZztAuUYJMxf1tK5cpAVkPxfqyBQgjLGTwDghDbAKFSaCJXCwJUftUxNQAHcYX7mexDB3WAFntv8uL8XND",
+    "t": 1792622776,
+    "pre": 189.769042908,
+    "post": 189.376748916,
+    "fall": 0.39229399199999193,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "3yd6pmFvH7Nbv3yjJbZcphhvQMAEk5XgW9KguSw96TnwWJbaGa321VJxMksFEVGU8DKxk9nYqEfdQraejuejv7va",
+    "t": 1792627829,
+    "pre": 203.447753479,
+    "post": 203.095080557,
+    "fall": 0.35267292200001066,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "4uQgD2hpKLALiXG9iJbqqstyrme9zLu9ookeyJitBGGdEJ3jmypJjveyUsxL5DTabjbyKUK7tR4XYipTW3gRiJQn",
+    "t": 1792656786,
+    "pre": 79.933688558,
+    "post": 78.97181621,
+    "fall": 0.961872348,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "prfYysCzc1cstFJuGGGrjyS3Ca7bGyHm2ketog2ykLhnTbcQztDiRAyjeYVMwvizwptsprbTfbnrmfik93DFiGf",
+    "t": 1792715771,
+    "pre": 65.876488751,
+    "post": 63.207807798,
+    "fall": 2.668680952999999,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "8kuQg3WivDtL85VEdw2jEmSXjYt6EEeYBATJ4DtQpump": {
+  "tx": "Na4sjFQh5uxGadjLNhV8uuYpeHUmqYW2nzcArXCnRcovmGhdN5WDZJkkb5xHcgToVC1LkNTY3NgDhujqTGDK5PG",
+  "t": 1793698058,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 362.666342602,
+  "removedQuote": 0.03876233599999068,
+  "share": 0.00010688153668158155,
+  "txs": [
+   {
+    "tx": "Na4sjFQh5uxGadjLNhV8uuYpeHUmqYW2nzcArXCnRcovmGhdN5WDZJkkb5xHcgToVC1LkNTY3NgDhujqTGDK5PG",
+    "t": 1793698058,
+    "pre": 362.666342602,
+    "post": 362.627580266,
+    "fall": 0.03876233599999068,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "22rWiyDiY9GgxSrFiWC2vX1GxNxjkvrRPmZJDzv9pq6X": {
+  "tx": "K321zH2u8tXuwuTWx9ptnFM8SwNHKtqzQwmcteCr96gUkhCW5siRtnXdeWDDYrCqcGLgroUSSSGujmuVDNgZHYq",
+  "t": 1793397933,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 360.426084015,
+  "removedQuote": 4.355110099000001,
+  "share": 0.012083226747869758,
+  "txs": [
+   {
+    "tx": "3jSSmXVTZL9nEzusCdZDamco54S416JLgup7JTpHPtQ4UuDRn8q6b9BNsg95zzeTEKqMugLXxegD7CiiyHLxTY2B",
+    "t": 1793393867,
+    "pre": 360.426084015,
+    "post": 360.422949733,
+    "fall": 0.003134282000019084,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "2wChE87Uw2eRHcWzov3kiycj8HjmMUnafJB18afJ4g7wUbDWcFvhJbMUKgrDRs8ebRq3mWKqoskFpRqEdiQ9g1bN",
+    "t": 1793395383,
+    "pre": 366.777336054,
+    "post": 366.5957383,
+    "fall": 0.1815977539999949,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "K321zH2u8tXuwuTWx9ptnFM8SwNHKtqzQwmcteCr96gUkhCW5siRtnXdeWDDYrCqcGLgroUSSSGujmuVDNgZHYq",
+    "t": 1793397933,
+    "pre": 381.797532714,
+    "post": 377.627154651,
+    "fall": 4.170378062999987,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "6VsnbKz6erJRTPiiD34Msq7eWmmgZHDnh4Bxan4MpGjm": {
+  "tx": "5afLsMCgAGJWVz3Tbh5iUXtdixPq21dKhvZbgPk6tjBw48ekuni5KkEdRn3EwGyLxND2pziYibtPjPpcRPyHCXf2",
+  "t": 1791734371,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 140.923184489,
+  "removedQuote": 3.863776855999987,
+  "share": 0.027417609600651486,
+  "txs": [
+   {
+    "tx": "5afLsMCgAGJWVz3Tbh5iUXtdixPq21dKhvZbgPk6tjBw48ekuni5KkEdRn3EwGyLxND2pziYibtPjPpcRPyHCXf2",
+    "t": 1791734371,
+    "pre": 140.923184489,
+    "post": 137.059407633,
+    "fall": 3.863776855999987,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "J8GeV63GywfcfGoGCqKY4D5jRPc4gnxtE6HSgLJfpump": {
+  "tx": "2qF5qtHzwFLdH286jv2VYiUPeJpXAcZwL5rABx3tJcRYMLoQRrUEX7Wvehp5bpXkQHAfS4NWtni2jZqcE9RqGeXh",
+  "t": 1793016179,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 82.751192578,
+  "removedQuote": 0.001236063000007448,
+  "share": 0.000014937101949828143,
+  "txs": [
+   {
+    "tx": "2qF5qtHzwFLdH286jv2VYiUPeJpXAcZwL5rABx3tJcRYMLoQRrUEX7Wvehp5bpXkQHAfS4NWtni2jZqcE9RqGeXh",
+    "t": 1793016179,
+    "pre": 82.751192578,
+    "post": 82.749956515,
+    "fall": 0.001236063000007448,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "E1PpVMPtWPhPUKL7DbF6f2eAmuwo3CHBkKusKk54pump": {
+  "tx": "5J3xMNi1TZWkwQ4wdBxqJ7Yv1dtPqTQF2TrmqvYxmrmkEt6nRFtt5DyU89nCVmFH99wwdFo9REfmzGp1A1tEkUZJ",
+  "t": 1793951333,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 115.912162412,
+  "removedQuote": 0.04444628500000647,
+  "share": 0.0003834479840176383,
+  "txs": [
+   {
+    "tx": "5J3xMNi1TZWkwQ4wdBxqJ7Yv1dtPqTQF2TrmqvYxmrmkEt6nRFtt5DyU89nCVmFH99wwdFo9REfmzGp1A1tEkUZJ",
+    "t": 1793951333,
+    "pre": 115.912162412,
+    "post": 115.867716127,
+    "fall": 0.04444628500000647,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "C8WvgVddkYYrw4r2ihjpDKYpraiscdJaYr6eNPSipump": {
+  "tx": "bnLjjzR2SVmPnJx8BvPkE2Y6jtCftL4SuguyxTQxX8dDdjZqHBK9GTzriMvfXgpTxJJHkVaMHvqVRrxsrwrrit1",
+  "t": 1793970805,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 20.682346745,
+  "removedQuote": 4.333503090000001,
+  "share": 0.2095266626862657,
+  "txs": [
+   {
+    "tx": "bnLjjzR2SVmPnJx8BvPkE2Y6jtCftL4SuguyxTQxX8dDdjZqHBK9GTzriMvfXgpTxJJHkVaMHvqVRrxsrwrrit1",
+    "t": 1793970805,
+    "pre": 20.682346745,
+    "post": 16.348843655,
+    "fall": 4.333503090000001,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "7gmxQoGqCNK9BJSaD5NNSPgCjpLV8eTSsStnhQuGArDM": {
+  "tx": "2HRco3d9eKpHmEpf8C8oF28KxXjT3pQHcWTmseonpkWZD22rmTteAqQR8TVQWvtAWhCVEqkqNMkzoVB8QNAMz36L",
+  "t": 1793985543,
+  "quote": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+  "preQuote": 2879.871993,
+  "removedQuote": 673.1404650000002,
+  "share": 0.23373971712498964,
+  "txs": [
+   {
+    "tx": "2wonLpiMUoXxvD479fw5NEBF2tGfy8yngiHhGiyJnH38RX4NwMEKvpVukFc7dxAZ5cvJ3E7oBCvC2A6Goq733JLa",
+    "t": 1793984609,
+    "pre": 2879.871993,
+    "post": 2848.40651,
+    "fall": 31.465483000000404,
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+   },
+   {
+    "tx": "2HRco3d9eKpHmEpf8C8oF28KxXjT3pQHcWTmseonpkWZD22rmTteAqQR8TVQWvtAWhCVEqkqNMkzoVB8QNAMz36L",
+    "t": 1793985543,
+    "pre": 2443.708624,
+    "post": 1802.033642,
+    "fall": 641.6749819999998,
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+   }
+  ]
+ },
+ "Cy6F9HUKj29dTS9hUWopk2RkRLXRhcRaysrsQiXQpump": {
+  "tx": "3xTDw6fGx9tPfPDsRKcR87Do5fFFZ38EptErCAAHzMtZCSNa2ZExRo1ZdeaQAqeySEpqYJyXVYDdLmy3DHoWezWV",
+  "t": 1794000135,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 91.42894446,
+  "removedQuote": 49.057336232999994,
+  "share": 0.5365624258569723,
+  "txs": [
+   {
+    "tx": "3xTDw6fGx9tPfPDsRKcR87Do5fFFZ38EptErCAAHzMtZCSNa2ZExRo1ZdeaQAqeySEpqYJyXVYDdLmy3DHoWezWV",
+    "t": 1794000135,
+    "pre": 91.42894446,
+    "post": 42.371608227,
+    "fall": 49.057336232999994,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "LTE6P1KHQVgkzrmvTrApwfx6nsDX8T9JEVNSLNrpump": {
+  "tx": "4B5qEkYiRbR1FAKhzbFGS2U6KcnqG5dsxjGj3S6Ayb1SVSvfJtt4JztnFaJaxojUFyeubLjccSAtzJgwPUz3nBzo",
+  "t": 1794047368,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 35.845881056,
+  "removedQuote": 13.396904259000003,
+  "share": 0.3737362247581744,
+  "txs": [
+   {
+    "tx": "4B5qEkYiRbR1FAKhzbFGS2U6KcnqG5dsxjGj3S6Ayb1SVSvfJtt4JztnFaJaxojUFyeubLjccSAtzJgwPUz3nBzo",
+    "t": 1794047368,
+    "pre": 35.845881056,
+    "post": 22.448976797,
+    "fall": 13.396904259000003,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "CdmzERuZnYQwqwa2rxtRjsMjDU6y6qrM5ez6n2mxpump": {
+  "tx": "3usxdP4oU1JBy4ge2YMVZEXJgb9wVpFRHvJt2Sf6hnDtc4wJ8hrWRtmw6koFhRuXy77JJUkGwbGLijDyxB8PerWJ",
+  "t": 1794124323,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 93.684593964,
+  "removedQuote": 47.964518612,
+  "share": 0.5119787211804668,
+  "txs": [
+   {
+    "tx": "3usxdP4oU1JBy4ge2YMVZEXJgb9wVpFRHvJt2Sf6hnDtc4wJ8hrWRtmw6koFhRuXy77JJUkGwbGLijDyxB8PerWJ",
+    "t": 1794124323,
+    "pre": 93.684593964,
+    "post": 45.720075352,
+    "fall": 47.964518612,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "AFv7Xu3NnxV1k2rTU3mKAm7QRATBTkp6FxVZ5CQppump": {
+  "tx": "Qmqg1W2hJBn1i9dPdhLhacsVFEkw36CkQwvYdrResBhP2eT7cjmgsDgm9FKDDRgbHWjKs81tNZYNQWuwaKWyfac",
+  "t": 1794132843,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 40.873656188,
+  "removedQuote": 14.891725339999997,
+  "share": 0.36433553366268284,
+  "txs": [
+   {
+    "tx": "Qmqg1W2hJBn1i9dPdhLhacsVFEkw36CkQwvYdrResBhP2eT7cjmgsDgm9FKDDRgbHWjKs81tNZYNQWuwaKWyfac",
+    "t": 1794132843,
+    "pre": 40.873656188,
+    "post": 25.981930848,
+    "fall": 14.891725339999997,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "HsXo7d9bFQZTbhAquXJBmykCJoPnzZVnx92GNrZTpump": {
+  "tx": "4YmDydnnQyRJSQ6GjMsVzbZoE1HTyQTEUDovtd9SS1QY7tqbqWgt4feofGZusqAb7fLjLMirgCGq3uLWC3PacSKf",
+  "t": 1794138113,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 84.873844215,
+  "removedQuote": 29.93969741400001,
+  "share": 0.35275528863942607,
+  "txs": [
+   {
+    "tx": "4YmDydnnQyRJSQ6GjMsVzbZoE1HTyQTEUDovtd9SS1QY7tqbqWgt4feofGZusqAb7fLjLMirgCGq3uLWC3PacSKf",
+    "t": 1794138113,
+    "pre": 84.873844215,
+    "post": 54.934146801,
+    "fall": 29.93969741400001,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "75VDY6P9kJyAp7QGYRzq7o85oKBSXpR9XmaWVHcspump": {
+  "tx": "5y7pMJRUDCFgYwS1p8mtjggK3fPwBHnqvGBkPgQvwDg1MxvhDSzL6jayfLrQLDHrGoEn4T8xJHrt7ur3Ew3s5aZX",
+  "t": 1794070038,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 57.879250012,
+  "removedQuote": 28.221041359,
+  "share": 0.4875847795738366,
+  "txs": [
+   {
+    "tx": "5y7pMJRUDCFgYwS1p8mtjggK3fPwBHnqvGBkPgQvwDg1MxvhDSzL6jayfLrQLDHrGoEn4T8xJHrt7ur3Ew3s5aZX",
+    "t": 1794070038,
+    "pre": 57.879250012,
+    "post": 29.658208653,
+    "fall": 28.221041359,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "5PmU19opZfFbRTVHzhFdUDp5Z4RdaMxVh2uHxqbGpump": {
+  "tx": "5i7quauXtnAzJxZJ5taUvNSGi1rzzgHw8crkf9dNL6Hy1vCH2GDMTBmG9ct5eDDNcAjNfNsaWBQg1epNtJjQHFmi",
+  "t": 1794153703,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 138.700693818,
+  "removedQuote": 48.67209582699999,
+  "share": 0.3509145807941412,
+  "txs": [
+   {
+    "tx": "5i7quauXtnAzJxZJ5taUvNSGi1rzzgHw8crkf9dNL6Hy1vCH2GDMTBmG9ct5eDDNcAjNfNsaWBQg1epNtJjQHFmi",
+    "t": 1794153703,
+    "pre": 138.700693818,
+    "post": 90.028597991,
+    "fall": 48.67209582699999,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "BQn2Wz514RzRoMSg32wAa8YZa4xDvNSzh127SmYYpump": {
+  "tx": "28HN2TKhGFZ8G738h2MWzd66mbPhGp6xxQ38q8pGz2mJQJAGJ6KWSSe91prU3QM4WTEbHZGZkAMzvsL9KWB8xpyn",
+  "t": 1794154680,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 108.177149373,
+  "removedQuote": 64.32945192100001,
+  "share": 0.5946676566525984,
+  "txs": [
+   {
+    "tx": "28HN2TKhGFZ8G738h2MWzd66mbPhGp6xxQ38q8pGz2mJQJAGJ6KWSSe91prU3QM4WTEbHZGZkAMzvsL9KWB8xpyn",
+    "t": 1794154680,
+    "pre": 108.177149373,
+    "post": 43.847697452,
+    "fall": 64.32945192100001,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "DNYRJmZuD7cx3rXjaoosQyDx5QBV8ZS3eBWWnUFbpump": {
+  "tx": "DxPzX22up3L7LyCMnVsYgaWw5pRWne1TF3Y1r1NhiJgtGVgZ8Zkj4Va6yQXzGmAVT6Xc1FLgbH8NCACzw8VuTme",
+  "t": 1794166631,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 0.449276836,
+  "removedQuote": 0.485845012,
+  "share": 1,
+  "txs": [
+   {
+    "tx": "XjNnap3tKhDXtCHk4KXJBiDtWMCcp7RujEBjk6N4mb8ez5XRFZGefjXqfG1NzkXXf93Ka3QGXCmDpSTJtsjtFTK",
+    "t": 1794162171,
+    "pre": 0.449276836,
+    "post": 0.379401896,
+    "fall": 0.06987494,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "DxPzX22up3L7LyCMnVsYgaWw5pRWne1TF3Y1r1NhiJgtGVgZ8Zkj4Va6yQXzGmAVT6Xc1FLgbH8NCACzw8VuTme",
+    "t": 1794166631,
+    "pre": 1.290935447,
+    "post": 0.874965375,
+    "fall": 0.415970072,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "AA5U5hNETgeqVouYMefdLVvF5edP5jmNujqdSRjtpump": {
+  "tx": "4BQCxjQJEWxWSEoLx4Ns4Y24Ee7AGb9gqjm4w1gD5fMh1qTEQJG48rZVxYeqfBDito5n61eDGcBhV58NwrrbMDUM",
+  "t": 1794237176,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 37.916361957,
+  "removedQuote": 5.563921061000002,
+  "share": 0.14674195449737257,
+  "txs": [
+   {
+    "tx": "4BQCxjQJEWxWSEoLx4Ns4Y24Ee7AGb9gqjm4w1gD5fMh1qTEQJG48rZVxYeqfBDito5n61eDGcBhV58NwrrbMDUM",
+    "t": 1794237176,
+    "pre": 37.916361957,
+    "post": 32.352440896,
+    "fall": 5.563921061000002,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "6kmkcwKxxmoREhkxrbBvwDY3N2KSfpdMMtWtNoPpump": {
+  "tx": "4CCYon6Pwj8pvboqKhmGoK3pbP7iL2JtpKgzS3hiEiGcRtZZq1LGU1cRAP4zcwdW32wtXH1No5ZvbSxtVd1S1Skq",
+  "t": 1794257500,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 125.71750323,
+  "removedQuote": 60.47750757600001,
+  "share": 0.4810587708328608,
+  "txs": [
+   {
+    "tx": "4CCYon6Pwj8pvboqKhmGoK3pbP7iL2JtpKgzS3hiEiGcRtZZq1LGU1cRAP4zcwdW32wtXH1No5ZvbSxtVd1S1Skq",
+    "t": 1794257500,
+    "pre": 125.71750323,
+    "post": 65.239995654,
+    "fall": 60.47750757600001,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "4qprYozXaoUaXiEVTMKU8y33Kmik5dREMjKEHZNFpkCH": {
+  "tx": "Q851eRSjAecwn2hZ8iBozVsSWs8okzgdPWBFKe91JszA15G2hCYNrMKMd3Lf9Vey3AExNtneeuMEPVQV8j5rUBG",
+  "t": 1794329669,
+  "quote": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+  "preQuote": 302.026082,
+  "removedQuote": 13.411947999999995,
+  "share": 0.044406588699846115,
+  "txs": [
+   {
+    "tx": "Q851eRSjAecwn2hZ8iBozVsSWs8okzgdPWBFKe91JszA15G2hCYNrMKMd3Lf9Vey3AExNtneeuMEPVQV8j5rUBG",
+    "t": 1794329669,
+    "pre": 302.026082,
+    "post": 288.614134,
+    "fall": 13.411947999999995,
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+   }
+  ]
+ },
+ "Gg36bR4gXvN1hqDu6eoFNynhpfxoYg8oe47a2teZpump": {
+  "tx": "2WAc1j8U1WwK1oYhYhi4TEjUeYu4oy8dFVHBT43MX9pYXcm8m6K8TMRj8BwNdyJCQ8xe7oRWeBfS2zBqTCR95Mrx",
+  "t": 1794298957,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 237.784822523,
+  "removedQuote": 121.678737905,
+  "share": 0.5117178489944643,
+  "txs": [
+   {
+    "tx": "2WAc1j8U1WwK1oYhYhi4TEjUeYu4oy8dFVHBT43MX9pYXcm8m6K8TMRj8BwNdyJCQ8xe7oRWeBfS2zBqTCR95Mrx",
+    "t": 1794298957,
+    "pre": 237.784822523,
+    "post": 116.106084618,
+    "fall": 121.678737905,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "FgoLzGV2nVrghVHCWwAh6388iZkcLZSedykJ5trRpump": {
+  "tx": "5DRRiV8oTBsixGduxqjyf5EXuTpqrx4qKnbhrBr49STMqhmUCJLUSymAD949YpYwaMjW1keNasTVFaie98siibKt",
+  "t": 1794307368,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 192.401779466,
+  "removedQuote": 110.376225427,
+  "share": 0.5736756995353308,
+  "txs": [
+   {
+    "tx": "5DRRiV8oTBsixGduxqjyf5EXuTpqrx4qKnbhrBr49STMqhmUCJLUSymAD949YpYwaMjW1keNasTVFaie98siibKt",
+    "t": 1794307368,
+    "pre": 192.401779466,
+    "post": 82.025554039,
+    "fall": 110.376225427,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "8yLBuP74RnFmjSRS8BGFebvyoTo8uiEjPB71h3Zgpump": {
+  "tx": "5ei5E7q33j69f6udngoFxrbMqX4tvobDwrw8tSGHKMUftyhcpixEVaxbMPuxj7MhNUSRe7HtsEGuLuyMEgVst2To",
+  "t": 1794408312,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 375.978708408,
+  "removedQuote": 0.0849843429999737,
+  "share": 0.00022603498841682128,
+  "txs": [
+   {
+    "tx": "5ei5E7q33j69f6udngoFxrbMqX4tvobDwrw8tSGHKMUftyhcpixEVaxbMPuxj7MhNUSRe7HtsEGuLuyMEgVst2To",
+    "t": 1794408312,
+    "pre": 375.978708408,
+    "post": 375.893724065,
+    "fall": 0.0849843429999737,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "7ijABdKd6FP9ptZpTBhYeJRGPB9C2HczYqVUd7HEBAGS": {
+  "tx": "5juxJFKnJ6yrChs7bWpq5mhbRz32QviWkM6n2biX8Eyidk2bkhKsGTUUzvSToF2A6VZtotQJt4LSLhB9FAcCmJcA",
+  "t": 1794080752,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 209.016222423,
+  "removedQuote": 4.274209859999985,
+  "share": 0.020449177630576364,
+  "txs": [
+   {
+    "tx": "iDJdcRKVjUCi3ZmqUv9RHXuK1q5HWxmW1ogyMYvGEmGMoCzEGp3qoDmHarQmKgzrGfqTquEJ7NFWaZSLPBK7zp9",
+    "t": 1794052675,
+    "pre": 209.016222423,
+    "post": 208.967357795,
+    "fall": 0.04886462799998981,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "5G3dguUP1JBWPJRZ54NXY7tkBm4swFiycRTicczDsX4Aj7gVdbBovP2Caxb7co6LsLq9cejsjQppVTZQxh7J5nfk",
+    "t": 1794068150,
+    "pre": 193.451639736,
+    "post": 193.201259711,
+    "fall": 0.25038002499999834,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "5juxJFKnJ6yrChs7bWpq5mhbRz32QviWkM6n2biX8Eyidk2bkhKsGTUUzvSToF2A6VZtotQJt4LSLhB9FAcCmJcA",
+    "t": 1794080752,
+    "pre": 169.656315782,
+    "post": 165.681350575,
+    "fall": 3.974965206999997,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "EFYdWBh6hQJLduR4QYnLNKLMq93PLqjjU5WwhNPgpump": {
+  "tx": "4fVBFo6NUwHiAQ5oTxPoA55nX4wQXLd5KpWjHTub9yGCrtiWE7dLVgJ3UD4jdaQ9et5x6XAUw24UXRGzDV5xUdu",
+  "t": 1794512473,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 0.48018524,
+  "removedQuote": 0.587561513,
+  "share": 1,
+  "txs": [
+   {
+    "tx": "2q9C9pZm76yenGApXwwBNxF2TEF27ENhPeJSMPUG97fyEbsxoBz4QUPJNNZYYz8EgEo74ndYiYBjvzQjg5Nhs721",
+    "t": 1794444510,
+    "pre": 0.48018524,
+    "post": 0.376151455,
+    "fall": 0.10403378499999999,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "3SrJ85rfQsR9MY3MEz2t2kZSjkSN3jZm2QqmFtgFYLuqL4hFDwiRwCqFmY8GNZQZS69QKfhafFNBnt7ZkHhcQqXp",
+    "t": 1794498897,
+    "pre": 0.48055879,
+    "post": 0.381931082,
+    "fall": 0.09862770800000004,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "2HGP7p53iP7EqpJpAWLudQh7GkXHGK6F6bg9J3rSncqLJD7gsL5Uq4Gk3rZjCDLYERJ7VHuQACvdG2TQx7UW3Sei",
+    "t": 1794511662,
+    "pre": 0.876925988,
+    "post": 0.749126876,
+    "fall": 0.12779911199999994,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "4fVBFo6NUwHiAQ5oTxPoA55nX4wQXLd5KpWjHTub9yGCrtiWE7dLVgJ3UD4jdaQ9et5x6XAUw24UXRGzDV5xUdu",
+    "t": 1794512473,
+    "pre": 0.889813873,
+    "post": 0.632712965,
+    "fall": 0.2571009080000001,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "2Er3UtbQGWyNgeKMyUs218i11Z6v4gtfgwmqoSNPpump": {
+  "tx": "MadzsfynR3cW5BUJzhR6pJgTbpDfsdRyRkdgMZQHvVkbQMuPgLSHH2RucGKU6oN6BLJWvt9VfYBxfa3JnP1Gt9t",
+  "t": 1794519166,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 0.255778149,
+  "removedQuote": 1.4338147749999999,
+  "share": 1,
+  "txs": [
+   {
+    "tx": "cgFhBga1M9GeKArnDogxq86nE6LMRcePb3CdtRyedWj6VGqmebTsQxUaU8vb6zfTU2sNjPaPFnwzkLxuEDAYPSZ",
+    "t": 1794501142,
+    "pre": 0.255778149,
+    "post": 0.212830485,
+    "fall": 0.042947663999999997,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "5unmwWCx4dLFAXtuZtUqtPekmnuo4KbrVrxkHZALFZQyae83xpVZ7atamKy7cu2hGkm6X3a2aZ3rX9JpDm1hzTNp",
+    "t": 1794502083,
+    "pre": 0.207787272,
+    "post": 0.012994027,
+    "fall": 0.194793245,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "3UPEaFGVNdDPHw7tGfm5Pmu3FmyFjbKdyKuGijcbUYBBPhc3Qq9i9NjSr8K8wGX5ahfE7SADudoKPgRmPaTk927X",
+    "t": 1794504293,
+    "pre": 0.052416668,
+    "post": 0.014722997,
+    "fall": 0.037693671,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "MadzsfynR3cW5BUJzhR6pJgTbpDfsdRyRkdgMZQHvVkbQMuPgLSHH2RucGKU6oN6BLJWvt9VfYBxfa3JnP1Gt9t",
+    "t": 1794519166,
+    "pre": 1.220425011,
+    "post": 0.062044816,
+    "fall": 1.158380195,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "Ezn93yNdon6JjYePu2n9whMZ1KnSPU1EzpWRdxVP19c7": {
+  "tx": "4t4PBRfnh29nHyHxUVSx7SavKHXQKRn7Xeqnizq19kmJuRRV2wxhisSzHxxwLisDSQhhe3biedGKB8b2fkaFfnoS",
+  "t": 1786686059,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 233.459676149,
+  "removedQuote": 0.10061215999999717,
+  "share": 0.00043096161898118927,
+  "txs": [
+   {
+    "tx": "4t4PBRfnh29nHyHxUVSx7SavKHXQKRn7Xeqnizq19kmJuRRV2wxhisSzHxxwLisDSQhhe3biedGKB8b2fkaFfnoS",
+    "t": 1786686059,
+    "pre": 233.459676149,
+    "post": 233.359063989,
+    "fall": 0.10061215999999717,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "AotFiqNYErnz5Ay2auJ5padVACPgdyA1VCvfSE28buk8": {
+  "tx": "4b1SxQGo4aUWBG8Y1xprfadYkoDivtRp1LEMvWqRA6E7eRMq8pGherYouLxGkY9w98cJXNZZkFmyyfkqtWzijFoe",
+  "t": 1794647788,
+  "quote": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+  "preQuote": 350.846413,
+  "removedQuote": 0.05784499999998616,
+  "share": 0.00016487271312073002,
+  "txs": [
+   {
+    "tx": "4b1SxQGo4aUWBG8Y1xprfadYkoDivtRp1LEMvWqRA6E7eRMq8pGherYouLxGkY9w98cJXNZZkFmyyfkqtWzijFoe",
+    "t": 1794647788,
+    "pre": 350.846413,
+    "post": 350.788568,
+    "fall": 0.05784499999998616,
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+   }
+  ]
+ },
+ "RA23GF9Jw9x2xqVfH1XhfBfa5TnWJC9uLDFHeU5pump": {
+  "tx": "5Qf5oETsyz698DfaNU9Acqwhoav6FnReQZCp8PW7XXPMvb1iR11um9cjY1XoJMrPHXeESbuwBWyPARGBskzZsYeU",
+  "t": 1794641485,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 182.379139524,
+  "removedQuote": 0.025446854000023222,
+  "share": 0.00013952721822483742,
+  "txs": [
+   {
+    "tx": "5Qf5oETsyz698DfaNU9Acqwhoav6FnReQZCp8PW7XXPMvb1iR11um9cjY1XoJMrPHXeESbuwBWyPARGBskzZsYeU",
+    "t": 1794641485,
+    "pre": 182.379139524,
+    "post": 182.35369267,
+    "fall": 0.025446854000023222,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "nG3jfPQHU2ZQhPERkTZD8YPSAsrrWiePPDcm9jxpump": {
+  "tx": "4CtQm47u18R8tbFndGNATDbbSPs8EDgrvoPKaS8X1hJcHpe4zP9wGtTjBr8U81jxXw3c8vCKRFc7tHHKuEKAL1Xp",
+  "t": 1795033277,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 52.264651986,
+  "removedQuote": 0.0005991999999963582,
+  "share": 0.000011464727635742497,
+  "txs": [
+   {
+    "tx": "4CtQm47u18R8tbFndGNATDbbSPs8EDgrvoPKaS8X1hJcHpe4zP9wGtTjBr8U81jxXw3c8vCKRFc7tHHKuEKAL1Xp",
+    "t": 1795033277,
+    "pre": 52.264651986,
+    "post": 52.264052786,
+    "fall": 0.0005991999999963582,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "Bqi6MPNQYR1DchXBkxZT2RD3uY7DauXwFwtjB3Zbpump": {
+  "tx": "3waQKQwkr2hW6TjSkr3T3zULt5L7Z1mK1vjUBuKboA6wLE53pFw8wUZ9i5wYazMSib6vvEvf9Tp5GryJVpo1pwRa",
+  "t": 1794750395,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 0.347852045,
+  "removedQuote": 0.47169069500000005,
+  "share": 1,
+  "txs": [
+   {
+    "tx": "5TodzBBeHurgtSE5BmCXh3hT2SB16BGMvupaCQ581MC114kzs1Y9jjYZMWSE37RHQ1FJqxzwUMG6sSubEyVj3nyJ",
+    "t": 1794749322,
+    "pre": 0.347852045,
+    "post": 0.288302275,
+    "fall": 0.05954977,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "3jAB1ePBL7aE4PmQP8C8usRenxApWQJT4AvBYzo84r2yWZfXfTjw4rBahwCxgDwzGf9CMic9kGG9efHrj1asfBXY",
+    "t": 1794749481,
+    "pre": 0.429644349,
+    "post": 0.375578435,
+    "fall": 0.05406591399999999,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "3waQKQwkr2hW6TjSkr3T3zULt5L7Z1mK1vjUBuKboA6wLE53pFw8wUZ9i5wYazMSib6vvEvf9Tp5GryJVpo1pwRa",
+    "t": 1794750395,
+    "pre": 0.587898243,
+    "post": 0.229823232,
+    "fall": 0.35807501100000005,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "4yFh2vMdY99TWv7uEaDBP16Ar3qmNaU4HtMbD6n3FVcg": {
+  "tx": "4L91cBZryowZ5NtTeusKGTiv8EbEWDnooGjxxhuxfbgUKrU779PeFNiYRfywHemQSF2JXCHLk57AZsUYyLXhRLME",
+  "t": 1788734948,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 5.509395936,
+  "removedQuote": 2.230116346,
+  "share": 0.40478418540003075,
+  "txs": [
+   {
+    "tx": "4L91cBZryowZ5NtTeusKGTiv8EbEWDnooGjxxhuxfbgUKrU779PeFNiYRfywHemQSF2JXCHLk57AZsUYyLXhRLME",
+    "t": 1788734948,
+    "pre": 5.509395936,
+    "post": 3.27927959,
+    "fall": 2.230116346,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "GgN3jfbg75SiW4qJKmak4VJrnWQvQdnUmN4NLHW5pump": {
+  "tx": "oU2w4Yz2ZQW71iTpkNJTnb9pVWAAoTv3ddXesKFqn5A1hxrPU64cAmbe286UNhSUThdxY4FQ9rDtjcqq27u1dD4",
+  "t": 1794866461,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 0.235529716,
+  "removedQuote": 0.179748211,
+  "share": 0.7631657442324602,
+  "txs": [
+   {
+    "tx": "oU2w4Yz2ZQW71iTpkNJTnb9pVWAAoTv3ddXesKFqn5A1hxrPU64cAmbe286UNhSUThdxY4FQ9rDtjcqq27u1dD4",
+    "t": 1794866461,
+    "pre": 0.235529716,
+    "post": 0.055781505,
+    "fall": 0.179748211,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "D4dpAsrR4BDtMoHFxZV7SMJ49HPLhupsDa4cww1Jpump": {
+  "tx": "574X4js9U5XFB1vFzYoHB8jSkQVP9qvs7g2GaPadTfFaagJUg67FzbpTvZDoGgXThRBwgUToVgK73Tv1242dEZQo",
+  "t": 1794917901,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 2.962467971,
+  "removedQuote": 0.7206061410000002,
+  "share": 0.24324520908043942,
+  "txs": [
+   {
+    "tx": "574X4js9U5XFB1vFzYoHB8jSkQVP9qvs7g2GaPadTfFaagJUg67FzbpTvZDoGgXThRBwgUToVgK73Tv1242dEZQo",
+    "t": 1794917901,
+    "pre": 2.962467971,
+    "post": 2.24186183,
+    "fall": 0.7206061410000002,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "At541hRZhK9LWKj9w2dqN2wCdpFyZgRa1Un2yG7xa43m": {
+  "tx": "2bemZNzzkfgGr2YYtFc1dx4a8W7xgoqDCs9ymoyeb9QsBrfo6q7uK4RMBsdSGbJFSZ5bxV2jrY2HgFGs6AGejM1y",
+  "t": 1792602623,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 3.723346269,
+  "removedQuote": 1.548544954,
+  "share": 0.41590140753035615,
+  "txs": [
+   {
+    "tx": "2bemZNzzkfgGr2YYtFc1dx4a8W7xgoqDCs9ymoyeb9QsBrfo6q7uK4RMBsdSGbJFSZ5bxV2jrY2HgFGs6AGejM1y",
+    "t": 1792602623,
+    "pre": 3.723346269,
+    "post": 2.174801315,
+    "fall": 1.548544954,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ },
+ "EphCWcWcVcG7fjtGhvk2UjCUqhRcRfpuTbCyn5xoBAGS": {
+  "tx": "3TC46z8byF6fXaRdzUwdE116umbfDM229RvAPHsaPRn5jqLPBQ4RcyNAUJBgthbpdMo76aVHzez7m9rggHUuKqSs",
+  "t": 1794053241,
+  "quote": "So11111111111111111111111111111111111111112",
+  "preQuote": 88.461940798,
+  "removedQuote": 0.5245738039999992,
+  "share": 0.00592993777061535,
+  "txs": [
+   {
+    "tx": "4JvpY2wKRDFhReA5qonszsfc3YtLzjBjhpegkpadBziHUYJVozDyG8L3sezadoNT5qyTQY5dCqdCUMGpXUvNs7d5",
+    "t": 1794051975,
+    "pre": 88.461940798,
+    "post": 88.459383758,
+    "fall": 0.0025570399999992333,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "35suhe7UY7pDqYotSdxm5bSyFxEp7U35LNyDkuFbTG4pW7RE5PXctpxYd5LCVwjdcaEJiYdGfFZqHhpHE5nhNH7C",
+    "t": 1794052086,
+    "pre": 99.927849788,
+    "post": 99.92540362,
+    "fall": 0.002446168000005855,
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "tx": "3TC46z8byF6fXaRdzUwdE116umbfDM229RvAPHsaPRn5jqLPBQ4RcyNAUJBgthbpdMo76aVHzez7m9rggHUuKqSs",
+    "t": 1794053241,
+    "pre": 179.681149635,
+    "post": 179.161579039,
+    "fall": 0.5195705959999941,
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ]
+ }
+}
