@@ -1,6 +1,6 @@
 {
  "since": "2026-12-02T09:26:04.868Z",
- "total": 19618,
+ "total": 19816,
  "ceilingForMonth": 100000,
  "byEndpoint": {
   "/key": {
@@ -12,40 +12,40 @@
    "ok": 543
   },
   "/onchain/networks/solana/tokens/multi/{mints}": {
-   "calls": 521,
-   "ok": 521
+   "calls": 583,
+   "ok": 583
   },
   "/onchain/networks/solana/tokens/{mint}/top_traders": {
-   "calls": 2980,
-   "ok": 2940
+   "calls": 3039,
+   "ok": 2999
   },
   "/coins/solana/market_chart": {
    "calls": 2,
    "ok": 2
   },
   "/onchain/networks/solana/pools/{pool}/ohlcv/day": {
-   "calls": 2518,
-   "ok": 2505
+   "calls": 2578,
+   "ok": 2565
   },
   "/onchain/networks/solana/tokens/{mint}/info": {
-   "calls": 2070,
-   "ok": 2062
+   "calls": 2072,
+   "ok": 2064
   },
   "/onchain/networks/solana/tokens/{mint}/holders_chart": {
-   "calls": 2063,
-   "ok": 2063
+   "calls": 2065,
+   "ok": 2065
   },
   "/onchain/networks/solana/pools/{pool}/ohlcv/minute": {
-   "calls": 3845,
-   "ok": 3830
+   "calls": 3848,
+   "ok": 3833
   },
   "/onchain/networks/solana/pools/{pool}/liquidity_events": {
-   "calls": 2113,
-   "ok": 2113
+   "calls": 2115,
+   "ok": 2115
   },
   "/onchain/networks/solana/tokens/{mint}/trades/range": {
-   "calls": 2591,
-   "ok": 2585
+   "calls": 2599,
+   "ok": 2591
   },
   "/onchain/networks/solana/pools/{pool}": {
    "calls": 311,

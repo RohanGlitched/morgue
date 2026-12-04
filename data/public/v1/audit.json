@@ -1,6 +1,6 @@
 {
  "label": "Blind audit by three independent AI agents (not humans) reading raw evidence bundles with no classifier label",
- "generatedAt": "2026-12-04T06:47:27.103Z",
+ "generatedAt": "2026-12-04T07:14:42.578Z",
  "casesScored": 140,
  "deadCasesScored": 120,
  "controlsScored": 20,

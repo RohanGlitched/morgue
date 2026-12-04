@@ -1,0 +1,47 @@
+# Rules v1.2: revised after external review, Dec 5 2026
+
+v1.1 remains published, unchanged, as the preregistered result: `data/public/v1/rules-v1.1/` (index, report, funnel, method, reconciliation) and `docs/RULES-V1.1.md`. v1.2 is a revision written after five external reviews and after the blind audit. It is not preregistered. It was not tuned to the audit labels (see the post-hoc comparison in `docs/VALIDATION.md`: agreement did not improve). The classifier, thresholds and cohort were changed only where a review found the text and the code disagreed, or a number was an artefact.
+
+## What changed
+
+| # | Change | Why |
+|---|---|---|
+| 1 | **W1 and W2 need four conditions.** The half-removed indicator (i1) is met; the largest removal is at or before the collapse (within 10 minutes after the start is allowed); the remover is a net withdrawer (it removed more USD than it added); the removal is at least $1,000 and at least 10% of peak liquidity. If any fails, W is struck and the next cause stands. | A review found a W1 case where the developer added 98.9 SOL and removed 5.0 SOL four minutes after the price had already fallen 98.6%. |
+| 2 | **S needs the 20-sellers indicator (i9).** A fast fall where fewer than 20 wallets sold $500 or more is now undetermined (U): "a fast fall with no identified mechanism". | The method text said so; v1.1 did not enforce it. |
+| 3 | **S and F are patterns, not causes.** Renamed "stampede (no single seller)" and "faded (slow, no single shock)". The headline of the report is the speed split. | S is the residual of fast deaths with many sellers; F is the absence of a fast fall. Both are set by a 24 h gate. |
+| 4 | **Cohort hygiene.** Excluded: old tokens re-pooled inside the window (the holder history starts 30 or more days before the pool): 40 cases. Cases whose recorded peak is after the time of death: 6 cases (reviewers counted 9 under another definition). Both lists are in `data/public/v1/exclusions.json`. The cohort is 1,875 cases (was 1,921). | The window is for tokens launched in it. |
+| 5 | **"Went to zero" is removed.** Dead means: reserve under $5,000 and no day above the volume floor in 14 days (or the stricter arm). Most dead tokens still hold $1,500 to $4,600 in the pool. | Accuracy. |
+| 6 | **The rule score is not a probability.** The "probable" label and its figure are labelled an uncalibrated rule score. Rule-uncertainty intervals (prior and table perturbed) and a cluster bootstrap by week of death are published beside the case-level interval. | Hand-set table, correlated indicators. |
+| 7 | **P: "acquired outside the pool".** Not implemented here. The chain agent's transfer-in output (`data/public/v1/supply/`) was not available to the rules in time; P keeps the v1.1 zero-buy definition and carries the bonding-curve caveat. | Honest scope. |
+
+## Cause counts, v1.1 against v1.2 on the same cohort
+
+Cohort: the 1,875 cases that remain after the exclusions (v1.1 had 1,921; the 46 removed are not in this table). Source: `data/public/v1/rules-diff.json`.
+
+| Code | v1.1 | v1.2 |
+|---|---|---|
+| S (stampede pattern) | 898 | 875 |
+| F (faded pattern) | 701 | 704 |
+| P | 75 | 75 |
+| E | 73 | 74 |
+| D | 14 | 41 |
+| W1 | 44 | 16 |
+| W2 | 6 | 0 |
+| U | 64 | 90 |
+| changed verdicts | | 60 |
+
+Largest changes: S to U 26 (fewer than 20 sellers); W1 to D 22 and W2 to D 5 (the withdrawal gate fails and the developer-profit indicator is the next best); W1 to S 3; W1 to F 2.
+
+Against the blind audit (same labels, post hoc): v1.1 agreed with the AI auditors' majority on 76% (87 of 114 sampled dead cases still in the cohort), v1.2 on 75% (86 of 114). The v1.2 changes are gates written from the reviewers' texts, not fitted to the audit, and they do not improve agreement. The W to D moves are the weakest: two of the sampled D cases the auditors read as W1.
+
+## What is not changed
+
+The hand-set priors and indicator table, the 24 h fast and slow cut, the notability screen ($25,000 from non-round-trip wallets among the 50 most profitable), round-trip thresholds, and the death test. Their sensitivity is reported, not tuned.
+
+## Sensitivity and strata (all in `report.json` under `v12`)
+
+- Speed split at 12, 24, 36 and 48 hours.
+- Cause shares among fast deaths only.
+- Cause shares by birth month (June births are 73% faded, October births 24%: right-censoring and a thin early frame, not a trend in how tokens die) and for tokens at least 28 days old at the snapshot.
+- Hour-of-day chi-square (the death hour is not uniform).
+- Rule-uncertainty and week-cluster intervals.

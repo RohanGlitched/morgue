@@ -1,9 +1,9 @@
 {
- "rules": "1.1",
- "checkedAt": "2026-12-04T03:05:47.524Z",
+ "rules": "1.2",
+ "checkedAt": "2026-12-04T07:14:26.732Z",
  "claim": {
-  "source": "PoolScope live page /pullers, read on 4 Dec 2026",
-  "text": "99.6% of pullers are the token's developer (1,107 of 1,111), pools created from 1 Dec 2026",
+  "source": "PoolScope live page /pullers, figure as reported to Morgue on 5 Dec 2026 (the count grows every day; it was 1,107 of 1,111 on 4 Dec)",
+  "text": "99.7% of pullers are the token's developer (1,907 of 1,912), pools created from 1 Dec 2026",
   "note": "Quoted as published; Morgue has not audited their data."
  },
  "populations": [
@@ -23,45 +23,45 @@
   }
  ],
  "morgue": {
-  "n": 1921,
+  "n": 1875,
   "casesWithRemovalEvent": {
-   "value": 0.12753774076002083,
-   "lo": 0.11336058941967068,
-   "hi": 0.1432015583887588,
-   "n": 1921,
-   "k": 245
+   "value": 0.12373333333333333,
+   "lo": 0.10959381655098134,
+   "hi": 0.1394114716120014,
+   "n": 1875,
+   "k": 232
   },
   "removerRole": {
    "developer": {
-    "value": 0.20408163265306123,
-    "lo": 0.15836666638902108,
-    "hi": 0.2589330044460995,
-    "n": 245,
+    "value": 0.21551724137931033,
+    "lo": 0.1674695929966663,
+    "hi": 0.2728323766988383,
+    "n": 232,
     "k": 50
    },
    "firstProvider": {
-    "value": 0.5265306122448979,
-    "lo": 0.464083596845721,
-    "hi": 0.5881585016311303,
-    "n": 245,
-    "k": 129
+    "value": 0.5086206896551724,
+    "lo": 0.4446767715312363,
+    "hi": 0.5722837748416272,
+    "n": 232,
+    "k": 118
    },
    "other": {
-    "value": 0.2693877551020408,
-    "lo": 0.21771169982680622,
-    "hi": 0.3281839057205636,
-    "n": 245,
-    "k": 66
+    "value": 0.27586206896551724,
+    "lo": 0.22235419647231847,
+    "hi": 0.33667159783323053,
+    "n": 232,
+    "k": 64
    },
-   "n": 245
+   "n": 232
   },
   "drainedPools": {
-   "n": 48,
+   "n": 43,
    "removerIsDeveloperAddress": {
-    "value": 0.7708333333333334,
-    "lo": 0.6346073579331621,
-    "hi": 0.8669217379114111,
-    "n": 48,
+    "value": 0.8604651162790697,
+    "lo": 0.7273641190872172,
+    "hi": 0.9344427661030822,
+    "n": 43,
     "k": 37
    }
   },
@@ -75,74 +75,74 @@
   "byOrigin": [
    {
     "origin": "pumpfun",
-    "n": 1701,
+    "n": 1674,
     "removalEventRecorded": {
-     "value": 0.09112286890064668,
-     "lo": 0.07835246310256798,
-     "hi": 0.1057358914164712,
-     "n": 1701,
-     "k": 155
+     "value": 0.0913978494623656,
+     "lo": 0.07851282307097979,
+     "hi": 0.10615388500278744,
+     "n": 1674,
+     "k": 153
     },
     "drained": {
-     "value": 0.019988242210464434,
-     "lo": 0.014338684513516426,
-     "hi": 0.02780098689524777,
-     "n": 1701,
+     "value": 0.02031063321385902,
+     "lo": 0.014570517671908952,
+     "hi": 0.02824726973048152,
+     "n": 1674,
      "k": 34
     }
    },
    {
     "origin": "pumpswap-manual",
-    "n": 112,
+    "n": 109,
     "removalEventRecorded": {
-     "value": 0.08035714285714286,
-     "lo": 0.04285057762827044,
-     "hi": 0.14569555337027976,
-     "n": 112,
+     "value": 0.08256880733944955,
+     "lo": 0.04404671032669736,
+     "hi": 0.14951210305475854,
+     "n": 109,
      "k": 9
     },
     "drained": {
-     "value": 0.03571428571428571,
-     "lo": 0.013974612297620398,
-     "hi": 0.08824663901992448,
-     "n": 112,
+     "value": 0.03669724770642202,
+     "lo": 0.014361701465885425,
+     "hi": 0.09057720129814803,
+     "n": 109,
      "k": 4
     }
    },
    {
     "origin": "damm-launchpad",
-    "n": 54,
+    "n": 49,
     "removalEventRecorded": {
-     "value": 0.8333333333333334,
-     "lo": 0.7126348566142432,
-     "hi": 0.9097560840063988,
-     "n": 54,
-     "k": 45
+     "value": 0.8367346938775511,
+     "lo": 0.7096366145094091,
+     "hi": 0.9148730167279078,
+     "n": 49,
+     "k": 41
     },
     "drained": {
-     "value": 0.12962962962962962,
-     "lo": 0.06423720712333773,
-     "hi": 0.2442173032981712,
-     "n": 54,
-     "k": 7
+     "value": 0.10204081632653061,
+     "lo": 0.04437954646391447,
+     "hi": 0.21756361661925666,
+     "n": 49,
+     "k": 5
     }
    },
    {
     "origin": "damm-other",
-    "n": 54,
+    "n": 43,
     "removalEventRecorded": {
-     "value": 0.6666666666666666,
-     "lo": 0.5336096349425522,
-     "hi": 0.7775858353677686,
-     "n": 54,
-     "k": 36
+     "value": 0.6744186046511628,
+     "lo": 0.5251621084799764,
+     "hi": 0.7950670295153298,
+     "n": 43,
+     "k": 29
     },
     "drained": {
-     "value": 0.05555555555555555,
-     "lo": 0.019073268306186872,
-     "hi": 0.1510721441996239,
-     "n": 54,
-     "k": 3
+     "value": 0,
+     "lo": 0,
+     "hi": 0.08200980441345543,
+     "n": 43,
+     "k": 0
     }
    }
   ],
@@ -150,7 +150,7 @@
   "largestDeathsPerDeveloperAddress": 27
  },
  "reading": [
-  "Among Morgue's 245 deaths with at least one recorded liquidity removal, the removing wallet is Coingecko's developer address in 20.4% (95% 15.8 to 25.9), the pool's first provider in 52.7% and another wallet in 26.9%.",
+  "Among Morgue's 232 deaths with at least one recorded liquidity removal, the removing wallet is Coingecko's developer address in 21.6% (95% 16.7 to 27.3), the pool's first provider in 50.9% and another wallet in 27.6%.",
   "Of the removals made by the developer address, 2 of 50 (4.0%) come from an address that Coingecko lists as developer on 3 or more Morgue tokens, which is how an address can match \"the developer\" across unrelated tokens.",
   "The two populations differ on purpose: a tracker that follows well-funded new pools forward sees pools that drain; Morgue starts from tokens that died and had real money in, and finds that most pump.fun graduates have no liquidity event to attribute (their liquidity is locked at migration), so their deaths are sales, not withdrawals.",
   "The figures are not in conflict until they are compared on one population; Morgue's origin split shows where removals happen at all."

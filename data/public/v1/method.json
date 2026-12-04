@@ -1,5 +1,5 @@
 {
- "rules": "1.1",
+ "rules": "1.2",
  "thresholds": {
   "deadReserveUsd": 1000,
   "deadRecentVolumeUsd": 1000,
@@ -32,7 +32,10 @@
   "notableMoneyInUsd": 25000,
   "notableHoldersPeak": 100,
   "roundTripMinTrades": 20,
-  "roundTripTolerance": 0.03
+  "roundTripTolerance": 0.03,
+  "removalMinUsd": 1000,
+  "removalMinPeakLiqShare": 0.1,
+  "repoolDays": 30
  },
  "causes": [
   {
@@ -62,13 +65,13 @@
   },
   {
    "code": "S",
-   "name": "Stampede",
-   "plain": "A fast fall driven by many sellers at once: 20 or more wallets sold $500 or more during the collapse and no single wallet dominated."
+   "name": "Stampede (no single seller)",
+   "plain": "A pattern, not a cause: a fast fall in which 20 or more wallets sold $500 or more during the collapse. It does not say why the fall started."
   },
   {
    "code": "F",
-   "name": "Faded",
-   "plain": "No shock. Trading thinned out over days or weeks until nothing was left, with profits spread across many wallets."
+   "name": "Faded (slow, no single shock)",
+   "plain": "A pattern, not a cause: no 90% fall within a day of the peak. Trading thinned out over days or weeks. It is the absence of a fast fall, not an identified cause."
   },
   {
    "code": "U",
@@ -304,11 +307,21 @@
  "gates": {
   "P": "sudden or rapid only",
   "E": "sudden or rapid only",
-  "S": "sudden or rapid only",
+  "S": "sudden or rapid only, and 20 or more wallets sold $500 or more (v1.2); otherwise undetermined",
   "F": "slow only",
-  "W1": "any",
-  "W2": "any",
+  "W1": "v1.2: half or more of the pool's remaining liquidity removed in 48 h, the removal at or before the collapse, a remover who is a net withdrawer, and a removal of at least $1,000 and 10% of peak liquidity",
+  "W2": "same as W1, remover is another wallet",
   "D": "any"
+ },
+ "v12": {
+  "label": "Rules v1.2, revised after external review, Dec 5. v1.1 stays published as the preregistered result (data/public/v1/rules-v1.1/).",
+  "changes": "docs/RULES-V1.2.md",
+  "deathTest": "Dead means: the pool reserve is under $5,000 and no day in the last 14 had real trading volume (or, in the stricter arm, reserve under $1,000 and under $1,000 traded in 14 days). It does not mean the pool is empty: most dead tokens still hold $1,500 to $4,600 in the pool.",
+  "holderFloor": "The megafilter prefilter is holder_count_min=300, so the effective floor on tokens is about 300 holders at the time of the screen; the 100-holder rule is a second check on the holder chart.",
+  "stampedeRule": "Stampede (no single seller) is a pattern: 20 or more wallets sold $500 or more in the collapse window. The share of the largest seller is reported but is not part of the rule.",
+  "fadedRule": "Faded (slow, no single shock) is a pattern: no 90% fall within 24 hours of the peak. It is the absence of a fast fall.",
+  "confidence": "The 'probable' label and its figure are an uncalibrated rule score from a hand-set table, not a probability.",
+  "exclusions": "data/public/v1/exclusions.json: old tokens re-pooled inside the window (holder history starts 30 or more days before the pool) and cases whose recorded peak is after the time of death."
  },
  "verdictThresholds": {
   "probable": 0.6,
@@ -324,6 +337,7 @@
   "F"
  ],
  "changesFromV10": "docs/RULES-V1.1.md",
+ "changesFromV11": "docs/RULES-V1.2.md",
  "preregistration": {
   "memo": "morgue:prereg:v1:df13f1f2671e3d452f7b74f551e4cf70fb1351dc4f55c905ccacfb3924f8dd40",
   "manifestSha256": "df13f1f2671e3d452f7b74f551e4cf70fb1351dc4f55c905ccacfb3924f8dd40",
@@ -382,7 +396,7 @@
    "field": "total_reserve_in_usd, last_trade_timestamp, launchpad_details",
    "plan": "Paid",
    "use": "token-level death screen",
-   "calls": 521
+   "calls": 583
   },
   {
    "path": "/onchain/networks/solana/tokens/{mint}/top_traders",
@@ -390,7 +404,7 @@
    "field": "realized_pnl_usd, total_buy/sell_usd, total_buy_count, average_buy_price_usd",
    "plan": "Analyst (beta)",
    "use": "money in and out, profit shares, wallets with no purchase recorded",
-   "calls": 2980
+   "calls": 3039
   },
   {
    "path": "/onchain/networks/solana/pools/{pool}/ohlcv/day",
@@ -398,7 +412,7 @@
    "field": "close, volume per day",
    "plan": "Paid",
    "use": "peak, daily collapse, last day with real volume",
-   "calls": 2518
+   "calls": 2578
   },
   {
    "path": "/onchain/networks/solana/pools/{pool}/ohlcv/minute",
@@ -406,7 +420,7 @@
    "field": "close per minute",
    "plan": "Paid",
    "use": "time of collapse to the minute",
-   "calls": 3845
+   "calls": 3848
   },
   {
    "path": "/onchain/networks/solana/tokens/{mint}/info",
@@ -414,7 +428,7 @@
    "field": "developer_address, developer_holding_percentage, mint/freeze authority, holders, launchpad_details",
    "plan": "Paid",
    "use": "developer address, authorities, graduation record",
-   "calls": 2070
+   "calls": 2072
   },
   {
    "path": "/onchain/networks/solana/tokens/{mint}/holders_chart",
@@ -422,7 +436,7 @@
    "field": "holders over time",
    "plan": "Analyst (beta)",
    "use": "holders at peak and at death",
-   "calls": 2063
+   "calls": 2065
   },
   {
    "path": "/onchain/networks/solana/pools/{pool}/liquidity_events",
@@ -430,7 +444,7 @@
    "field": "kind, tx_from_address, quote/base amounts, volume_in_usd",
    "plan": "Analyst",
    "use": "who removed liquidity and how much",
-   "calls": 2113
+   "calls": 2115
   },
   {
    "path": "/onchain/networks/solana/pools/{pool}",
@@ -446,7 +460,7 @@
    "field": "tx_from_address, kind, volume_in_usd, tx_hash",
    "plan": "Analyst",
    "use": "sellers during the collapse window",
-   "calls": 2591
+   "calls": 2599
   },
   {
    "path": "/coins/solana/market_chart",

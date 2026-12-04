@@ -1,10 +1,10 @@
 {
- "updatedAt": 1796353541,
+ "updatedAt": 1796368461,
  "snapshotAt": 1796327627,
- "rules": "1.1",
- "cases": 1921,
+ "rules": "1.2",
+ "cases": 1875,
  "coingecko": {
-  "morgueCalls": 19618,
+  "morgueCalls": 19816,
   "morgueCeiling": 100000,
   "account": {
    "at": "2026-12-04T01:40:29.786Z",

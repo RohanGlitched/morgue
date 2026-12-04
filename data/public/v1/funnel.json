@@ -13,7 +13,9 @@
  "notAdmitted": {
   "quote not SOL/USDC/USDT": 1336,
   "base is SOL, a stablecoin, an LST or a major": 27,
-  "Holders never reached 100 (holders chart)": 1
+  "Old token re-pooled inside the window (holder history starts 30 or more days before the pool)": 40,
+  "Holders never reached 100 (holders chart)": 1,
+  "Peak recorded after the time of death": 6
  },
  "days": [
   "2026-05-16",
@@ -204,5 +206,5 @@
  "snapshotAt": 1796327627,
  "holderMin": 300,
  "pages": 10,
- "admitted": 1921
+ "admitted": 1875
 }

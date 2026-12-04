@@ -1,4 +1,4 @@
-# Validation of rules v1.1 against cited public cases
+# Validation of rules v1.2 against cited public cases
 
 Scored 2026-12-04 under the pre-registration in `docs/PREREGISTRATION.md` (devnet memo in `data/public/v1/preregistration.json`). Misses first.
 
@@ -9,7 +9,7 @@ Scored 2026-12-04 under the pre-registration in `docs/PREREGISTRATION.md` (devne
 | Token | Public source says | Rules v1.1 says | Outcome |
 |---|---|---|---|
 | ONLYFANS (7oE8o8...) | P: Dev plus four wallets bought 79% of supply for about $6,000 in one Jito bundle, then those early wallets sold everything for about $121,000 after 1,138 other wallets bought in over 18 minutes. | U (undetermined); No cause reaches 0.40. | undetermined |
-| LLAMA (8f5m7Y...) | D: Bitquery says the LaunchLab dev wallet bought 518,129,547 tokens (51.8% of supply) in the launch transaction and sold within 20 minutes, and a bundle group swept its SOL out about 7 October. | W2 (probable); Probable cause 0.80. | miss |
+| LLAMA (8f5m7Y...) | D: Bitquery says the LaunchLab dev wallet bought 518,129,547 tokens (51.8% of supply) in the launch transaction and sold within 20 minutes, and a bundle group swept its SOL out about 7 October. | W2 (probable); Rule score 0.80 (hand-set rules, not a calibrated probability). | miss |
 
 ## Held-out result
 
@@ -33,8 +33,8 @@ Confusion matrix (rows public cause, columns rules v1.1): `{"P":{"U":1},"D":{"W2
 
 | Token | Public source says | Rules v1.1 says | Outcome |
 |---|---|---|---|
-| PERCY (2pA25N...) | D: Bitquery says the LaunchLab dev wallet bought 51.8% of supply in the launch transaction and sold within 22 minutes, and the bundle group cashed out the same day as launch. | W2 (probable); Probable cause 0.76. | miss |
-| Manlets (HM3Waj...) | W1: A wallet opened the PumpSwap pool with 64 SOL and a billion coins, traders bought for about 16 minutes, then the same wallet withdrew all SOL and coins and the coin never traded again. | F (probable); Probable cause 1.00. | miss |
+| PERCY (2pA25N...) | D: Bitquery says the LaunchLab dev wallet bought 51.8% of supply in the launch transaction and sold within 22 minutes, and the bundle group cashed out the same day as launch. | W2 (probable); Rule score 0.76 (hand-set rules, not a calibrated probability). | miss |
+| Manlets (HM3Waj...) | W1: A wallet opened the PumpSwap pool with 64 SOL and a billion coins, traders bought for about 16 minutes, then the same wallet withdrew all SOL and coins and the coin never traded again. | F (probable); Rule score 1.00 (hand-set rules, not a calibrated probability). | miss |
 
 ## Cases that could not be scored
 
@@ -61,6 +61,24 @@ None. Rules v1.1 are unchanged since the pre-registration.
 ## Calibrated cause fractions
 
 not computed: A misclassification-matrix correction needs tens of gold cases per cause. The cited public set has too few, so only raw cause fractions are published.
+
+## Near-miss controls (set C, assembled Dec 5 after external review)
+
+The alive controls of set B sit far from the death screen (reserve at least $50,000 against a screen of under $5,000), so they cannot fail. Set C is the test that can: 60 tokens in the cohort roster with a reserve of $1,000 to under $5,000 that still trade (24h volume of at least $500), frozen and hashed before the death test was run (docs/setC-manifest.json, commit a8d33f2).
+
+**The death test called 36 of 60 dead (60% (95% CI 47 to 71%, n=60)).** Reading: the test's "real volume" floor is $100 or 0.5% of the token's own peak day, whichever is larger, so a token trading above $500 a day but below 0.5% of a large peak counts as dead. The median 24h volume of the 36 flagged tokens is about $1,150. Whether these are dead or merely dying is a matter of definition: the cohort's "dead" means "reserve under $5,000 and no day above the volume floor in 14 days", not "empty" and not "no trades". This is the most important caveat on the death test.
+
+## Rules v1.2 on the same public cases (post hoc)
+
+v1.2 was written after these cases were scored, so this is not a test of v1.2.
+
+- null (set A, dev): public W1; v1.1 F; v1.2 F (probable): miss.
+- null (set A, held-out): public P; v1.1 U; v1.2 U (undetermined): miss.
+- LLAMA (set A, held-out): public D; v1.1 W2; v1.2 D (probable): hit.
+- PERCY (set A, dev): public D; v1.1 W2; v1.2 S (probable): miss.
+- MIKA (set B, n/a): public D; v1.1 S; v1.2 S (probable): miss.
+
+1 of 5 hits under v1.2.
 
 <!-- extras:start -->
 ## Gold set B (assembled Dec 4, after rules were frozen)
@@ -172,4 +190,22 @@ Only 2 tokens with a verifiable mint and a cited cause were found; 1 could be sc
 - W1 -> P: 1
 
 Full rows with each auditor's one-line reason are in `data/public/v1/audit.json`.
+
+### Blind audit: rules v1.2 against the same labels (post hoc)
+
+The auditors read raw evidence plus the v1.1 rule text and never saw a v1.2 label. v1.2 was written after seeing where v1.1 disagreed with them, so agreement here is not an out-of-sample test of v1.2 and is biased upward. The auditors are AI agents, not humans.
+
+- v1.1 agreement with the auditors' majority on the 114 sampled dead cases still in the cohort: 76% (95% CI 68 to 83%, n=114).
+- v1.2 agreement on the same cases: 75% (95% CI 67 to 82%, n=114). v1.2 does not improve agreement with the auditors: its changes are principled gates and exclusions, not tuning to them.
+- 6 sampled cases are excluded in v1.2 (old tokens re-pooled, or peak after death).
+  - E -> U: 6
+  - U -> E: 4
+  - U -> S: 4
+  - E -> S: 3
+  - D -> U: 2
+  - D -> W1: 2
+  - P -> U: 1
+  - P -> NO_MAJORITY: 1
+  - D -> S: 1
+  - D -> F: 1
 <!-- extras:end -->
