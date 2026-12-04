@@ -20,7 +20,7 @@ const bRows = elig.map((r) => {
   let status: string | null = null;
   if (r.eligible) {
     const e = J(`data/private/evidence-gold-b/${r.mint}.json`);
-    const v: any = classify(extract(e));
+    const v: any = classify(extract(e), "1.1");
     rules = v.status === "undetermined" ? "U" : v.code;
     status = v.status;
   }
@@ -35,11 +35,36 @@ const setB = {
 };
 const aud = existsSync(P("data/public/v1/audit.json")) ? J("data/public/v1/audit.json") : null;
 
+// post hoc: rules v1.2 on the same gold cases (v1.2 was written after these were scored; this is not a test of v1.2)
+const split = J("gold/split-public.json");
+const aElig = J("gold/public-eligibility.json").results.filter((r: any) => r.eligible);
+const v12Gold = [
+  ...aElig.map((r: any) => ({ set: "A", split: split.heldOut.includes(r.mint) ? "held-out" : "dev", symbol: r.symbol, mint: r.mint, publicCode: r.public_code, path: `data/private/evidence-gold/${r.mint}.json` })),
+  ...bRows.filter((r) => r.eligible).map((r) => ({ set: "B", split: "n/a", symbol: r.symbol, mint: r.mint, publicCode: r.publicCode, path: `data/private/evidence-gold-b/${r.mint}.json` })),
+].map((g) => {
+  const e = J(g.path);
+  const x: any = classify(extract(e), "1.2");
+  const y: any = classify(extract(e), "1.1");
+  const c12 = x.status === "undetermined" ? "U" : x.code;
+  const c11 = y.status === "undetermined" ? "U" : y.code;
+  return { set: g.set, split: g.split, symbol: g.symbol, publicCode: g.publicCode, v11: c11, v12: c12, v12Status: x.status, hitV12: c12 === g.publicCode };
+});
+const nearMiss = existsSync(P("gold/setC-nearmiss-result.json")) ? J("gold/setC-nearmiss-result.json") : null;
+const av12 = existsSync(P("data/public/v1/audit-v12.json")) ? J("data/public/v1/audit-v12.json") : null;
 const v = J("data/public/v1/validation.json");
 v.setB = setB;
+v.v12OnGold = { label: "POST HOC: rules v1.2 on the same public cases (v1.2 was written after they were scored)", rows: v12Gold, hits: v12Gold.filter((r) => r.hitV12).length, n: v12Gold.length };
+if (nearMiss) v.nearMissControls = nearMiss;
+if (av12) v.auditV12 = av12;
 if (aud) v.blindAudit = aud;
 writeFileSync(P("data/public/v1/validation.json"), JSON.stringify(v, null, 1));
 
+let mdPre = "";
+mdPre += `\n## Near-miss controls (set C, assembled Dec 5 after external review)\n\nThe alive controls of set B sit far from the death screen (reserve at least $50,000 against a screen of under $5,000), so they cannot fail. Set C is the test that can: ${nearMiss ? nearMiss.n : 0} tokens in the cohort roster with a reserve of $1,000 to under $5,000 that still trade (24h volume of at least $500), frozen and hashed before the death test was run (docs/setC-manifest.json, commit a8d33f2).\n\n`;
+if (nearMiss) mdPre += `**The death test called ${nearMiss.falsePositives} of ${nearMiss.n} dead (${pct(nearMiss.falsePositiveRate)}).** Reading: the test's "real volume" floor is $100 or 0.5% of the token's own peak day, whichever is larger, so a token trading above $500 a day but below 0.5% of a large peak counts as dead. The median 24h volume of the ${nearMiss.falsePositives} flagged tokens is about $1,150. Whether these are dead or merely dying is a matter of definition: the cohort's "dead" means "reserve under $5,000 and no day above the volume floor in 14 days", not "empty" and not "no trades". This is the most important caveat on the death test.\n`;
+mdPre += `\n## Rules v1.2 on the same public cases (post hoc)\n\nv1.2 was written after these cases were scored, so this is not a test of v1.2.\n\n`;
+for (const r of v12Gold) mdPre += `- ${r.symbol} (set ${r.set}, ${r.split}): public ${r.publicCode}; v1.1 ${r.v11}; v1.2 ${r.v12} (${r.v12Status}): ${r.hitV12 ? "hit" : "miss"}.\n`;
+mdPre += `\n${v12Gold.filter((r) => r.hitV12).length} of ${v12Gold.length} hits under v1.2.\n`;
 let md = `\n<!-- extras:start -->\n## Gold set B (assembled Dec 4, after rules were frozen)\n\nFrozen and hashed before scoring (\`docs/setB-manifest.json\`, commit f24fe09).\n\n### Dead candidates from public sources\n\nOnly ${cands.length} tokens with a verifiable mint and a cited cause were found; ${setB.deadCandidates.scorable} could be scored. The 40+ target was not reachable from public sources and the set was not padded with model labels.\n\n`;
 for (const r of setB.deadCandidates.rows) md += `- ${r.symbol}: public cause ${r.publicCode} (${r.publicConfidence} confidence). ${r.eligible ? `Rules v1.1 say ${r.rulesCode} (${r.rulesStatus}): **${r.outcome}**.` : `Not scored: ${r.reason}.`}\n`;
 md += `\n### Alive controls (false positives of the death test)\n\n${ctl.n} tokens that were clearly alive (reserve at least $50,000, 24h volume at least $5,000, pool at least 21 days old at the snapshot), chosen by seeded hash. The death test called ${ctl.falsePositives} of them dead: false positive rate ${pct(ctl.falsePositiveRate)}. This tests the death test only, not the cause classification.\n`;
@@ -58,8 +83,12 @@ if (aud) {
   for (const p of aud.confusionClassifierToAuditorMajority.slice(0, 25)) md += `- ${p.pair}: ${p.n}\n`;
   md += `\nFull rows with each auditor's one-line reason are in \`data/public/v1/audit.json\`.\n`;
 } else md += `\n## Blind audit\n\nNot yet complete.\n`;
+if (av12) {
+  md += `\n### Blind audit: rules v1.2 against the same labels (post hoc)\n\n${av12.caveat}\n\n- v1.1 agreement with the auditors' majority on the ${av12.stillInCohort} sampled dead cases still in the cohort: ${pct(av12.agreementV11)}.\n- v1.2 agreement on the same cases: ${pct(av12.agreementV12)}. v1.2 does not improve agreement with the auditors: its changes are principled gates and exclusions, not tuning to them.\n- ${av12.excluded} sampled cases are excluded in v1.2 (old tokens re-pooled, or peak after death).\n`;
+  for (const p of av12.confusionV12ToAuditorMajority.slice(0, 10)) md += `  - ${p.pair}: ${p.n}\n`;
+}
 md += `<!-- extras:end -->\n`;
 let cur = readFileSync(P("docs/VALIDATION.md"), "utf8");
 cur = cur.replace(/\n<!-- extras:start -->[\s\S]*<!-- extras:end -->\n/, "");
-writeFileSync(P("docs/VALIDATION.md"), cur.trimEnd() + "\n" + md);
+writeFileSync(P("docs/VALIDATION.md"), cur.trimEnd() + "\n" + mdPre + md);
 console.log("extras written; set B scorable", setB.deadCandidates.scorable, "audit", !!aud);

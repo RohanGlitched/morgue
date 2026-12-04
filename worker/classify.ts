@@ -59,6 +59,8 @@ async function main() {
   }
   const notAdmitted: Record<string, number> = { ...(funnel.notAdmitted ?? {}) };
   const bump = (k: string) => (notAdmitted[k] = (notAdmitted[k] ?? 0) + 1);
+  const excludedV12: { mint: string; symbol: string; reason: string; poolCreatedAt: number }[] = [];
+  const v11 = new Map<string, ReturnType<typeof classify>>();
   const rows: { e: Evidence; f: ReturnType<typeof extract>; v: ReturnType<typeof classify> }[] = [];
   for (const e of all) {
     if ((e as any)._stage !== "examined") {
@@ -79,7 +81,18 @@ async function main() {
       bump(f.excluded);
       continue;
     }
+    if (f.repooled) {
+      bump("Old token re-pooled inside the window (holder history starts 30 or more days before the pool)");
+      excludedV12.push({ mint: e.mint, symbol: e.symbol, reason: "repooled", poolCreatedAt: e.poolCreatedAt });
+      continue;
+    }
+    if (f.peakAfterDeath) {
+      bump("Peak recorded after the time of death");
+      excludedV12.push({ mint: e.mint, symbol: e.symbol, reason: "peak-after-death", poolCreatedAt: e.poolCreatedAt });
+      continue;
+    }
     rows.push({ e, f, v: classify(f) });
+    v11.set(e.mint, classify(f, "1.1"));
   }
   rows.sort((a, b) => a.f.timeOfDeathAt - b.f.timeOfDeathAt || a.e.mint.localeCompare(b.e.mint));
   const index: IndexEntry[] = [];
@@ -214,6 +227,24 @@ async function main() {
     });
   }
   await putJSON(storage, "public/v1/index.json", { rules: RULES_VERSION, snapshotAt: all.length ? Math.max(...all.map((e) => e.snapshotAt)) : null, generatedAt: Math.floor(Date.now() / 1000), cases: index });
+  {
+    // v1.1 vs v1.2 on the same admitted cohort (v1.1 itself stays published under data/public/v1/rules-v1.1/)
+    const cnt = (xs: string[]) => xs.reduce((a: Record<string, number>, k) => ((a[k] = (a[k] ?? 0) + 1), a), {});
+    const trans: Record<string, number> = {};
+    for (const r of rows) {
+      const a = v11.get(r.e.mint)!.code;
+      const b = r.v.code;
+      if (a !== b) trans[`${a} -> ${b}`] = (trans[`${a} -> ${b}`] ?? 0) + 1;
+    }
+    const byRepool = excludedV12.filter((x) => x.reason === "repooled").length;
+    await putJSON(
+      storage,
+      "public/v1/rules-diff.json",
+      { label: "Rules v1.2 (revised after external review, Dec 5) against v1.1 on the same admitted cohort", n: rows.length, v11: cnt(rows.map((r) => v11.get(r.e.mint)!.code)), v12: cnt(rows.map((r) => r.v.code)), changed: rows.filter((r) => v11.get(r.e.mint)!.code !== r.v.code).length, transitions: Object.entries(trans).sort((a, b) => b[1] - a[1]).map(([k, n]) => ({ change: k, n })), exclusions: { repooledOldTokens: byRepool, peakAfterDeath: excludedV12.length - byRepool, list: excludedV12 } },
+      true,
+    );
+    await putJSON(storage, "public/v1/exclusions.json", { label: "Cases removed in v1.2 (cohort hygiene)", rules: RULES_VERSION, list: excludedV12 }, true);
+  }
   const publicFunnel = { ...funnel, notAdmitted, admitted: index.length };
   delete (publicFunnel as any).sliceCounts;
   await putJSON(storage, "public/v1/funnel.json", publicFunnel, true);

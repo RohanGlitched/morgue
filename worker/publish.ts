@@ -9,6 +9,7 @@ import { CAUSES } from "../src/core/causes";
 import { getJSON, putJSON } from "../src/core/storage";
 import type { CaseFile } from "../src/core/types";
 import { storage } from "./lib";
+import { v12Block } from "./v12-stats";
 
 const WEEK = 7 * 86400;
 
@@ -107,6 +108,8 @@ async function main() {
       }
     : null;
 
+  const perAcct = rentRows.filter((v) => v.accounts > 0).map((v) => v.lamports / v.accounts / 1e9).sort((a, b) => a - b);
+  const rentPerAccountSol = perAcct.length ? { median: quantile(perAcct, 0.5), p10: quantile(perAcct, 0.1), p90: quantile(perAcct, 0.9), note: "SOL per open token account, measured from actual lamports per token (not assumed)" } : null;
   const dustN = cases.filter((c) => c.lastTradeAt != null && c.lastBreathAt != null && c.lastTradeAt - c.lastBreathAt > 14 * 86400).length;
 
 
@@ -200,7 +203,7 @@ async function main() {
   const roundTrip = { walletsExcluded: rtWallets, moneyInExcluded: rtMoney, shareOfAllMoneyIn: allIn ? rtMoney / allIn : 0, casesOverHalf: withT.filter((c) => c.wallets.filter((w) => w.roundTrip).reduce((a, w) => a + w.buyUsd, 0) > 0.5 * (c.money.in + c.wallets.filter((w) => w.roundTrip).reduce((a, w) => a + w.buyUsd, 0))).length };
 
   const report: Report = {
-    version: isFull ? "1.1" : "1.1-preliminary",
+    version: isFull ? "1.2" : "1.2-preliminary",
     preliminary: !isFull,
     rules: RULES_VERSION,
     generatedAt: Math.floor(Date.now() / 1000),
@@ -220,7 +223,7 @@ async function main() {
       backPer100: ratio(withT.map((c) => c.money.out * 100), withT.map((c) => c.money.in), 2000, 3),
       roundTripIn: rtIn.reduce((a, b) => a + b, 0),
       roundTripCases: withT.filter((c, i) => rtIn[i] > 0.5 * c.money.in).length,
-      backPer100NoRoundTrip: ratio(withT.map((c) => c.wallets.filter((w) => !isRoundTrip(w)).reduce((a, w) => a + w.sellUsd, 0) * 100), withT.map((c) => c.wallets.filter((w) => !isRoundTrip(w)).reduce((a, w) => a + w.buyUsd, 0)), 2000, 4),
+      scope: "Among each token's 50 most profitable wallets (round-trip wallets removed). Selected as winners by construction: losing wallets are not in this sample, so money out above money in is expected and is not a payout rate for holders.",
       zeroBuyShare: ratio(zb, prof, 2000, 4),
       earlyShare: ratio(early, prof, 2000, 5),
       developerShare: ratio(dev, prof, 2000, 6),
@@ -236,7 +239,7 @@ async function main() {
     hours,
     weekly,
     repeatDevelopers: { addresses: rep.length, deaths: rep.reduce((a, [, n]) => a + n, 0), maxDeaths: Math.max(0, ...devDeaths.values()), shared3: cases.filter((c) => c.conditions.includes("X5")).length },
-    leftBehind: { holdersAtDeath: withH.reduce((a, c) => a + (c.holders.atDeath ?? 0), 0), casesWithHolders: withH.length, rentSol: rent?.sol ?? null, rentSolEstimate: withH.reduce((a, c) => a + (c.holders.atDeath ?? 0), 0) * 2_039_280 / 1e9, rent },
+    leftBehind: { holdersAtDeath: withH.reduce((a, c) => a + (c.holders.atDeath ?? 0), 0), casesWithHolders: withH.length, rentSol: rent?.sol ?? null, rentSolEstimate: withH.reduce((a, c) => a + (c.holders.atDeath ?? 0), 0) * 2_039_280 / 1e9, rent, rentPerAccountSol, rentPairing: rent ? `${rent.accountsOpen.toLocaleString("en-US")} token accounts are open today for these mints (${rent.emptyAccountsOpen.toLocaleString("en-US")} empty); together they hold ${rent.sol.toFixed(0)} SOL of rent. This is not the number of holders at death.` : null },
     dust: { lastTradeAfterBreath14d: dustN, n: cases.length },
     counts: { n: cases.length, byCode, byStatus: status },
     originSplit,
@@ -244,6 +247,7 @@ async function main() {
     timeToDeath,
     excess,
     roundTrip,
+    v12: v12Block(cases, hours, idx.snapshotAt),
   };
   await putJSON(storage, "public/v1/report.json", report, true);
 

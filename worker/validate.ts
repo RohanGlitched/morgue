@@ -64,7 +64,7 @@ async function main() {
       }
       e.developerTokenCount = e.info?.developer ? dc.get(e.info.developer) ?? 0 : 0;
       const f = extract(e);
-      const v = classify(f);
+      const v = classify(f, "1.1");
       const c = byMint.get(m)!;
       const outcome = v.code === c.public_code && v.status === "probable" ? "hit" : v.top === c.public_code && v.status === "possible" ? "soft hit" : v.code === "U" ? "undetermined" : "miss";
       out.push({
