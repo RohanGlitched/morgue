@@ -2,11 +2,14 @@ import { withhold } from "@/core/display";
 import { NextResponse } from "next/server";
 import { CAUSES } from "@/core/causes";
 import { num } from "@/core/cg";
-import { BASE58, ineligible, scanTokenAccounts, STABLES, WSOL, type Cluster } from "@/core/solana";
+import { BASE58, ineligible, RpcUnavailable, scanTokenAccounts, STABLES, WSOL, type Cluster } from "@/core/solana";
 import { cgGet } from "@/server/cg";
+import { vitalsFor } from "@/server/price";
+import { limited } from "@/server/relay";
 import { getIndex } from "@/server/data";
 
 export const dynamic = "force-dynamic";
+export const maxDuration = 60;
 const CAP = 300;
 
 export interface ScanRow {
@@ -20,6 +23,10 @@ export interface ScanRow {
   decimals: number;
   lamports: number;
   valueUsd: number | null;
+  /** priced: Coingecko has a price. no-market: Coingecko has no price (a dead token, treated as worth $0). unavailable: Coingecko did not answer. */
+  valueSource: "priced" | "no-market" | "unavailable" | "devnet";
+  reserveUsd: number | null;
+  volume24h: number | null;
   status: "dead" | "provisional" | "alive" | "unknown" | "test";
   caseNo: string | null;
   code: string | null;
@@ -34,13 +41,23 @@ export interface ScanRow {
 export async function GET(req: Request) {
   const u = new URL(req.url);
   const owner = (u.searchParams.get("address") || "").trim();
-  const cluster: Cluster = u.searchParams.get("cluster") === "devnet" ? "devnet" : "mainnet-beta";
+  const cl = u.searchParams.get("cluster");
+  if (cl && cl !== "devnet" && cl !== "mainnet-beta") return NextResponse.json({ error: "cluster must be mainnet-beta or devnet." }, { status: 400 });
+  const cluster: Cluster = cl === "devnet" ? "devnet" : "mainnet-beta";
   if (!BASE58.test(owner)) return NextResponse.json({ error: "That is not a Solana address." }, { status: 400 });
+  if (limited(req, "scan", 20)) return NextResponse.json({ error: "Too many scans from this connection. Try again in a minute." }, { status: 429, headers: { "Retry-After": "60" } });
   let accounts;
   try {
     accounts = await scanTokenAccounts(owner, cluster);
   } catch (e) {
-    return NextResponse.json({ error: "The Solana RPC did not answer in time. Try again in a minute." }, { status: 502 });
+    const kind = e instanceof RpcUnavailable ? e.kind : "unavailable";
+    const error =
+      kind === "rate-limited"
+        ? "The free public Solana RPC is rate-limiting requests right now. Morgue already retried on two endpoints. Try again in a minute."
+        : kind === "timeout"
+          ? "The Solana RPC did not answer within 40 seconds. A wallet with thousands of token accounts can take this long; try again, it is cached once read."
+          : "No Solana RPC could be reached. Try again in a minute.";
+    return NextResponse.json({ error, kind }, { status: 503, headers: { "Retry-After": "30" } });
   }
   const total = accounts.length;
   const excluded = { nft: 0, wsol: 0, stable: 0 };
@@ -55,15 +72,13 @@ export async function GET(req: Request) {
 
   const idx = await getIndex();
   const reg = new Map(idx.cases.map((c) => [c.mint, c]));
-  const vitals = new Map<string, any>();
   let coingecko = "ok";
+  let vitals = new Map<string, import("@/server/price").Vital>();
   if (cluster === "mainnet-beta") {
-    const unknown = [...new Set(accounts.map((a) => a.mint).filter((m) => !reg.has(m)))];
-    for (let i = 0; i < unknown.length; i += 30) {
-      const r = await cgGet(`/onchain/networks/solana/tokens/multi/${unknown.slice(i, i + 30).join(",")}?include_inactive_source=true`);
-      if (!r) coingecko = "unavailable";
-      for (const t of r?.body?.data ?? []) vitals.set(t.attributes.address, t.attributes);
-    }
+    // price every mint with a balance, case tokens included, so the $5 value guard sees real values
+    const r = await vitalsFor(accounts.filter((a) => BigInt(a.amountRaw) > 0n || !reg.has(a.mint)).map((a) => a.mint));
+    vitals = r.vitals;
+    if (!r.ok) coingecko = "unavailable";
   }
   const pnl = new Map<string, any>();
   if (cluster === "mainnet-beta") {
@@ -79,12 +94,12 @@ export async function GET(req: Request) {
     if (cluster === "devnet") status = "test";
     else if (c) status = "dead";
     else if (v) {
-      const res = num(v.total_reserve_in_usd) ?? 0;
-      const vol = num(v.volume_usd?.h24) ?? 0;
-      const last = v.last_trade_timestamp ? Number(v.last_trade_timestamp) : null;
+      const res = v.reserveUsd ?? 0;
+      const vol = v.volume24h ?? 0;
+      const last = v.lastTrade;
       status = res < 1000 && vol < 100 && (last == null || now - last > 7 * 86400 || vol === 0) ? "provisional" : "alive";
     }
-    const priceUsd = v ? num(v.price_usd) : null;
+    const priceUsd = v ? v.priceUsd : null;
     return {
       account: a.pubkey,
       program: a.program,
@@ -95,7 +110,11 @@ export async function GET(req: Request) {
       amountRaw: a.amountRaw,
       decimals: a.decimals,
       lamports: a.lamports,
-      valueUsd: priceUsd != null ? priceUsd * a.uiAmount : c ? 0 : null,
+      // case tokens are dead by definition, but a case token can still carry a price: use it, so the guard sees it
+      valueUsd: cluster === "devnet" ? null : priceUsd != null ? priceUsd * a.uiAmount : coingecko === "unavailable" ? null : c ? 0 : null,
+      valueSource: cluster === "devnet" ? "devnet" : priceUsd != null ? "priced" : coingecko === "unavailable" ? "unavailable" : "no-market",
+      reserveUsd: v?.reserveUsd ?? null,
+      volume24h: v?.volume24h ?? null,
       status,
       caseNo: c?.caseNo ?? null,
       code: c?.code ?? null,

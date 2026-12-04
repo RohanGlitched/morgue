@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { CAUSES } from "@/core/causes";
 import { withhold } from "@/core/display";
-import { actionHeaders, buildActionBurial, siteOf } from "@/lib/actions";
+import { actionCluster, actionHeaders, buildActionBurial, siteOf } from "@/lib/actions";
 import { getCase } from "@/server/data";
 
 export const dynamic = "force-dynamic";
@@ -16,6 +16,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ mint: st
   const c = await getCase(mint);
   if (!c) return NextResponse.json({ message: "No Morgue record for this mint." }, { status: 404, headers: actionHeaders() });
   const base = siteOf(req);
+  const devnet = actionCluster() === "devnet";
   const day = new Date(c.diedAt * 1000).toISOString().slice(0, 10);
   const cause = c.verdict.status === "undetermined" ? "Cause undetermined" : `${c.verdict.status === "probable" ? "Probable" : "Possible"} cause: ${CAUSES[c.verdict.code].short}${c.verdict.top ? ` (${(c.verdict.posterior[c.verdict.top] ?? 0).toFixed(2)})` : ""}`;
   return NextResponse.json(
@@ -23,12 +24,15 @@ export async function GET(req: Request, { params }: { params: Promise<{ mint: st
       type: "action",
       icon: `${base}${c.ogImage}`,
       title: `Death certificate: ${withhold(c.symbol)}`,
-      description: `Died ${day}. ${cause}. Data provided by Coingecko. Burning cannot be undone; the rent from the closed account comes back to you.`,
-      label: "Bury mine",
+      description: devnet
+        ? `Died ${day}. ${cause}. Data provided by Coingecko. This card is the case file. The button below is a DEVNET DEMONSTRATION: it buries practice tokens in a connected devnet wallet, not this token, and nothing here touches mainnet. To close the real ${withhold(c.symbol)} account in your own wallet, open the case file.`
+        : `Died ${day}. ${cause}. Data provided by Coingecko. Burning cannot be undone; the rent from the closed account comes back to you.`,
+      label: devnet ? "Devnet demo" : "Bury mine",
       links: {
         actions: [
-          { type: "transaction", label: "Bury mine", href: `${base}/api/actions/case/${mint}` },
+          { type: "transaction", label: devnet ? "Devnet demo: bury practice tokens" : "Bury mine", href: `${base}/api/actions/case/${mint}` },
           { type: "external-link", label: "View case file", href: `${base}/case/${mint}` },
+          { type: "external-link", label: "Check my wallet for this token", href: `${base}/wallet` },
         ],
       },
     },
@@ -45,9 +49,12 @@ export async function POST(req: Request, { params }: { params: Promise<{ mint: s
     return NextResponse.json({ message: "The request needs a Solana account." }, { status: 400, headers: actionHeaders() });
   }
   try {
-    const { built, pick, cluster } = await buildActionBurial(account, mint);
+    // On devnet this is a labelled demonstration of practice tokens (a devnet wallet cannot hold a real case token).
+    // On mainnet it buries the signer's account of exactly this mint.
+    const demo = actionCluster() === "devnet";
+    const { built, pick, cluster } = await buildActionBurial(account, demo ? undefined : mint);
     return NextResponse.json(
-      { type: "transaction", transaction: built.transactions[0], message: `Burns and closes ${pick.length} account on ${cluster} and returns ${(built.lamportsReturned / 1e9).toFixed(6)} SOL of rent to you. Burning cannot be undone.` },
+      { type: "transaction", transaction: built.transactions[0], message: demo ? `Devnet demonstration: burns and closes ${pick.length} practice account${pick.length === 1 ? "" : "s"} and returns ${(built.lamportsReturned / 1e9).toFixed(6)} SOL of devnet rent to you. It does not touch ${mint.slice(0, 4)}… or anything on mainnet.` : `Burns and closes ${pick.length} account on ${cluster} and returns ${(built.lamportsReturned / 1e9).toFixed(6)} SOL of rent to you. Burning cannot be undone.` },
       { headers: actionHeaders() },
     );
   } catch (e) {

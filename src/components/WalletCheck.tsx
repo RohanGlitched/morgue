@@ -6,6 +6,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { ScanRow } from "@/app/api/scan/route";
 import { causeColor } from "@/lib/cause";
 import { b64ToBytes, bytesToB64, connect, signAll, solanaWallets, type Connected } from "./wallet";
+import { summarize, verifyAll } from "@/core/burialDecode";
 import { forgetDemoWallet, loadDemoWallet, peekDemoWallet, type DemoWallet } from "./demo-wallet";
 import { date, short, solscan, usd } from "@/lib/format";
 
@@ -25,6 +26,10 @@ interface ScanResult {
 }
 interface Built {
   transactions: string[];
+  /** HMAC receipts for the relay, one per transaction (absent when the server has no relay secret). */
+  receipts?: (string | null)[];
+  /** Filled in by the browser from the transactions themselves, never from server text. */
+  checked?: { summary: string; lines: string[] };
   steps: { account: string; label: string; words: string[]; lamports: number }[][];
   lamportsReturned: number;
   feeLamportsEstimate: number;
@@ -161,11 +166,15 @@ export function WalletCheck({ initial, defaultCluster, demoExample }: { initial:
       const r = await fetch("/api/bury", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ owner: scan.owner, cluster: scan.cluster, accounts: [...sel], labels: Object.fromEntries(chosen.map((c) => [c.mint, c.symbol ?? short(c.mint)])) }),
+        body: JSON.stringify({ owner: scan.owner, cluster: scan.cluster, accounts: [...sel], allowValuable: [...override], labels: Object.fromEntries(chosen.map((c) => [c.mint, c.symbol ?? short(c.mint)])) }),
       });
       const j = (await r.json()) as Built;
       if (!r.ok) throw new Error(j.error || "Could not prepare the burial.");
       if (!j.simulation.every((s) => s.ok)) throw new Error("The network's test run rejected this burial: " + (j.simulation.find((s) => !s.ok)?.err ?? "unknown error") + ". Nothing was signed.");
+      // Decode what the server returned. Refuse to go on unless it is only burns, closes and rent back to this wallet.
+      const v = verifyAll(j.transactions.map(b64ToBytes), scan.owner, [...sel]);
+      if (!v.ok) throw new Error("Morgue stopped before your wallet was asked to sign: the prepared transaction is not a plain burial. " + v.problems.slice(0, 2).join(" ") + " Nothing was signed.");
+      j.checked = { summary: v.decoded.map((d) => summarize(d)).join("; "), lines: v.decoded.flatMap((d) => d.lines) };
       setUnderstood(false);
       setPhase({ k: "confirm", built: j });
       setTimeout(() => dialogRef.current?.showModal(), 0);
@@ -181,10 +190,12 @@ export function WalletCheck({ initial, defaultCluster, demoExample }: { initial:
     setPhase({ k: "signing", built, done: 0, sigs });
     try {
       const txs = built.transactions.map(b64ToBytes);
+      const again = verifyAll(txs, scan.owner);
+      if (!again.ok) throw new Error("The prepared transaction is not a plain burial, so it was not sent to your wallet. " + again.problems[0]);
       const signed = demo ? await demo.signAll(txs) : conn ? await signAll(conn, txs, scan.cluster === "devnet" ? "solana:devnet" : "solana:mainnet") : null;
       if (!signed) throw new Error("No wallet is connected.");
       for (const [i, s] of signed.entries()) {
-        const r = await fetch("/api/bury", { method: "PUT", headers: { "content-type": "application/json" }, body: JSON.stringify({ signed: bytesToB64(s) }) });
+        const r = await fetch("/api/bury", { method: "PUT", headers: { "content-type": "application/json" }, body: JSON.stringify({ signed: bytesToB64(s), receipt: built.receipts?.[i] ?? null }) });
         const j = await r.json();
         if (j.signature) sigs.push(j.signature);
         if (!j.ok) throw new Error(`Transaction ${i + 1} of ${signed.length} failed: ${j.err || j.error}. The ones before it went through; scan again before retrying.`);
@@ -527,12 +538,17 @@ export function WalletCheck({ initial, defaultCluster, demoExample }: { initial:
             <p className="small muted">
               {phase.built.transactions.length} {phase.built.transactions.length === 1 ? "transaction" : "transactions"}, network fee about {(phase.built.feeLamportsEstimate / 1e9).toFixed(6)} SOL, Morgue fee none. Each was test-run on {scan?.cluster === "devnet" ? "devnet" : "mainnet"} before you saw this.
             </p>
+            {phase.built.checked && (
+              <p className="small">
+                <b>Checked in your browser, from the transaction itself:</b> {phase.built.checked.summary}. Anything else and this screen would not have opened.
+              </p>
+            )}
             <details>
-              <summary>Every instruction, in plain words</summary>
+              <summary>Every instruction, decoded from the transaction</summary>
               <ol className="small">
-                {phase.built.steps.flat().flatMap((s) => s.words.map((w, i) => <li key={s.account + i}>{w}</li>))}
-                <li>Write a public memo starting &ldquo;morgue bury v1&rdquo; and list Morgue&rsquo;s register address as a read-only key, so the burial appears in the register.</li>
+                {(phase.built.checked?.lines ?? phase.built.steps.flat().flatMap((s) => s.words)).map((w, i) => <li key={i}>{w}</li>)}
               </ol>
+              <p className="small muted">The memo lists Morgue&rsquo;s register address as a read-only key, so the burial appears in the register.</p>
             </details>
             <label className="wc-understand">
               <input type="checkbox" checked={understood} onChange={(e) => setUnderstood(e.target.checked)} />

@@ -8,7 +8,7 @@
     "build": "next build",
     "start": "next start -p 3102",
     "typecheck": "tsc --noEmit",
-    "test": "tsx --test src/core/rules/*.test.ts",
+    "test": "tsx --test src/core/rules/*.test.ts src/core/*.test.ts",
     "worker:run": "tsx worker/run.ts",
     "worker:classify": "tsx worker/classify.ts",
     "worker:publish": "tsx worker/publish.ts",

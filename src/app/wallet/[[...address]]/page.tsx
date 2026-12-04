@@ -19,7 +19,7 @@ export default async function WalletPage({ params, searchParams }: { params: Pro
       <header className="fx-head">
         <h1>Wallet check</h1>
         <p className="fx-lede">
-          Every token account in a wallet holds a rent deposit of about 0.002 SOL, even when the token is dead. See which of yours are dead, how each died, and close the ones you pick to take the SOL back. Nothing is selected for you.
+          Every token account in a wallet holds a rent deposit, even when the token is dead: 0.001488 SOL is the minimum on Solana today, and accounts opened before the rent change hold 0.00204 SOL. You get back whatever each account actually holds. See which of yours are dead, how each died, and close the ones you pick to take the SOL back. Nothing is selected for you.
         </p>
       </header>
       <WalletCheck initial={a} defaultCluster={cluster} />

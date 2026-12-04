@@ -10,7 +10,8 @@ import {
   address,
   appendTransactionMessageInstructions,
   compileTransaction,
-  createSolanaRpc,
+  createDefaultRpcTransport,
+  createSolanaRpcFromTransport,
   createTransactionMessage,
   getBase64EncodedWireTransaction,
   pipe,
@@ -31,11 +32,67 @@ import {
 
 export type Cluster = "devnet" | "mainnet-beta";
 
-export function rpcUrl(cluster: Cluster) {
-  if (cluster === "mainnet-beta") return process.env.SOLANA_RPC_URL || "https://api.mainnet-beta.solana.com";
-  return process.env.SOLANA_DEVNET_RPC_URL || "https://api.devnet.solana.com";
+/** Free public endpoints, tried in order. A configured SOLANA_RPC_URL goes first. Morgue never sets a paid RPC. */
+export function rpcUrls(cluster: Cluster): string[] {
+  if (cluster === "mainnet-beta") return [process.env.SOLANA_RPC_URL, "https://api.mainnet-beta.solana.com", "https://solana-rpc.publicnode.com"].filter((u): u is string => !!u);
+  return [process.env.SOLANA_DEVNET_RPC_URL, "https://api.devnet.solana.com"].filter((u): u is string => !!u);
 }
-export const rpcFor = (cluster: Cluster) => createSolanaRpc(rpcUrl(cluster));
+export const rpcUrl = (cluster: Cluster) => rpcUrls(cluster)[0];
+
+export class RpcUnavailable extends Error {
+  kind: "rate-limited" | "timeout" | "unavailable";
+  constructor(kind: RpcUnavailable["kind"]) {
+    super(kind === "rate-limited" ? "The public Solana RPC is rate-limiting requests right now." : kind === "timeout" ? "The Solana RPC did not answer in time." : "The Solana RPC could not be reached.");
+    this.kind = kind;
+  }
+}
+
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const ATTEMPT_TIMEOUT_MS = 12_000;
+const TOTAL_BUDGET_MS = 40_000;
+
+/**
+ * Transport that alternates between the endpoints, retries with backoff (350 ms, 700 ms, 1.4 s), gives each
+ * attempt a timeout, and stops after a total budget. Errors the node returns about the request itself
+ * (a failed simulation, an unknown account) are normal JSON-RPC replies and are NOT retried.
+ */
+function failoverTransport(cluster: Cluster): any {
+  const urls = rpcUrls(cluster);
+  const transports = urls.map((url) => createDefaultRpcTransport({ url: url as any }));
+  let start = 0;
+  return async (config: any) => {
+    const t0 = Date.now();
+    let last: unknown = null;
+    let kind: RpcUnavailable["kind"] = "unavailable";
+    const attempts = Math.max(4, urls.length * 2);
+    for (let i = 0; i < attempts; i++) {
+      if (Date.now() - t0 > TOTAL_BUDGET_MS) break;
+      const tr = transports[(start + i) % transports.length];
+      const timeout = AbortSignal.timeout(ATTEMPT_TIMEOUT_MS);
+      const signal = config.signal ? AbortSignal.any([config.signal, timeout]) : timeout;
+      try {
+        const r = await tr({ ...config, signal });
+        start = (start + i) % transports.length; // keep using the endpoint that worked
+        return r;
+      } catch (e: any) {
+        if (config.signal?.aborted) throw e;
+        last = e;
+        const msg = String(e?.message ?? e) + String(e?.cause?.message ?? "") + String(e?.context?.statusCode ?? "");
+        kind = /429|rate|too many/i.test(msg) ? "rate-limited" : timeout.aborted || /abort|timeout|timed out/i.test(msg) ? "timeout" : "unavailable";
+        await sleep(Math.min(1400, 350 * 2 ** Math.floor(i / urls.length)));
+      }
+    }
+    throw new RpcUnavailable(kind);
+  };
+}
+export const rpcFor = (cluster: Cluster): any => createSolanaRpcFromTransport(failoverTransport(cluster));
+
+/** Rent-exempt minimum for a token account, read from the cluster (165 bytes SPL, 170 for the smallest Token-2022 account). */
+export async function rentMinimums(cluster: Cluster): Promise<{ spl: number; token2022: number }> {
+  const rpc = rpcFor(cluster);
+  const [spl, t22] = await Promise.all([rpc.getMinimumBalanceForRentExemption(165n).send(), rpc.getMinimumBalanceForRentExemption(170n).send()]);
+  return { spl: Number(spl), token2022: Number(t22) };
+}
 
 export const WSOL = "So11111111111111111111111111111111111111112";
 export const STABLES = new Set(["EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v", "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB", "2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo"]);
@@ -61,11 +118,15 @@ export const BASE58 = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
 export async function scanTokenAccounts(owner: string, cluster: Cluster): Promise<TokenAccount[]> {
   const rpc = rpcFor(cluster);
   const out: TokenAccount[] = [];
-  for (const [program, pid] of [
-    ["spl", TOKEN_PROGRAM_ADDRESS],
-    ["token-2022", TOKEN_2022_PROGRAM_ADDRESS],
-  ] as const) {
-    const r: any = await rpc.getTokenAccountsByOwner(address(owner), { programId: pid }, { encoding: "jsonParsed", commitment: "confirmed" }).send();
+  const results = await Promise.all(
+    (
+      [
+        ["spl", TOKEN_PROGRAM_ADDRESS],
+        ["token-2022", TOKEN_2022_PROGRAM_ADDRESS],
+      ] as const
+    ).map(async ([program, pid]) => [program, (await rpc.getTokenAccountsByOwner(address(owner), { programId: pid }, { encoding: "jsonParsed", commitment: "confirmed" }).send()) as any] as const),
+  );
+  for (const [program, r] of results) {
     for (const a of r.value) {
       const info = a.account.data?.parsed?.info;
       if (!info) continue;

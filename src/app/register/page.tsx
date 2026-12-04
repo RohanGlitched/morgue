@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { address } from "@solana/kit";
-import { rpcFor, type Cluster } from "@/core/solana";
+import { readVerifiedRegister, type VerifiedBurial } from "@/core/register";
+import type { Cluster } from "@/core/solana";
 import { Attribution, Pending, Stat } from "@/ui";
 import { dateTime, short, solscan } from "@/lib/format";
 import "@/components/flows.css";
@@ -13,51 +13,22 @@ export const metadata: Metadata = {
   description: "Every burial done through Morgue, read straight from the Solana chain, with an explorer link for each one.",
 };
 
-interface Burial {
-  sig: string;
-  t: number | null;
-  wallet: string | null;
-  accounts: number;
-  returned: number | null;
-  memo: string | null;
-  ok: boolean;
-}
+type Burial = VerifiedBurial & { ok: true };
 
-async function readRegister(cluster: Cluster, reg: string): Promise<{ burials: Burial[]; error: string | null }> {
+async function readRegister(cluster: Cluster, reg: string): Promise<{ burials: Burial[]; rejected: number; error: string | null }> {
   try {
-    const rpc = rpcFor(cluster);
-    const sigs: any[] = (await rpc.getSignaturesForAddress(address(reg), { limit: 40 }).send()) as any;
-    const burials = await Promise.all(
-      sigs.map(async (s): Promise<Burial> => {
-        const tx: any = await rpc.getTransaction(s.signature, { encoding: "jsonParsed", maxSupportedTransactionVersion: 0 }).send().catch(() => null);
-        const keys: any[] = tx?.transaction?.message?.accountKeys ?? [];
-        const ixs: any[] = tx?.transaction?.message?.instructions ?? [];
-        const closes = ixs.filter((i) => i.parsed?.type === "closeAccount").length;
-        const memo = ixs.find((i) => i.program === "spl-memo")?.parsed ?? null;
-        const pre = tx?.meta?.preBalances?.[0];
-        const post = tx?.meta?.postBalances?.[0];
-        return {
-          sig: s.signature,
-          t: s.blockTime ? Number(s.blockTime) : null,
-          wallet: keys[0]?.pubkey ?? null,
-          accounts: closes,
-          returned: pre != null && post != null ? (Number(post) - Number(pre) + Number(tx.meta.fee)) / 1e9 : null,
-          memo: typeof memo === "string" ? memo : null,
-          ok: !s.err,
-        };
-      }),
-    );
-    return { burials, error: null };
+    const r = await readVerifiedRegister(cluster, reg);
+    return { burials: r.burials.map((b) => ({ ...b, ok: true as const })), rejected: r.rejected, error: null };
   } catch {
-    return { burials: [], error: "The Solana RPC did not answer just now. This page reloads every minute; nothing is lost." };
+    return { burials: [], rejected: 0, error: "The Solana RPC did not answer just now. This page reloads every minute; nothing is lost." };
   }
 }
 
 export default async function RegisterPage() {
   const cluster: Cluster = process.env.SOLANA_CLUSTER === "mainnet-beta" ? "mainnet-beta" : "devnet";
   const reg = process.env.MORGUE_REGISTER_ADDRESS || "";
-  const { burials, error } = reg ? await readRegister(cluster, reg) : { burials: [], error: "No register address is configured on this deployment." };
-  const ok = burials.filter((b) => b.ok && b.memo?.startsWith("morgue bury v1"));
+  const { burials, rejected, error } = reg ? await readRegister(cluster, reg) : { burials: [], rejected: 0, error: "No register address is configured on this deployment." };
+  const ok = burials;
   const tokens = ok.reduce((a, b) => a + b.accounts, 0);
   const wallets = new Set(ok.map((b) => b.wallet)).size;
   const sol = ok.reduce((a, b) => a + (b.returned ?? 0), 0);
@@ -66,7 +37,7 @@ export default async function RegisterPage() {
       <header className="fx-head">
         <h1>Burial register</h1>
         <p className="fx-lede">
-          Every burial lists Morgue&rsquo;s register address as a read-only key, so this page is read straight from the chain: no database, nothing to take on trust.
+          Every burial lists Morgue&rsquo;s register address as a read-only key. This page reads those transactions from the chain and checks each one before it is listed: finalized, no error, only burn and close instructions, every rent payment going to the wallet that signed. Anyone can copy the key into a transaction, so a lookalike is dropped, not trusted.
         </p>
         <p className="muted small" style={{ marginTop: 12 }}>
           Network: <b>{cluster === "devnet" ? "devnet (test burials, no real value)" : "mainnet"}</b>. Register address{" "}
@@ -160,7 +131,7 @@ export default async function RegisterPage() {
           </ul>
         </>
       )}
-      <p className="note">The latest 40 transactions that list the register address. SOL returned is the fee payer&rsquo;s balance change plus the network fee. {cluster === "devnet" ? "These are devnet burials, made with test tokens." : ""}</p>
+      <p className="note">The latest 40 verified burials among the last 150 finalized transactions that list the register address{rejected ? `; ${rejected} lookalike or failed ${rejected === 1 ? "transaction was" : "transactions were"} left out` : ""}. SOL returned is what the closed accounts held, read from the chain. {cluster === "devnet" ? "These are devnet burials, made with test tokens." : ""}</p>
       <Attribution>Token labels in the wallet check come from Coingecko.</Attribution>
     </div>
   );

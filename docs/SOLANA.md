@@ -1,6 +1,6 @@
 # Solana in Morgue
 
-Morgue reads Solana data through Coingecko (see API.md) and touches the chain in one place: **burial**, the action that burns the dead tokens in your wallet and closes their token accounts so the rent comes back to you. Everything below was run on **devnet**. No mainnet transaction has been signed by Morgue, and the server never holds a key that can move user funds.
+Morgue reads Solana data through Coingecko (see API.md) and touches the chain in one place: **burial**, the action that burns the dead tokens in your wallet and closes their token accounts so the rent comes back to you. Everything below was run on **devnet**: burials stay on devnet by decision. No mainnet transaction has been signed by Morgue, and the server never holds a key that can move user funds.
 
 ## The burial builder
 
@@ -11,13 +11,13 @@ Morgue reads Solana data through Coingecko (see API.md) and touches the chain in
 3. An SPL Memo, `morgue bury v1 cases=<case numbers> n=<count>`.
 4. The Morgue register address added as a **read-only, non-signer key** on the first CloseAccount instruction, and the whole transaction is simulated before it is returned. It moves no funds. It makes every burial discoverable with one `getSignaturesForAddress` call on the register.
 
-SPL Token and Token-2022 accounts are both handled (the program id is read from the account owner). Accounts that cannot be burned (frozen, or a close authority that is not the owner) are skipped and reported rather than failing the transaction. On mainnet the Action only offers tokens that have a Morgue case file; on devnet any eligible account is offered.
+SPL Token and Token-2022 accounts are both handled (the program id is read from the account owner). Accounts that cannot be burned (frozen, or a close authority that is not the owner) are skipped and reported rather than failing the transaction. On mainnet the Action and `/api/bury` only offer tokens that have a Morgue case file (or that Coingecko confirms dead: under $1,000 of liquidity and under $100 of 24-hour volume); on devnet any eligible account is offered.
 
 The browser path signs with the visitor's own wallet. The server only builds and returns the unsigned transaction.
 
 ## Devnet proof
 
-`data/public/v1/devnet-test.json` (published and linked from the site): three throwaway test tokens (two SPL, one Token-2022, one with a zero balance) were minted to a Morgue devnet tester, then buried with the same builder the site uses. One transaction, `3yWdYn5V...zS2RW`, closed all three accounts. Lamports in the accounts were 2,276,300 and the owner's balance rose by 2,271,100 (the difference is the transaction fee). The register lists the burial. Devnet rent equals the mainnet rent-exempt minimum for a 165-byte account (about 0.00204 SOL for SPL), so the proof does not overstate what mainnet returns.
+`data/public/v1/devnet-test.json` (published and linked from the site): three throwaway test tokens (two SPL, one Token-2022, one with a zero balance) were minted to a Morgue devnet tester, then buried with the same builder the site uses. One transaction, `3yWdYn5V...zS2RW`, closed all three accounts. Lamports in the accounts were 2,276,300 and the owner's balance rose by 2,271,100 (the difference is the transaction fee). The register lists the burial. Devnet rent is not the mainnet rent. Read from `getMinimumBalanceForRentExemption` on 4 December 2026: devnet 754,475 lamports for a 165-byte SPL account (767,350 for a 170-byte Token-2022 account), mainnet-beta **1,488,440** (1,513,840). Real mainnet accounts opened earlier hold more, typically 2,039,280 (SPL) and 2,074,080 (Token-2022), because the minimum was lowered later. So the devnet proof returns about half of what a new mainnet account would, and about a third less than an older one; the rent figures Morgue shows for mainnet wallets are each account's own lamports, never an estimate from this proof. `GET /api/v1/rent` returns the live minimums.
 
 ## Pre-registration memo
 
