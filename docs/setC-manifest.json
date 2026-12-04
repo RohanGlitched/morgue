@@ -1,0 +1,19 @@
+{
+ "label": "Near-miss controls (assembled Dec 5)",
+ "frozenAt": "2026-12-04T07:06:36.205Z",
+ "rules": "1.1",
+ "files": [
+  {
+   "path": "gold/setC-note.md",
+   "sha256": "c061906a6d80b008afe12fda2fdb5992a02f09ff8568b96046fd8af872999007"
+  },
+  {
+   "path": "gold/setC-nearmiss.json",
+   "sha256": "f006a34a759e8559d028e228c1b303c789b85794ace770db199e5fb5393f4fc5"
+  },
+  {
+   "path": "worker/gold-c.ts",
+   "sha256": "80c0b8c3bd8a08e25881b75eae03437c34ea32c4f91b6694757839a71cf33d82"
+  }
+ ]
+}
