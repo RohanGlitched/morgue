@@ -151,7 +151,7 @@ export default async function Method() {
               <ul>
                 <li><b>Collapsed</b> means the pool reserve is under $5,000 and trading is under 0.5% of the token's own peak for 14 days. It does not mean the pool is empty; most collapsed tokens still hold $1,500 to $4,600.</li>
                 <li><b>Pool removal (W1, W2)</b> needs four conditions at once: half or more of the remaining liquidity removed within 48 hours, the removal at or before the collapse, a remover who is a net withdrawer, and a removal of at least $1,000 and 10% of peak liquidity.</li>
-                <li><b>Stampede and faded are patterns, not causes.</b> A stampede needs 20 or more wallets selling $500 or more in the collapse window; a faded pattern is the absence of a 90% fall within 24 hours of the peak.</li>
+                <li><b>Fast fall, many sellers (S) and Slow fall (F) are patterns, not causes.</b> The first needs 20 or more wallets selling $500 or more in the collapse window; the second is the absence of a 90% fall within 24 hours of the peak.</li>
                 <li>Cohort hygiene removes re-pooled old tokens and cases whose recorded peak is after the time of death.</li>
                 <li>The figure beside a label is an uncalibrated rule score from a hand-set table, not a probability.</li>
                 <li>v1.1 results stay visible next to v1.2, with the differences listed in <a className="u" href="https://github.com/RohanGlitched/morgue/blob/main/docs/RULES-V1.2.md" target="_blank" rel="noopener">docs/RULES-V1.2.md</a>.</li>

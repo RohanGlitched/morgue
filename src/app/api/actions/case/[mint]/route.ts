@@ -18,7 +18,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ mint: st
   const base = siteOf(req);
   const devnet = actionCluster() === "devnet";
   const day = new Date(c.diedAt * 1000).toISOString().slice(0, 10);
-  const cause = c.verdict.status === "undetermined" ? "Cause undetermined" : `${c.verdict.status === "probable" ? "Probable" : "Possible"} cause: ${CAUSES[c.verdict.code].short}${c.verdict.top ? ` (${(c.verdict.posterior[c.verdict.top] ?? 0).toFixed(2)})` : ""}`;
+  const cause = c.verdict.status === "undetermined" ? "Cause undetermined" : `${c.verdict.status === "probable" ? "Most likely" : "Possible"} cause: ${CAUSES[c.verdict.code].short}${["S", "F"].includes(c.verdict.code) ? " (pattern)" : c.verdict.top ? ` (rule score ${(c.verdict.posterior[c.verdict.top] ?? 0).toFixed(2)}, uncalibrated)` : ""}`;
   return NextResponse.json(
     {
       type: "action",

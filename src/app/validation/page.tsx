@@ -164,7 +164,7 @@ export default async function Validation() {
                 <p className="lead">For each cause the classifier assigned, how often the AI majority agreed. Small groups carry wide intervals, so read the interval before the percentage.</p>
                 <div className="tablewrap" tabIndex={0} role="region" aria-label="Per-cause agreement"><table className="t"><thead><tr><th>Classifier cause</th><th className="n">Cases</th><th className="n">Majority agrees</th><th className="n">Rate, 95% interval</th><th className="n">At least one auditor agrees</th></tr></thead>
                   <tbody>{labs.map((c) => <tr key={c.cause}><td><Lab code={c.cause} /></td><td className="n">{c.n}</td><td className="n">{c.majorityAgrees}</td><td className="n">{pc(c.majorityAgreement)}<div className="faint small">{ciText(c.majorityAgreement)}</div></td><td className="n">{c.atLeastOneAuditorAgrees}</td></tr>)}</tbody></table></div>
-                <p className="note">Read: Faded, Stampede and Developer selling are recognised by the auditors; Early buyers, Liquidity removed by another wallet and Undetermined are not, which is where the rules are least reliable.</p>
+                <p className="note">Read: Slow fall, Fast fall (many sellers) and Developer selling are recognised by the auditors; Early buyers, Liquidity removed by another wallet and Undetermined are not, which is where the rules are least reliable.</p>
               </>
             ) : <Pending what="Per-cause agreement not published">It is built from the blind audit.</Pending>}
             {rows(h).length > 0 && Array.isArray(h?.perCause) && (

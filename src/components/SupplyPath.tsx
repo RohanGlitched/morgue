@@ -11,10 +11,14 @@ const KIND: Record<string, string> = { curve_buy: "bought on the launch curve", 
 /** Shown only when the on-chain read of the supply disagrees with the rule label. */
 export function ChainCheckBanner({ s }: { s: any }) {
   const cc = s?.chainCheck;
-  if (!cc || cc.agreesWithLabel !== false) return null;
+  if (!cc) return null;
+  const bundled = cc.bundledLaunch ? (typeof cc.bundledLaunch === "string" ? cc.bundledLaunch : cc.bundledLaunch.reason ?? cc.bundledLaunch.note ?? "Most of the supply was bought in the launch slot.") : null;
+  if (cc.agreesWithLabel !== false && !bundled) return null;
   return (
     <aside className="chain-check" role="note" aria-label="On-chain check">
-      <b>On-chain check: the chain disagrees with this label.</b> <span>{String(cc.reason).replace(/^./, (ch: string) => ch.toUpperCase())}</span> <a className="u" href="#supply">See the supply path</a>
+      {cc.agreesWithLabel === false && <><b>On-chain check: the chain disagrees with this label.</b> <span>{String(cc.reason).replace(/^./, (ch: string) => ch.toUpperCase())}</span> </>}
+      {bundled && <><b>Bundled launch.</b> <span>{String(bundled)}</span> </>}
+      <a className="u" href="#supply">See the supply path</a>
     </aside>
   );
 }

@@ -32,6 +32,10 @@ export default async function WalletPage({ params, searchParams }: { params: Pro
           <a className="btn alt" href={`https://dial.to/?action=${encodeURIComponent(`solana-action:${SITE_URL}/api/actions/bury`)}&cluster=devnet`} target="_blank" rel="noopener">Open the Blink<span className="sr"> (opens dial.to in a new tab)</span></a>
           <CopyButton text={`solana-action:${SITE_URL}/api/actions/bury`} label="Copy the Action URL" />
         </div>
+        <p className="muted small" style={{ marginTop: 12 }}>
+          Use with any Blink-compatible wallet or client: paste <span className="mono">{`solana-action:${SITE_URL}/api/actions/bury`}</span> into it, or open the plain Action URL{" "}
+          <a className="mono" href={`${SITE_URL}/api/actions/bury`} style={{ textDecoration: "underline" }}>{`${SITE_URL}/api/actions/bury`}</a> to read the card as JSON. If dial.to is unavailable, the wallet check above does the same burial with a full decoded confirm screen.
+        </p>
       </section>
       <section className="fx-band" aria-labelledby="how-h">
         <h2 id="how-h">How closing works</h2>

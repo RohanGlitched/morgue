@@ -74,6 +74,8 @@ export default async function CasePage({ params }: { params: Promise<{ mint: str
     ...(c.graduatedAt ? [{ t: c.graduatedAt, label: "Graduated", kind: "grad" as const }] : []),
     ...removals.map((e) => ({ t: e.t, label: "Removal", kind: "removal" as const })),
   ];
+  const isPattern = determined && (v.top === "S" || v.top === "F");
+  const slowDeath = c.t90Min == null || v.top === "F";
   const top = c.wallets.filter((w) => w.realized > 0).slice(0, 5);
   const noBuy = (w: (typeof c.wallets)[number]) => (w as any).noBuyRecorded ?? (w.buyCount === 0 || w.tags.includes("No purchase recorded"));
   const noBuyProfit = c.wallets.filter((w) => w.realized > 0 && noBuy(w)).reduce((a, w) => a + w.realized, 0);
@@ -95,7 +97,7 @@ export default async function CasePage({ params }: { params: Promise<{ mint: str
           <p className="case-no">Case {c.caseNo}</p>
           <h1>${sym}</h1>
           <p className="muted case-sub">
-            {name !== sym ? `${name}. ` : ""}
+            {name !== sym ? `${name.replace(/[.?!]+$/, "")}. ` : ""}
             {ORIGINS[c.origin].name}, pool {c.poolName} on {c.dex === "pumpswap" ? "PumpSwap" : "Meteora DAMM v2"}.
           </p>
         </div>
@@ -109,6 +111,7 @@ export default async function CasePage({ params }: { params: Promise<{ mint: str
       <section className="rec" aria-labelledby="cause-h" style={{ ["--cause" as any]: causeColor(determined ? v.top! : "U") }}>
         <div className="rec-main">
           <h2 id="cause-h" className="rec-title">Most likely cause</h2>
+          <ChainCheckBanner s={supply} />
           {c.pending ? (
             <>
               <p className="rec-cause">Held for examination</p>
@@ -117,18 +120,19 @@ export default async function CasePage({ params }: { params: Promise<{ mint: str
           ) : determined ? (
             <>
               <p className="rec-cause"><CauseBadge code={v.top!} long /></p>
-              <p className="rec-p"><b>{pct(p, 0)}</b> {v.status === "possible" ? "possible: one of several, not enough to call it probable" : "rule score, uncalibrated: not a measured chance of being right"}</p>
+              {isPattern ? <p className="rec-p"><b>Pattern</b> a description of how the fall looked, not a measured cause and not a score</p> : <p className="rec-p"><b>{pct(p, 0)}</b> {v.status === "possible" ? "possible: one of several, not enough to call it probable" : "rule score, uncalibrated: not a measured chance of being right"}</p>}
               <p className="muted">{CAUSES[v.top!].plain}</p>
             </>
           ) : (
             <>
               <p className="rec-cause"><CauseBadge code="U" long /></p>
-              <p className="muted">{v.reason} The evidence does not point clearly to one cause, or data needed for a call was missing. Morgue shows these cases and counts them, and never forces a guess.</p>
+              <p className="rec-p"><b>Undetermined</b> no cause&rsquo;s defining test was met</p>
+              <p className="muted">{v.reason} Morgue shows these cases and counts them, and never forces a guess.</p>
             </>
           )}
           <div className="rec-mech">
             <span className="fx-k">Mechanism</span>
-            <b>{MECHANISMS[c.mechanism].name}</b> <span className="muted">{MECHANISMS[c.mechanism].plain}</span>
+            <b>{MECHANISMS[c.mechanism].name}</b> <span className="muted">{!determined && c.mechanism === "drained" ? "The pool lost its liquidity and the price froze. This does not say who removed it or why." : MECHANISMS[c.mechanism].plain}</span>
           </div>
           {c.conditions.length > 0 && (
             <div className="rec-mech">
@@ -140,7 +144,7 @@ export default async function CasePage({ params }: { params: Promise<{ mint: str
               </ul>
             </div>
           )}
-          {posts.length > 1 && (
+          {determined && posts.length > 1 && (
             <details className="fx-details">
               <summary>How the rule score splits across causes</summary>
               <ProbabilityBar rows={posts} />
@@ -159,8 +163,8 @@ export default async function CasePage({ params }: { params: Promise<{ mint: str
             <dd>{c.peakAt ? dateTime(c.peakAt) : "—"}{c.peakClose ? <small> at {price(c.peakClose)}</small> : null}</dd>
           </div>
           <div>
-            <dt>Collapse minute</dt>
-            <dd>{dateTime(c.collapseAt ?? c.diedAt)}{c.t90Min != null ? <small> fell 90% in {duration(c.t90Min)}</small> : <small> no 90% fall within a day</small>}</dd>
+            <dt>{slowDeath ? "Declared dead (day)" : "Collapse minute"}</dt>
+            <dd>{slowDeath ? date(c.collapseAt ?? c.diedAt) : dateTime(c.collapseAt ?? c.diedAt)}{c.t90Min != null ? <small> fell 90% in {duration(c.t90Min)}</small> : <small> no 90% fall within a day</small>}</dd>
           </div>
           <div>
             <dt>Last breath</dt>
@@ -181,13 +185,12 @@ export default async function CasePage({ params }: { params: Promise<{ mint: str
         </dl>
       </section>
 
-      <ChainCheckBanner s={supply} />
       <section className="case-sec" aria-labelledby="chart-h">
-        <h2 id="chart-h">The price line, with the collapse marked</h2>
+        <h2 id="chart-h">{slowDeath ? "The price line, with the day it was declared dead" : "The price line, with the collapse marked"}</h2>
         <p className="muted case-lead">Time of death basis: {c.diedBasis.toLowerCase()}.</p>
         {c.chart.minute && c.chart.minute.length > 2 ? (
           <>
-            <CollapseChart id="cm" series={c.chart.minute} marks={marks} title="The collapse window, one-minute closes" />
+            <CollapseChart id="cm" series={c.chart.minute} marks={marks} title={slowDeath ? "Around the peak, one-minute closes" : "The collapse window, one-minute closes"} />
             <div style={{ height: 24 }} />
           </>
         ) : null}

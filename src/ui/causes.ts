@@ -5,8 +5,8 @@ export type Band = "F" | "S" | "W" | "E" | "P" | "D" | "U";
 export interface BandMeta { k: Band; name: string; codes: VerdictCode[]; plain: string; lines: [string, string] }
 
 export const BANDS: BandMeta[] = [
-  { k: "F", name: "Faded pattern", codes: ["F"], plain: "Trading thinned out over days, with no single shock.", lines: ["Trading thinned out over", "days, with no single shock"] },
-  { k: "S", name: "Stampede pattern", codes: ["S"], plain: "Many sellers left at once and none dominated.", lines: ["Many sellers left at once,", "none dominating"] },
+  { k: "F", name: "Slow fall", codes: ["F"], plain: "Trading thinned out over days or weeks.", lines: ["Trading thinned out over", "days, with no single shock"] },
+  { k: "S", name: "Fast fall, many sellers", codes: ["S"], plain: "Many sellers left at once and none dominated.", lines: ["Many sellers left at once,", "none dominating"] },
   { k: "W", name: "Liquidity removed", codes: ["W1", "W2"], plain: "The pool's funds were taken out and the price froze.", lines: ["The pool\u2019s funds were taken", "out and the price froze"] },
   { k: "E", name: "Early buyers sold", codes: ["E"], plain: "Wallets that bought very cheap cashed out.", lines: ["Wallets that bought very", "cheap cashed out"] },
   { k: "P", name: "Pre-held supply sold", codes: ["P"], plain: "Wallets with no purchase recorded by Coingecko took most of the profit.", lines: ["Wallets with no purchase", "recorded took most profit"] },
@@ -20,8 +20,8 @@ export const CAUSE_LABEL: Record<VerdictCode, string> = {
   P: "Pre-held supply sold",
   D: "Developer selling",
   E: "Early buyers sold",
-  S: "Stampede pattern (no single seller)",
-  F: "Faded pattern (slow, no single shock)",
+  S: "Fast fall, many sellers",
+  F: "Slow fall",
   U: "Undetermined",
 };
 export const ORIGIN_LABEL: Record<string, string> = {

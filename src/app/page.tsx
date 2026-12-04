@@ -14,7 +14,7 @@ import type { VerdictCode } from "@/core/causes";
 export const revalidate = 3600;
 
 export default async function Home() {
-  const [idx, r, validation, insight] = await Promise.all([getIndex(), getReport(), loadOptional("validation.json"), loadOptional("insight.json")]);
+  const [idx, r, validation, insight, recon] = await Promise.all([getIndex(), getReport(), loadOptional("validation.json"), loadOptional("insight.json"), loadOptional("reconciliation.json")]);
   if (!r || !idx.cases.length) return <div className="wrap hero"><h1>Morgue</h1><Pending what="The dataset has not been published yet">Run the worker and publish step to fill this page.</Pending></div>;
   const live = idx.cases.filter((c) => !c.pending);
   const cases: AtlasCase[] = live.map((c) => ({ n: c.caseNo, m: c.mint, s: withhold(c.symbol), c: c.code, p: c.p ?? 0, pr: c.profit, d: c.diedAt, a: c.ageAtDeathHours }));
@@ -45,6 +45,7 @@ export default async function Home() {
   const examples = reps;
   const repP = reps.find((c) => BANDS.find((b) => b.k === "P")!.codes.includes(c.code));
   // speed split: fast deaths are those within the threshold of the pool's creation
+  const wCount = live.filter((c) => c.code === "W1" || c.code === "W2").length;
   const FAST_H: number = (r as any).speedSplit?.thresholdHours ?? 24;
   const V: any = (r as any).v12 ?? null;
   const fastC = live.filter((c) => c.ageAtDeathHours < FAST_H), slowC = live.filter((c) => c.ageAtDeathHours >= FAST_H);
@@ -68,17 +69,16 @@ export default async function Home() {
       <section className="hero">
         <div className="wrap">
           <div className="hero-top">
-            <div>
-              <h1 className="find">{pct(fastPct, 0)} of collapsed Solana tokens lost 90% of their price {fastTxt}. Of those, {pct(fastStamp, 0)} showed a stampede pattern and only {pct(fastPull, 0)} had liquidity removed.</h1>
-              {insight?.launchSlotOrTransferProfit?.sentence && <p className="find2">{insight.launchSlotOrTransferProfit.sentence} <Link className="u" href="/report#supply">How this was measured</Link></p>}
-              <div className="sub-links sl-d"><Link className="u" href="/report">Read the report</Link><Link className="u" href={`/case/${star.mint}`}>See a case file</Link></div>
+            <div className="hero-a">
+              <h1 className="find">{pct(fastPct, 0)} of collapsed Solana tokens lost 90% of their price {fastTxt}, and only {pct(fastPull, 0)} of those were labelled liquidity removed.</h1>
+              <p className="hero-sub">{int(wCount)} of {int(live.length)} tokens are labelled liquidity removed; {int(recon?.morgue?.casesWithRemovalEvent?.k ?? 0)} ({pct(recon?.morgue?.casesWithRemovalEvent?.value ?? 0, 1)}) had some liquidity removal recorded. <Link className="u" href="/report#reconcile">How these differ</Link></p>
+              <div className="sub-links"><Link className="u" href="/report">Read the report</Link><Link className="u" href={`/case/${star.mint}`}>See a case file</Link></div>
             </div>
-            <div>
+            <div className="hero-b">
               <p className="lede">Morgue records the most likely cause of death, the date, and which wallets took the profit, for each of {int(live.length)} notable Solana tokens that collapsed (pool under $5k, trading far below their own peak). Paste a token or a wallet to look it up.</p>
               <Lookup size="md" chips={[{ label: `${withhold(star.symbol)}, case ${star.caseNo}`, q: star.mint }, { label: "A case number", q: examples[1]?.caseNo ?? star.caseNo }]} />
-              <div className="sub-links sl-m"><Link className="u" href="/report">Read the report</Link><Link className="u" href={`/case/${star.mint}`}>See a case file</Link></div>
             </div>
-          </div>
+            <div className="hero-c">
           <div className="speedbars" role="group" aria-label="Cause of death by speed of death">
             <div className="sb-row">
               <div className="sb-t"><b>The {int(fastN)} that fell {fastTxt}</b><span>split by most likely cause</span></div>
@@ -87,8 +87,10 @@ export default async function Home() {
               </div>
             </div>
             <ul className="sb-vals">{fastS.filter((x) => x.b.k !== "S").map((x) => <li key={x.b.k}><i style={{ background: x.b.k === "U" ? "var(--bg)" : colorVar(x.b.k), boxShadow: x.b.k === "U" ? "inset 0 0 0 1.5px var(--c-U)" : undefined }} />{x.b.name} <b>{pct(x.n / fastN, 1)}</b></li>)}</ul>
-            <p className="sb-note"><b>The other {int(slowN)} ({pct(slowN / (fastN + slowN), 0)}) were slow</b>: no 90% fall within {V?.speed?.cutHours ?? 24} hours of the peak. They carry the faded pattern by definition and no cause is assigned to them, so they are not drawn as a bar.</p>
-            <p className="sb-note">The bar is drawn to scale: each segment is its exact share of the fast collapses. Stampede and faded are patterns of selling, not proven causes. {V?.deathDefinition?.short}  The report&rsquo;s shares weight every token by probability, so they differ by a point or two. <Link className="u" href="/report#causes">How causes are scored</Link>.</p>
+            <p className="sb-note"><b>The other {int(slowN)} ({pct(slowN / (fastN + slowN), 0)}) were slow</b>: no 90% fall within {V?.speed?.cutHours ?? 24} hours of the peak. They carry the slow-fall pattern by definition and no cause is assigned to them, so they are not drawn as a bar.</p>
+            <p className="sb-note">Drawn to scale. These are patterns of selling, not proven causes. <Link className="u" href="/report#causes">How causes are scored</Link>.</p>
+          </div>
+            </div>
           </div>
           <Atlas cases={cases} rows={rows} title={`${int(live.length)} notable tokens that collapsed, placed by date of collapse and cause`} calloutMint={repP?.mint}
             foot={`${r.preliminary ? "Preliminary cohort. " : ""}Tokens created ${born[0]} to ${born[1]}; deaths ${first} to ${last}. Hollow dots are undetermined.`} />
@@ -137,6 +139,7 @@ export default async function Home() {
       <section className="s" id="profit">
         <div className="wrap">
           <SectionHead eyebrow="Who took the profit" title="Wallets with no purchase on record took the biggest identifiable slice" lead={<>Among each token's 50 most profitable wallets, as Coingecko ranks them, {usdc(p.profit)} was realized across {N} tokens. &ldquo;No purchase recorded&rdquo; means Coingecko's data shows no buy by that wallet; it may have received the tokens another way. It is not a claim about who the wallet is.</>} />
+          {insight?.launchSlotOrTransferProfit?.sentence && <p className="find2">{insight.launchSlotOrTransferProfit.sentence} <Link className="u" href="/report#supply">How this was measured</Link></p>}
           <div className="split" style={{ alignItems: "start" }}>
             <div>
               <div className="stack" style={{ height: 40, marginTop: 0 }} role="img" aria-label="Share of realized profit">
@@ -160,8 +163,8 @@ export default async function Home() {
 
       <section className="s" id="origin">
         <div className="wrap">
-          <SectionHead eyebrow="By origin" title="How a token was launched changes how it dies" lead={pf && man ? `Liquidity was pulled in ${pct(w(pf))} of pump.fun graduates and ${pct(w(man))} of pools made by hand on PumpSwap, so they are reported apart.` : undefined} />
-          <div className="keys"><span><i style={{ background: "var(--c-F)" }} />Faded</span><span><i style={{ background: "var(--c-S)" }} />Stampede</span><span><i style={{ background: "var(--c-W)" }} />Liquidity removed</span><span><i style={{ background: "var(--line)" }} />Other causes</span></div>
+          <SectionHead eyebrow="By origin" title="How a token was launched changes how it dies" lead={pf && man ? `Liquidity was removed in ${pct(w(pf))} of pump.fun graduates and ${pct(w(man))} of pools made by hand on PumpSwap, so they are reported apart.` : undefined} />
+          <div className="keys"><span><i style={{ background: "var(--c-F)" }} />Slow fall</span><span><i style={{ background: "var(--c-S)" }} />Fast fall</span><span><i style={{ background: "var(--c-W)" }} />Liquidity removed</span><span><i style={{ background: "var(--line)" }} />Other causes</span></div>
           <div style={{ maxWidth: 820 }}>
             {org.map((o) => { const F = o.csmf.F.value, S = o.csmf.S.value, W = w(o), O = Math.max(0, 1 - F - S - W), small = o.n < 20; return (
               <div className="originrow" key={o.origin}>
@@ -237,7 +240,7 @@ export default async function Home() {
       <section className="s" id="api">
         <div className="wrap">
           <div className="split">
-            <SectionHead eyebrow="For apps" title="A death record for any token, over an API" lead="Wallets and tax tools ask for one mint address and get the date of death, the probable cause with its probability, the evidence, and the top wallets. Responses carry the rules version so a number can be traced." />
+            <SectionHead eyebrow="For apps" title="A death record for any token, over an API" lead="Wallets and tax tools ask for one mint address and get the date of death, the most likely cause with its rule score, the evidence, and the top wallets. Responses carry the rules version so a number can be traced." />
             <div className="code" tabIndex={0} aria-label="Example API request and abridged response">{`GET /api/v1/death/${star.mint}\n\n{\n  "caseNo": "${star.caseNo}",\n  "symbol": "${withhold(star.symbol)}",\n  "code": "${star.code}",\n  "status": "${star.status}",\n  "p": ${star.p},\n  "diedAt": ${star.diedAt},\n  "rules": "${star.rules}",\n  ...\n}`}</div>
           </div>
           <p style={{ marginTop: 22 }}><Button href="/api" variant="alt">Read the API docs</Button></p>

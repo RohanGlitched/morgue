@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { BASE58, buildBurial, ineligible, RpcUnavailable, scanTokenAccounts, sendSigned, type Cluster } from "@/core/solana";
+import { BASE58, buildBurialResilient, ineligible, RpcUnavailable, scanTokenAccounts, sendSigned, type Cluster } from "@/core/solana";
 import { getIndex } from "@/server/data";
 import { assertBurnable, GuardError } from "@/server/guard";
 import { checkRelay, limited, receiptFor } from "@/server/relay";
@@ -42,7 +42,7 @@ export async function POST(req: Request) {
   const labels: Record<string, string> = body.labels && typeof body.labels === "object" ? body.labels : {};
   for (const a of pick) if (reg.has(a.mint)) labels[a.mint] = reg.get(a.mint)!.symbol;
   try {
-    const built = await buildBurial({
+    const built = await buildBurialResilient({
       owner,
       cluster,
       accounts: pick,
@@ -50,6 +50,7 @@ export async function POST(req: Request) {
       register: process.env.MORGUE_REGISTER_ADDRESS || null,
       memoCases: pick.map((a) => reg.get(a.mint)?.caseNo ?? "unlisted"),
     });
+    if (!built.transactions.length) return NextResponse.json({ error: "Nothing could be buried: " + (built.skipped ?? []).map((k) => `${k.label} ${k.reason.toLowerCase()}`).join("; "), skipped: built.skipped }, { status: 422 });
     return NextResponse.json({ ...built, receipts: built.transactions.map((t) => receiptFor(t)) });
   } catch (e) {
     return NextResponse.json({ error: "Could not build the burial transactions: " + String(e).slice(0, 160) }, { status: 500 });

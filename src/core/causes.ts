@@ -63,16 +63,16 @@ export const CAUSES: Record<VerdictCode, CauseMeta> = {
   S: {
     code: "S",
     family: "S",
-    name: "Stampede (no single seller)",
-    short: "Stampede (no single seller)",
+    name: "Fast fall, many sellers",
+    short: "Fast fall, many sellers",
     plain: "A pattern, not a cause: a fast fall in which 20 or more wallets sold $500 or more during the collapse. It does not say why the fall started.",
     color: "#4652B5",
   },
   F: {
     code: "F",
     family: "F",
-    name: "Faded (slow, no single shock)",
-    short: "Faded (slow, no single shock)",
+    name: "Slow fall",
+    short: "Slow fall",
     plain: "A pattern, not a cause: no 90% fall within a day of the peak. Trading thinned out over days or weeks. It is the absence of a fast fall, not an identified cause.",
     color: "#3F8C57",
   },
@@ -103,7 +103,7 @@ export const CONDITIONS: Record<ConditionCode, string> = {
   X4: "Developer address held 20% or more at death",
   X5: "Developer address is shared with 3 or more tokens in the register",
   X6: "Copycat name of an older, larger token",
-  X7: "Wash-like volume (peak daily volume 10 times the money put in by the 50 most profitable wallets)",
+  X7: "Peak-day volume 10 or more times the money the 50 most profitable wallets put in (volume well above what those wallets account for)",
   X8: "Collapse within 10 minutes of graduating from the launchpad",
 };
 

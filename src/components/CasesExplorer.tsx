@@ -40,7 +40,7 @@ export function CasesExplorer({ initial, facets, rules, snapshotAt }: { initial:
   const [origin, setOrigin] = useState("all");
   const [month, setMonth] = useState("all");
   const [profit, setProfit] = useState("any");
-  const [sort, setSort] = useState<Sort>("died-desc");
+  const [sort, setSort] = useState<Sort>("profit-desc");
   const [hydrated, setHydrated] = useState(false);
   const [shown, setShown] = useState(PAGE);
 
@@ -48,7 +48,7 @@ export function CasesExplorer({ initial, facets, rules, snapshotAt }: { initial:
   useEffect(() => {
     const sp = new URLSearchParams(window.location.search);
     setQ(sp.get("q") ?? ""); setCause(sp.get("cause") ?? "all"); setOrigin(sp.get("origin") ?? "all");
-    setMonth(sp.get("month") ?? "all"); setProfit(sp.get("profit") ?? "any"); setSort((sp.get("sort") as Sort) || "died-desc");
+    setMonth(sp.get("month") ?? "all"); setProfit(sp.get("profit") ?? "any"); setSort((sp.get("sort") as Sort) || "profit-desc");
     setHydrated(true);
   }, []);
   // fetch the whole register once, in pages of 200
@@ -73,7 +73,7 @@ export function CasesExplorer({ initial, facets, rules, snapshotAt }: { initial:
     if (origin !== "all") p.set("origin", origin);
     if (month !== "all") p.set("month", month);
     if (profit !== "any") p.set("profit", profit);
-    if (sort !== "died-desc") p.set("sort", sort);
+    if (sort !== "profit-desc") p.set("sort", sort);
     const s = p.toString();
     window.history.replaceState(null, "", s ? `${window.location.pathname}?${s}` : window.location.pathname);
     setShown(PAGE);
@@ -250,7 +250,7 @@ export function CasesExplorer({ initial, facets, rules, snapshotAt }: { initial:
                         {causeLabel(c)}
                       </span>
                     </td>
-                    <td className="r num">{c.status === "undetermined" || c.pending || c.p == null ? "—" : pct(c.p)}</td>
+                    <td className="r num">{c.status === "undetermined" || c.pending || c.p == null ? "—" : c.code === "S" || c.code === "F" ? "pattern" : pct(c.p)}</td>
                     <td>{ORIGINS[c.origin].name}</td>
                     <td className="num">{date(c.diedAt)}</td>
                     <td className="r num">{usd(c.profit)}</td>

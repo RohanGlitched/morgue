@@ -61,10 +61,10 @@ export default async function Report() {
         <div>
           <section className="rsec" id="summary">
             <h2>Summary</h2>
-            <p className="lead">A token counts as dead when almost nothing is left in its pool and real trading has stopped. For each one we ask what most probably killed it.</p>
+            <p className="lead">A token counts as dead when almost nothing is left in its pool and it has had no real trading for 14 days. For each one we ask what most probably killed it.</p>
             <div className="stat-row">
-              <Stat value={pct(cs.F.value, 0)} label="faded: trading thinned out with no shock" ci={range(cs.F.lo, cs.F.hi)} n={N} />
-              <Stat value={pct(cs.S.value, 0)} label="stampede: many sellers at once" ci={range(cs.S.lo, cs.S.hi)} n={N} />
+              <Stat value={pct(cs.F.value, 0)} label="slow fall: no 90% fall within a day of the peak" ci={range(cs.F.lo, cs.F.hi)} n={N} />
+              <Stat value={pct(cs.S.value, 0)} label="fast fall, many sellers: 20 or more wallets sold at once" ci={range(cs.S.lo, cs.S.hi)} n={N} />
               <Stat value={pct(W(cs), 0)} label="liquidity removed by a wallet" ci={range((cs.W1?.lo ?? 0) + (cs.W2?.lo ?? 0), (cs.W1?.hi ?? 0) + (cs.W2?.hi ?? 0))} n={N} />
               <Stat value={pct(p.zeroBuyShare.value, 0)} label="of realized profit went to wallets with no purchase recorded by Coingecko" ci={range(p.zeroBuyShare.lo, p.zeroBuyShare.hi)} n={N} />
             </div>

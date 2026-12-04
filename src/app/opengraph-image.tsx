@@ -15,7 +15,7 @@ export default async function Og() {
     sub: "A cause of death, a rule score and the wallets that took the profit, for every notable Solana token that collapsed.",
     stats: [
       { v: String(f.n), l: "case files" },
-      { v: f.n ? `${Math.round((fade / f.n) * 100)}%` : "—", l: "faded or stampeded" },
+      { v: f.n ? `${Math.round((fade / f.n) * 100)}%` : "—", l: "slow or fast fall" },
       { v: usd(f.profit), l: "realized by top wallets" },
     ],
   });

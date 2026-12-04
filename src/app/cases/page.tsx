@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 export default async function CasesPage() {
   const idx = await getIndex();
-  const sorted = [...idx.cases].sort((a, b) => b.diedAt - a.diedAt);
+  const sorted = [...idx.cases].sort((a, b) => b.profit - a.profit);
   const initial = sorted.slice(0, 50).map(({ posterior: _p, ...c }) => ({ ...c, symbol: withhold(c.symbol), name: withhold(c.name) }));
   const counts: Record<string, number> = {};
   for (const c of idx.cases) { const k = c.status === "undetermined" || c.pending ? "U" : c.code; counts[k] = (counts[k] ?? 0) + 1; }

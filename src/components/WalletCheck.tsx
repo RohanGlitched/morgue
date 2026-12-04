@@ -30,6 +30,7 @@ interface Built {
   receipts?: (string | null)[];
   /** Filled in by the browser from the transactions themselves, never from server text. */
   checked?: { summary: string; lines: string[] };
+  skipped?: { account: string; label: string; reason: string }[];
   steps: { account: string; label: string; words: string[]; lamports: number }[][];
   lamportsReturned: number;
   feeLamportsEstimate: number;
@@ -172,7 +173,8 @@ export function WalletCheck({ initial, defaultCluster, demoExample }: { initial:
       if (!r.ok) throw new Error(j.error || "Could not prepare the burial.");
       if (!j.simulation.every((s) => s.ok)) throw new Error("The network's test run rejected this burial: " + (j.simulation.find((s) => !s.ok)?.err ?? "unknown error") + ". Nothing was signed.");
       // Decode what the server returned. Refuse to go on unless it is only burns, closes and rent back to this wallet.
-      const v = verifyAll(j.transactions.map(b64ToBytes), scan.owner, [...sel]);
+      const skippedSet = new Set((j.skipped ?? []).map((k) => k.account));
+      const v = verifyAll(j.transactions.map(b64ToBytes), scan.owner, [...sel].filter((a) => !skippedSet.has(a)));
       if (!v.ok) throw new Error("Morgue stopped before your wallet was asked to sign: the prepared transaction is not a plain burial. " + v.problems.slice(0, 2).join(" ") + " Nothing was signed.");
       j.checked = { summary: v.decoded.map((d) => summarize(d)).join("; "), lines: v.decoded.flatMap((d) => d.lines) };
       setUnderstood(false);
@@ -520,6 +522,11 @@ export function WalletCheck({ initial, defaultCluster, demoExample }: { initial:
             <p className="small muted">
               {phase.built.transactions.length} {phase.built.transactions.length === 1 ? "transaction" : "transactions"}, network fee about {(phase.built.feeLamportsEstimate / 1e9).toFixed(6)} SOL, Morgue fee none. Each was test-run on {scan?.cluster === "devnet" ? "devnet" : "mainnet"} before you saw this.
             </p>
+            {!!phase.built.skipped?.length && (
+              <p className="small">
+                <b>Left out:</b> {phase.built.skipped.map((k) => `${k.label} (${k.reason.replace(/^Skipped: /, "")})`).join("; ")}.
+              </p>
+            )}
             {phase.built.checked && (
               <p className="small">
                 <b>Checked in your browser, from the transaction itself:</b> {phase.built.checked.summary}. Anything else and this screen would not have opened.

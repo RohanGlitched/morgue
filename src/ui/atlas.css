@@ -56,3 +56,9 @@
 .sb-bar > div span { padding: 0 12px; }
 .sb-vals { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 14px; color: var(--ink2); }
 .sb-vals i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 7px; vertical-align: -1px; } .sb-vals b { color: var(--ink); font-variant-numeric: tabular-nums; }
+
+.hero-top { grid-template-areas: "a b" "c c"; row-gap: clamp(20px, 3vw, 32px); }
+.hero-a { grid-area: a; } .hero-b { grid-area: b; } .hero-c { grid-area: c; }
+.hero-c .speedbars { margin-top: 0; }
+.hero-sub { margin: 14px 0 0; font-size: 16px; line-height: 1.5; color: var(--ink2); max-width: 54ch; }
+@media (max-width: 860px) { .hero-top { grid-template-areas: "a" "c" "b"; } }
