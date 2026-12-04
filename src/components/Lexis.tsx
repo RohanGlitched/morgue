@@ -29,13 +29,13 @@ export function Lexis({ cases }: { cases: LC[] }) {
         <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
           {fam.map((g) => (
             <g key={g.b.k} stroke={colorVar(g.b.k)} fill="none" strokeLinecap="round" vectorEffect="non-scaling-stroke">
-              <path d={g.cs.map((c) => `M${X(c.born).toFixed(2)} 100L${X(c.died).toFixed(2)} ${Y(c.h).toFixed(2)}`).join("")} strokeWidth="1" strokeOpacity={g.b.k === "U" ? 0.18 : 0.3} vectorEffect="non-scaling-stroke" />
+              <path d={g.cs.map((c) => `M${X(c.born).toFixed(2)} 100L${X(c.died).toFixed(2)} ${Y(c.h).toFixed(2)}`).join("")} strokeWidth="1" strokeOpacity={g.b.k === "U" ? 0.12 : 0.2} vectorEffect="non-scaling-stroke" />
               <path d={g.cs.map((c) => `M${X(c.died).toFixed(2)} ${Y(c.h).toFixed(2)}h0`).join("")} strokeWidth="3.4" strokeOpacity={g.b.k === "U" ? 0.4 : 0.75} vectorEffect="non-scaling-stroke" />
             </g>
           ))}
         </svg>
       </div>
-      <div className="ch-x lexis-x" aria-hidden="true">{ticks.map((t) => <span key={t.t}>{t.l}</span>)}</div>
+      <div className="ch-x lexis-x" aria-hidden="true">{ticks.map((t) => <span key={t.t} style={{ left: `${X(t.t)}%` }}>{t.l}</span>)}</div>
       <ul className="ll-key">{fam.map((g) => <li key={g.b.k}><i style={{ background: colorVar(g.b.k) }} /><b>{g.b.name}</b> <span className="faint">{int(g.cs.length)} tokens, median {median(g.cs.map((c) => c.h)) < 48 ? `${median(g.cs.map((c) => c.h)).toFixed(0)} hours` : `${(median(g.cs.map((c) => c.h)) / 24).toFixed(0)} days`}</span></li>)}</ul>
     </figure>
   );

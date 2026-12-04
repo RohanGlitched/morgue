@@ -14,7 +14,7 @@ export function ChainCheckBanner({ s }: { s: any }) {
   if (!cc || cc.agreesWithLabel !== false) return null;
   return (
     <aside className="chain-check" role="note" aria-label="On-chain check">
-      <b>On-chain check: the chain disagrees with this label.</b> <span>{cc.reason}</span> <a className="u" href="#supply">See the supply path</a>
+      <b>On-chain check: the chain disagrees with this label.</b> <span>{String(cc.reason).replace(/^./, (ch: string) => ch.toUpperCase())}</span> <a className="u" href="#supply">See the supply path</a>
     </aside>
   );
 }
