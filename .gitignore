@@ -26,3 +26,6 @@ gold/ai-rater-*.jsonl
 
 # audit bundles hold raw Coingecko data and the blind-audit working files
 /private/
+
+# internal coordination notes (kept on disk, not published)
+PROGRESS.md

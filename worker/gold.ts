@@ -4,7 +4,7 @@
  *   - a seeded half/half train/test split (50/50 at the default n=100), written to gold/split.json BEFORE any labelling
  *   - one evidence packet per case in data/public/v1/gold/{id}.json with raw facts only
  *
- * Independence (PLAYBOOK R1): this file reads the evidence bundles directly and imports NOTHING from
+ * Independence: this file reads the evidence bundles directly and imports NOTHING from
  * src/core/rules or the case files' verdict fields, so a packet cannot carry the classifier's answer.
  * The key linking packet ids to case numbers and verdicts is gold/key.json (open it only when scoring).
  * Usage: tsx worker/gold.ts [--n=100] [--seed=20261202]

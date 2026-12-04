@@ -1,7 +1,7 @@
 # Morgue — product and design spec (Dec 2 2026)
 
 Track: Analytics, Data & Media (Long Tail, Coingecko API x Superteam). Deadline Dec 15 23:59 UTC = **Dec 16 05:29 IST**; our submit target **Dec 15 18:00 IST**.
-Inputs read: `../BRIEF.md`, `RESEARCH.md`, PLAYBOOK Parts A–F, N, Q, R. Spikes: `spikes/` (scripts + derived JSON; `raw*/` folders hold raw API responses and must stay out of the public repo).
+Inputs read: `../BRIEF.md`, `RESEARCH.md`. Spikes: `spikes/` (scripts + derived JSON; `raw*/` folders hold raw API responses and must stay out of the public repo).
 
 **One line.** Morgue is the Solana coroner's office: for notable dead Solana tokens it records *how* each died (mechanism), *what most probably caused it* (with a probability, or "undetermined"), *when*, and *which wallets realized profit*, publishes cause-specific mortality statistics ("Causes of Death on Solana, Q4 2026"), issues a death certificate per token, and lets anyone paste a wallet to see their own graveyard and bury the dead (burn + close the token account, rent comes back to them, Morgue takes no fee).
 
@@ -41,7 +41,7 @@ Read in full (cloned Dec 2): `Charles98-deg/long-tail-autopsy` ("Trending Autops
 | Not building | Wallet connect/signing, actions | Wallet, actions | — |
 
 Overlap and adjustments:
-- Both rivals use the word "autopsy"; Trending Autopsy has it in its name. **Morgue never uses "autopsy" in its title, tagline, H1 or README headline** (PLAYBOOK N10). Our vocabulary: case file, death certificate, probable cause, coroner, register, drawer.
+- Both rivals use the word "autopsy"; Trending Autopsy has it in its name. **Morgue never uses "autopsy" in its title, tagline, H1 or README headline**. Our vocabulary: case file, death certificate, probable cause, coroner, register, drawer.
 - Trending Autopsy's point that USD liquidity mixes removal and price falls is right; Morgue answers it with *removal share from recorded events + post-death pool composition* (§3.3), which it does not attempt.
 - LaunchLens is pre-death risk context; Morgue is post-death cause attribution. We do not ship any risk score (keeps us clear of the "screener" and "safety badge" recipes in BRIEF).
 - Our spike sampled tokens from LaunchLens's CC BY 4.0 dataset; **the shipped cohort is our own enumeration from megafilter** (§2). If we cite their dataset anywhere, attribute it.
@@ -148,9 +148,9 @@ Sample verdicts among 44 dead pools: W 22, U 10, F 8, D 2, P 1, E 1 (the megafil
 ### 3.6 Validation
 - **Gold set: 120 cases.** 100 stratified random cohort deaths (≈ 15 per predicted cause incl. U, drawn by a seeded script) + ≤ 20 public cases inside the window with resolvable mints (Bubblemaps Intel Desk case 107 "ORBIT, BORLY and 18 others", Oct 20–Nov 10 2026; case 104 GP/CRACKER; Rugburn's USWR, Jul 26 2026; therektm.com rug list entries; resolve each mint on Solscan, never guess). Pre-May public cases (NYC Token, TROVE, LIBRA) lack liquidity events and are used only as a qualitative appendix.
 - **Labelling**: two raters label from an evidence packet (minute chart, liquidity events table, top-50 traders table, collapse-window sells, Solscan links) **without seeing Morgue's verdict**, using a one-page codebook (the cause definitions above in plain words). Cohen's kappa published; disagreements adjudicated and logged.
-- **Split and pre-registration** (PLAYBOOK R8): commit rules v1, codebook and the seeded split before labelling; tune thresholds/CPT on 60 training cases only; score the 60 held-out cases once and publish that run first, misses first. Changes made after reading misses are listed below the table with re-scores.
+- **Split and pre-registration**: commit rules v1, codebook and the seeded split before labelling; tune thresholds/CPT on 60 training cases only; score the 60 held-out cases once and publish that run first, misses first. Changes made after reading misses are listed below the table with re-scores.
 - **Published metrics**: 7×7 confusion matrix; per-cause sensitivity and PPV; **CSMF accuracy** (Murray et al.: 1 − Σ|true − predicted| / (2(1 − min true))); share undetermined; kappa.
-- **Ground truth independence** (PLAYBOOK R1): the gold-set packet builder imports none of the classifier code.
+- **Ground truth independence**: the gold-set packet builder imports none of the classifier code.
 
 ---
 
@@ -177,12 +177,12 @@ Sample verdicts among 44 dead pools: W 22, U 10, F 8, D 2, P 1, E 1 (the megafil
 
 ### 5.2 Bury (burn + close)
 - **Selection**: nothing preselected. Each row has its own checkbox; "Select all dead" exists but needs a second confirm. Alive tokens cannot be selected ("Still trading: not eligible for burial"). Provisional deaths need an extra tick.
-- **Per-row eligibility** (disabled with a visible reason, PLAYBOOK C2): frozen account ("Frozen by the token's freeze authority: cannot be burned"); close authority not the owner; Token-2022 confidential-transfer balances; value ≥ $5 ("Worth $12.40 now; sell it instead or tick to bury anyway"); Token-2022 `transferFeeAmount.withheldAmount > 0` → prepend permissionless `HarvestWithheldTokensToMint` for that mint (verify on mainnet day 1; disable the row if it fails in simulation).
+- **Per-row eligibility** (disabled with a visible reason): frozen account ("Frozen by the token's freeze authority: cannot be burned"); close authority not the owner; Token-2022 confidential-transfer balances; value ≥ $5 ("Worth $12.40 now; sell it instead or tick to bury anyway"); Token-2022 `transferFeeAmount.withheldAmount > 0` → prepend permissionless `HarvestWithheldTokensToMint` for that mint (verify on mainnet day 1; disable the row if it fails in simulation).
 - **Instructions** per account: `BurnChecked(amount = full balance, decimals)` then `CloseAccount(destination = owner)`, using the account's own program id (SPL or Token-2022). If balance is 0, CloseAccount only.
 - **Batching**: v0 transactions, **8 accounts per transaction** (estimate ≈ 330 bytes fixed + ≈ 87 bytes per account against the 1,232-byte limit; confirm by serialising on day 7 and lower to 6 if Token-2022 harvest instructions are added), `ComputeBudget.setComputeUnitLimit(200_000)` + priority fee from `getRecentPrioritizationFees` (cap 50k micro-lamports/CU), one Memo instruction, simulated before signing; `signAllTransactions`; sent sequentially with confirmation; per-transaction progress with Solscan links; partial failures reported per row, never silently retried.
 - **Memo** (spl-memo v2, no extra accounts): `morgue bury v1 cases=26-0412,26-0413 cert=sha256:9f3a…(first 16 hex)`.
 - **Burial register**: every burial transaction also lists Morgue's register address as a read-only, non-signer key on the first `CloseAccount` (Solana Pay "reference" pattern), so `getSignaturesForAddress(register)` lists all burials with no database. Verify on day 1 with a dust token that the token programs accept the extra key; fallback is a 0-lamport SystemProgram transfer to the register address (adds one writable key). Public page: "Burial register: 312 tokens buried by 41 wallets, 0.47 SOL returned." All numbers from chain.
-- **Irreversible warning** (final dialog, typed in plain words): "This burns 1,206,967 SOL2, 656,105 CLAUDIO and 4 more, then closes 6 accounts. Burning cannot be undone. 0.00907 SOL will return to your wallet." Checkbox "I understand burning cannot be undone" + button "Bury 6 tokens". Success: "Buried 6 tokens. 0.00907 SOL returned to your wallet." with transaction links. Same verb from button to toast (PLAYBOOK A5).
+- **Irreversible warning** (final dialog, typed in plain words): "This burns 1,206,967 SOL2, 656,105 CLAUDIO and 4 more, then closes 6 accounts. Burning cannot be undone. 0.00907 SOL will return to your wallet." Checkbox "I understand burning cannot be undone" + button "Bury 6 tokens". Success: "Buried 6 tokens. 0.00907 SOL returned to your wallet." with transaction links. Same verb from button to toast.
 - **Fees and safety**: Morgue takes **no fee** (Sol Incinerator charges about 2%, Solana Tracker 1%); network fee ≈ 5,000 lamports + priority ≈ 2,000 lamports per transaction (≈ 0.000007 SOL), shown before signing. Transactions are built server-side, simulated, and every instruction is listed in plain words in the confirm dialog. No `Approve`/delegate instructions ever. The server never holds keys.
 
 ### 5.3 Blink / Action
@@ -368,8 +368,8 @@ Footer on every page: sitemap; "Data provided by Coingecko" linked to https://ww
 ## 10. Tech
 
 - **Web**: Next.js 15 App Router, TypeScript, on Vercel Hobby (spend cap already on). Report, drawers, cases and certificates are statically generated from the dataset with ISR (`revalidate: 3600`), OG images via `next/og`. Client islands: drawer wall, Lexis (canvas), graveyard + wallet adapter.
-- **Ingestion worker**: TypeScript scripts in `worker/` run on a GCP e2-micro VM (free tier) in the user's GCP project, cron daily 02:00 UTC (incremental: last 3 creation-day slices + re-check of censored tokens + new deaths past 72 h). Full run on Dec 3–4 and a refresh Dec 13.
-- **Storage** (no shared monthly cap, PLAYBOOK N12): GCS bucket `morgue-register` — `public/` prefix public-read for derived JSON (`v1/index.json`, `v1/cases/{mint}.json`, `v1/report.json`, `v1/lexis.json`, `v1/register.json`), `private/` for raw-response cache (never public: Coingecko redistribution unverified). Estimated 2.6k cases × 6 KB ≈ 16 MB. Vercel reads public JSON over HTTPS (no credentials). Corrections writes go through keyless WIF (Vercel OIDC → GCS) if built; otherwise corrections are emailed and logged by hand.
+- **Ingestion worker**: TypeScript scripts in `worker/` run on a GCP e2-micro VM (free tier) in the project's GCP account, cron daily 02:00 UTC (incremental: last 3 creation-day slices + re-check of censored tokens + new deaths past 72 h). Full run on Dec 3–4 and a refresh Dec 13.
+- **Storage** (no shared monthly cap): GCS bucket `morgue-register` — `public/` prefix public-read for derived JSON (`v1/index.json`, `v1/cases/{mint}.json`, `v1/report.json`, `v1/lexis.json`, `v1/register.json`), `private/` for raw-response cache (never public: Coingecko redistribution unverified). Estimated 2.6k cases × 6 KB ≈ 16 MB. Vercel reads public JSON over HTTPS (no credentials). Corrections writes go through keyless WIF (Vercel OIDC → GCS) if built; otherwise corrections are emailed and logged by hand.
 - **Coingecko client** (`packages/core/cg.ts`, server-only, `import "server-only"`): one gate (≤ 8 in flight, starts spaced 120 ms, ≤ 400 rpm), backoff on 429 honoring `Retry-After` with jitter, request-keyed cache (worker: disk/GCS; web: `fetch` cache + in-memory LRU), per-run call ledger, `/key` guard, plan switch `pro|demo|public` (base URL + header). Never called from the browser.
 - **Classifier** in `packages/core/rules/` — pure functions, versioned (`RULES_VERSION = "1.0"`), unit-tested on fixtures from `spikes/` (derived features only), shared by worker and graveyard "provisional" checks.
 - **Solana**: `@solana/kit` + `@solana-program/token` / `token-2022` / `memo` / `compute-budget`; Wallet Standard adapter; server RPC proxy `/api/rpc` for reads (hides the Helius key); transaction builder `/api/bury` returns unsigned v0 transactions after simulation.
@@ -393,7 +393,7 @@ morgue/
 ## 11. README, demo, judge checklist, plan, human tasks
 
 ### 11.1 README plan (cover image first, never a screenshot first)
-1. Cover (designed 16:9: the drawer wall + title). 2. One paragraph: what it is, the headline number from the report (number first, PLAYBOOK N10). 3. Live link, video link. 4. "Try it in a minute": open a certificate, paste a wallet (sample address given), bury flow on your own wallet. 5. **How Coingecko API is used**: table endpoint → field → where it appears (every endpoint in §2.4), call budget, attribution. 6. **How Solana is used**: RPC token-account scan (SPL + Token-2022), burn + close transactions signed by the user (with real mainnet tx links), burial register via reference key, daily memo root, Blink, Sign-In-With-Solana corrections. 7. Method summary + link to the manual; validation numbers (held-out first). 8. Run locally: `pnpm i`, `cp .env.example .env.local`, `pnpm dev` (reads the public dataset, works without a Coingecko key; graveyard live checks need a key); worker: `pnpm worker:examine --since 2026-05-16`. 9. Screenshots (3: certificate, case file, graveyard) + one GIF of a drawer opening. 10. Limits. 11. Built from Dec 1 2026 (commit history). 12. Licence, data attribution.
+1. Cover (designed 16:9: the drawer wall + title). 2. One paragraph: what it is, the headline number from the report (number first). 3. Live link, video link. 4. "Try it in a minute": open a certificate, paste a wallet (sample address given), bury flow on your own wallet. 5. **How Coingecko API is used**: table endpoint → field → where it appears (every endpoint in §2.4), call budget, attribution. 6. **How Solana is used**: RPC token-account scan (SPL + Token-2022), burn + close transactions signed by the user (with real mainnet tx links), burial register via reference key, daily memo root, Blink, Sign-In-With-Solana corrections. 7. Method summary + link to the manual; validation numbers (held-out first). 8. Run locally: `pnpm i`, `cp .env.example .env.local`, `pnpm dev` (reads the public dataset, works without a Coingecko key; graveyard live checks need a key); worker: `pnpm worker:examine --since 2026-05-16`. 9. Screenshots (3: certificate, case file, graveyard) + one GIF of a drawer opening. 10. Limits. 11. Built from Dec 1 2026 (commit history). 12. Licence, data attribution.
 
 ### 11.2 Demo video storyboard (3:00, 1080p, user's own voice, real music bed per our no-AI-audio rule)
 | Time | Shot | Words (VO gist) |
@@ -431,9 +431,9 @@ morgue/
 | Dec 9 | Validation: held-out run scored once, published; calibrated CSMF | Kappa ≥ 0.6 or the codebook is revised and stated |
 | Dec 10 | Blink, register page, embeds, share cards, API v1, pricing, corrections | dial.to renders the action |
 | Dec 11 | Mobile 390/375, dark, a11y, all states; Playwright prod + deployed | No horizontal scroll; focus visible |
-| Dec 12 | Judge-agent loop round 1 (per criterion + domain adversary: a forensic data journalist), fixes | Domain wince list cleared |
+| Dec 12 | External review round 1 (per criterion + a domain-expert reader: a forensic data journalist), fixes | Domain wince list cleared |
 | Dec 13 | Data refresh (new deaths to Dec 10), re-examination; video recording; README | Freeze report v1.0 |
-| Dec 14 | Round 2 judges, final copy, screenshots, submission text | — |
+| Dec 14 | Review round 2, final copy, screenshots, submission text | — |
 | Dec 15 | Submit by 18:00 IST; open every link logged out | 11 h margin to 05:29 IST Dec 16 |
 
 ### 11.5 Human tasks for the user (exact amounts)
