@@ -3,6 +3,7 @@ import "./home.css";
 import "@/ui/atlas.css";
 import { getIndex, getReport } from "@/server/data";
 import { loadOptional } from "@/ui/load";
+import { Lexis } from "@/components/Lexis";
 import { Atlas, type AtlasCase, type AtlasRow } from "@/ui/Atlas";
 import { Lookup } from "@/components/Lookup";
 import { BANDS, ORIGIN_LABEL, CAUSE_LABEL, colorVar } from "@/ui/causes";
@@ -91,6 +92,13 @@ export default async function Home() {
           <Atlas cases={cases} rows={rows} title={`${int(live.length)} notable tokens that stopped trading, placed by date of death and cause`} calloutMint={repP?.mint}
             foot={`${r.preliminary ? "Preliminary cohort. " : ""}Tokens created ${born[0]} to ${born[1]}; deaths ${first} to ${last}. Hollow dots are undetermined.`} />
           <Attribution>Pool, price and trader data</Attribution>
+        </div>
+      </section>
+
+      <section className="s" id="picture">
+        <div className="wrap">
+          <SectionHead eyebrow="The whole cohort" title={`${int(live.length)} tokens, from pool opening to death`} lead="Each line starts the day a pool opened and ends at a dot on the day it died. The higher the dot, the longer it lived. Colour is the rule-based cause pattern." />
+          <Lexis cases={live.filter((c) => c.bornAt && c.diedAt && c.ageAtDeathHours).map((c) => ({ born: c.bornAt as number, died: c.diedAt as number, h: c.ageAtDeathHours as number, code: c.code }))} />
         </div>
       </section>
 

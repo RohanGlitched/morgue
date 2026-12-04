@@ -12,10 +12,10 @@ import type { VerdictCode } from "@/core/causes";
 export const revalidate = 3600;
 export const metadata: Metadata = { title: "Causes of death on Solana, May to November 2026", description: "How notable Solana tokens died: cause shares with 95% intervals, who took the profit, how fast, and what limits the data." };
 
-const TOC = [["summary", "Summary"], ["causes", "Causes of death"], ["origin", "By origin"], ["profit", "Who took the profit"], ["speed", "Time to death"], ["market", "Market weeks"], ["rent", "Rent left behind"], ["admission", "Not admitted"], ["reconcile", "Versus live trackers"], ["limits", "Limits"], ["cite", "Cite this"]];
+const TOC = [["summary", "Summary"], ["causes", "Causes of death"], ["origin", "By origin"], ["profit", "Who took the profit"], ["supply", "Who got in first"], ["speed", "Time to death"], ["market", "Market weeks"], ["rent", "Rent left behind"], ["admission", "Not admitted"], ["reconcile", "Versus live trackers"], ["limits", "Limits"], ["cite", "Cite this"]];
 
 export default async function Report() {
-  const [r, idx, recon] = await Promise.all([getReport(), getIndex(), loadOptional("reconciliation.json")]);
+  const [r, idx, recon, sup] = await Promise.all([getReport(), getIndex(), loadOptional("reconciliation.json"), loadOptional("supply/index.json")]);
   if (!r) return <div className="wrap page-head"><h1>Report</h1><Pending what="Not published yet">The dataset has not been generated.</Pending></div>;
   const N = idx.cases.filter((c) => !c.pending).length, cs = r.csmf, p: any = { ...r.profits, zeroBuyShare: r.profits.zeroBuyShare ?? (r.profits as any).zeroBuy };
   const snap = `${dtu(r.snapshotAt)}`;
@@ -116,6 +116,23 @@ export default async function Report() {
             {p.backPer100NoRoundTrip && rt != null && <p className="note">With round-trip wallets removed the figure is ${Math.round(p.backPer100NoRoundTrip.value)} (95% interval ${Math.round(p.backPer100NoRoundTrip.lo)} to ${Math.round(p.backPer100NoRoundTrip.hi)}), so volume bots do not drive it.</p>}
             <Attribution>Wallet rankings and trades</Attribution>
           </section>
+
+          {sup?.launchSlotOrTransferProfit && (() => {
+            const L = sup.launchSlotOrTransferProfit;
+            return (
+              <section className="rsec" id="supply">
+                <h2>Who got in first</h2>
+                <p className="lead">For {int(sup.tokensCovered)} of {int(sup.tokensInCohort)} tokens we read the first transactions on chain: the launch slot, the move to the pool, and where each top wallet's first tokens came from.</p>
+                <div className="kv">
+                  <Stat value={pct(L.shareOfTop50Profit, 0)} label="of top-50 profit went to wallets that got their first tokens in the launch slot or by transfer from another wallet" ci={`95% interval ${pct(L.ci95Bootstrap.lo, 0)} to ${pct(L.ci95Bootstrap.hi, 0)}`} n={L.n} />
+                  <Stat value={pct(L.shareOfCoveredTopWalletsProfit, 0)} label="of the profit of the wallets we could read" ci={`95% interval ${pct(L.ci95BootstrapCoveredWallets.lo, 0)} to ${pct(L.ci95BootstrapCoveredWallets.hi, 0)}`} n={L.n} />
+                  {sup.bundles?.tokensWithCreationBundleOver50pct != null && <Stat value={int(sup.bundles.tokensWithCreationBundleOver50pct)} label="tokens where over half the supply was bought in one launch slot" n={sup.tokensCovered} />}
+                </div>
+                <p className="note">The first figure is a lower bound: only the top 6 to 10 wallets per token are read, not all 50. {sup.coverageOfCohort?.share != null ? `The ${int(sup.tokensCovered)} tokens are ${pct(sup.coverageOfCohort.share, 1)} of the cohort, so this describes the tokens read, not all of them.` : ""} On the chain check, {sup.chainCheck?.disagrees} of {int((sup.chainCheck?.agrees ?? 0) + (sup.chainCheck?.disagrees ?? 0))} checkable labels disagree with the supply path and carry a banner on their case page.</p>
+                <Attribution>Solana transactions read from public RPC</Attribution>
+              </section>
+            );
+          })()}
 
           <section className="rsec" id="speed">
             <h2>Time to death</h2>

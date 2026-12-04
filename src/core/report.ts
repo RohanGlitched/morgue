@@ -63,7 +63,7 @@ export interface Report {
   zeroBuy?: { casesWithTraders: number; majorityZeroBuy: Wilson; preHeldVerdict: Wilson; profitShare: Interval; medianTopTake: number };
   timeToDeath?: { overall: { label: string; n: number }[]; medianHours: number | null; byCause: Partial<Record<VerdictCode, { n: number; medianHours: number | null; q1: number | null; q3: number | null; buckets: { label: string; n: number }[] }>>; afterGraduationMin: Report["speed"]["minutesAfterGraduation"] };
   excess?: Record<string, any>;
-  /** rules v1.2 (revised after external review, Dec 5): speed split, fast-death causes, uncertainty, strata, tests */
+  /** rules v1.2 (revised after external review, Dec 4): speed split, fast-death causes, uncertainty, strata, tests */
   v12?: Record<string, any>;
   roundTrip?: { walletsExcluded: number; moneyInExcluded: number; shareOfAllMoneyIn: number; casesOverHalf: number };
   dust: { lastTradeAfterBreath14d: number; n: number };

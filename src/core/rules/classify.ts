@@ -100,7 +100,7 @@ function posteriors(f: Features, ind: Indicator[], banned: Set<CauseCode>) {
 }
 
 /**
- * v1.2 (revised after external review, Dec 5): W1 and W2 need the half-removed indicator, a removal at or before the collapse, a remover who
+ * v1.2 (revised after external review, Dec 4): W1 and W2 need the half-removed indicator, a removal at or before the collapse, a remover who
  * is a net withdrawer, and a removal of at least $1,000 and 10% of peak liquidity; otherwise W is struck and the next cause stands.
  * S needs the 20-sellers indicator; otherwise the verdict is undetermined (a fast fall with no identified mechanism).
  */

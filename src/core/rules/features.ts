@@ -39,7 +39,7 @@ export const T = {
   /** v1.1: a round-trip wallet has this many buys and sells with buy and sell totals within roundTripTolerance */
   roundTripMinTrades: 20,
   roundTripTolerance: 0.03,
-  /** v1.2 (revised after external review, Dec 5) */
+  /** v1.2 (revised after external review, Dec 4) */
   removalMinUsd: 1000,
   removalMinPeakLiqShare: 0.1,
   repoolDays: 30,

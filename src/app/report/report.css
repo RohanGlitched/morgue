@@ -46,3 +46,4 @@
 .ch-band.r span { left: auto; right: 4px; width: 210px; max-width: 70vw; }
 .ch-band span { white-space: normal; }
 .ch-plot { overflow: hidden; }
+.lexis-x { justify-content: space-between; } .lexis .ch-plot svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; }
