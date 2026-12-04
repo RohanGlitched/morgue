@@ -1,9 +1,9 @@
 "use client";
 import Link from "next/link";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { CAUSES, CAUSE_ORDER, MECHANISMS, ORIGINS, type Origin } from "@/core/causes";
 import type { IndexEntry } from "@/core/types";
+import { withhold } from "@/core/display";
 import { causeColor, causeLabel } from "@/lib/cause";
 import { date, pct, usd } from "@/lib/format";
 import "./flows.css";
@@ -25,19 +25,48 @@ const PAGE = 50;
 const monthKey = (t: number) => new Date(t * 1000).toISOString().slice(0, 7);
 const monthName = (k: string) => new Date(k + "-15T00:00:00Z").toLocaleString("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
 
-export function CasesExplorer({ cases, rules, snapshotAt }: { cases: IndexEntry[]; rules: string; snapshotAt: number | null }) {
-  const router = useRouter();
-  const path = usePathname();
-  const sp = useSearchParams();
-  const [q, setQ] = useState(sp.get("q") ?? "");
-  const [cause, setCause] = useState(sp.get("cause") ?? "all");
-  const [origin, setOrigin] = useState(sp.get("origin") ?? "all");
-  const [month, setMonth] = useState(sp.get("month") ?? "all");
-  const [profit, setProfit] = useState(sp.get("profit") ?? "any");
-  const [sort, setSort] = useState<Sort>((sp.get("sort") as Sort) || "died-desc");
+type Row = Omit<IndexEntry, "posterior"> & { posterior?: IndexEntry["posterior"] };
+export interface Facets { counts: Record<string, number>; months: string[]; total: number }
+const lean = (c: any): Row => { const { posterior: _p, ...rest } = c; return { ...rest, symbol: withhold(rest.symbol), name: withhold(rest.name) }; };
+
+/** The first rows come from the server so the page paints complete; the rest are fetched from the API after load. */
+export function CasesExplorer({ initial, facets, rules, snapshotAt }: { initial: Row[]; facets: Facets; rules: string; snapshotAt: number | null }) {
+  const [all, setAll] = useState<Row[] | null>(null);
+  const [failed, setFailed] = useState(false);
+  const cases = (all ?? initial) as IndexEntry[];
+  const ready = all != null;
+  const [q, setQ] = useState("");
+  const [cause, setCause] = useState("all");
+  const [origin, setOrigin] = useState("all");
+  const [month, setMonth] = useState("all");
+  const [profit, setProfit] = useState("any");
+  const [sort, setSort] = useState<Sort>("died-desc");
+  const [hydrated, setHydrated] = useState(false);
   const [shown, setShown] = useState(PAGE);
 
+  // read the filters from the address once, after the server-rendered page is on screen
   useEffect(() => {
+    const sp = new URLSearchParams(window.location.search);
+    setQ(sp.get("q") ?? ""); setCause(sp.get("cause") ?? "all"); setOrigin(sp.get("origin") ?? "all");
+    setMonth(sp.get("month") ?? "all"); setProfit(sp.get("profit") ?? "any"); setSort((sp.get("sort") as Sort) || "died-desc");
+    setHydrated(true);
+  }, []);
+  // fetch the whole register once, in pages of 200
+  useEffect(() => {
+    let dead = false;
+    const run = async () => {
+      try {
+        const cursors = Array.from({ length: Math.ceil(facets.total / 200) }, (_, i) => i * 200);
+        const pages = await Promise.all(cursors.map((c) => fetch(`/api/v1/cases?limit=200&cursor=${c}&sort=-died`).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); })));
+        if (!dead) setAll(pages.flatMap((p) => p.cases).map(lean));
+      } catch { if (!dead) setFailed(true); }
+    };
+    const ric = (window as any).requestIdleCallback as undefined | ((f: () => void, o?: { timeout: number }) => number);
+    const t = ric ? ric(run, { timeout: 1200 }) : window.setTimeout(run, 400);
+    return () => { dead = true; if (ric) (window as any).cancelIdleCallback?.(t); else clearTimeout(t); };
+  }, [facets.total]);
+  useEffect(() => {
+    if (!hydrated) return;
     const p = new URLSearchParams();
     if (q.trim()) p.set("q", q.trim());
     if (cause !== "all") p.set("cause", cause);
@@ -46,16 +75,12 @@ export function CasesExplorer({ cases, rules, snapshotAt }: { cases: IndexEntry[
     if (profit !== "any") p.set("profit", profit);
     if (sort !== "died-desc") p.set("sort", sort);
     const s = p.toString();
-    router.replace(s ? `${path}?${s}` : path, { scroll: false });
+    window.history.replaceState(null, "", s ? `${window.location.pathname}?${s}` : window.location.pathname);
     setShown(PAGE);
-  }, [q, cause, origin, month, profit, sort, path, router]);
+  }, [q, cause, origin, month, profit, sort, hydrated]);
 
-  const months = useMemo(() => [...new Set(cases.map((c) => monthKey(c.diedAt)))].sort().reverse(), [cases]);
-  const counts = useMemo(() => {
-    const m: Record<string, number> = {};
-    for (const c of cases) m[c.status === "undetermined" || c.pending ? "U" : c.code] = (m[c.status === "undetermined" || c.pending ? "U" : c.code] ?? 0) + 1;
-    return m;
-  }, [cases]);
+  const months = facets.months;
+  const counts = facets.counts;
 
   const rows = useMemo(() => {
     const needle = q.trim().replace(/^\$/, "").toLowerCase();
@@ -80,6 +105,7 @@ export function CasesExplorer({ cases, rules, snapshotAt }: { cases: IndexEntry[
     return f.sort(by[sort]);
   }, [cases, q, cause, origin, month, profit, sort]);
 
+  const total = facets.total;
   const filtered = q.trim() || cause !== "all" || origin !== "all" || month !== "all" || profit !== "any";
   const clear = () => {
     setQ("");
@@ -104,7 +130,7 @@ export function CasesExplorer({ cases, rules, snapshotAt }: { cases: IndexEntry[
             Cause
           </label>
           <select id="cx-cause" className="input" value={cause} onChange={(e) => setCause(e.target.value)}>
-            <option value="all">All causes ({cases.length})</option>
+            <option value="all">All causes ({total})</option>
             {CAUSE_ORDER.filter((k) => counts[k]).map((k) => (
               <option key={k} value={k}>
                 {CAUSES[k].short} ({counts[k]})
@@ -165,7 +191,7 @@ export function CasesExplorer({ cases, rules, snapshotAt }: { cases: IndexEntry[
       </form>
 
       <p className="fx-count" role="status" aria-live="polite">
-        {rows.length === cases.length ? `${rows.length} cases` : `${rows.length} of ${cases.length} cases`}
+        {!ready && filtered ? `Loading all ${total} cases…` : rows.length === total ? `${total} cases` : `${rows.length} of ${total} cases`}
         {filtered && (
           <>
             {" "}
@@ -176,7 +202,9 @@ export function CasesExplorer({ cases, rules, snapshotAt }: { cases: IndexEntry[
         )}
       </p>
 
-      {cases.length === 0 ? (
+      {!ready && filtered && !failed ? (
+        <div className="fx-empty" role="status"><h2>Loading the register…</h2><p>Filters apply to every case, so we are fetching the full list of {total}. This takes a moment.</p></div>
+      ) : cases.length === 0 ? (
         <div className="fx-empty">
           <h2>The register is empty</h2>
           <p>The case files could not be loaded just now. Try again in a minute; nothing on this page was lost.</p>
@@ -262,6 +290,8 @@ export function CasesExplorer({ cases, rules, snapshotAt }: { cases: IndexEntry[
               </li>
             ))}
           </ul>
+          {!ready && !failed && <p className="fx-help" role="status">Showing the latest {initial.length}. Loading the other {total - initial.length}…</p>}
+          {failed && <p className="fx-help" role="alert">The rest of the register could not be loaded. Showing the latest {initial.length}; reload to try again.</p>}
           {rows.length > shown && (
             <div className="fx-more">
               <button type="button" className="btn ghost" onClick={() => setShown(shown + PAGE)}>

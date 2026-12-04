@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import { getIndex } from "@/server/data";
 import { CasesExplorer } from "@/components/CasesExplorer";
 import { Lookup } from "@/components/Lookup";
@@ -14,7 +13,11 @@ export const metadata: Metadata = {
 
 export default async function CasesPage() {
   const idx = await getIndex();
-  const cases = idx.cases.map((c) => ({ ...c, symbol: withhold(c.symbol), name: withhold(c.name) }));
+  const sorted = [...idx.cases].sort((a, b) => b.diedAt - a.diedAt);
+  const initial = sorted.slice(0, 50).map(({ posterior: _p, ...c }) => ({ ...c, symbol: withhold(c.symbol), name: withhold(c.name) }));
+  const counts: Record<string, number> = {};
+  for (const c of idx.cases) { const k = c.status === "undetermined" || c.pending ? "U" : c.code; counts[k] = (counts[k] ?? 0) + 1; }
+  const months = [...new Set(idx.cases.map((c) => new Date(c.diedAt * 1000).toISOString().slice(0, 7)))].sort().reverse();
   return (
     <div className="fx-page">
       <header className="fx-head">
@@ -23,9 +26,7 @@ export default async function CasesPage() {
           Every dead token in the register. Filter by how it died, where it was launched, when, and how much the 50 most profitable wallets took. Open a row for the full case file.
         </p>
       </header>
-      <Suspense fallback={<p className="fx-help" role="status">Loading the register…</p>}>
-        <CasesExplorer cases={cases} rules={idx.rules} snapshotAt={idx.snapshotAt} />
-      </Suspense>
+      <CasesExplorer initial={initial as any} facets={{ counts, months, total: idx.cases.length }} rules={idx.rules} snapshotAt={idx.snapshotAt} />
       <section className="fx-band" aria-labelledby="cases-lookup">
         <h2 id="cases-lookup">Know the address?</h2>
         <Lookup size="md" chips={[]} />

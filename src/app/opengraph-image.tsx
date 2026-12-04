@@ -12,7 +12,7 @@ export default async function Og() {
   return ogCard({
     kicker: "The Solana coroner's office",
     title: "How dead Solana tokens died",
-    sub: "A cause of death, a probability and the wallets that took the profit, for every notable token that went to zero.",
+    sub: "A cause of death, a probability and the wallets that took the profit, for every notable token that stopped trading.",
     stats: [
       { v: String(f.n), l: "case files" },
       { v: f.n ? `${Math.round((fade / f.n) * 100)}%` : "—", l: "faded or stampeded" },

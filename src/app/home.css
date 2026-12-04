@@ -9,3 +9,5 @@
 .originrow { margin-bottom: 20px; }
 .originrow .top { display: flex; justify-content: space-between; gap: 12px; font-size: 15px; flex-wrap: wrap; }
 .val-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+
+.vt { margin: 10px 0 0; color: var(--ink2); font-size: 16px; line-height: 1.5; } .vt b { font: 600 34px/1.1 var(--display); color: var(--ink); letter-spacing: -0.02em; margin-right: 4px; }

@@ -8,7 +8,8 @@ import { CauseBadge, ProbabilityBar, Attribution } from "@/ui";
 import { buildCitation, causeSentence, SITE_URL } from "@/lib/citation";
 import { causeColor } from "@/lib/cause";
 import { withhold } from "@/core/display";
-import { getCase, getIndex } from "@/server/data";
+import { getCase, getIndex, getJson } from "@/server/data";
+import { SupplyPath } from "@/components/SupplyPath";
 import { age, date, dateTime, duration, int, pct, price, short, solscan, usd } from "@/lib/format";
 import "@/components/flows.css";
 import "../case.css";
@@ -45,6 +46,7 @@ export default async function CasePage({ params }: { params: Promise<{ mint: str
   const { mint } = await params;
   const c = await getCase(mint);
   if (!c) notFound();
+  const supply = await getJson<any>(`supply/${mint}.json`);
   const x = c as any;
   const sym = withhold(c.symbol);
   const name = withhold(c.name);
@@ -295,6 +297,8 @@ export default async function CasePage({ params }: { params: Promise<{ mint: str
         </div>
         <Attribution>Retrieved {dateTime(c.retrievedAt)}. On-chain data provided by GeckoTerminal.</Attribution>
       </section>
+
+      <SupplyPath s={supply} symbol={withhold(c.symbol)} />
 
       <section className="case-sec" id="cite" aria-labelledby="cite-h">
         <h2 id="cite-h">Cite this record</h2>

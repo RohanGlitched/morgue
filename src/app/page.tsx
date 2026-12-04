@@ -31,28 +31,57 @@ export default async function Home() {
   const org = r.byOrigin;
   const pf = org.find((o) => o.origin === "pumpfun"), man = org.find((o) => o.origin === "pumpswap-manual");
   const w = (o: { csmf: any }) => (o.csmf.W1?.value ?? 0) + (o.csmf.W2?.value ?? 0);
-  const examples = [...live].filter((c) => c.status === "probable").sort((a, b) => b.profit - a.profit).slice(0, 5);
+  const med = (a: number[]) => { const b = [...a].sort((x, y) => x - y); return b.length ? b[Math.floor(b.length / 2)] : 0; };
+  /** Representative case per cause: probable, high-probability, profit closest to the cause's median. Never an extreme outlier, never a case marked excluded. */
+  const ok = live.filter((c) => c.status === "probable" && (c.p ?? 0) >= 0.8 && c.profit > 0 && !(c as any).excluded && !(c as any).exclude);
+  const reps = (["S", "F", "W", "P", "E", "D"] as const).map((k) => {
+    const band = BANDS.find((b) => b.k === k)!;
+    const pool = ok.filter((c) => band.codes.includes(c.code));
+    if (!pool.length) return null;
+    const m = Math.log(Math.max(1, med(pool.map((c) => c.profit))));
+    return [...pool].sort((a, b) => Math.abs(Math.log(Math.max(1, a.profit)) - m) - Math.abs(Math.log(Math.max(1, b.profit)) - m))[0];
+  }).filter(Boolean) as typeof live;
+  const examples = reps;
+  const repP = reps.find((c) => BANDS.find((b) => b.k === "P")!.codes.includes(c.code));
+  // speed split: fast deaths are those within the threshold of the pool's creation
+  const FAST_H: number = (r as any).speedSplit?.thresholdHours ?? 24;
+  const fastC = live.filter((c) => c.ageAtDeathHours < FAST_H), slowC = live.filter((c) => c.ageAtDeathHours >= FAST_H);
+  const split = (list: typeof live) => BANDS.map((b) => ({ b, n: list.filter((c) => b.codes.includes(c.code)).length })).filter((x) => x.n > 0);
+  const fastS = split(fastC), slowS = split(slowC);
+  const share = (list: ReturnType<typeof split>, k: string, tot: number) => (list.find((x) => x.b.k === k)?.n ?? 0) / Math.max(1, tot);
+  const fastPct = fastC.length / live.length, fastStamp = share(fastS, "S", fastC.length), fastPull = share(fastS, "W", fastC.length);
+  const fastTxt = FAST_H === 24 ? "within a day of launch" : `within ${FAST_H} hours of launch`;
   const citation = `Morgue, "Causes of death on Solana", ${r.preliminary ? "preliminary " : ""}cohort of ${N} tokens born ${born[0]} to ${born[1]}, rules v${r.rules}, data snapshot ${snap} UTC. Data provided by Coingecko.`;
   const vAvail = validation?.heldOut;
   const left = r.leftBehind; const rentSol: number = (left as any).rentSol ?? left.rentSolEstimate; const rentEst = (left as any).rentSol == null;
   const rentPer = rentEst && left.holdersAtDeath ? rentSol / left.holdersAtDeath : null;
-  const star = examples[0];
+  const star = examples[0] ?? live[0];
   return (
     <>
       <section className="hero">
         <div className="wrap">
           <div className="hero-top">
             <div>
-              <h1>Every dead Solana token, and how it died</h1>
+              <h1 className="find">{pct(fastPct, 0)} of dead Solana tokens were dead {fastTxt}. Of those, {pct(fastStamp, 0)} were a stampede of sellers and only {pct(fastPull, 0)} had their liquidity pulled.</h1>
               <div className="sub-links sl-d"><Link className="u" href="/report">Read the report</Link><Link className="u" href={`/case/${star.mint}`}>See a case file</Link></div>
             </div>
             <div>
-              <p className="lede">For each notable token that went to zero, Morgue records the most likely cause, the date, and which wallets took the profit. Paste a token or a wallet to look it up.</p>
+              <p className="lede">Morgue records the most likely cause of death, the date, and which wallets took the profit, for each of {int(live.length)} notable Solana tokens that stopped trading. Paste a token or a wallet to look it up.</p>
               <Lookup size="md" chips={[{ label: `${withhold(star.symbol)}, case ${star.caseNo}`, q: star.mint }, { label: "A case number", q: examples[1]?.caseNo ?? star.caseNo }]} />
               <div className="sub-links sl-m"><Link className="u" href="/report">Read the report</Link><Link className="u" href={`/case/${star.mint}`}>See a case file</Link></div>
             </div>
           </div>
-          <Atlas cases={cases} rows={rows} title={`${live.length} notable tokens that went to zero, placed by date of death and cause`}
+          <div className="speedbars" role="group" aria-label="Cause of death by speed of death">
+            {[{ t: `Dead ${fastTxt}`, l: fastC, s: fastS }, { t: FAST_H === 24 ? "Took a day or longer" : `Took ${FAST_H} hours or longer`, l: slowC, s: slowS }].map((row) => (
+              <div className="sb-row" key={row.t}>
+                <div className="sb-t"><b>{row.t}</b><span>{int(row.l.length)} tokens</span></div>
+                <div className="sb-bar" role="img" aria-label={`${row.t}: ${row.s.map((x) => `${x.b.name} ${pct(x.n / row.l.length, 0)}`).join(", ")}`}>
+                  {row.s.map((x) => <div key={x.b.k} style={{ flex: x.n, background: x.b.k === "U" ? "var(--bg)" : colorVar(x.b.k), boxShadow: x.b.k === "U" ? "inset 0 0 0 1.5px var(--c-U)" : undefined }} title={`${x.b.name}: ${x.n}`}>{x.n / row.l.length >= 0.07 && <span>{x.b.name} {pct(x.n / row.l.length, 0)}</span>}</div>)}
+                </div>
+              </div>))}
+            <p className="sb-note">Each bar is 100% of its group, split by the most likely cause of each token. The report&rsquo;s shares weight every token by probability, so they differ by a point or two. <Link className="u" href="/report#causes">How causes are scored</Link>.</p>
+          </div>
+          <Atlas cases={cases} rows={rows} title={`${int(live.length)} notable tokens that stopped trading, placed by date of death and cause`} calloutMint={repP?.mint}
             foot={`${r.preliminary ? "Preliminary cohort. " : ""}Tokens created ${born[0]} to ${born[1]}; deaths ${first} to ${last}. Hollow dots are undetermined.`} />
           <Attribution>Pool, price and trader data</Attribution>
         </div>
@@ -105,7 +134,7 @@ export default async function Home() {
               <p className="note">Share of realized profit, n = {N} tokens. The rest went to other top-50 wallets.</p>
             </div>
             <div className="stat-row" style={{ gridTemplateColumns: "1fr 1fr" }}>
-              <Stat value={`$${Math.round(p.backPer100.value)}`} label="paid out per $100 put in, across top-50 wallets" ci={`95% interval $${Math.round(p.backPer100.lo)} to $${Math.round(p.backPer100.hi)}`} n={N} />
+              <Stat value={`$${Math.round(p.backPer100.value)}`} label="back for each $100 the top-50 wallets put in. Winners only, so not an average return" ci={`95% interval $${Math.round(p.backPer100.lo)} to $${Math.round(p.backPer100.hi)}`} n={N} />
               <Stat value={pct(p.roundTripIn / p.moneyIn, 0)} label="of money in came from round-trip wallets, which look like volume bots" n={p.roundTripCases} />
             </div>
           </div>
@@ -174,15 +203,16 @@ export default async function Home() {
 
       <section className="s" id="validation">
         <div className="wrap">
-          <SectionHead eyebrow="Validation" title="Checked against cases a person has read" lead="A cause is a model's call. We test it against cited public cases whose cause a source has already described, and publish the misses first." />
-          {vAvail ? (
+          <SectionHead eyebrow="Validation" title="Checked, and where it fails" lead="A cause is a model's call. We test it against cited public cases, against clearly alive tokens, and with a blind audit by three AI agents. The misses are published first." />
+          {validation?.blindAudit ? (() => { const au = validation.blindAudit; const ma = au.overall?.majorityAgreement; return (
             <div className="val-grid">
-              {validation.heldOut?.n != null && <Stat value={validation.heldOut.n} label="held-out cases, scored once" />}
-              {validation.heldOut?.agreementRate != null && <Stat value={pct(validation.heldOut.agreementRate, 0)} label="of verdicts match the gold label" n={validation.heldOut.n} />}
-              {validation.heldOut?.kappa?.value != null && <Stat value={Number(validation.heldOut.kappa.value).toFixed(2)} label="agreement with the gold labels (kappa)" ci={`95% interval ${validation.heldOut.kappa.lo.toFixed(2)} to ${validation.heldOut.kappa.hi.toFixed(2)}`} />}
-            </div>
+              <Card><span className="eyebrow">Blind audit, three AI agents</span><p className="vt"><b>{pct(ma.value, 0)}</b> of {au.deadCasesScored} dead cases: the auditors&rsquo; majority named the same cause as the classifier (95% interval {(ma.lo * 100).toFixed(0)} to {(ma.hi * 100).toFixed(0)}%). They agree with each other at kappa {au.fleissKappaDeadCauseOnly ? Number(au.fleissKappaDeadCauseOnly.kappa).toFixed(2) : "n/a"}.</p></Card>
+              <Card><span className="eyebrow">Where it is weak</span><p className="vt"><b>{au.controls.majorityCalledDead} of {au.controls.n}</b> alive controls were called dead by the auditors, and they rejected most &ldquo;early buyers&rdquo; and &ldquo;other-wallet liquidity&rdquo; calls. The misses are published first.</p></Card>
+              {vAvail && <Card><span className="eyebrow">Cited public cases</span><p className="vt"><b>{validation.heldOut.hits ?? 0} of {validation.heldOut.n}</b> held-out cases matched. Too few to put a rate on, so we do not quote a kappa.</p></Card>}
+            </div>); })() : vAvail ? (
+            <div className="val-grid"><Card><span className="eyebrow">Cited public cases</span><p className="vt"><b>{validation.heldOut.hits ?? 0} of {validation.heldOut.n}</b> held-out cases matched. Too few to put a rate on, so we do not quote a kappa.</p></Card></div>
           ) : (
-            <Pending what="Held-out scores are not in yet">The rules and the split are pre-registered, and the held-out cases are scored once. Until that run is published we show no accuracy figure.</Pending>
+            <Pending what="Held-out scores are not in yet">The rules and the split are pre-registered. Until the run is published we show no accuracy figure.</Pending>
           )}
           <p style={{ marginTop: 22 }}><Button href="/validation" variant="alt">See the validation page</Button></p>
         </div>

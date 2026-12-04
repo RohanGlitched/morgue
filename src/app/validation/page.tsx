@@ -1,130 +1,223 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { promises as fs } from "node:fs";
-import path from "node:path";
 import { loadOptional } from "@/ui/load";
-import { CAUSES, type VerdictCode } from "@/core/causes";
-import { BAND_OF } from "@/ui/causes";
+import { getIndex } from "@/server/data";
+import type { VerdictCode } from "@/core/causes";
 import { Stat, Pending, CauseBadge, Attribution } from "@/ui";
-import { pct, range, withhold } from "@/ui/fmt";
+import { pct, withhold } from "@/ui/fmt";
 import "../report/report.css";
 import "../method/method.css";
 
 export const revalidate = 3600;
-export const metadata: Metadata = { title: "Validation: testing the verdicts", description: "The gold set, the held-out score, the misses first, and honest limits." };
+export const metadata: Metadata = { title: "Validation: testing the verdicts", description: "Misses first: cited public cases, alive controls, and a blind audit by three AI agents, with intervals and limits." };
 
-const TOC = [["why", "Why validate"], ["gold", "The gold set"], ["scores", "Held-out scores"], ["misses", "Misses first"], ["matrix", "Confusion matrix"], ["changes", "Changes after misses"], ["limits", "Honest limits"]];
-const CODES: VerdictCode[] = ["F", "S", "W1", "W2", "E", "P", "D", "U"];
-const ci = (x: any) => (x && x.lo != null ? range(x.lo, x.hi) : undefined);
+const TOC = [["why", "Why validate"], ["misses", "Misses first"], ["audit", "Blind audit"], ["percause", "Per cause"], ["controls", "Alive controls"], ["gold", "Cited public cases"], ["matrix", "Confusion"], ["limits", "Honest limits"]];
 
-async function split() {
-  try { return JSON.parse(await fs.readFile(path.join(process.cwd(), "gold", "split.json"), "utf8")) as { seed: number; createdAt: string; rules: string; n: number; train: string[]; test: string[] }; } catch { return null; }
+type Est = { value?: number; lo?: number; hi?: number; n?: number } | number | null | undefined;
+const val = (x: Est): number | null => (typeof x === "number" ? x : x && typeof x.value === "number" ? x.value : null);
+const lo = (x: Est): number | null => (x && typeof x === "object" && typeof x.lo === "number" ? x.lo : null);
+const hi = (x: Est): number | null => (x && typeof x === "object" && typeof x.hi === "number" ? x.hi : null);
+const ci = (x: Est, dp = 0) => (lo(x) != null && hi(x) != null ? `95% interval ${(lo(x)! * 100).toFixed(dp)} to ${(hi(x)! * 100).toFixed(dp)}%` : undefined);
+const ciText = (x: Est) => (lo(x) != null && hi(x) != null ? `${(lo(x)! * 100).toFixed(0)} to ${(hi(x)! * 100).toFixed(0)}%` : "");
+const pc = (x: Est, dp = 0) => (val(x) != null ? pct(val(x)!, dp) : "n/a");
+const codeOf = (c: any): VerdictCode | null => (typeof c === "string" && ["W1", "W2", "P", "D", "E", "S", "F", "U"].includes(c) ? (c as VerdictCode) : null);
+const short = (m: string) => `${m.slice(0, 4)}…${m.slice(-4)}`;
+/** A label that can be a cause code, ALIVE, or NO_MAJORITY. */
+function Lab({ code }: { code: any }) {
+  const c = codeOf(code);
+  if (c) return <CauseBadge code={c} />;
+  if (code === "ALIVE") return <span className="faint">Alive</span>;
+  if (code === "NO_MAJORITY") return <span className="faint">No majority</span>;
+  return <span className="faint">{String(code ?? "n/a")}</span>;
 }
+/** Kappa with n this small is not an estimate. */
+const kappaOk = (n?: number) => n != null && n >= 10;
+const outcomeName: Record<string, string> = { miss: "Wrong cause", undetermined: "Left undetermined", hit: "Match", soft: "Near match" };
 
 export default async function Validation() {
-  const [v, sp] = await Promise.all([loadOptional("validation.json"), split()]);
+  const [v, idx] = await Promise.all([loadOptional("validation.json"), getIndex().catch(() => null)]);
+  const byMint = new Map<string, { symbol: string; caseNo: string }>();
+  for (const c of idx?.cases ?? []) byMint.set(c.mint, { symbol: withhold(c.symbol), caseNo: c.caseNo });
+  const ref = (m: string, fallback?: string) => { const x = byMint.get(m); return <Link className="u" href={`/case/${m}`}>{x ? `${x.symbol} (case ${x.caseNo})` : fallback ?? short(m)}</Link>; };
+
   const h = v?.heldOut ?? null;
-  const goldN = v?.goldSize;
-  const sd = v?.split ? [v.split.dev?.n ?? v.split.dev, v.split.heldOut?.n ?? v.split.heldOut] : null;
-  const range2 = (x: any) => (Array.isArray(x) ? `${(x[0] * 100).toFixed(0)} to ${(x[1] * 100).toFixed(0)}%` : x?.lo != null ? `${(x.lo * 100).toFixed(0)} to ${(x.hi * 100).toFixed(0)}%` : undefined);
-  const misses: any[] = h?.misses ?? v?.misses ?? [];
-  const conf = h?.confusion ?? v?.confusion ?? null;
+  const dev = v?.dev ?? null;
+  const setB = v?.setB ?? null;
+  const au = v?.blindAudit ?? null;
+  const rows = (x: any) => (Array.isArray(x?.rows) ? x.rows : []);
+  const isMiss = (r: any) => r.outcome && r.outcome !== "hit" && r.outcome !== "soft";
+  const goldMisses = [
+    ...rows(h).filter(isMiss).map((r: any) => ({ set: "Held-out", mint: r.mint, sym: r.symbol, gold: r.public_code, got: r.rules_code, outcome: r.outcome, src: r.source_urls ?? [], note: r.caseNote ?? r.public_cause })),
+    ...rows(setB?.deadCandidates).filter(isMiss).map((r: any) => ({ set: "Set B", mint: r.mint, sym: r.symbol, gold: r.publicCode, got: r.rulesCode, outcome: r.outcome, src: r.sources ?? [], note: r.reason !== "Eligible" ? r.reason : undefined })),
+    ...rows(dev).filter(isMiss).map((r: any) => ({ set: "Development", mint: r.mint, sym: r.symbol, gold: r.public_code, got: r.rules_code, outcome: r.outcome, src: r.source_urls ?? [], note: r.caseNote ?? r.public_cause })),
+  ];
+  const goldHits = rows(h).length + rows(dev).length + rows(setB?.deadCandidates).filter((r: any) => r.eligible !== false).length - goldMisses.length;
+  const auMisses: any[] = (au?.missesFirst ?? []).filter((m: any) => !m.control);
+  const auCtl: any[] = au?.controls?.calledDeadList ?? [];
+  const pairs: { pair: string; n: number }[] = au?.confusionClassifierToAuditorMajority ?? [];
+  const labs = (au?.perCause ?? []) as any[];
+  const kappaAll = au?.fleissKappaAllLabels, kappaDead = au?.fleissKappaDeadCauseOnly;
+
+  const conf = h?.confusion ?? null;
   let labels: string[] | null = null, matrix: number[][] | null = null;
-  if (conf?.matrix && conf?.labels) { labels = conf.labels; matrix = conf.matrix; }
-  else if (conf && typeof conf === "object") { const rowsK = Object.keys(conf); const colsK = Array.from(new Set(rowsK.flatMap((k) => Object.keys(conf[k] ?? {})))); const all = Array.from(new Set([...rowsK, ...colsK])); if (all.length && typeof conf[rowsK[0]] === "object") { labels = all; matrix = all.map((a) => all.map((b) => Number(conf[a]?.[b] ?? 0))); } }
-  const kap = h?.kappa ?? null;
+  if (conf && typeof conf === "object") {
+    if (conf.matrix && conf.labels) { labels = conf.labels; matrix = conf.matrix; }
+    else { const rk = Object.keys(conf); const all = Array.from(new Set([...rk, ...rk.flatMap((k) => Object.keys(conf[k] ?? {}))])); if (all.length) { labels = all; matrix = all.map((a) => all.map((b) => Number(conf[a]?.[b] ?? 0))); } }
+  }
+  const near = setB?.nearMissControls ?? v?.nearMissControls ?? null;
+  const ver = v?.version ?? v?.rules;
+
   return (
     <div className="wrap">
       <header className="page-head">
-        <span className="eyebrow">Validation</span>
-        <h1>Testing the verdicts against cited public cases</h1>
-        <p className="lede">A cause is a model's call. We check it against a gold set of cases whose cause a public source has already described. The held-out half is scored once, and the misses are shown before the hits.</p>
+        <span className="eyebrow">Validation{ver ? ` · rules v${ver}` : ""}</span>
+        <h1>Where the verdicts are wrong</h1>
+        <p className="lede">A cause of death is a model&rsquo;s call, so we test it three ways: against cited public cases, against tokens that are clearly still alive, and against a blind audit by three AI agents. The misses come first.</p>
+        <div className="meta"><span className="chip static">The blind auditors are AI agents, not people</span>{au && <span className="chip static">{au.casesScored} cases audited</span>}</div>
       </header>
       <div className="layout-toc" style={{ marginTop: 28 }}>
         <nav className="toc" aria-label="On this page"><h2>On this page</h2>{TOC.map(([id, l]) => <a key={id} href={`#${id}`}>{l}</a>)}</nav>
         <div>
           <section className="rsec" id="why">
-            <h2>Why validate</h2>
-            <div className="prose">
-              <p>We report how often a single verdict matches the gold label, and we publish every miss. The cohort-wide shares in the report are sums of probabilities, which are less sensitive to a single wrong call than any one verdict.</p>
-              <p>Where a number is not yet available this page says <b>pending</b> and shows nothing in its place.</p>
+            <h2>Why validate, and what each check can say</h2>
+            <div className="stat-row">
+              {au && <Stat value={pc(au.overall?.majorityAgreement)} label="of dead cases: the AI auditors' majority names the same cause as the classifier" ci={ci(au.overall?.majorityAgreement)} n={au.overall?.majorityAgreement?.n ?? au.deadCasesScored} />}
+              {au?.controls && <Stat value={`${au.controls.majorityCalledDead} of ${au.controls.n}`} label="alive controls the AI auditors called dead: the death test is not clean" ci={ci(au.controls.calledDeadRate)} />}
+              {setB?.aliveControls && <Stat value={`${setB.aliveControls.flaggedDead} of ${setB.aliveControls.n}`} label="clearly alive tokens the classifier itself flagged dead" ci={ci(setB.aliveControls.falsePositiveRate)} />}
+              {h && <Stat value={pc(h.agreement)} label="held-out cited public cases the verdict matched" ci={ci(h.agreement)} n={h.n} />}
             </div>
-          </section>
-
-          <section className="rsec" id="gold">
-            <h2>The gold set</h2>
-            <p className="lead">Cases come from public, cited accounts of how a token died, split into a development half and a held-out half before scoring.</p>
-            {v ? <div className="stat-row">
-              <Stat value={goldN ?? "n/a"} label="gold cases in total" />
-              <Stat value={sd ? `${sd[0]} / ${sd[1]}` : "n/a"} label="development / held-out split; tuning uses development cases only" />
-              <Stat value={v?.eligible != null ? `${v.eligible} of ${v.candidates}` : "pending"} label="public cited cases that can be scored (each mint resolved on Solscan, none guessed)" />
-            </div> : <Pending what="Gold set size and split not published yet">The counts appear here with the scoring run. We do not quote sizes from an earlier draft.</Pending>}
             <div className="prose" style={{ marginTop: 22 }}>
-              <ul>
-                <li><b>Cited public cases.</b> Each gold case is a token whose cause a public source has described, with the mint resolved on Solscan and the source linked. We never guess a mint, and no model supplies a label.</li>
-                <li><b>Eligible means scorable.</b> A case counts only if it falls inside our cohort window and has the data a verdict needs.</li>
-                <li><b>Fixed in advance.</b> The split and the rules are pre-registered on devnet, see the <Link className="u" href="/method#prereg">method page</Link>.</li>
-              </ul>
+              <p><b>None of these is ground truth.</b> A public account of a rug is itself an interpretation, the cited set is tiny, and the auditors read the same Coingecko evidence the classifier read. Agreement shows the rules are readable and consistent; disagreement shows where they are not. The cohort-wide shares in the report are sums of probabilities, which are less sensitive to one wrong call than any single verdict.</p>
+              <p>Where a number is not yet available this page says so and shows nothing in its place.</p>
             </div>
-            
-            {v?.interRater && <div className="kv" style={{ marginTop: 22 }}><Stat value={Number(v.interRater.kappa).toFixed(2)} label="agreement between the two raters (Cohen's kappa)" ci={v.interRater.ci ? `95% interval ${v.interRater.ci[0].toFixed(2)} to ${v.interRater.ci[1].toFixed(2)}` : undefined} n={v.interRater.n} /></div>}
-          </section>
-
-          <section className="rsec" id="scores">
-            <h2>Held-out scores</h2>
-            {h ? (
-              <>
-                <p className="lead">Scored once on {h.n} held-out cases, rules v{v.rules ?? "1.1"}{v.scoredAt ? `, ${v.scoredAt}` : ""}.</p>
-                <div className="stat-row">
-                  {kap != null && <Stat value={Number(kap.value ?? kap).toFixed(2)} label="agreement with the gold labels (kappa)" ci={kap.lo != null ? `95% interval ${kap.lo.toFixed(2)} to ${kap.hi.toFixed(2)}` : undefined} n={h.n} />}
-                  {h.agreementRate != null && <Stat value={pct(h.agreementRate, 0)} label="of single verdicts match the gold label" n={h.n} />}
-                  {h.undeterminedRate != null && <Stat value={pct(h.undeterminedRate, 0)} label="of cases left undetermined" n={h.n} />}
-                </div>
-                {v.perCause?.length ? (
-                  <div className="tablewrap" tabIndex={0} role="region" aria-label="Table 1" style={{ marginTop: 26 }}><table className="t"><thead><tr><th>Cause</th><th className="n">Gold cases</th><th className="n">Found (recall)</th><th className="n">Right when called (precision)</th></tr></thead>
-                    <tbody>{v.perCause.map((c: any) => <tr key={c.code}><td><CauseBadge code={c.code} /></td><td className="n">{c.n}</td><td className="n">{c.recall != null ? pct(c.recall, 0) : "n/a"}<div className="faint small">{range2(c.wilson?.recall ?? c.wilson)}</div></td><td className="n">{c.precision != null ? pct(c.precision, 0) : "n/a"}<div className="faint small">{range2(c.wilson?.precision)}</div></td></tr>)}</tbody></table></div>
-                ) : null}
-              </>
-            ) : <Pending what="Held-out scores not published">The held-out cases are scored once, after the rules and the gold labels are final. Until that run is published we show no accuracy, kappa or per-cause figure.</Pending>}
           </section>
 
           <section className="rsec" id="misses">
             <h2>Misses first</h2>
-            {misses.length ? (
+            {v ? (
               <>
-                <p className="lead">Every held-out case where the verdict and the gold label disagree, before any hit.</p>
-                <div className="tablewrap" tabIndex={0} role="region" aria-label="Table 2"><table className="t"><thead><tr><th>Case</th><th>Gold label</th><th>Morgue verdict</th><th>Sources</th></tr></thead>
-                  <tbody>{misses.map((m: any) => <tr key={m.mint ?? m.id}><td>{m.mint ? <Link className="u" href={`/case/${m.mint}`}>{withhold(m.symbol ?? m.id ?? m.mint.slice(0, 6))}</Link> : withhold(m.symbol ?? m.id)}</td><td><CauseBadge code={(m.public_code ?? m.gold) as VerdictCode} /></td><td><CauseBadge code={(m.rules_code ?? m.rules) as VerdictCode} />{m.status && <div className="faint small">{m.status}</div>}</td><td>{(m.source_urls ?? []).slice(0, 2).map((u: string, i: number) => <a key={i} className="u" href={u} target="_blank" rel="noopener">Source {i + 1}</a>)}{m.note ?? ""}</td></tr>)}</tbody></table></div>
+                <p className="lead">{goldMisses.length} of the {goldMisses.length + goldHits} scorable cited public cases were wrong or left undetermined{goldHits ? `; ${goldHits} matched` : ""}. In the blind audit, {auMisses.length} of {au?.deadCasesScored ?? "the"} dead cases drew a majority that disagreed with the classifier.</p>
+                {goldMisses.length ? (
+                  <div className="tablewrap" tabIndex={0} role="region" aria-label="Misses against cited public cases"><table className="t"><thead><tr><th>Case</th><th>Set</th><th>Public account says</th><th>Morgue said</th><th>Why it matters</th></tr></thead>
+                    <tbody>{goldMisses.map((m, i) => <tr key={m.mint ?? i}><td>{m.mint ? ref(m.mint, withhold(m.sym ?? short(m.mint))) : withhold(m.sym ?? "n/a")}</td><td>{m.set}</td><td><Lab code={m.gold} /></td><td><Lab code={m.got} /><div className="faint small">{outcomeName[m.outcome] ?? m.outcome}</div></td><td className="small">{m.note ? <>{m.note} </> : null}{(m.src as string[]).slice(0, 2).map((u, k) => <a key={k} className="u" href={u} target="_blank" rel="noopener">Source {k + 1}</a>)}</td></tr>)}</tbody></table></div>
+                ) : <Pending what="No gold misses listed">Either every scorable cited case matched, or the gold run has not published rows.</Pending>}
+                {auMisses.length > 0 && (
+                  <details className="disclose" style={{ marginTop: 22 }}>
+                    <summary>Blind audit: the {auMisses.length} dead cases where the AI majority disagreed with the classifier</summary>
+                    <div className="tablewrap" tabIndex={0} role="region" aria-label="Blind audit misses"><table className="t"><thead><tr><th>Case</th><th>Classifier</th><th>Three auditors</th><th>Majority</th></tr></thead>
+                      <tbody>{auMisses.map((m, i) => <tr key={m.mint ?? i}><td>{ref(m.mint)}</td><td><Lab code={m.classifier} /></td><td><span className="inl">{(m.auditors as string[]).map((a, k) => <Lab key={k} code={a} />)}</span></td><td><Lab code={m.majority} /></td></tr>)}</tbody></table></div>
+                    <p className="note">None of the three auditors saw the classifier's verdict. The full audit, with each auditor's reason, is in the published audit file.</p>
+                  </details>
+                )}
               </>
-            ) : <Pending what={h ? "No misses listed" : "Misses not published"}>{h ? "The held-out run lists none." : "They appear here, above everything else, once the held-out run exists."}</Pending>}
+            ) : <Pending what="Validation not published">The numbers appear here once the scoring run is published.</Pending>}
+          </section>
+
+          <section className="rsec" id="audit">
+            <h2>Blind audit by three AI agents</h2>
+            {au ? (
+              <>
+                <p className="lead">Three independent AI agents (not people) read the raw evidence for {au.casesScored} cases, {au.deadCasesScored} classified dead and {au.controlsScored} alive controls, with no access to the classifier&rsquo;s verdict. The sample was frozen and hashed before any audit.</p>
+                <div className="stat-row">
+                  <Stat value={pc(au.overall?.majorityAgreement)} label="majority agreement with the classifier, dead cases" ci={ci(au.overall?.majorityAgreement)} n={au.overall?.majorityAgreement?.n} />
+                  <Stat value={`${au.overall?.agreeingCases ?? "n/a"} of ${au.deadCasesScored}`} label={`dead cases where the majority matched${au.overall?.noMajority ? `; ${au.overall.noMajority} had no majority` : ""}`} />
+                  {kappaAll && <Stat value={kappaOk(kappaAll.n) || kappaAll.n == null ? Number(val(kappaAll)).toFixed(2) : "not estimable"} label="Fleiss kappa between the three auditors, all labels (1 is perfect agreement)" ci={kappaAll.lo != null ? `95% interval ${kappaAll.lo.toFixed(2)} to ${kappaAll.hi.toFixed(2)}` : undefined} n={kappaAll.n} />}
+                  {kappaDead && <Stat value={kappaOk(kappaDead.n) || kappaDead.n == null ? Number(val(kappaDead)).toFixed(2) : "not estimable"} label="Fleiss kappa, dead cases and cause labels only" ci={kappaDead.lo != null ? `95% interval ${kappaDead.lo.toFixed(2)} to ${kappaDead.hi.toFixed(2)}` : undefined} n={kappaDead.n} />}
+                </div>
+                <p className="note">Fleiss kappa measures how often the three agents agree beyond chance. It says the auditors agree with each other; it does not say they are right.</p>
+                {pairs.length > 0 && (
+                  <>
+                    <h3 style={{ marginTop: 30, fontSize: 18 }}>Confusion pairs: classifier to auditor majority</h3>
+                    <div className="tablewrap" tabIndex={0} role="region" aria-label="Confusion pairs"><table className="t"><thead><tr><th>Classifier said</th><th>Auditors said</th><th className="n">Cases</th></tr></thead>
+                      <tbody>{pairs.map((p) => { const [a, b] = p.pair.split(" -> "); return <tr key={p.pair} style={a === b ? undefined : { background: "var(--sunk)" }}><td><Lab code={a} /></td><td><Lab code={b} />{a !== b && <span className="faint small"> differs</span>}</td><td className="n">{p.n}</td></tr>; })}</tbody></table></div>
+                  </>
+                )}
+                {(au.caveats ?? []).map((c: string, i: number) => <p key={i} className="note">{c}</p>)}
+              </>
+            ) : <Pending what="Blind audit not published">It appears here with its kappa and its misses when the run is final.</Pending>}
+          </section>
+
+          <section className="rsec" id="percause">
+            <h2>Agreement per cause</h2>
+            {labs.length ? (
+              <>
+                <p className="lead">For each cause the classifier assigned, how often the AI majority agreed. Small groups carry wide intervals, so read the interval before the percentage.</p>
+                <div className="tablewrap" tabIndex={0} role="region" aria-label="Per-cause agreement"><table className="t"><thead><tr><th>Classifier cause</th><th className="n">Cases</th><th className="n">Majority agrees</th><th className="n">Rate, 95% interval</th><th className="n">At least one auditor agrees</th></tr></thead>
+                  <tbody>{labs.map((c) => <tr key={c.cause}><td><Lab code={c.cause} /></td><td className="n">{c.n}</td><td className="n">{c.majorityAgrees}</td><td className="n">{pc(c.majorityAgreement)}<div className="faint small">{ciText(c.majorityAgreement)}</div></td><td className="n">{c.atLeastOneAuditorAgrees}</td></tr>)}</tbody></table></div>
+                <p className="note">Read: Faded, Stampede and Developer selling are recognised by the auditors; Early buyers, Liquidity pulled by another wallet and Undetermined are not, which is where the rules are least reliable.</p>
+              </>
+            ) : <Pending what="Per-cause agreement not published">It is built from the blind audit.</Pending>}
+            {rows(h).length > 0 && Array.isArray(h?.perCause) && (
+              <>
+                <h3 style={{ marginTop: 30, fontSize: 18 }}>Cited public cases, per cause</h3>
+                <div className="tablewrap" tabIndex={0} role="region" aria-label="Per-cause scores on cited cases"><table className="t"><thead><tr><th>Cause</th><th className="n">Public cases</th><th className="n">Found (recall)</th><th className="n">Right when called (precision)</th></tr></thead>
+                  <tbody>{h.perCause.filter((c: any) => (c.publicN ?? c.n ?? 0) + (c.predictedN ?? 0) > 0).map((c: any) => { const code = codeOf(c.code); return <tr key={c.code}><td>{code ? <CauseBadge code={code} /> : c.code}</td><td className="n">{c.publicN ?? c.n}</td><td className="n">{val(c.recall) != null ? pc(c.recall) : "n/a"}<div className="faint small">{ciText(c.recall)}</div></td><td className="n">{val(c.precision) != null ? pc(c.precision) : "none called"}<div className="faint small">{ciText(c.precision)}</div></td></tr>; })}</tbody></table></div>
+                <p className="note">Held-out set only, n = {h.n}. Intervals this wide mean the set cannot rank the causes.</p>
+              </>
+            )}
+          </section>
+
+          <section className="rsec" id="controls">
+            <h2>Alive controls</h2>
+            <p className="lead">Controls are tokens that are clearly still trading. A good death test never calls them dead. We ran them two ways.</p>
+            <div className="stat-row">
+              {setB?.aliveControls && <Stat value={`${setB.aliveControls.flaggedDead} of ${setB.aliveControls.n}`} label="flagged dead by the classifier's own death test" ci={ci(setB.aliveControls.falsePositiveRate)} />}
+              {au?.controls && <Stat value={`${au.controls.majorityCalledDead} of ${au.controls.n}`} label="called dead by the AI auditors' majority, on a different sample" ci={ci(au.controls.calledDeadRate)} />}
+              {near && <Stat value={`${near.flaggedDead ?? near.flagged ?? "n/a"} of ${near.n ?? "n/a"}`} label="near-miss controls (almost dead but still trading) flagged dead" ci={ci(near.falsePositiveRate ?? near.rate)} />}
+            </div>
+            <div className="prose" style={{ marginTop: 18 }}>
+              <p>These are different tests and the numbers should not be merged. The classifier&rsquo;s 0 of 60 says its death rule did not fire on healthy tokens. The auditors&rsquo; 8 of 20 says that when an AI reads a thin, nearly silent token it often judges it dead, including tokens we would call alive. The controls in that audit were picked to be hard, so 40% is not a false-alarm rate for the cohort.</p>
+              {setB?.aliveControls?.note && <p>{setB.aliveControls.note}</p>}
+            </div>
+            {auCtl.length > 0 && (
+              <details className="disclose" style={{ marginTop: 18 }}>
+                <summary>The {auCtl.length} alive controls the AI majority called dead</summary>
+                <div className="tablewrap" tabIndex={0} role="region" aria-label="Alive controls called dead"><table className="t"><thead><tr><th>Token</th><th>Three auditors</th><th>One reason given</th></tr></thead>
+                  <tbody>{auCtl.map((m, i) => <tr key={m.mint ?? i}><td><a className="u mono" href={`https://solscan.io/token/${m.mint}`} target="_blank" rel="noopener">{short(m.mint)}</a></td><td><span className="inl">{(m.auditors as string[]).map((a, k) => <Lab key={k} code={a} />)}</span></td><td className="small">{m.reasons?.[0]?.reason}</td></tr>)}</tbody></table></div>
+              </details>
+            )}
+          </section>
+
+          <section className="rsec" id="gold">
+            <h2>Cited public cases</h2>
+            <p className="lead">Cases whose cause a public source already described, with the mint resolved on Solscan. We never guess a mint and no model supplies a label.</p>
+            {v ? <div className="stat-row">
+              <Stat value={v.candidates ?? "n/a"} label="cited public cases found" />
+              <Stat value={v.eligible ?? "n/a"} label="that sit inside our cohort and can be scored" />
+              <Stat value={v.split ? `${v.split.dev?.n ?? v.split.dev} / ${v.split.heldOut?.n ?? v.split.heldOut}` : "n/a"} label="development / held-out split, fixed before scoring" />
+              {setB?.deadCandidates && <Stat value={`${setB.deadCandidates.scorable ?? "n/a"} of ${setB.deadCandidates.found ?? "n/a"}`} label="set B cases scorable, assembled after the rules were frozen" />}
+            </div> : null}
+            {h && <p className="note" style={{ marginTop: 16 }}>Held-out score: {h.hits ?? 0} of {h.n} matched, {h.undetermined ?? 0} left undetermined. The agreement kappa is <b>not estimable</b> at this size{h.kappa && kappaOk(h.kappa.n) ? `: ${Number(val(h.kappa)).toFixed(2)}` : ` (n = ${h.n ?? 2})`}, so we do not quote one.</p>}
+            {setB?.deadCandidates?.note && <p className="note">{setB.deadCandidates.note}</p>}
+            {v?.excluded?.length > 0 && (
+              <details className="disclose" style={{ marginTop: 14 }}>
+                <summary>{v.excluded.length} cited cases excluded, and why</summary>
+                <div className="tablewrap" tabIndex={0} role="region" aria-label="Excluded cases"><table className="t"><thead><tr><th>Token</th><th>Reason</th></tr></thead><tbody>{v.excluded.map((e: any, i: number) => <tr key={e.mint ?? i}><td>{withhold(e.symbol ?? short(e.mint))}</td><td className="small">{e.reason}</td></tr>)}</tbody></table></div>
+              </details>
+            )}
+            <div className="prose" style={{ marginTop: 18 }}><p>The split and rules are pre-registered on devnet; see the <Link className="u" href="/method#prereg">method page</Link>.</p></div>
           </section>
 
           <section className="rsec" id="matrix">
-            <h2>Confusion matrix</h2>
+            <h2>Confusion on the held-out cases</h2>
             {matrix && labels ? (
               <>
-                <p className="lead">Rows are gold labels, columns are Morgue's verdicts. The diagonal is agreement.</p>
-                <div className="tablewrap" tabIndex={0} role="region" aria-label="Table 3"><table className="t cm"><thead><tr><th>Gold \ Verdict</th>{labels.map((l: string) => <th key={l} className="n">{l}</th>)}</tr></thead>
-                  <tbody>{matrix.map((row: number[], i: number) => <tr key={i}><td><b>{labels![i]}</b></td>{row.map((x, j) => <td key={j} className="n"><span className="cell" style={{ ["--a" as string]: i === j ? Math.min(4, x) : Math.min(4, x) * 0.6 }}>{x}</span></td>)}</tr>)}</tbody></table></div>
+                <p className="lead">Rows are public labels, columns are Morgue&rsquo;s verdicts. The diagonal is agreement. With two cases this is a record, not a statistic.</p>
+                <div className="tablewrap" tabIndex={0} role="region" aria-label="Confusion matrix"><table className="t cm"><thead><tr><th>Public \ Verdict</th>{labels.map((l) => <th key={l} className="n">{l}</th>)}</tr></thead>
+                  <tbody>{matrix.map((row, i) => <tr key={i}><td><b>{labels![i]}</b></td>{row.map((x, j) => <td key={j} className="n"><span className="cell" style={{ ["--a" as string]: Math.min(4, x) * (i === j ? 1 : 0.6) }}>{x}</span></td>)}</tr>)}</tbody></table></div>
               </>
-            ) : <Pending what="Matrix not published">It is built from the held-out run and appears with it.</Pending>}
-          </section>
-
-          <section className="rsec" id="changes">
-            <h2>Changes after misses</h2>
-            {(v?.changesAfterMisses ?? v?.changes)?.length ? (
-              <div className="prose"><ul>{(v.changesAfterMisses ?? v.changes).map((c: any, i: number) => <li key={i}><b>{c.date}.</b> {c.what}{c.rescore ? ` Re-score: ${c.rescore}.` : ""}</li>)}</ul></div>
-            ) : <Pending what="No changes yet">Any rule change made after reading the misses is listed here with its re-score, so the first run stays visible.</Pending>}
+            ) : <Pending what="Matrix not published">It is built from the held-out run.</Pending>}
+            {(v?.changesAfterMisses ?? v?.changes)?.length > 0 && <div className="prose" style={{ marginTop: 18 }}><h3>Changes after misses</h3><ul>{(v.changesAfterMisses ?? v.changes).map((c: any, i: number) => <li key={i}><b>{c.date}.</b> {c.what}{c.rescore ? ` Re-score: ${c.rescore}.` : ""}</li>)}</ul></div>}
           </section>
 
           <section className="rsec" id="limits">
             <h2>Honest limits</h2>
             {v?.caveat && <div className="callbox" style={{ marginBottom: 20 }}><h3>From the scoring run</h3><p>{v.caveat}</p></div>}
             <div className="limits">
-              <div><b>Small set.</b> The public cited gold set is small, so intervals are wide; we show them rather than hide them.</div>
-              <div><b>Sources are not always certain.</b> A public account of a rug is itself an interpretation; we link each one so you can judge it.</div>
-              <div><b>Only some cases are scorable.</b> Many public cases fall outside our cohort window or lack the data, so the scored set is smaller than the candidate list.</div>
-              <div><b>Same data, same blind spots.</b> The verdict and the check both rest on what Coingecko's data shows.</div>
+              <div><b>The auditors are AI agents.</b> Their agreement shows the rules are readable, not that the verdicts match ground truth.</div>
+              <div><b>The cited set is tiny.</b> Intervals are wide on purpose; we show them rather than hide them.</div>
+              <div><b>Same data, same blind spots.</b> The verdict, the audit and the controls all rest on what Coingecko&rsquo;s data shows.</div>
+              <div><b>Sources are interpretations.</b> A public account of a rug is a reading of events; we link each so you can judge it.</div>
             </div>
             <p className="note">Read the <Link className="u" href="/method">method</Link> for every threshold, or the <Link className="u" href="/report">report</Link> for the results this validation qualifies.</p>
             <Attribution>Evidence packets are built from</Attribution>

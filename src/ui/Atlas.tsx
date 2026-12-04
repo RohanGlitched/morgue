@@ -1,5 +1,6 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+const useIsoLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
 import { useRouter } from "next/navigation";
 import { BANDS, BAND_OF, CAUSE_LABEL, colorVar, type Band } from "./causes";
 import { d, usd, usdc, ageTxt, pct } from "./fmt";
@@ -20,7 +21,7 @@ function wrapLines(s: string, n: number) { const out: string[] = []; let cur = "
 
 interface Dot { x: number; y: number; r: number; it: AtlasCase & { _i: number }; cy: number; el?: Element }
 
-export function Atlas({ cases, rows, title, foot }: { cases: AtlasCase[]; rows: AtlasRow[]; title: string; foot: string }) {
+export function Atlas({ cases, rows, title, foot, calloutMint }: { cases: AtlasCase[]; rows: AtlasRow[]; title: string; foot: string; calloutMint?: string }) {
   const router = useRouter();
   const host = useRef<HTMLDivElement>(null);
   const tipRef = useRef<HTMLDivElement>(null);
@@ -32,7 +33,7 @@ export function Atlas({ cases, rows, title, foot }: { cases: AtlasCase[]; rows: 
   activeRef.current = active;
   const tableRef = useRef(false); tableRef.current = table;
 
-  useEffect(() => {
+  useIsoLayoutEffect(() => {
     const el = host.current!, tip = tipRef.current!;
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const items = cases.map((c, i) => ({ ...c, _i: i }));
@@ -44,7 +45,10 @@ export function Atlas({ cases, rows, title, foot }: { cases: AtlasCase[]; rows: 
     items.forEach((c) => bandItems[BAND_OF[c.c].k].push(c));
     // callout: biggest profit among tokens whose cause is pre-held supply, else overall
     const pool = bandItems.P.length ? bandItems.P : items;
-    const star = pool.reduce((a, b) => (b.pr > a.pr ? b : a));
+    const star = items.find((c) => c.m === calloutMint) ?? pool.reduce((a, b) => (b.pr > a.pr ? b : a));
+    const callText = `${star.s}, ${d(star.d, false)}: its 50 most profitable wallets realized ${usd(star.pr)} as it fell.`;
+    const PBk: Band = bandItems.P.length ? "P" : "F";
+    let callLines: string[] = [];
     let L: any = null, svg: SVGSVGElement | null = null, lastW = 0, played = false, cur: Dot | null = null;
 
     function swarm(list: typeof items, xs: (t: number) => number, rad: (p: number) => number) {
@@ -75,14 +79,15 @@ export function Atlas({ cases, rows, title, foot }: { cases: AtlasCase[]; rows: 
       BANDS.forEach((b) => {
         const list = bandItems[b.k].slice().sort((a, c) => a.d - c.d);
         const pl = swarm(list, xs, rad); let ext = 0; pl.forEach((o) => (ext = Math.max(ext, Math.abs(o.y) + o.r)));
-        const labelH = mob ? 28 : 0, pad = mob ? 9 : 12; let extra = 0; const minH = mob ? 48 : b.k === "P" ? 78 : 62;
+        const labelH = mob ? 28 : 0, pad = mob ? 9 : 12; let extra = 0; let minH = mob ? 48 : b.k === "P" ? 78 : 62;
+        if (!mob && b.k === PBk) { const first = list.length ? xs(list[0].d) : x0; const avail = first - 34 - (gut + 16); const chars = Math.max(18, Math.floor(avail / 7)); callLines = wrapLines(callText, chars); minH = Math.max(minH, 30 + (1 + callLines.length) * 18 + 16); }
         if (b.k === "P" && mob) extra = 118;
         const h = Math.max(minH, labelH + 2 * ext + 2 * pad + extra);
         const cy = b.k === "P" && mob ? y + labelH + pad + ext + 2 : b.k === "P" ? y + 34 : y + labelH + (h - labelH) / 2;
         pl.forEach((o) => { o.cy = cy + o.y; dots.push(o); });
         bands.push({ b, y, h, cy, ext }); y += h;
       });
-      return { W, mob, gut, x0, x1, xs, H: y + 2, axisH, bands, dots, rad };
+      return { W, mob, gut, x0, x1, xs, H: y + 2, axisH, bands, dots, rad, callLines };
     }
     function highlight(k: Band | null) {
       if (!svg) return;
@@ -129,16 +134,18 @@ export function Atlas({ cases, rows, title, foot }: { cases: AtlasCase[]; rows: 
       const ring = ns("circle", { class: "ring", r: 6, cx: -20, cy: -20, opacity: 0 }); s.appendChild(ring); L.ring = ring;
       // callout on the largest pre-held-supply case
       const no: Dot = (star as any)._o; const PB = L.bands.find((b: any) => b.b.k === (bandItems.P.length ? "P" : "F"));
-      const call = ns("a", { class: "callout", opacity: reduce ? 1 : 0 });
-      const tl = `${star.s}, ${d(star.d, false)}. Open the case file`;
-      const lines = wrapLines(`Its 50 most profitable wallets realized ${usd(star.pr)} as it fell.`, L.mob ? 29 : 44);
+      const call = ns("a", { class: "callout", opacity: 1 });
+      const tl = `Open the ${star.s} case file`;
+      const lines: string[] = L.mob ? wrapLines(callText, 29) : L.callLines;
       const a = document.createElementNS(NS, "a"); void a;
       call.setAttribute("tabindex", "0"); call.setAttribute("role", "link"); call.setAttribute("aria-label", tl);
       call.addEventListener("click", () => router.push(`/case/${star.m}`)); call.addEventListener("keydown", (e) => { if ((e as KeyboardEvent).key === "Enter") router.push(`/case/${star.m}`); });
       (call as SVGElement).style.cursor = "pointer";
       if (!L.mob) {
-        const pxs = bandItems[PB.b.k].map((c) => ((c as any)._o as Dot).x), minPx = Math.min(...pxs), tr = Math.min(minPx - 30, no.x - 60), y0 = PB.y + 23, yc = PB.y + PB.h - 11;
-        if (tr > 40) {
+        const pxs = bandItems[PB.b.k].map((c) => ((c as any)._o as Dot).x), minPx = Math.min(...pxs), tr = Math.min(minPx - 34, no.x - 60), y0 = PB.y + 28, yc = PB.y + PB.h - 11;
+        const wmax = Math.max(...lines.map((l) => l.length), 18) * 7, bw = Math.min(tr - L.gut - 6, wmax + 20);
+        if (tr - L.gut > 120) {
+          call.appendChild(ns("rect", { x: tr - bw + 8, y: y0 - 18, width: bw, height: (lines.length + 1) * 18 + 10, rx: 6, fill: "var(--bg)", "fill-opacity": 0.94 }));
           call.appendChild(ns("path", { d: `M${tr + 10} ${yc}H${no.x}V${no.cy + no.r + 4}`, fill: "none", stroke: "var(--ink3)", "stroke-width": 1 }));
           call.appendChild(ns("text", { x: tr, y: y0, "text-anchor": "end", class: "t-link" }, tl));
           lines.forEach((ln, i) => call.appendChild(ns("text", { x: tr, y: y0 + (i + 1) * 18, "text-anchor": "end", class: "t-callout" }, ln)));
@@ -159,7 +166,7 @@ export function Atlas({ cases, rows, title, foot }: { cases: AtlasCase[]; rows: 
         g.addEventListener("click", tog); g.addEventListener("keydown", (e) => { const ev = e as KeyboardEvent; if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); tog(); } });
       });
       hl.current?.();
-      if (reduce || played) { L.dots.forEach((o: Dot) => { o.el!.setAttribute("cy", String(o.cy)); }); call.setAttribute("opacity", "1"); } else play();
+      void reduce; void played; void play; call.setAttribute("opacity", "1");
     }
     function play() {
       played = true; let t0: number | null = null; const drop = 38;

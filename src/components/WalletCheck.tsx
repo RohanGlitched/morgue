@@ -110,10 +110,10 @@ export function WalletCheck({ initial, defaultCluster, demoExample }: { initial:
   const groups = useMemo(
     () => [
       { id: "dead", title: "In the register", hint: "Each has a case file with its cause of death.", list: rows.filter((r) => r.status === "dead") },
-      { id: "prov", title: "Dead, but not in our cohort", hint: "Under $1,000 of liquidity and no real trading this week, per Coingecko. We have no cause for these.", list: rows.filter((r) => r.status === "provisional") },
+      { id: "prov", collapse: true, title: "Dead, but not in our cohort", hint: "Under $1,000 of liquidity and no real trading this week, per Coingecko. We have no cause for these.", list: rows.filter((r) => r.status === "provisional") },
       { id: "test", title: "Devnet test tokens", hint: "Devnet tokens have no market. They are here to try the burial end to end.", list: rows.filter((r) => r.status === "test") },
-      { id: "unk", title: "Unknown to Coingecko", hint: "No market data found. Close only if you know what it is.", list: rows.filter((r) => r.status === "unknown") },
-      { id: "alive", title: "Still trading", hint: "Not eligible: these still have a market.", list: rows.filter((r) => r.status === "alive") },
+      { id: "unk", collapse: true, title: "Unknown to Coingecko", hint: "No market data found. Close only if you know what it is.", list: rows.filter((r) => r.status === "unknown") },
+      { id: "alive", collapse: true, title: "Still trading", hint: "Not eligible: these still have a market.", list: rows.filter((r) => r.status === "alive") },
     ],
     [rows],
   );
@@ -332,14 +332,7 @@ export function WalletCheck({ initial, defaultCluster, demoExample }: { initial:
         )}
       </div>
 
-      {loading && (
-        <div aria-busy="true" aria-live="polite" className="wc-skel">
-          <p className="muted">Reading token accounts from Solana, then checking each token against the register and Coingecko…</p>
-          {[0, 1, 2, 3].map((i) => (
-            <div key={i} className="wc-skel-row" />
-          ))}
-        </div>
-      )}
+      {loading && <ScanProgress />}
 
       {phase.k === "done" && (
         <section className="wc-result ok" aria-live="polite" aria-labelledby="wc-done">
@@ -443,18 +436,9 @@ export function WalletCheck({ initial, defaultCluster, demoExample }: { initial:
           {groups
             .filter((g) => g.list.length)
             .map((g) => (
-              <section key={g.id} className="wc-group" aria-labelledby={`g-${g.id}`}>
-                <div className="wc-ghead">
-                  <h2 id={`g-${g.id}`}>
-                    {g.title} <span className="faint">({g.list.length})</span>
-                  </h2>
-                  <p className="muted small">{g.hint}</p>
-                </div>
-                <ul className="wc-list">
-                  {g.list.map((r) => {
+              <GroupSection key={g.id} g={g} sol={sol} render={(r) => {
                     const reason = lockReason(r);
                     const disabled = !selectable(r);
-                    const eligible = r.status !== "alive" && !r.ineligible;
                     return (
                       <li key={r.account} className="wc-row" style={{ ["--cause" as any]: r.code ? causeColor(r.code) : "var(--c-U)" }}>
                         <label className="wc-check">
@@ -486,10 +470,10 @@ export function WalletCheck({ initial, defaultCluster, demoExample }: { initial:
                             </a>
                           )}
                         </span>
-                        {(reason || (!burialsOn && eligible)) && (
+                        {reason && (
                           <span className="wc-why" id={`why-${r.account}`}>
-                            {reason ?? `${MAINNET_NOTE}.`}
-                            {tooValuable(r) && eligible && burialsOn && (
+                            {reason}
+                            {tooValuable(r) && r.status !== "alive" && !r.ineligible && burialsOn && (
                               <>
                                 {" "}
                                 <button type="button" className="fx-link" onClick={() => setOverride(new Set([...override, r.account]))}>
@@ -501,9 +485,7 @@ export function WalletCheck({ initial, defaultCluster, demoExample }: { initial:
                         )}
                       </li>
                     );
-                  })}
-                </ul>
-              </section>
+              }} />
             ))}
         </>
       )}
@@ -566,5 +548,68 @@ export function WalletCheck({ initial, defaultCluster, demoExample }: { initial:
         )}
       </dialog>
     </div>
+  );
+}
+
+const PAGE_SIZE = 50;
+function ScanProgress() {
+  const [t, setT] = useState(0);
+  useEffect(() => {
+    const i = setInterval(() => setT((x) => x + 1), 1000);
+    return () => clearInterval(i);
+  }, []);
+  const pctDone = Math.round(92 * (1 - Math.exp(-t / 14)));
+  return (
+    <div className="wc-prog" role="status" aria-live="polite">
+      <div className="wc-prog-top"><b>Scanning the wallet</b><span>{t}s</span></div>
+      <div className="wc-prog-bar" aria-hidden="true"><i style={{ width: `${pctDone}%` }} /></div>
+      <ol className="wc-prog-steps">
+        <li>Read every token account from Solana</li>
+        <li>Match each token against the register</li>
+        <li>Ask Coingecko about the tokens we do not know</li>
+      </ol>
+      <p className="fx-help">Large wallets take up to half a minute. Nothing is signed during a scan.</p>
+    </div>
+  );
+}
+
+function GroupSection({ g, render, sol }: { g: { id: string; title: string; hint: string; collapse?: boolean; list: ScanRow[] }; render: (r: ScanRow) => React.ReactNode; sol: (l: number) => string }) {
+  const [open, setOpen] = useState(!g.collapse);
+  const [page, setPage] = useState(0);
+  const pages = Math.ceil(g.list.length / PAGE_SIZE);
+  const slice = g.list.slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE);
+  const rent = g.list.reduce((a, r) => a + r.lamports, 0);
+  const regionId = `gl-${g.id}`;
+  return (
+    <section className="wc-group" aria-labelledby={`g-${g.id}`}>
+      <div className="wc-ghead">
+        <h2 id={`g-${g.id}`}>
+          {g.title} <span className="faint">({g.list.length})</span>
+        </h2>
+        <p className="muted small">{g.hint}</p>
+      </div>
+      {g.collapse && (
+        <button type="button" className="wc-sum" aria-expanded={open} aria-controls={regionId} onClick={() => setOpen(!open)}>
+          <span><b>{g.list.length}</b> {g.list.length === 1 ? "account" : "accounts"} in this group</span>
+          <span>{sol(rent)} SOL of rent</span>
+          <span className="wc-sum-go">{open ? "Hide the list" : "Show the list"}</span>
+        </button>
+      )}
+      {open && (
+        <div id={regionId}>
+          <div className="wc-head" aria-hidden="true">
+            <span /><span>Token and cause</span><span>Died</span><span>Balance</span><span>Worth now</span><span>Rent back</span><span>Details</span>
+          </div>
+          <ul className="wc-list">{slice.map(render)}</ul>
+          {pages > 1 && (
+            <nav className="wc-pager" aria-label={`${g.title}, pages`}>
+              <button type="button" className="btn ghost small-btn" disabled={page === 0} onClick={() => setPage(page - 1)}>Previous</button>
+              <span role="status">{page * PAGE_SIZE + 1} to {Math.min(g.list.length, (page + 1) * PAGE_SIZE)} of {g.list.length}</span>
+              <button type="button" className="btn ghost small-btn" disabled={page >= pages - 1} onClick={() => setPage(page + 1)}>Next</button>
+            </nav>
+          )}
+        </div>
+      )}
+    </section>
   );
 }

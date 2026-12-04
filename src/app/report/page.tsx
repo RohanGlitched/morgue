@@ -5,6 +5,7 @@ import { getReport, getIndex } from "@/server/data";
 import { loadOptional } from "@/ui/load";
 import { BANDS, CAUSE_LABEL, ORIGIN_LABEL, colorVar } from "@/ui/causes";
 import { Stat, ShareRow, Attribution, Pending, Card, CopyButton, CauseBadge } from "@/ui";
+import { BarChart, Lifelines } from "@/components/charts";
 import { d, dtu, pct, range, usd, usdc, ageTxt, minTxt, int } from "@/ui/fmt";
 import type { VerdictCode } from "@/core/causes";
 
@@ -23,6 +24,7 @@ export default async function Report() {
   const f = r.funnel as Record<string, any>;
   const order: VerdictCode[] = ["F", "S", "W1", "E", "P", "D", "W2", "U"];
   const maxS = Math.max(...order.map((c) => cs[c].value)) * 1.15;
+  const life = idx.cases.filter((c) => !c.pending && c.ageAtDeathHours != null).map((c) => ({ code: c.code, h: c.ageAtDeathHours }));
   const hrsN = r.hours.reduce((a, b) => a + b, 0), hmax = Math.max(...r.hours, 1);
   // market weeks: weeks where the dataset's weekly SOL series fell 5% or more on the week before
   const wk = r.weekly.filter((w) => w.sol != null);
@@ -31,7 +33,11 @@ export default async function Report() {
   const dA = dd.reduce((a, w) => a + w.deaths, 0), dB = nodd.reduce((a, w) => a + w.deaths, 0);
   const rr = dd.length && nodd.length && dA && dB ? dA / dd.length / (dB / nodd.length) : null;
   const se = rr ? Math.sqrt(1 / dA + 1 / dB) : 0;
-  const wmax = Math.max(...flagged.map((w) => w.deaths), 1);
+  const hi = r.hours.indexOf(Math.max(...r.hours)), lo = r.hours.indexOf(Math.min(...r.hours));
+  const bornEnd = Date.parse(r.cohort.born[1] + "T00:00:00Z") / 1000, bornStart = Date.parse(r.cohort.born[0] + "T00:00:00Z") / 1000;
+  const lastFull = flagged.findIndex((w) => w.week > bornEnd);
+  const firstPartial = flagged.length && flagged[0].week < bornStart ? 1 : 0;
+  const wkBands = [...(firstPartial ? [{ from: 0, to: 1, text: "Partial" }] : []), ...(lastFull > 0 ? [{ from: lastFull, to: flagged.length, text: `Incomplete: no tokens born after ${d(bornEnd)} are in the cohort, so deaths fall away` }] : [])];
   const citation = `Morgue (2026). Causes of death on Solana, May to November 2026. ${r.preliminary ? "Preliminary cohort" : "Cohort"} of ${N} tokens, rules v${r.rules}, data snapshot ${snap}. Data provided by Coingecko.`;
   const bibtex = `@misc{morgue2026,\n  title  = {Causes of death on Solana, May to November 2026},\n  author = {Morgue},\n  year   = {2026},\n  note   = {Cohort of ${N} tokens, rules v${r.rules}, snapshot ${snap}. Data provided by Coingecko}\n}`;
   const na: Record<string, number> = f.notAdmitted ?? {};
@@ -91,17 +97,21 @@ export default async function Report() {
               <ShareRow label="Listed developer address" v={p.developerShare.value} lo={p.developerShare.lo} hi={p.developerShare.hi} max={0.4} color="var(--c-D)" />
             </div>
             <div className="kv" style={{ marginTop: 28 }}>
-              <Stat value={`$${Math.round(p.backPer100.value)}`} label="paid out per $100 put in" ci={`95% interval $${Math.round(p.backPer100.lo)} to $${Math.round(p.backPer100.hi)}`} n={N} />
+              <Stat value={`$${Math.round(p.backPer100.value)}`} label="back for each $100 the top-50 wallets put in. Winners only: losing wallets are not in this figure, so it is not an average return" ci={`95% interval $${Math.round(p.backPer100.lo)} to $${Math.round(p.backPer100.hi)}`} n={N} />
               {rt != null && <Stat value={pct(rt / p.moneyIn, 0)} label="of money in came from round-trip wallets (20+ buys and 20+ sells, totals within 3%), which look like volume bots" n={(p as any).roundTripCases} />}
-              {p.backPer100NoRoundTrip && rt != null && <Stat value={`$${Math.round(p.backPer100NoRoundTrip.value)}`} label="paid out per $100 once round-trip wallets are removed" ci={`95% interval $${Math.round(p.backPer100NoRoundTrip.lo)} to $${Math.round(p.backPer100NoRoundTrip.hi)}`} />}
-              <Stat value={usd(p.medianTopTake)} label="median profit taken by a token's top wallet" n={N} />
+                            <Stat value={usd(p.medianTopTake)} label="median profit taken by a token's top wallet" n={N} />
             </div>
+            {p.backPer100NoRoundTrip && rt != null && <p className="note">With round-trip wallets removed the figure is ${Math.round(p.backPer100NoRoundTrip.value)} (95% interval ${Math.round(p.backPer100NoRoundTrip.lo)} to ${Math.round(p.backPer100NoRoundTrip.hi)}), so volume bots do not drive it.</p>}
             <Attribution>Wallet rankings and trades</Attribution>
           </section>
 
           <section className="rsec" id="speed">
             <h2>Time to death</h2>
             <p className="lead">Age is measured from the pool's creation to the time of collapse. Deaths found from daily candles are timed to the end of that UTC day.</p>
+            <h3 style={{ fontSize: 18, marginBottom: 6 }}>Lifelines: how long each cause took</h3>
+            <p className="note" style={{ marginTop: 0, marginBottom: 16 }}>Each line is one cause. Read across at 50% for the age by which half of its tokens were dead. Time is measured from the pool&rsquo;s creation and drawn on a log scale.</p>
+            <Lifelines cases={life} />
+            <h3 style={{ marginTop: 34, fontSize: 18 }}>All tokens, by age at death</h3>
             <div className="bars">
               {r.speed.ageBuckets.map((b) => { const mx = Math.max(...r.speed.ageBuckets.map((x) => x.n)); return <div className="brow" key={b.label}><div className="lab">{b.label}</div><div className="tr" aria-hidden="true"><div className="fill" style={{ width: `${(b.n / mx) * 100}%`, ["--cc" as string]: "var(--ink3)" }} /></div><div className="val">{b.n} <small>{pct(b.n / N, 0)}</small></div></div>; })}
             </div>
@@ -112,9 +122,9 @@ export default async function Report() {
             <div className="bars" style={{ marginTop: 12 }}>{Object.entries(r.mechanisms).map(([k, v]) => <div className="brow" key={k}><div className="lab" style={{ textTransform: "capitalize" }}>{k}</div><div className="tr" aria-hidden="true"><div className="fill" style={{ width: `${(v / N) * 100}%`, ["--cc" as string]: "var(--ink3)" }} /></div><div className="val">{v} <small>{pct(v / N, 0)}</small></div></div>)}</div>
             <p className="note">Sudden: 90% fall within 10 minutes. Rapid: within a day. Slow: longer. Drained: pool emptied by withdrawals. <Link className="u" href="/method#mechanisms">Definitions</Link>.</p>
             <h3 style={{ marginTop: 32, fontSize: 18 }}>Hour of death (UTC)</h3>
-            <div className="hours" role="img" aria-label={`Deaths by hour of day, n = ${hrsN}`}>{r.hours.map((h, i) => <div key={i} style={{ height: `${(h / hmax) * 100}%` }} />)}</div>
-            <div className="hours-axis"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div>
-            <p className="note">n = {hrsN} deaths timed to the minute. No hour stands out at this sample size.</p>
+            <BarChart label={`Deaths by hour of day, n = ${hrsN}`} bars={r.hours.map((h, i) => ({ v: h, key: i, title: `${String(i).padStart(2, "0")}:00 UTC, ${h} deaths` }))} refLine={{ v: hrsN / 24, text: `even spread, ${(hrsN / 24).toFixed(0)} an hour` }} height={170}
+              xLabels={<><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></>} unit="deaths" />
+            <p className="note">n = {hrsN} deaths timed to the minute. Busiest hour {String(hi).padStart(2, "0")}:00 UTC with {r.hours[hi]} deaths ({pct(r.hours[hi] / hrsN)}); quietest {String(lo).padStart(2, "0")}:00 with {r.hours[lo]} ({pct(r.hours[lo] / hrsN)}). The dashed line is what a flat spread would give.</p>
           </section>
 
           <section className="rsec" id="market">
@@ -122,14 +132,14 @@ export default async function Report() {
             <p className="lead">Do more tokens die when the market falls? We compare weeks where the dataset's weekly SOL price fell 5% or more against the week before, with all other weeks. This is descriptive, not causal.</p>
             {flagged.length >= 6 ? (
               <>
-                <div className="wk" role="img" aria-label="Deaths per week; weeks when SOL fell 5% or more are highlighted">{flagged.map((w) => <div key={w.week} className={w.ch != null && w.ch <= -0.05 ? "dd" : ""} style={{ height: `${(w.deaths / wmax) * 100}%` }} title={`${d(w.week)}: ${w.deaths} deaths`} />)}</div>
-                <div className="hours-axis"><span>{d(flagged[0].week)}</span><span>Deaths per week; orange = SOL fell 5%+ that week</span><span>{d(flagged[flagged.length - 1].week)}</span></div>
+                <BarChart label="Deaths per week; weeks when SOL fell 5% or more are highlighted" height={190} bars={flagged.map((w) => ({ v: w.deaths, key: w.week, tone: w.ch != null && w.ch <= -0.05 ? "hi" : undefined, title: `Week of ${d(w.week)}: ${w.deaths} deaths` }))} bands={wkBands}
+                  xLabels={<><span>{d(flagged[0].week)}</span><span>Deaths per week. Orange: SOL fell 5% or more that week</span><span>{d(flagged[flagged.length - 1].week)}</span></>} unit="deaths" />
                 <div className="kv" style={{ marginTop: 24 }}>
                   <Stat value={`${(dA / Math.max(1, dd.length)).toFixed(1)}`} label={`deaths per week across ${dd.length} drawdown weeks`} n={dA} />
                   <Stat value={`${(dB / Math.max(1, nodd.length)).toFixed(1)}`} label={`deaths per week across ${nodd.length} other weeks`} n={dB} />
                   {ex ? <Stat value={`${ex.ratio.toFixed(2)}x`} label="deaths relative to expected in SOL drawdown weeks (pooled)" ci={`95% interval ${ex.lo.toFixed(2)} to ${ex.hi.toFixed(2)}`} /> : rr != null ? <Stat value={`${rr.toFixed(2)}x`} label="rate ratio, drawdown weeks to other weeks" ci={`approx. 95% interval ${Math.exp(Math.log(rr) - 1.96 * se).toFixed(2)} to ${Math.exp(Math.log(rr) + 1.96 * se).toFixed(2)}`} /> : <Pending what="Rate ratio">Needs deaths in both kinds of week.</Pending>}
                 </div>
-                <p className="note">{rr != null ? (Math.exp(Math.log(rr) - 1.96 * se) <= 1 && Math.exp(Math.log(rr) + 1.96 * se) >= 1 ? "The interval includes 1, so there is no clear excess of deaths in falling weeks. " : "The interval excludes 1. ") : ""}Interval from the Poisson approximation on log rate ratio; weeks overlap, so treat it as indicative. The cohort samples one creation day in seven, which scales both groups equally.</p>
+                <p className="note">{rr != null ? (Math.exp(Math.log(rr) - 1.96 * se) <= 1 && Math.exp(Math.log(rr) + 1.96 * se) >= 1 ? "The interval includes 1, so there is no clear excess of deaths in falling weeks. " : "The interval excludes 1. ") : ""}Interval from the Poisson approximation on log rate ratio; weeks overlap, so treat it as indicative.</p>
               </>
             ) : <Pending what="Market weeks">The cohort does not yet carry enough weekly SOL prices to compare weeks.</Pending>}
           </section>
@@ -161,10 +171,10 @@ export default async function Report() {
 
           <section className="rsec" id="reconcile">
             <h2>Versus live trackers</h2>
-            <p className="lead">Live token trackers started publishing on 1 December. We reconcile our counts against them over the overlap, and list every difference.</p>
-            {recon?.rows?.length ? (
+            <p className="lead">Live token trackers started publishing on 1 December. Their headline figures describe a different population from ours, so we set the two side by side rather than treat them as rivals.</p>
+            {recon?.morgue ? <Recon recon={recon} /> : recon?.rows?.length ? (
               <div className="tablewrap" tabIndex={0} role="region" aria-label="Table 3"><table className="t"><thead><tr><th>Tracker</th><th className="n">Theirs</th><th className="n">Morgue</th><th>Note</th></tr></thead><tbody>{recon.rows.map((x: any, i: number) => <tr key={i}><td>{x.tracker}</td><td className="n">{x.theirs}</td><td className="n">{x.ours}</td><td>{x.note}</td></tr>)}</tbody></table></div>
-            ) : <Pending what="Reconciliation not published">It needs the overlap window after 1 December. Until then no comparison number is shown.</Pending>}
+            ) : <Pending what="Reconciliation not published">The comparison file is not available right now.</Pending>}
           </section>
 
           <section className="rsec" id="limits">
@@ -189,5 +199,32 @@ export default async function Report() {
         </div>
       </div>
     </div>
+  );
+}
+
+const E = (x: any) => (x && typeof x.value === "number" ? `${(x.value * 100).toFixed(1)}%` : "n/a");
+const EI = (x: any) => (x && typeof x.lo === "number" ? `${(x.lo * 100).toFixed(1)} to ${(x.hi * 100).toFixed(1)}%` : "");
+function Recon({ recon }: { recon: any }) {
+  const m = recon.morgue, pops: any[] = recon.populations ?? [], rr = m.removerRole;
+  return (
+    <>
+      {recon.claim && <blockquote className="recon-claim"><p style={{ margin: 0 }}>{recon.claim.text}</p><p className="faint small" style={{ margin: "6px 0 0" }}>{recon.claim.source}. {recon.claim.note}</p></blockquote>}
+      {pops.length > 0 && (
+        <div className="tablewrap" tabIndex={0} role="region" aria-label="Populations compared"><table className="t"><thead><tr><th />{pops.map((p, i) => <th key={i}>{p.tracker}</th>)}</tr></thead>
+          <tbody>{(["unit", "filter", "period", "sees"] as const).map((k) => <tr key={k}><td><b>{{ unit: "Counts", filter: "Filter", period: "Period", sees: "Sees" }[k]}</b></td>{pops.map((p, i) => <td key={i}>{p[k] ?? "n/a"}</td>)}</tr>)}</tbody></table></div>
+      )}
+      <div className="kv" style={{ marginTop: 24 }}>
+        <Stat value={E(m.casesWithRemovalEvent)} label="of Morgue's dead tokens have any recorded liquidity removal" ci={EI(m.casesWithRemovalEvent) && `95% interval ${EI(m.casesWithRemovalEvent)}`} n={m.n} />
+        {rr && <Stat value={E(rr.developer)} label="of those removals are by Coingecko's developer address" ci={`95% interval ${EI(rr.developer)}`} n={rr.n} />}
+        {rr && <Stat value={E(rr.firstProvider)} label="are by the pool's first liquidity provider" ci={`95% interval ${EI(rr.firstProvider)}`} n={rr.n} />}
+        {m.drainedPools?.removerIsDeveloperAddress && <Stat value={E(m.drainedPools.removerIsDeveloperAddress)} label="of fully drained pools were drained by the developer address" ci={`95% interval ${EI(m.drainedPools.removerIsDeveloperAddress)}`} n={m.drainedPools.n} />}
+      </div>
+      {Array.isArray(m.byOrigin) && m.byOrigin.length > 0 && (
+        <div className="tablewrap" tabIndex={0} role="region" aria-label="Removals by origin" style={{ marginTop: 22 }}><table className="t"><thead><tr><th>Origin</th><th className="n">Tokens</th><th className="n">Any removal recorded</th><th className="n">Pool drained</th></tr></thead>
+          <tbody>{m.byOrigin.map((o: any) => <tr key={o.origin}><td>{ORIGIN_LABEL[o.origin] ?? o.origin}</td><td className="n">{o.n}</td><td className="n">{E(o.removalEventRecorded)}<div className="faint small">{EI(o.removalEventRecorded)}</div></td><td className="n">{E(o.drained)}<div className="faint small">{EI(o.drained)}</div></td></tr>)}</tbody></table></div>
+      )}
+      {(recon.reading ?? []).length > 0 && <div className="prose" style={{ marginTop: 22 }}><ul>{recon.reading.map((t: string, i: number) => <li key={i}>{t}</li>)}</ul></div>}
+      <p className="note">Checked {recon.checkedAt ? recon.checkedAt.slice(0, 10) : ""}. The tracker figure is quoted as published; Morgue has not audited their data.</p>
+    </>
   );
 }

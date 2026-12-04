@@ -144,7 +144,7 @@ table.t th.n, .table th.r { text-align: right; }
 /* footer */
 .footer { margin-top: clamp(72px, 10vw, 140px); border-top: 1px solid var(--line); background: var(--sunk); }
 .f-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) repeat(4, minmax(0, 1fr)); gap: 40px 32px; padding: 56px 0 40px; }
-.f-grid h3 { font: 600 15px/1.2 var(--text); letter-spacing: 0; margin-bottom: 12px; }
+.f-grid h2 { font: 600 15px/1.2 var(--text); letter-spacing: 0; margin-bottom: 12px; }
 .f-grid ul { list-style: none; margin: 0; padding: 0; }
 .f-grid li a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; color: var(--ink2); text-decoration: none; font-size: 15px; }
 .f-grid li a:hover { color: var(--ink); text-decoration: underline; }

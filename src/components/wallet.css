@@ -53,3 +53,15 @@
 .wc-understand { display: flex; gap: 12px; align-items: center; min-height: 44px; margin-top: 12px; cursor: pointer; }
 .wc-understand input { width: 22px; height: 22px; accent-color: var(--ink); }
 .wc-opts .seg button, .fx-cite .seg button { min-height: 44px; }
+
+.wc-head { display: grid; grid-template-columns: 44px minmax(0, 2fr) repeat(4, minmax(0, 1fr)) minmax(0, 0.9fr); gap: 4px 14px; padding: 0 14px 8px 4px; font-size: 12.5px; font-weight: 600; letter-spacing: 0.02em; text-transform: uppercase; color: var(--ink3); }
+@media (max-width: 860px) { .wc-head { display: none; } }
+.wc-sum { display: flex; flex-wrap: wrap; gap: 6px 24px; align-items: center; width: 100%; min-height: 56px; padding: 10px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--sunk); color: var(--ink); font: inherit; font-size: 15px; text-align: left; cursor: pointer; margin-bottom: 12px; }
+.wc-sum:hover { background: var(--line2); }
+.wc-sum-go { margin-left: auto; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.wc-pager { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 16px; font-size: 14.5px; color: var(--ink2); }
+.wc-prog { border: 1px solid var(--line); border-radius: 14px; background: var(--surface); padding: 20px 22px; display: grid; gap: 12px; }
+.wc-prog-top { display: flex; justify-content: space-between; font-size: 16px; } .wc-prog-top span { color: var(--ink3); font-variant-numeric: tabular-nums; }
+.wc-prog-bar { height: 8px; border-radius: 4px; background: var(--line2); overflow: hidden; }
+.wc-prog-bar i { display: block; height: 100%; background: var(--ink); border-radius: 4px; transition: width 1s linear; }
+.wc-prog-steps { margin: 0; padding-left: 20px; color: var(--ink2); font-size: 15px; display: grid; gap: 4px; }
