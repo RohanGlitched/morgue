@@ -61,8 +61,18 @@ async function main() {
   const bump = (k: string) => (notAdmitted[k] = (notAdmitted[k] ?? 0) + 1);
   const excludedV12: { mint: string; symbol: string; reason: string; poolCreatedAt: number }[] = [];
   const v11 = new Map<string, ReturnType<typeof classify>>();
+  const reg = (await getJSON<any>(storage, "public/v1/caseno.json")) ?? { next: 1, byMint: {}, redirects: {} };
+  let regChanged = false;
+  const revived: { mint: string; symbol: string; caseNo: string; revivedAt: string | null; reserveUsd: number | null }[] = [];
+  const revMeta = (await getJSON<Record<string, { at: string; reserveUsd: number | null }>>(storage, "private/work/revived.json")) ?? {};
   const rows: { e: Evidence; f: ReturnType<typeof extract>; v: ReturnType<typeof classify> }[] = [];
   for (const e of all) {
+    if (manifest?.stages[e.mint] === "alive" && reg.byMint[e.mint]) {
+      // admitted once, recovered since: out of the cohort, listed, number kept for a later death
+      revived.push({ mint: e.mint, symbol: e.symbol, caseNo: reg.byMint[e.mint], revivedAt: revMeta[e.mint]?.at ?? null, reserveUsd: revMeta[e.mint]?.reserveUsd ?? null });
+      bump("Revived after admission (recovered above the death test; listed in revived.json)");
+      continue;
+    }
     if ((e as any)._stage !== "examined") {
       bump("Holders never reached 100 (holders chart)");
       continue;
@@ -96,10 +106,14 @@ async function main() {
   }
   rows.sort((a, b) => a.f.timeOfDeathAt - b.f.timeOfDeathAt || a.e.mint.localeCompare(b.e.mint));
   const index: IndexEntry[] = [];
-  let n = 0;
+  // case numbers are frozen at first admission (public/v1/caseno.json): stored, never recomputed, never reused
   for (const { e, f, v } of rows) {
-    n++;
-    const caseNo = `26-${String(n).padStart(4, "0")}`;
+    if (!reg.byMint[e.mint]) {
+      reg.byMint[e.mint] = `26-${String(reg.next++).padStart(4, "0")}`;
+      reg.firstAdmitted = { ...(reg.firstAdmitted ?? {}), [e.mint]: new Date().toISOString().slice(0, 10) };
+      regChanged = true;
+    }
+    const caseNo: string = reg.byMint[e.mint];
     const dev = e.info?.developer ?? null;
     const peakDayClose = e.day.length ? Math.max(...e.day.map((d) => d[4])) : null;
     const ws = new Set((e.windowTrades?.trades ?? []).filter((t) => t.kind === "sell" && t.usd >= T.windowSellMinUsd).map((t) => t.from));
@@ -227,6 +241,9 @@ async function main() {
       posterior: v.posterior,
     });
   }
+  index.sort((a, b) => a.caseNo.localeCompare(b.caseNo));
+  if (regChanged) await putJSON(storage, "public/v1/caseno.json", reg, true);
+  await putJSON(storage, "public/v1/revived.json", { label: "Admitted tokens that have recovered above the death test and left the cohort. Their case numbers stay reserved.", n: revived.length, list: revived }, true);
   await putJSON(storage, "public/v1/index.json", { rules: RULES_VERSION, snapshotAt: all.length ? Math.max(...all.map((e) => e.snapshotAt)) : null, generatedAt: Math.floor(Date.now() / 1000), cases: index });
   {
     // v1.1 vs v1.2 on the same admitted cohort (v1.1 itself stays published under data/public/v1/rules-v1.1/)

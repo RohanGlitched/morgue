@@ -62,10 +62,12 @@ async function main() {
   const screened = new Set<string>((await getJSON<{ mints: string[] }>(storage, "private/work/refresh-screened.json"))?.mints ?? []);
   const todo = underReserve.filter((m) => {
     const st = manifest.stages[m];
-    if (st === "examined") return pending.has(m);
+    // an admitted case whose reserve is back above the death threshold is re-read: it may have revived
+    if (st === "examined") return pending.has(m) || (num(vitals.get(m)?.total_reserve_in_usd) ?? 0) >= T.deadQuietReserveUsd;
     return !screened.has(m) || st === "alive";
   });
   console.log(`${underReserve.length} under $${T.deadQuietReserveUsd}, ${todo.length} to screen or re-examine (${pending.size} pending)`);
+  const revivedNow: Record<string, { at: string; reserveUsd: number | null }> = {};
   let admittedNew = 0;
   let reexamined = 0;
   if (!dry) {
@@ -78,13 +80,21 @@ async function main() {
       const organic = (l ?? []).filter((t) => !isRoundTrip(t)).reduce((a, t) => a + t.buyUsd, 0);
       if (organic < T.notableMoneyInUsd && !wasPending) return;
       const { stage, evidence } = await examineToken(cg, S, solDaily, p, vitals.get(m), tt.body, { maxAgeSec: wasPending ? 3600 : undefined });
-      if (stage === "alive") return;
+      if (stage === "alive") {
+        if (manifest.stages[m] === "examined") {
+          // revived: flip back to alive, out of the cohort (classify lists it in revived.json)
+          manifest.stages[m] = "alive";
+          revivedNow[m] = { at: iso(nowSec()), reserveUsd: num(vitals.get(m)?.total_reserve_in_usd) ?? null };
+        }
+        return;
+      }
       await putJSON(storage, `private/evidence/${m}.json`, { ...evidence, solDaily, _stage: stage });
       manifest.stages[m] = stage;
       if (wasPending) reexamined++;
       else if (stage === "examined") admittedNew++;
     });
   }
+  if (!dry && Object.keys(revivedNow).length) await putJSON(storage, "private/work/revived.json", { ...((await getJSON<any>(storage, "private/work/revived.json")) ?? {}), ...revivedNow }, true);
   if (!dry) await putJSON(storage, "private/work/refresh-screened.json", { mints: [...screened] }, true);
   console.log(`new deaths examined ${admittedNew}, re-examined after hold ${reexamined}, calls ${cg.calls}`);
 
