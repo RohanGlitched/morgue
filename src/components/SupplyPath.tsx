@@ -50,7 +50,7 @@ export function SupplyPath({ s, symbol }: { s: any; symbol: string }) {
               {wins.map(([label, w]) => (
                 <li key={label}>
                   <span>{label}</span>
-                  {w?.readable ? <b>{P(w.sameSlot?.share)} <small>of supply in one moment, {w.sameSlot?.buyers ?? 0} {w.sameSlot?.buyers === 1 ? "buyer" : "buyers"}</small></b> : <b className="faint">transactions could not be read</b>}
+                  {w?.readable ? <b>{(w.sameSlot?.share === 0 && (w.sameSlot?.buyers ?? 0) > 0) ? "under 0.1%" : P(w.sameSlot?.share)} <small>of supply in one moment, {w.sameSlot?.buyers ?? 0} {w.sameSlot?.buyers === 1 ? "buyer" : "buyers"}</small></b> : <b className="faint">transactions could not be read</b>}
                 </li>
               ))}
             </ul>
