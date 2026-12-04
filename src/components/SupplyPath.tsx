@@ -8,6 +8,17 @@ const Addr = ({ a }: { a?: string }) => (a ? <a className="mono" href={solscan("
 const Tx = ({ t, children }: { t?: string; children?: React.ReactNode }) => (t ? <a className="mono" href={solscan("tx", t)} target="_blank" rel="noopener">{children ?? short(t, 5)}<span className="sr"> on Solscan (opens in a new tab)</span></a> : <>{children}</>);
 const KIND: Record<string, string> = { curve_buy: "bought on the launch curve", pool_buy: "bought in the pool", transfer: "received by transfer", mint: "minted to it", unknown: "not readable", unreadable: "not readable" };
 
+/** Shown only when the on-chain read of the supply disagrees with the rule label. */
+export function ChainCheckBanner({ s }: { s: any }) {
+  const cc = s?.chainCheck;
+  if (!cc || cc.agreesWithLabel !== false) return null;
+  return (
+    <aside className="chain-check" role="note" aria-label="On-chain check">
+      <b>On-chain check: the chain disagrees with this label.</b> <span>{cc.reason}</span> <a className="u" href="#supply">See the supply path</a>
+    </aside>
+  );
+}
+
 export function SupplyPath({ s, symbol }: { s: any; symbol: string }) {
   if (!s) return null;
   const cov = s.coverage ?? {};
@@ -15,7 +26,7 @@ export function SupplyPath({ s, symbol }: { s: any; symbol: string }) {
   const readable = wins.filter(([, w]) => w?.readable);
   const top: any[] = Array.isArray(s.topWallets) ? s.topWallets : [];
   const op = s.outsidePool ?? {};
-  const clusters: any[] = Array.isArray(s.funderClusters) ? s.funderClusters : [];
+  const clusters: any[] = Array.isArray(s.funderClustersNonHub) ? s.funderClustersNonHub : Array.isArray(s.funderClusters) ? s.funderClusters : [];
   const sum = s.summary ?? {};
   const dc = s.developerCheck;
   const transfers: any[] = top.filter((w) => w.firstInbound?.kind === "transfer");

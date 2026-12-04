@@ -9,7 +9,7 @@ import { buildCitation, causeSentence, SITE_URL } from "@/lib/citation";
 import { causeColor } from "@/lib/cause";
 import { withhold } from "@/core/display";
 import { getCase, getIndex, getJson } from "@/server/data";
-import { SupplyPath } from "@/components/SupplyPath";
+import { SupplyPath, ChainCheckBanner } from "@/components/SupplyPath";
 import { age, date, dateTime, duration, int, pct, price, short, solscan, usd } from "@/lib/format";
 import "@/components/flows.css";
 import "../case.css";
@@ -169,6 +169,7 @@ export default async function CasePage({ params }: { params: Promise<{ mint: str
         </dl>
       </section>
 
+      <ChainCheckBanner s={supply} />
       <section className="case-sec" aria-labelledby="chart-h">
         <h2 id="chart-h">The price line, with the collapse marked</h2>
         <p className="muted case-lead">Time of death basis: {c.diedBasis.toLowerCase()}.</p>

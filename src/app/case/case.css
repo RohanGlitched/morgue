@@ -60,7 +60,7 @@
 .fx-mark-peak { stroke: var(--ink3); stroke-dasharray: 4 4; }
 .fx-mark-grad { stroke: var(--c-E); stroke-dasharray: 2 3; }
 .fx-mark-removal { stroke: var(--c-W); opacity: 0.5; stroke-width: 1; }
-.fx-flag { position: absolute; top: 8px; transform: translateX(6px); font-size: 12.5px; font-weight: 700; color: var(--ink); background: var(--surface); border: 1.5px solid var(--c-W); padding: 2px 8px; border-radius: 6px; }
+.fx-flag { position: absolute; top: 36px; transform: translateX(6px); font-size: 12.5px; font-weight: 700; color: var(--ink); background: var(--surface); border: 1.5px solid var(--c-W); padding: 2px 8px; border-radius: 6px; }
 .fx-y { position: absolute; left: 10px; font-size: 12px; color: var(--ink3); font-variant-numeric: tabular-nums; background: color-mix(in srgb, var(--surface) 80%, transparent); padding: 0 4px; border-radius: 4px; }
 .fx-y-top { top: 8px; } .fx-y-bot { bottom: 8px; }
 .fx-axis { display: flex; justify-content: space-between; font-size: 13px; color: var(--ink3); margin-top: 6px; gap: 12px; }
@@ -90,3 +90,8 @@
 .supply-list b { font-weight: 600; overflow-wrap: anywhere; }
 .supply-list small { font-weight: 400; color: var(--ink2); font-size: 13.5px; }
 .chip.warn { border-color: var(--warn); color: var(--warn); }
+
+.fx-flag.left { transform: translateX(calc(-100% - 6px)); }
+.fx-ref90 { stroke: var(--ink3); stroke-width: 1; stroke-dasharray: 5 5; }
+.fx-y90 { color: var(--ink2); }
+.chain-check { margin: 0 0 20px; padding: 14px 18px; border: 1px solid var(--c-W); border-left-width: 4px; border-radius: 10px; background: color-mix(in srgb, var(--c-W) 8%, var(--surface)); font-size: 15px; line-height: 1.5; }

@@ -25,6 +25,8 @@ export function CollapseChart({ series, marks, title, id }: { series: [number, n
   const area = `${line}L${X(t1).toFixed(1)},${H - PAD.b}L${X(t0).toFixed(1)},${H - PAD.b}Z`;
   const inRange = marks.filter((m) => m.t >= t0 && m.t <= t1);
   const collapse = inRange.find((m) => m.kind === "collapse");
+  const peakPrice = Math.max(...pts.map((p) => p[1]));
+  const ninety = Math.log10(peakPrice * 0.1) > lo + 0.02 ? peakPrice * 0.1 : null;
   const caption = `${title}. Close price on a log scale from ${price(10 ** hi)} down to ${price(10 ** lo)}.`;
   return (
     <figure className="fx-chart">
@@ -40,14 +42,14 @@ export function CollapseChart({ series, marks, title, id }: { series: [number, n
             .map((m, i) => (
               <line key={i} className={`fx-mark fx-mark-${m.kind}`} x1={X(m.t)} x2={X(m.t)} y1={PAD.t} y2={H - PAD.b} vectorEffect="non-scaling-stroke" />
             ))}
+          {ninety && <line className="fx-ref90" x1={PAD.l} x2={W - PAD.r} y1={Y(ninety)} y2={Y(ninety)} vectorEffect="non-scaling-stroke" />}
           <path className="fx-line" d={line} vectorEffect="non-scaling-stroke" />
           {collapse && <line className="fx-mark fx-mark-collapse" x1={X(collapse.t)} x2={X(collapse.t)} y1={PAD.t} y2={H - PAD.b} vectorEffect="non-scaling-stroke" />}
         </svg>
         {collapse && (
-          <span className="fx-flag" style={{ left: `${Math.min(86, Math.max(2, (X(collapse.t) / W) * 100))}%` }}>
-            Collapse
-          </span>
+          (() => { const pct = (X(collapse.t) / W) * 100; return <span className={`fx-flag${pct > 80 ? " left" : ""}`} style={{ left: `${Math.min(98, Math.max(2, pct))}%` }}>Collapse</span>; })()
         )}
+        {ninety && <span className="fx-y fx-y90" style={{ top: `calc(${((Y(ninety!) / H) * 100).toFixed(1)}% - 20px)`, left: "auto", right: 10 }}>90% below the peak, {price(ninety)}</span>}
         <span className="fx-y fx-y-top">{price(10 ** hi)}</span>
         <span className="fx-y fx-y-bot">{price(10 ** lo)}</span>
       </div>
