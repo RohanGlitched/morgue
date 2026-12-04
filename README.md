@@ -48,11 +48,13 @@ Data provided by [Coingecko](https://www.coingecko.com/en/api). On-chain data pr
 ```
 npm ci
 cp .env.example .env.local      # fill in COINGECKO_API_KEY
-npm run worker:run -- --every=7 --pages=5
+npm run worker:run -- --run=full --every=1 --pages=10   # full cohort, resumable (about 20,000 calls)
 npm run worker:classify
 npm run worker:publish
 npm run dev                     # http://localhost:3102
 ```
+
+Daily refresh: `npx tsx worker/refresh.ts` (the worker VM runs it at 02:00 UTC and enforces the 72 h hold; it stops admitting after 13 Dec 2026). Docs: `docs/API.md`, `docs/SOLANA.md`, `docs/VALIDATION.md`, `docs/PREREGISTRATION.md`, `docs/RULES-V1.1.md`.
 
 Other scripts: `npm test` (classifier fixtures), `npm run worker:gold` (validation packets), `npm run worker:agreement`, `npx tsx scripts/devnet-bury-test.ts` (needs a funded devnet key).
 
