@@ -210,7 +210,7 @@
     "sol": 0.9917,
     "t": 1792547559,
     "hub": "hub",
-    "tokensSeenIn": 9
+    "tokensSeenIn": 11
    },
    "acquiredInLaunchSlot": false,
    "acquiredOutsidePool": true
@@ -404,21 +404,7 @@
   ],
   "note": "First inbound token movement for each top-profit wallet. 'transfer' means the tokens arrived from another wallet that signed, not from the curve or pool. It describes how the tokens arrived, not why."
  },
- "funderClusters": [
-  {
-   "funder": "BmFdpraQhkiDQE6SnfG5omcA1VwzqfXrwtNYBwWTymy6",
-   "wallets": [
-    "FynewVBtx8rVnr8Tuv2Mb9RqitnnXQfCUtGEShmLAM6T",
-    "BnNUQegY8fkjrqq3r2oihYZjUxBodVhc9XuE43AjvTgb"
-   ],
-   "size": 2,
-   "realizedUsd": 28047,
-   "txs": [
-    "3UBTKM5fgF32XPFdTqqmUvUJ6du3xXr4oypQTttkZvgRzjPAaAhGwgj31FzX7qGVEC5yXMvfteUK8BXbwQWMoGtE",
-    "4xSTQ3M3ss5WTEyErj4rqcAzRfhqjwyagtftqLgwnvYmSYdxyL1h7bVCmSbf9Pm4CyMbnTBDe4tVBTzLWjpo7bK1"
-   ]
-  }
- ],
+ "funderClusters": [],
  "sameTransactionAcquisitions": [],
  "botFlags": {
   "recurringWallets": 0,
@@ -433,8 +419,8 @@
   "bundleSharePoolOpen": 0.004,
   "outsidePoolShareOfTopProfit": 0.6934,
   "outsidePoolShareOfWallets": 0.5,
-  "largestFunderCluster": 2,
-  "largestFunderClusterProfitUsd": 28047,
+  "largestFunderCluster": 0,
+  "largestFunderClusterProfitUsd": 0,
   "developerCheck": "match",
   "recurringShareOfTopProfit": 0,
   "largestFunderClusterNonHub": 0,
@@ -471,5 +457,28 @@
   "bundleShare": 0.7607,
   "outsidePoolShare": 0.6934
  },
- "rulesVersion": "1.2"
+ "rulesVersion": "1.2",
+ "inCohort": true,
+ "funderClustersWithExchangesAndHubs": [
+  {
+   "funder": "BmFdpraQhkiDQE6SnfG5omcA1VwzqfXrwtNYBwWTymy6",
+   "wallets": [
+    "FynewVBtx8rVnr8Tuv2Mb9RqitnnXQfCUtGEShmLAM6T",
+    "BnNUQegY8fkjrqq3r2oihYZjUxBodVhc9XuE43AjvTgb"
+   ],
+   "size": 2,
+   "realizedUsd": 28047,
+   "kind": "exchange"
+  }
+ ],
+ "bundledLaunch": {
+  "flag": true,
+  "slotShare": 0.7607,
+  "buyers": 5,
+  "signers": 1,
+  "multiSignerBuyTxs": 0,
+  "equalSliceBuyers": false,
+  "evidenceTx": "3a6CH7KKTWH6ygcAE2i4ENFtgY66swG8FgmFUpQg8tvw44nZAGZqYF9Vhw1qhHrNzFFCEtZhHD6Hqozbw5RmMz6A",
+  "window": "launch slot (bonding curve)"
+ }
 }

@@ -260,5 +260,14 @@
   "bundleShare": 0,
   "outsidePoolShare": 0
  },
- "rulesVersion": "1.2"
+ "rulesVersion": "1.2",
+ "inCohort": true,
+ "funderClustersWithExchangesAndHubs": [],
+ "bundledLaunch": {
+  "flag": null,
+  "reason": "launch-slot buyers unreadable",
+  "slotShare": null,
+  "signers": null,
+  "evidenceTx": null
+ }
 }

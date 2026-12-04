@@ -358,29 +358,7 @@
   ],
   "note": "First inbound token movement for each top-profit wallet. 'transfer' means the tokens arrived from another wallet that signed, not from the curve or pool. It describes how the tokens arrived, not why."
  },
- "funderClusters": [
-  {
-   "funder": "B48kNVXs4YK4amkBCH2XokQiv1SeiVQGHDR17xDeKAAn",
-   "wallets": [
-    "JDwtyPSEEyZs3irGkxyvebW34Dz6bduwsHhbPDhwMxcT",
-    "2JxHPucx9RvvqLh6uCb55EowRvFsbGvMxE2p8WWmdofj",
-    "2vgzSqQjpvj4hTnTY3iTMRASHv6Ae2PC884MDWX7J1qi",
-    "BG3sck2n6GpbYWw3cXv7EMh3b9z1uNWm4to8jw2i3x34",
-    "9yQR8xhLgodpcKnYr6CLMg9yHRwNS2GMLgh1QAtygQtv",
-    "HyxhZpvE6xvmw4jhJDh3Y54v6kuf8yh6FNMSJZxqFBCB"
-   ],
-   "size": 6,
-   "realizedUsd": 34377,
-   "txs": [
-    "MfXBW8eqg3xt7xqew8dUS2CKXcL2GVQDC8Gd172PFawzYTLLyFQRh1qjxZ92sUmwKccAYfdksYufyWz95YWtbvQ",
-    "5P3huKxndDVB4EGaw2U54w9cfAJoWmUtkQiuFE8Mhj7goC4xP7d6oNMXa9M8FrsdQH8MaL6RU3xvuuxYuTMjCV8d",
-    "4kqYj9r3PrYvMQA6WTaiCbM2qEectY32NdmqMgDfXWajp11jzgdgXrWnCGQteToksa4MrHUPrXaY97qmv4TsD3ho",
-    "Mi21x27w1TPp7mcNvrYGL3veZhF1cPCnZNSrdxSdbnCoguZnsSEoYyhpGJDeEtFEN6ZZci8rMSBAoekCu4FdrwE",
-    "2pbskG9oVquNTLRTfayYeacLkHVtBCgZXvKRHG6ZSniG1mpMXjFSLCA52Dfgtqb5eGcf46VPDgAqiQPfVhaTvpyw",
-    "3L7wKG51TW8UUPtPGpXqbJmEa2C7qAwZwobAs6NMrjWqeRz5KubP6VXjrfaeTpLiP9Bbpfkn6QwyRHRj3aW8TDin"
-   ]
-  }
- ],
+ "funderClusters": [],
  "sameTransactionAcquisitions": [
   {
    "tx": "JF9X7pNE3DhcQiaJaJirVn7uLhaQs6cB6JzPHoLAELewjgN3apfu837Fam9MS2u1ua5gBENwzFpkyCZb6pkw9hT",
@@ -403,8 +381,8 @@
   "bundleSharePoolOpen": 0.0327,
   "outsidePoolShareOfTopProfit": 0.6291,
   "outsidePoolShareOfWallets": 0.75,
-  "largestFunderCluster": 6,
-  "largestFunderClusterProfitUsd": 34377,
+  "largestFunderCluster": 0,
+  "largestFunderClusterProfitUsd": 0,
   "developerCheck": "match",
   "recurringShareOfTopProfit": 0,
   "largestFunderClusterNonHub": 0,
@@ -429,7 +407,7 @@
  },
  "chainCheck": {
   "agreesWithLabel": true,
-  "reason": "the listed developer address matches the creator read from chain",
+  "reason": "the listed developer address matches the creator read from chain, and no launch bundle or non-exchange funder cluster was found",
   "labelCode": "D",
   "labelStatus": "probable",
   "signals": [
@@ -438,5 +416,32 @@
   "bundleShare": 0.0367,
   "outsidePoolShare": 0.6291
  },
- "rulesVersion": "1.2"
+ "rulesVersion": "1.2",
+ "inCohort": true,
+ "funderClustersWithExchangesAndHubs": [
+  {
+   "funder": "B48kNVXs4YK4amkBCH2XokQiv1SeiVQGHDR17xDeKAAn",
+   "wallets": [
+    "JDwtyPSEEyZs3irGkxyvebW34Dz6bduwsHhbPDhwMxcT",
+    "2JxHPucx9RvvqLh6uCb55EowRvFsbGvMxE2p8WWmdofj",
+    "2vgzSqQjpvj4hTnTY3iTMRASHv6Ae2PC884MDWX7J1qi",
+    "BG3sck2n6GpbYWw3cXv7EMh3b9z1uNWm4to8jw2i3x34",
+    "9yQR8xhLgodpcKnYr6CLMg9yHRwNS2GMLgh1QAtygQtv",
+    "HyxhZpvE6xvmw4jhJDh3Y54v6kuf8yh6FNMSJZxqFBCB"
+   ],
+   "size": 6,
+   "realizedUsd": 34377,
+   "kind": "hub"
+  }
+ ],
+ "bundledLaunch": {
+  "flag": false,
+  "slotShare": 0.0353,
+  "buyers": 1,
+  "signers": 1,
+  "multiSignerBuyTxs": 0,
+  "equalSliceBuyers": false,
+  "evidenceTx": "2VnoWMk5jSjkZQQehHFF3pYa7eb56EwWQ657rArmazzZVJvaetwd7iQAELXSFwXhEG63wff8mvh5WXXrWGEX6b8",
+  "window": "launch slot (bonding curve)"
+ }
 }

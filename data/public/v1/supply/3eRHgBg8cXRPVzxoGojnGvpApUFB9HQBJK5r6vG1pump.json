@@ -415,8 +415,8 @@
   "funders": []
  },
  "chainCheck": {
-  "agreesWithLabel": true,
-  "reason": "the listed developer address matches the creator read from chain",
+  "agreesWithLabel": false,
+  "reason": "the listed developer matches the creator, but 79% of supply was bought in the launch slot: the developer sits inside a launch cluster or bundle, so a developer-only label understates the pattern",
   "labelCode": "D",
   "labelStatus": "probable",
   "signals": [
@@ -425,5 +425,17 @@
   "bundleShare": 0.9942,
   "outsidePoolShare": 0
  },
- "rulesVersion": "1.2"
+ "rulesVersion": "1.2",
+ "inCohort": true,
+ "funderClustersWithExchangesAndHubs": [],
+ "bundledLaunch": {
+  "flag": true,
+  "slotShare": 0.9942,
+  "buyers": 7,
+  "signers": 2,
+  "multiSignerBuyTxs": 2,
+  "equalSliceBuyers": false,
+  "evidenceTx": "PmyfmQHaDPMkxWLYZQf9uqYaymeGC9cVUKin84aqudxmqtYvpTHZt2HDXRFYoXuyD5vx4U88D5YgAPS9cHF9fkL",
+  "window": "pool-open slot"
+ }
 }

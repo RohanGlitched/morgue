@@ -459,8 +459,8 @@
   "funders": []
  },
  "chainCheck": {
-  "agreesWithLabel": true,
-  "reason": "the listed developer address matches the creator read from chain",
+  "agreesWithLabel": false,
+  "reason": "the listed developer matches the creator, but 5 top wallets first funded by one non-exchange address hold 93% of the top wallets' profit: the developer sits inside a launch cluster or bundle, so a developer-only label understates the pattern",
   "labelCode": "D",
   "labelStatus": "probable",
   "signals": [
@@ -469,5 +469,42 @@
   "bundleShare": 0.0051,
   "outsidePoolShare": 0
  },
- "rulesVersion": "1.2"
+ "rulesVersion": "1.2",
+ "inCohort": true,
+ "funderClustersWithExchangesAndHubs": [
+  {
+   "funder": "ABZmVWFrbBgCXDs5P15Hkdtk8VHW3Xwa8qxMJ6pyYcCF",
+   "wallets": [
+    "D1i5mGmPsR8yECDFeDkqz4AALQhDt4Eo5cmajjFXUVvs",
+    "rJj1EmZzUAQtD26chAjXkWKLpaB4xJfuEptHduTHMvi",
+    "6bi1C1PoYetSnikA79Y1dE7nPX611sjWusr6oZXPoi7e",
+    "iQa1h36JsXSJt2KPMV4D61LPas54ER2Jmswq2BRu8ME",
+    "8tZsjpnKz8cZsgvzfa6HQ5C9jwKWbpCoDSMPeycqcyxH"
+   ],
+   "size": 5,
+   "realizedUsd": 213201,
+   "kind": "other"
+  },
+  {
+   "funder": "HSrrRqXH7tk615jyWxGQXEXdPriZkfmRgduUTfBuCDPz",
+   "wallets": [
+    "FkmPZXL6dTahAMbS47FMAL6bh3RmN4PXZwSYEeoWSYCS",
+    "6bVT3oZbEJMZifNpm2fSNXg3jT35aqktb8JSQyX39u4d",
+    "43ac4T8z8RdjYLqz9SZjHg2P9AHrvuD29xkshbjGHgzp"
+   ],
+   "size": 3,
+   "realizedUsd": 16070,
+   "kind": "other"
+  }
+ ],
+ "bundledLaunch": {
+  "flag": false,
+  "slotShare": 0.0051,
+  "buyers": 1,
+  "signers": 1,
+  "multiSignerBuyTxs": 0,
+  "equalSliceBuyers": false,
+  "evidenceTx": "4iwRZuy7c5E7c3WSewzD2hqf9P8izBQ4kt2rdmr4miBPN7kN9L4uhBrgE9yY327xBsTjZ7dXnBJvRsk5HRXFLL8u",
+  "window": "launch slot (bonding curve)"
+ }
 }

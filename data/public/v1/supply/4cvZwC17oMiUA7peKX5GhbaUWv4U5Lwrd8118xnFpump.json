@@ -510,5 +510,34 @@
   "bundleShare": 0.7922,
   "outsidePoolShare": 0
  },
- "rulesVersion": "1.2"
+ "rulesVersion": "1.2",
+ "inCohort": true,
+ "funderClustersWithExchangesAndHubs": [
+  {
+   "funder": "7RfpN81B2oK513eQcgDVeQRWcVWkrUHMafViYhmxEZxQ",
+   "wallets": [
+    "9mSr5yheHviKqnB7s8BnJ8TLHWJt8fyY8EmzqgQKv15a",
+    "CN3NfnEoNwfpUayo2JW1TLNfWteCtnUZGKoa7WqcSCUG",
+    "6RZee6yKNqnnnRUPbvkHf8kWnMENFAgQPCfBgdJPpz7K",
+    "AiTHdnGQxpZAmE6H45v7pdsxHqVvUcZsLQZntpFa2g62",
+    "8VYFD86CTNb7jDN6vtTvdVR473ocLcBaF6yNjEbCaK2F",
+    "9H2CtEtfG12aToSfgVPmThZSjy3RA253MGTg9kinTm8X",
+    "GwBdAYh3SkXxVjw6YfgyFB8uwsQCp7QkdN3Ej3iHSAUJ",
+    "52TWcq4hDVAqfwbmxFmyhwsrd7v2k3gT83d4HecxkEF7"
+   ],
+   "size": 8,
+   "realizedUsd": 719158,
+   "kind": "other"
+  }
+ ],
+ "bundledLaunch": {
+  "flag": true,
+  "slotShare": 0.7922,
+  "buyers": 4,
+  "signers": 2,
+  "multiSignerBuyTxs": 2,
+  "equalSliceBuyers": false,
+  "evidenceTx": "3CCYUL9Jk49Wfd2t5V7b1RJA3nWesSdVY44Y6L1KBrs7LWRmLRmAmGLgAZoBKiL5s81pW6b3sWW4MzNaCFwSPSyL",
+  "window": "launch slot (bonding curve)"
+ }
 }

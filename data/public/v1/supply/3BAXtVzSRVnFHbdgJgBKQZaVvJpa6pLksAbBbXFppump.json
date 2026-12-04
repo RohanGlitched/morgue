@@ -391,38 +391,7 @@
   ],
   "note": "First inbound token movement for each top-profit wallet. 'transfer' means the tokens arrived from another wallet that signed, not from the curve or pool. It describes how the tokens arrived, not why."
  },
- "funderClusters": [
-  {
-   "funder": "5tzFkiKscXHK5ZXCGbXZxdw7gTjjD1mBwuoFbhUvuAi9",
-   "wallets": [
-    "DwzWg7EFJoei7RXYSbRymc87sVdLLJVSQAZBuD4kdZ7J",
-    "Dbih3PhLFnTCY4UBgpurRMKAg8TwVEHWsRkWw6fqvunu",
-    "8ooUtvLSYNZpVN1zGbDKiiUUXVyheQBWjDjjCRjZrvjw",
-    "iAahwdNspJ6U3NiDBDNN4QB4UzYUo8AypBEfwiKT5Ls"
-   ],
-   "size": 4,
-   "realizedUsd": 9107,
-   "txs": [
-    "2Sdd872V3UCwC5Ws8HL8vyt31RUJRGpWHBz9SpkQHt6HFaAbpJDJ4d9Lv6176iCWzSK6U2hYh9Sj91Z7tRLifwaF",
-    "4GzZETALBVp7YrokgdocDUxEHtbH7cNfydhBXnrzsYdq27gktt6R84PQM5xCHuTEXQVPta79wY9Sq525b4iVNomi",
-    "3HoipBHJD6oMQxUZHP4JsdBnqfjF3LT8RahQs1ztKc6hkChGDQrxdMTQgSj6YPHMUzL1viDbBbKgfHUmM6qsaUS4",
-    "4ns1iqWwNs2tbrFNKDn16Jw3PsReZ2kxPEr3pyMJSLB9fbNM1etdymD6y434dBB5Juy7WkXBJdEUrq5ohcPQxCXd"
-   ]
-  },
-  {
-   "funder": "iGdFcQoyR2MwbXMHQskhmNsqddZ6rinsipHc4TNSdwu",
-   "wallets": [
-    "ExuGaE5u1CnAaUavafRsGFvnuqHHxPQeekpeBLGwRVT8",
-    "8k9XyLKdWTzC5cJM8bKLwEiLDfzP5R77DjGcRn1aigc9"
-   ],
-   "size": 2,
-   "realizedUsd": 12737,
-   "txs": [
-    "5bpQzhPy7M12e1tF6npDTNdT2YugMi54KrmgmwXUngHRrpabsNchqiDvTPUZaJtJo8ajmHzDW8q6kfDN8XPojz95",
-    "2sNyZ7J94LeZsNGaVm8f1d1d3vUJJaVc75nGWP5Uhwza2mYj5ukqvMXjdGknX2qTJwkXQkVsT6Jg8TMQGNNY3PDM"
-   ]
-  }
- ],
+ "funderClusters": [],
  "sameTransactionAcquisitions": [],
  "botFlags": {
   "recurringWallets": 0,
@@ -437,8 +406,8 @@
   "bundleSharePoolOpen": 0.0011,
   "outsidePoolShareOfTopProfit": 0.0481,
   "outsidePoolShareOfWallets": 0.125,
-  "largestFunderCluster": 4,
-  "largestFunderClusterProfitUsd": 9107,
+  "largestFunderCluster": 0,
+  "largestFunderClusterProfitUsd": 0,
   "developerCheck": "mismatch",
   "recurringShareOfTopProfit": 0,
   "largestFunderClusterNonHub": 0,
@@ -472,5 +441,40 @@
   "bundleShare": 0.0011,
   "outsidePoolShare": 0.0481
  },
- "rulesVersion": "1.2"
+ "rulesVersion": "1.2",
+ "inCohort": true,
+ "funderClustersWithExchangesAndHubs": [
+  {
+   "funder": "5tzFkiKscXHK5ZXCGbXZxdw7gTjjD1mBwuoFbhUvuAi9",
+   "wallets": [
+    "DwzWg7EFJoei7RXYSbRymc87sVdLLJVSQAZBuD4kdZ7J",
+    "Dbih3PhLFnTCY4UBgpurRMKAg8TwVEHWsRkWw6fqvunu",
+    "8ooUtvLSYNZpVN1zGbDKiiUUXVyheQBWjDjjCRjZrvjw",
+    "iAahwdNspJ6U3NiDBDNN4QB4UzYUo8AypBEfwiKT5Ls"
+   ],
+   "size": 4,
+   "realizedUsd": 9107,
+   "kind": "exchange"
+  },
+  {
+   "funder": "iGdFcQoyR2MwbXMHQskhmNsqddZ6rinsipHc4TNSdwu",
+   "wallets": [
+    "ExuGaE5u1CnAaUavafRsGFvnuqHHxPQeekpeBLGwRVT8",
+    "8k9XyLKdWTzC5cJM8bKLwEiLDfzP5R77DjGcRn1aigc9"
+   ],
+   "size": 2,
+   "realizedUsd": 12737,
+   "kind": "exchange"
+  }
+ ],
+ "bundledLaunch": {
+  "flag": false,
+  "slotShare": 0.0011,
+  "buyers": 7,
+  "signers": 1,
+  "multiSignerBuyTxs": 0,
+  "equalSliceBuyers": true,
+  "evidenceTx": "atuoDMGoTx1DgbJwCkaBsJhK4BGcEBEbSxeU6bSMU1Sv99PPpqXF6wzHF93rgxei4GGQyzvg4RnkxRbtdb6Fdy9",
+  "window": "pool-open slot"
+ }
 }

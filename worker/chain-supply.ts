@@ -587,12 +587,45 @@ const HUB_MIN_TOKENS = 3;
 const CASES_DIR = path.join(ROOT, "data/public/v1/cases");
 
 function loadRows(): any[] {
+  const inCohort = cohortMints();
+  const nos = caseNos();
   const files = readdirSync(OUT).filter((f) => f.endsWith(".json") && f !== "index.json");
   const rows: any[] = [];
-  for (const f of files) { try { rows.push(JSON.parse(readFileSync(path.join(OUT, f), "utf8"))); } catch { /* skip */ } }
+  for (const f of files) {
+    try {
+      const r = JSON.parse(readFileSync(path.join(OUT, f), "utf8"));
+      r.inCohort = inCohort.has(r.mint);
+      if (nos[r.mint]) r.caseNo = nos[r.mint];
+      rows.push(r);
+    } catch { /* skip */ }
+  }
   return rows;
 }
-const cohortSize = () => readdirSync(CASES_DIR).filter((f) => f.endsWith(".json")).length;
+const cohortMints = (): Set<string> => new Set<string>((JSON.parse(readFileSync(path.join(ROOT, "data/public/v1/index.json"), "utf8")).cases as any[]).map((c) => c.mint));
+const cohortSize = () => cohortMints().size;
+const caseNos = (): Record<string, string> => { try { const j = JSON.parse(readFileSync(path.join(ROOT, "data/public/v1/caseno.json"), "utf8")); return j.byMint ?? {}; } catch { return {}; } };
+
+/** Launch-bundle signal from the creation or pool-open slot: share, multi-signer buy transactions, equal-slice buyers. */
+function bundledLaunch(r: any): any {
+  const win = [r.creation, r.poolOpen].filter((w) => w?.readable && w.sameSlot?.list);
+  if (!win.length) return { flag: null, reason: "launch-slot buyers unreadable", slotShare: null, signers: null, evidenceTx: null };
+  const w = win.sort((a, b) => b.sameSlot.share - a.sameSlot.share)[0];
+  const list: any[] = w.sameSlot.list;
+  const skip = r.creation?.tx;
+  let maxSigners = 1, evidenceTx: string | null = list[0]?.tx ?? null;
+  const multi: string[] = [];
+  for (const b of list) {
+    const tx = mem.get(`tx|${b.tx}|${r.mint}`) as CTx | null | undefined;
+    if (!tx || b.tx === skip) continue;
+    if (tx.signers.length >= 2) { multi.push(b.tx); if (tx.signers.length > maxSigners) { maxSigners = tx.signers.length; evidenceTx = b.tx; } }
+  }
+  const toks = list.map((b) => b.tokens).sort((a, b) => a - b);
+  const med = toks[Math.floor(toks.length / 2)] || 0;
+  const equal = list.length >= 3 && med > 0 && list.filter((b) => Math.abs(b.tokens - med) / med <= 0.2).length >= 3;
+  const share = w.sameSlot.share as number;
+  const flag = share >= 0.5 || (share >= 0.2 && (multi.length > 0 || equal));
+  return { flag, slotShare: share, buyers: w.sameSlot.buyers, signers: maxSigners, multiSignerBuyTxs: [...new Set(multi)].length, equalSliceBuyers: equal, evidenceTx, window: w === r.creation ? "launch slot (bonding curve)" : "pool-open slot" };
+}
 
 function chainCheck(r: any, label: { code: string; status: string } | null): any {
   const sm = r.summary ?? {};
@@ -620,16 +653,18 @@ function chainCheck(r: any, label: { code: string; status: string } | null): any
       : readable >= 2 ? { agreesWithLabel: false, reason: "label is pre-held supply, but no launch-slot bundle, outside-pool transfer or non-exchange funder cluster was found among the readable top wallets", ...base }
         : { agreesWithLabel: null, reason: "label is pre-held supply; too little of the supply path is readable to check it", ...base };
   }
+  const strong = (sm.bundleShareCreation ?? 0) >= 0.5 || (sm.bundleShareGraduation ?? 0) >= 0.5 || (nonHub[0] && nonHub[0].size >= 3 && clusterShare >= 0.5);
   if (code === "D") {
     const dc = r.developerCheck?.status;
     if (dc === "mismatch") return { agreesWithLabel: false, reason: "the developer address listed by Coingecko is not the creator read from chain", ...base };
-    if (dc === "match") return { agreesWithLabel: true, reason: "the listed developer address matches the creator read from chain", ...base };
+    if (dc === "match" && strong) return { agreesWithLabel: false, reason: `the listed developer matches the creator, but ${flags.join("; ")}: the developer sits inside a launch cluster or bundle, so a developer-only label understates the pattern`, ...base };
+    if (dc === "match") return { agreesWithLabel: true, reason: "the listed developer address matches the creator read from chain, and no launch bundle or non-exchange funder cluster was found", ...base };
     return { agreesWithLabel: null, reason: "developer address could not be checked against chain", ...base };
   }
   if (code === "W1" || code === "W2") {
-    return prePositioned
-      ? { agreesWithLabel: null, reason: `label concerns liquidity removal, which this pass does not read; supply was concentrated at launch (${flags[0]}), so the label may be incomplete`, ...base }
-      : { agreesWithLabel: null, reason: "label concerns liquidity removal, which this pass does not read; supply path shows no launch concentration", ...base };
+    return strong
+      ? { agreesWithLabel: false, reason: `label is liquidity removal, but ${flags.join("; ")}: supply was concentrated at launch, so the removal is not the whole pattern (the removal itself is not read by this pass)`, ...base }
+      : { agreesWithLabel: null, reason: "label concerns liquidity removal, which this pass does not read; no launch concentration found", ...base };
   }
   // S, F, E: patterns that assume supply was acquired broadly or early by many
   return prePositioned
@@ -662,6 +697,7 @@ function finalize(): { rows: any[]; aggregate: any; hubs: any[] } {
   let totalCovProfit = 0;
   for (const r of rows) {
     if (!r.topWallets) continue;
+    if (!r.inCohort) { writeFileSync(path.join(OUT, `${r.mint}.json`), JSON.stringify(r, null, 1)); continue; } // audit controls and revived tokens: kept, not counted
     const cf = path.join(CASES_DIR, `${r.mint}.json`);
     const c = existsSync(cf) ? JSON.parse(readFileSync(cf, "utf8")) : null;
     // funder flags
@@ -675,11 +711,17 @@ function finalize(): { rows: any[]; aggregate: any; hubs: any[] } {
     }
     const by = new Map<string, any[]>();
     for (const w of r.topWallets) if (w.funder?.status === "traced" && !w.funder.hub) by.set(w.funder.address, [...(by.get(w.funder.address) ?? []), w]);
+    const allBy = new Map<string, any[]>();
+    for (const w of r.topWallets) if (w.funder?.status === "traced") allBy.set(w.funder.address, [...(allBy.get(w.funder.address) ?? []), w]);
+    r.funderClustersWithExchangesAndHubs = [...allBy.entries()].filter(([, l]) => l.length >= 2).map(([f, l]) => ({ funder: f, wallets: l.map((w) => w.address), size: l.length, realizedUsd: l.reduce((a, w) => a + w.realizedUsd, 0), kind: KNOWN_EXCHANGE_FUNDERS[f] ? "exchange" : hubSet.has(f) ? "hub" : "other" })).sort((a, b) => b.size - a.size);
     r.funderClustersNonHub = [...by.entries()].filter(([, l]) => l.length >= 2).map(([f, l]) => ({
       funder: f, wallets: l.map((w) => w.address), size: l.length, realizedUsd: l.reduce((a, w) => a + w.realizedUsd, 0), txs: [...new Set(l.map((w) => w.funder.tx))],
     })).sort((a, b) => b.size - a.size);
     r.funderClustersExcluded = { rule: `exchange hot wallets (known list) and any funder seen across ${HUB_MIN_TOKENS} or more tokens in this dataset`, funders: [...new Set(r.topWallets.filter((w: any) => w.funder?.hub).map((w: any) => `${w.funder.label ?? "hub"}:${w.funder.address}`))] };
     const topReal = r.topWallets.reduce((a: number, w: any) => a + w.realizedUsd, 0) || 1;
+    r.funderClusters = r.funderClustersNonHub; // exchanges and hubs are excluded everywhere; the unfiltered list is funderClustersWithExchangesAndHubs
+    r.summary.largestFunderCluster = r.funderClustersNonHub[0]?.size ?? 0;
+    r.summary.largestFunderClusterProfitUsd = r.funderClustersNonHub[0]?.realizedUsd ?? 0;
     r.summary.largestFunderClusterNonHub = r.funderClustersNonHub[0]?.size ?? 0;
     r.summary.largestFunderClusterNonHubProfitUsd = r.funderClustersNonHub[0]?.realizedUsd ?? 0;
     r.summary.largestFunderClusterNonHubProfitShare = r4((r.funderClustersNonHub[0]?.realizedUsd ?? 0) / topReal);
@@ -689,6 +731,7 @@ function finalize(): { rows: any[]; aggregate: any; hubs: any[] } {
       w.acquiredInLaunchSlot = launch.has(w.address);
       w.acquiredOutsidePool = w.firstInbound?.kind === "transfer";
     }
+    r.bundledLaunch = bundledLaunch(r);
     const flagged = r.topWallets.filter((w: any) => w.acquiredInLaunchSlot || w.acquiredOutsidePool);
     const fp = flagged.reduce((a: number, w: any) => a + w.realizedUsd, 0);
     r.summary.launchSlotOrTransferShareOfTopWalletProfit = r4(fp / topReal);
@@ -707,14 +750,17 @@ function finalize(): { rows: any[]; aggregate: any; hubs: any[] } {
     shareOfCoveredTopWalletsProfit: pairsK.length ? r4(sum(pairsK, 0) / sum(pairsK, 1)) : null,
     ci95BootstrapCoveredWallets: bootstrap(pairsK),
     bootstrap: "2,000 resamples of cases, ratio of sums",
-    coverage: { tokens: rows.length, ofCohort: cohortSize(), top50ProfitCoveredUsd: Math.round(totalCovProfit) },
+    version: `chain-agg-v1-n${pairs.length}`,
+    coverage: { tokens: rows.filter((r) => r.inCohort).length, ofCohort: cohortSize(), top50ProfitCoveredUsd: Math.round(totalCovProfit) },
   };
   return { rows, aggregate, hubs: [...hubSet.entries()].map(([a, n]) => ({ funder: a, tokens: n, label: KNOWN_EXCHANGE_FUNDERS[a] ?? null })).sort((a, b) => b.tokens - a.tokens).slice(0, 40) };
 }
 
 // ---------------------------------------------------------------- index
 function buildIndex() {
-  const { rows, aggregate, hubs } = finalize();
+  const fin = finalize();
+  const { aggregate, hubs } = fin;
+  const rows = fin.rows.filter((r) => r.inCohort);
   const by = (k: string) => rows.reduce((m: any, r) => { const v = k.split(".").reduce((o: any, p) => o?.[p], r) ?? "none"; m[v] = (m[v] ?? 0) + 1; return m; }, {});
   const num = (f: (r: any) => number | null | undefined) => rows.map(f).filter((x): x is number => typeof x === "number");
   const med = (a: number[]) => (a.length ? [...a].sort((x, y) => x - y)[Math.floor(a.length / 2)] : null);
@@ -748,6 +794,7 @@ function buildIndex() {
     },
     chainCheck: { agrees: cc(true), disagrees: cc(false), notChecked: cc(null), note: "see chainCheck in each file; disagreement means the chain read points to launch-slot concentration, outside-pool transfer or a non-exchange funder cluster where the label assumes broad buying" },
     launchSlotOrTransferProfit: aggregate,
+    bundledLaunch: { flagged: rows.filter((r) => r.bundledLaunch?.flag === true).length, readable: rows.filter((r) => r.bundledLaunch?.flag != null).length, multiSigner: rows.filter((r) => (r.bundledLaunch?.multiSignerBuyTxs ?? 0) > 0).length, equalSlice: rows.filter((r) => r.bundledLaunch?.equalSliceBuyers).length },
     bundles: {
       creationSameSlotShareMedian: med(num((r) => r.summary?.bundleShareCreation)), tokensWithCreationBundleOver20pct: rows.filter((r) => (r.summary?.bundleShareCreation ?? 0) >= 0.2).length,
       tokensWithCreationBundleOver50pct: rows.filter((r) => (r.summary?.bundleShareCreation ?? 0) >= 0.5).length,
@@ -762,7 +809,7 @@ function buildIndex() {
       note: "exchange hot wallets and funders seen in 3+ tokens are excluded (see sharedFunders); counts below are after that filter",
       tokensWithCluster: rows.filter((r) => (r.summary?.largestFunderClusterNonHub ?? 0) >= 2).length,
       tokensWithClusterOf3Plus: rows.filter((r) => (r.summary?.largestFunderClusterNonHub ?? 0) >= 3).length,
-      beforeFilter: { tokensWithCluster: rows.filter((r) => (r.summary?.largestFunderCluster ?? 0) >= 2).length, tokensWithClusterOf3Plus: rows.filter((r) => (r.summary?.largestFunderCluster ?? 0) >= 3).length },
+      beforeFilter: { tokensWithCluster: rows.filter((r) => (r.funderClustersWithExchangesAndHubs?.[0]?.size ?? 0) >= 2).length, tokensWithClusterOf3Plus: rows.filter((r) => (r.funderClustersWithExchangesAndHubs?.[0]?.size ?? 0) >= 3).length },
     },
     sharedFunders: hubs,
     exchangeFunderList: { entries: KNOWN_EXCHANGE_FUNDERS, source: "Solscan public account labels (as read on 4 Dec 2026); the data-driven hub rule (3+ tokens) catches the rest" },

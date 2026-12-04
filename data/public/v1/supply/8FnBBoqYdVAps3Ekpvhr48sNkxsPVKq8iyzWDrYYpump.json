@@ -380,25 +380,7 @@
   ],
   "note": "First inbound token movement for each top-profit wallet. 'transfer' means the tokens arrived from another wallet that signed, not from the curve or pool. It describes how the tokens arrived, not why."
  },
- "funderClusters": [
-  {
-   "funder": "5tzFkiKscXHK5ZXCGbXZxdw7gTjjD1mBwuoFbhUvuAi9",
-   "wallets": [
-    "Gx7UpmaMQ41NvU6DRKAUV8tUsocvcXxCNcQvGRzeiqBc",
-    "6gsYUjVJvY5ZHqEQVDvGPMX9619DaF93MfwM9rQLV9ey",
-    "4XWgzwZU3Bw6svBrDnRPTxiyEKmckEdHo9tfPppwAvKQ",
-    "5CqGGEj8gfau2eHaRpBtKgXWnrgD8vDLa6Ke2zZKzH56"
-   ],
-   "size": 4,
-   "realizedUsd": 42859,
-   "txs": [
-    "4UVvNkwyLmuvPbx9AiC3QAJuGbgpei7WzFZuHLsBPNccapND1qgkZwGa8uZnnDBzAwP1GSix5G1Cpi6V54RPMQ7v",
-    "4EjG9dpU32eV1KWpjzdcWBPaFhn1p4UgYFZaJnXdRw5nXiFcGYRQ9PuMussfdcpnk2gy9q4kKUraZTM2FQUGXrDt",
-    "4EjG9dpU32eV1KWpjzdcWBPaFhn1p4UgYFZaJnXdRw5nXiFcGYRQ9PuMussfdcpnk2gy9q4kKUraZTM2FQUGXrDt",
-    "4UVvNkwyLmuvPbx9AiC3QAJuGbgpei7WzFZuHLsBPNccapND1qgkZwGa8uZnnDBzAwP1GSix5G1Cpi6V54RPMQ7v"
-   ]
-  }
- ],
+ "funderClusters": [],
  "sameTransactionAcquisitions": [],
  "botFlags": {
   "recurringWallets": 3,
@@ -413,8 +395,8 @@
   "bundleSharePoolOpen": 0.004,
   "outsidePoolShareOfTopProfit": 0.8264,
   "outsidePoolShareOfWallets": 0.5714,
-  "largestFunderCluster": 4,
-  "largestFunderClusterProfitUsd": 42859,
+  "largestFunderCluster": 0,
+  "largestFunderClusterProfitUsd": 0,
   "developerCheck": "match",
   "recurringShareOfTopProfit": 0.1645,
   "largestFunderClusterNonHub": 0,
@@ -440,8 +422,8 @@
   ]
  },
  "chainCheck": {
-  "agreesWithLabel": null,
-  "reason": "label concerns liquidity removal, which this pass does not read; supply was concentrated at launch (73% of supply was bought in the launch slot), so the label may be incomplete",
+  "agreesWithLabel": false,
+  "reason": "label is liquidity removal, but 73% of supply was bought in the launch slot; 83% of the top wallets' profit sits with wallets that first received tokens by transfer: supply was concentrated at launch, so the removal is not the whole pattern (the removal itself is not read by this pass)",
   "labelCode": "W1",
   "labelStatus": "probable",
   "signals": [
@@ -451,5 +433,30 @@
   "bundleShare": 0.7335,
   "outsidePoolShare": 0.8264
  },
- "rulesVersion": "1.2"
+ "rulesVersion": "1.2",
+ "inCohort": true,
+ "funderClustersWithExchangesAndHubs": [
+  {
+   "funder": "5tzFkiKscXHK5ZXCGbXZxdw7gTjjD1mBwuoFbhUvuAi9",
+   "wallets": [
+    "Gx7UpmaMQ41NvU6DRKAUV8tUsocvcXxCNcQvGRzeiqBc",
+    "6gsYUjVJvY5ZHqEQVDvGPMX9619DaF93MfwM9rQLV9ey",
+    "4XWgzwZU3Bw6svBrDnRPTxiyEKmckEdHo9tfPppwAvKQ",
+    "5CqGGEj8gfau2eHaRpBtKgXWnrgD8vDLa6Ke2zZKzH56"
+   ],
+   "size": 4,
+   "realizedUsd": 42859,
+   "kind": "exchange"
+  }
+ ],
+ "bundledLaunch": {
+  "flag": true,
+  "slotShare": 0.7335,
+  "buyers": 5,
+  "signers": 1,
+  "multiSignerBuyTxs": 0,
+  "equalSliceBuyers": false,
+  "evidenceTx": "2jbvy9LLT5ENn4vwCQKRtd9Pt5U3NwrJPqJkCkHmNbPjL3MVQhXFJ694UQeAxMuCyToJhNcDJkZhHUVj1RBDTZoD",
+  "window": "launch slot (bonding curve)"
+ }
 }

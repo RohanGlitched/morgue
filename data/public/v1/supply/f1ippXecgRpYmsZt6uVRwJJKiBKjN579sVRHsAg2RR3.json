@@ -277,7 +277,7 @@
     "sol": 0.1658,
     "t": 1789785812,
     "hub": "hub",
-    "tokensSeenIn": 7
+    "tokensSeenIn": 8
    },
    "acquiredInLaunchSlot": false,
    "acquiredOutsidePool": false
@@ -335,12 +335,24 @@
  },
  "chainCheck": {
   "agreesWithLabel": true,
-  "reason": "the listed developer address matches the creator read from chain",
+  "reason": "the listed developer address matches the creator read from chain, and no launch bundle or non-exchange funder cluster was found",
   "labelCode": "D",
   "labelStatus": "probable",
   "signals": [],
   "bundleShare": 0.0027,
   "outsidePoolShare": 0
  },
- "rulesVersion": "1.2"
+ "rulesVersion": "1.2",
+ "inCohort": true,
+ "funderClustersWithExchangesAndHubs": [],
+ "bundledLaunch": {
+  "flag": false,
+  "slotShare": 0.0027,
+  "buyers": 6,
+  "signers": 1,
+  "multiSignerBuyTxs": 0,
+  "equalSliceBuyers": true,
+  "evidenceTx": "3zk1nyWtjeBTqZjj85Q7gcmUSeeXLcsQwVHiAfZRQXS45fFVL1iCQxg4ykLjtcuT566zGtr6j3d4eX6wKky4RaSD",
+  "window": "pool-open slot"
+ }
 }

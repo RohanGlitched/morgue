@@ -433,12 +433,24 @@
  },
  "chainCheck": {
   "agreesWithLabel": true,
-  "reason": "the listed developer address matches the creator read from chain",
+  "reason": "the listed developer address matches the creator read from chain, and no launch bundle or non-exchange funder cluster was found",
   "labelCode": "D",
   "labelStatus": "probable",
   "signals": [],
   "bundleShare": 0.0009,
   "outsidePoolShare": 0
  },
- "rulesVersion": "1.2"
+ "rulesVersion": "1.2",
+ "inCohort": true,
+ "funderClustersWithExchangesAndHubs": [],
+ "bundledLaunch": {
+  "flag": false,
+  "slotShare": 0.0009,
+  "buyers": 12,
+  "signers": 1,
+  "multiSignerBuyTxs": 0,
+  "equalSliceBuyers": true,
+  "evidenceTx": "N8EqLJbBF9axsY7TuBaGLWwm7GWkuePdy3P7AvKg3LDzb9oTFw4TZYkocbwnBcEk9xaiJLQekzyW1iQHS6b4wBz",
+  "window": "pool-open slot"
+ }
 }

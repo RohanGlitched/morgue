@@ -262,21 +262,7 @@
   "sources": [],
   "note": "First inbound token movement for each top-profit wallet. 'transfer' means the tokens arrived from another wallet that signed, not from the curve or pool. It describes how the tokens arrived, not why."
  },
- "funderClusters": [
-  {
-   "funder": "iGdFcQoyR2MwbXMHQskhmNsqddZ6rinsipHc4TNSdwu",
-   "wallets": [
-    "iVUSxryz7ukZEwajYF3mk2yu7vPkKu93RbPSuz8kyT8",
-    "GfBJQyXgZU6wnjth6hE1byXVaaBsgrS27i7DC5hrxAA"
-   ],
-   "size": 2,
-   "realizedUsd": 99740,
-   "txs": [
-    "2Mg4wiTwMd2NNYyBrbMbpBzgjNNv8A5zWmpAvo4Xgu5HuNNsd8NtvTWECnSUjiCfFotq6r4wnW5hwTUgbRkvQ5p4",
-    "2LFWzgW1C431HMZqeccskFvvFqi612JnPhjDQVQ7MNLMe7DN1hvVw58JT8JFpE6i1qcFCDQtoUQS8N4DQEXjSXkJ"
-   ]
-  }
- ],
+ "funderClusters": [],
  "sameTransactionAcquisitions": [],
  "botFlags": {
   "recurringWallets": 0,
@@ -291,8 +277,8 @@
   "bundleSharePoolOpen": 0.0015,
   "outsidePoolShareOfTopProfit": 0,
   "outsidePoolShareOfWallets": 0,
-  "largestFunderCluster": 2,
-  "largestFunderClusterProfitUsd": 99740,
+  "largestFunderCluster": 0,
+  "largestFunderClusterProfitUsd": 0,
   "developerCheck": "mismatch",
   "recurringShareOfTopProfit": 0,
   "largestFunderClusterNonHub": 0,
@@ -325,5 +311,28 @@
   "bundleShare": 0.0036,
   "outsidePoolShare": 0
  },
- "rulesVersion": "1.2"
+ "rulesVersion": "1.2",
+ "inCohort": true,
+ "funderClustersWithExchangesAndHubs": [
+  {
+   "funder": "iGdFcQoyR2MwbXMHQskhmNsqddZ6rinsipHc4TNSdwu",
+   "wallets": [
+    "iVUSxryz7ukZEwajYF3mk2yu7vPkKu93RbPSuz8kyT8",
+    "GfBJQyXgZU6wnjth6hE1byXVaaBsgrS27i7DC5hrxAA"
+   ],
+   "size": 2,
+   "realizedUsd": 99740,
+   "kind": "exchange"
+  }
+ ],
+ "bundledLaunch": {
+  "flag": false,
+  "slotShare": 0.0036,
+  "buyers": 2,
+  "signers": 2,
+  "multiSignerBuyTxs": 2,
+  "equalSliceBuyers": false,
+  "evidenceTx": "E53m1WypM99rnwPKNjB8b8YcTVQUucUPe4EhosjVvghJfHxZcM4fXWNzAcdM6adozhoYHU56nm2323BnzZeEhi8",
+  "window": "launch slot (bonding curve)"
+ }
 }

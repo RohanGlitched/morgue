@@ -220,7 +220,7 @@
     "sol": 4.0489,
     "t": 1783330591,
     "hub": "hub",
-    "tokensSeenIn": 7
+    "tokensSeenIn": 8
    },
    "acquiredInLaunchSlot": false,
    "acquiredOutsidePool": false
@@ -291,5 +291,17 @@
   "bundleShare": 0,
   "outsidePoolShare": 0.8545
  },
- "rulesVersion": "1.2"
+ "rulesVersion": "1.2",
+ "inCohort": true,
+ "funderClustersWithExchangesAndHubs": [],
+ "bundledLaunch": {
+  "flag": false,
+  "slotShare": 0,
+  "buyers": 0,
+  "signers": 1,
+  "multiSignerBuyTxs": 0,
+  "equalSliceBuyers": false,
+  "evidenceTx": null,
+  "window": "launch slot (bonding curve)"
+ }
 }

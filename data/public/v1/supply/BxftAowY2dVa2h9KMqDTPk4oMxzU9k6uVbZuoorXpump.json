@@ -287,23 +287,7 @@
   "sources": [],
   "note": "First inbound token movement for each top-profit wallet. 'transfer' means the tokens arrived from another wallet that signed, not from the curve or pool. It describes how the tokens arrived, not why."
  },
- "funderClusters": [
-  {
-   "funder": "5tzFkiKscXHK5ZXCGbXZxdw7gTjjD1mBwuoFbhUvuAi9",
-   "wallets": [
-    "D6C9NpwQ2LnmcKozivKWJeBw4ApaSzqbwyhD7vVcfB97",
-    "7cZB6AWpi53hLpyL8UsZaqEPTT12tbx5mmdnByoDRHek",
-    "6qKjKC24z4PRJPo6TGXFqSRwrE4G6nQ5f7MSoPcToJdz"
-   ],
-   "size": 3,
-   "realizedUsd": 48775,
-   "txs": [
-    "2T25wCWFnXeXhAMLNvY4eKuV72jXqxLk2uB9JVr1upqdXFSqGX7MP6nH4nCFKZnFcmWgDLPMpQ1LhSoMwnTV5aVm",
-    "2T25wCWFnXeXhAMLNvY4eKuV72jXqxLk2uB9JVr1upqdXFSqGX7MP6nH4nCFKZnFcmWgDLPMpQ1LhSoMwnTV5aVm",
-    "4TKZdcty1ShhtNdCqiCgS7fHmsqyjeTksWFwZqzGsLpd3eiuxjWziJThwZWN2wj4ni2moeVr6PvkD7MVXS5gLDYf"
-   ]
-  }
- ],
+ "funderClusters": [],
  "sameTransactionAcquisitions": [],
  "botFlags": {
   "recurringWallets": 1,
@@ -318,8 +302,8 @@
   "bundleSharePoolOpen": 0.0002,
   "outsidePoolShareOfTopProfit": 0,
   "outsidePoolShareOfWallets": 0,
-  "largestFunderCluster": 3,
-  "largestFunderClusterProfitUsd": 48775,
+  "largestFunderCluster": 0,
+  "largestFunderClusterProfitUsd": 0,
   "developerCheck": "unreadable",
   "recurringShareOfTopProfit": 0.2069,
   "largestFunderClusterNonHub": 0,
@@ -353,5 +337,29 @@
   "bundleShare": 0.0002,
   "outsidePoolShare": 0
  },
- "rulesVersion": "1.2"
+ "rulesVersion": "1.2",
+ "inCohort": true,
+ "funderClustersWithExchangesAndHubs": [
+  {
+   "funder": "5tzFkiKscXHK5ZXCGbXZxdw7gTjjD1mBwuoFbhUvuAi9",
+   "wallets": [
+    "D6C9NpwQ2LnmcKozivKWJeBw4ApaSzqbwyhD7vVcfB97",
+    "7cZB6AWpi53hLpyL8UsZaqEPTT12tbx5mmdnByoDRHek",
+    "6qKjKC24z4PRJPo6TGXFqSRwrE4G6nQ5f7MSoPcToJdz"
+   ],
+   "size": 3,
+   "realizedUsd": 48775,
+   "kind": "exchange"
+  }
+ ],
+ "bundledLaunch": {
+  "flag": false,
+  "slotShare": 0.0002,
+  "buyers": 1,
+  "signers": 1,
+  "multiSignerBuyTxs": 0,
+  "equalSliceBuyers": false,
+  "evidenceTx": "4cXXACbEUkTuQZLYDM9uDn1wSFYh7yTYsfepNZZLVz4oVadaTbMn1qbfEJ2hv1e93BxuqQjCqrLkVwhsxdeUWC3i",
+  "window": "pool-open slot"
+ }
 }

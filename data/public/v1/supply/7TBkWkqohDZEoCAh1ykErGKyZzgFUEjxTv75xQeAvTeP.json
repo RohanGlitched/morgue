@@ -260,5 +260,17 @@
   "bundleShare": 0.0001,
   "outsidePoolShare": 0
  },
- "rulesVersion": "1.2"
+ "rulesVersion": "1.2",
+ "inCohort": true,
+ "funderClustersWithExchangesAndHubs": [],
+ "bundledLaunch": {
+  "flag": false,
+  "slotShare": 0.0001,
+  "buyers": 1,
+  "signers": 1,
+  "multiSignerBuyTxs": 0,
+  "equalSliceBuyers": false,
+  "evidenceTx": "5bhMGZz1r3GwAmUXgEcSX6uUmMYW85r3Rrm1LZ2SDcFLbg7nPkgaXLynom179pE29MUmrHAQTLR2y6XAmruNEoBw",
+  "window": "pool-open slot"
+ }
 }

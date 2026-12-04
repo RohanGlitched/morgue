@@ -273,7 +273,7 @@
     "sol": 0.986,
     "t": 1792547647,
     "hub": "hub",
-    "tokensSeenIn": 6
+    "tokensSeenIn": 7
    },
    "acquiredInLaunchSlot": false,
    "acquiredOutsidePool": true
@@ -419,25 +419,7 @@
   ],
   "note": "First inbound token movement for each top-profit wallet. 'transfer' means the tokens arrived from another wallet that signed, not from the curve or pool. It describes how the tokens arrived, not why."
  },
- "funderClusters": [
-  {
-   "funder": "5tzFkiKscXHK5ZXCGbXZxdw7gTjjD1mBwuoFbhUvuAi9",
-   "wallets": [
-    "ogN8xKZ6v2zNn2Xufti2ZRbWvQAwf3QC34kbkamNeG3",
-    "4kj6Yq9NfvSHmBoSekbAvvBwRwtzmspNSx6HuzPCF2BP",
-    "8MpiiekLb5pwK5rEmiUNM2xAirREUN51SLDxGMTugu6g",
-    "HsZeUBgrYufEcA17JkgMXwfa7gRSgEiMp3X8VSDPyidp"
-   ],
-   "size": 4,
-   "realizedUsd": 36957,
-   "txs": [
-    "3xZHeLABsskC6CmTN5Q9WTpVNnYApfj1JuAUV3NayWBjTagXKFh2rwXDfePgAPkyHhacbjLqAnQgp1tKR7Yqxgzr",
-    "3dEehU7qKtQZ51GSvw5mekbui4KmMus496GzmjKvVCS87rWDkYDD1X6DcsxiSRbgDKUCDHYtFJUFktBDTUtmkx21",
-    "VvC7fqDQAEubznfbtTzgnELe1ePj1DgWfohkjS6TvUWKs627XyAv5VcMAZafEaF2A45RQpSW6fWpx3ZRrrenaYZ",
-    "ZpSUBu3z26A6fpjku1ScEF8oand3dXLhJBBdWLHKRpRdiRS79mkw59j9TJjyEWxPjmUvHGA6L2EWmF3EvaXknHM"
-   ]
-  }
- ],
+ "funderClusters": [],
  "sameTransactionAcquisitions": [],
  "botFlags": {
   "recurringWallets": 0,
@@ -452,8 +434,8 @@
   "bundleSharePoolOpen": 0.003,
   "outsidePoolShareOfTopProfit": 0.6278,
   "outsidePoolShareOfWallets": 0.5,
-  "largestFunderCluster": 4,
-  "largestFunderClusterProfitUsd": 36957,
+  "largestFunderCluster": 0,
+  "largestFunderClusterProfitUsd": 0,
   "developerCheck": "match",
   "recurringShareOfTopProfit": 0,
   "largestFunderClusterNonHub": 0,
@@ -490,5 +472,30 @@
   "bundleShare": 0.7621,
   "outsidePoolShare": 0.6278
  },
- "rulesVersion": "1.2"
+ "rulesVersion": "1.2",
+ "inCohort": true,
+ "funderClustersWithExchangesAndHubs": [
+  {
+   "funder": "5tzFkiKscXHK5ZXCGbXZxdw7gTjjD1mBwuoFbhUvuAi9",
+   "wallets": [
+    "ogN8xKZ6v2zNn2Xufti2ZRbWvQAwf3QC34kbkamNeG3",
+    "4kj6Yq9NfvSHmBoSekbAvvBwRwtzmspNSx6HuzPCF2BP",
+    "8MpiiekLb5pwK5rEmiUNM2xAirREUN51SLDxGMTugu6g",
+    "HsZeUBgrYufEcA17JkgMXwfa7gRSgEiMp3X8VSDPyidp"
+   ],
+   "size": 4,
+   "realizedUsd": 36957,
+   "kind": "exchange"
+  }
+ ],
+ "bundledLaunch": {
+  "flag": true,
+  "slotShare": 0.7621,
+  "buyers": 4,
+  "signers": 1,
+  "multiSignerBuyTxs": 0,
+  "equalSliceBuyers": false,
+  "evidenceTx": "2FniBNbKSZJjKfSWu9U9d3Yws2BQ8jADxggH5ksSytTfnT2xsv8oUVVSYxkM4RiETumKWDFFe7DibNEJAAzZX3fN",
+  "window": "launch slot (bonding curve)"
+ }
 }

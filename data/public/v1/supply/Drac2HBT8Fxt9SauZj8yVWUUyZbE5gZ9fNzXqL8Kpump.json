@@ -211,7 +211,7 @@
     "sol": 29.9996,
     "t": 1778468585,
     "hub": "hub",
-    "tokensSeenIn": 6
+    "tokensSeenIn": 7
    },
    "acquiredInLaunchSlot": false,
    "acquiredOutsidePool": false
@@ -354,5 +354,17 @@
   "bundleShare": 0.8698,
   "outsidePoolShare": 0
  },
- "rulesVersion": "1.2"
+ "rulesVersion": "1.2",
+ "inCohort": true,
+ "funderClustersWithExchangesAndHubs": [],
+ "bundledLaunch": {
+  "flag": true,
+  "slotShare": 0.8698,
+  "buyers": 6,
+  "signers": 1,
+  "multiSignerBuyTxs": 0,
+  "equalSliceBuyers": false,
+  "evidenceTx": "m58GBhthjRjWgokrcs12ectvLXUDWbUoeBY71XCScaSdyKZDsaovyWscZV6BFvdLvL9FqoduZro7AYRzNRyeXDC",
+  "window": "pool-open slot"
+ }
 }

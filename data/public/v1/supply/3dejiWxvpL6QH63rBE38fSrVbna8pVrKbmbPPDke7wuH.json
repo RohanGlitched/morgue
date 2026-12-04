@@ -330,5 +330,6 @@
   "bundleShare": 0.0005,
   "outsidePoolShare": 0
  },
- "rulesVersion": null
+ "rulesVersion": null,
+ "inCohort": false
 }

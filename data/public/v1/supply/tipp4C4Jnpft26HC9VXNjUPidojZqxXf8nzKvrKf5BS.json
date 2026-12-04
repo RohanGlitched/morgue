@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "mint": "tipp4C4Jnpft26HC9VXNjUPidojZqxXf8nzKvrKf5BS",
- "caseNo": null,
+ "caseNo": "26-1026",
  "symbol": "TIPPED",
  "origin": "other",
  "dex": "pumpswap",
@@ -326,5 +326,17 @@
   "bundleShare": 0.0043,
   "outsidePoolShare": 0
  },
- "rulesVersion": "1.2"
+ "rulesVersion": "1.2",
+ "inCohort": true,
+ "funderClustersWithExchangesAndHubs": [],
+ "bundledLaunch": {
+  "flag": false,
+  "slotShare": 0.0043,
+  "buyers": 17,
+  "signers": 1,
+  "multiSignerBuyTxs": 0,
+  "equalSliceBuyers": true,
+  "evidenceTx": "3vAZnGU65T1SDhC9YNB2LACwN6KoB39REbe1LrS6fC7QZD8Y7PZbu5AJv2sxFnKqmRe3TT5FmatSodwAKDpXbzBx",
+  "window": "pool-open slot"
+ }
 }

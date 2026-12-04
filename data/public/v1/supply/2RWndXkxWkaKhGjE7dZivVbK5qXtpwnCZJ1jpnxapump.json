@@ -296,7 +296,7 @@
     "sol": 0.4927,
     "t": 1779543782,
     "hub": "hub",
-    "tokensSeenIn": 6
+    "tokensSeenIn": 7
    },
    "acquiredInLaunchSlot": false,
    "acquiredOutsidePool": false
@@ -327,7 +327,7 @@
     "sol": 0.4899,
     "t": 1779536470,
     "hub": "hub",
-    "tokensSeenIn": 9
+    "tokensSeenIn": 11
    },
    "acquiredInLaunchSlot": true,
    "acquiredOutsidePool": false
@@ -343,21 +343,7 @@
   "sources": [],
   "note": "First inbound token movement for each top-profit wallet. 'transfer' means the tokens arrived from another wallet that signed, not from the curve or pool. It describes how the tokens arrived, not why."
  },
- "funderClusters": [
-  {
-   "funder": "iGdFcQoyR2MwbXMHQskhmNsqddZ6rinsipHc4TNSdwu",
-   "wallets": [
-    "9tCu3Wc7uSur33At8TEF1iA9jpVCKNFMkRcax7wU2CMT",
-    "9n3E8D54U77eTtAcCnSoZNer6oWtyXWtNkXxsZYKRsam"
-   ],
-   "size": 2,
-   "realizedUsd": 147985,
-   "txs": [
-    "45GpvZBJZZRp9RpMgajaMPkuX4gW2sMwosZfSaTs3qbKFCkfTBLm9CEi41yhvvDt2gTMfEnLhhmwhQ1peKWhGL72",
-    "3zBKa6M5GXjwhiXwbP28hNb1U4mcp9Fb4EpNH5vGjsxsQUwHa8vCF28vLdyNjRNvtBT75u2nGENDXwuLuiZzcKUM"
-   ]
-  }
- ],
+ "funderClusters": [],
  "sameTransactionAcquisitions": [
   {
    "tx": "65sbymxvnFi1FoC9QjjzCjBrch3idCiNgJ12MCwpf2jk2iYt7eub6eWwiAj8GssqnGLQX2LCeiLQ4JYdr477dtJ4",
@@ -388,8 +374,8 @@
   "bundleSharePoolOpen": 0.0014,
   "outsidePoolShareOfTopProfit": 0,
   "outsidePoolShareOfWallets": 0,
-  "largestFunderCluster": 2,
-  "largestFunderClusterProfitUsd": 147985,
+  "largestFunderCluster": 0,
+  "largestFunderClusterProfitUsd": 0,
   "developerCheck": "mismatch",
   "recurringShareOfTopProfit": 0,
   "largestFunderClusterNonHub": 0,
@@ -426,5 +412,28 @@
   "bundleShare": 0.7934,
   "outsidePoolShare": 0
  },
- "rulesVersion": "1.2"
+ "rulesVersion": "1.2",
+ "inCohort": true,
+ "funderClustersWithExchangesAndHubs": [
+  {
+   "funder": "iGdFcQoyR2MwbXMHQskhmNsqddZ6rinsipHc4TNSdwu",
+   "wallets": [
+    "9tCu3Wc7uSur33At8TEF1iA9jpVCKNFMkRcax7wU2CMT",
+    "9n3E8D54U77eTtAcCnSoZNer6oWtyXWtNkXxsZYKRsam"
+   ],
+   "size": 2,
+   "realizedUsd": 147985,
+   "kind": "exchange"
+  }
+ ],
+ "bundledLaunch": {
+  "flag": true,
+  "slotShare": 0.7934,
+  "buyers": 5,
+  "signers": 3,
+  "multiSignerBuyTxs": 2,
+  "equalSliceBuyers": false,
+  "evidenceTx": "65sbymxvnFi1FoC9QjjzCjBrch3idCiNgJ12MCwpf2jk2iYt7eub6eWwiAj8GssqnGLQX2LCeiLQ4JYdr477dtJ4",
+  "window": "launch slot (bonding curve)"
+ }
 }
