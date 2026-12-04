@@ -1,4 +1,4 @@
-.wc { display: grid; gap: 22px; padding-bottom: 96px; }
+.wc { display: grid; gap: 22px; padding-bottom: 28px; }
 .wc-card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: clamp(18px, 2.4vw, 28px); display: grid; gap: 22px; }
 .wc-opts { display: flex; flex-wrap: wrap; gap: 20px 40px; }
 .wc-btns { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
