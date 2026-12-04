@@ -23,3 +23,6 @@ gold/ai-rater-*.jsonl
 *keypair*.json
 .keys/
 .vercel
+
+# audit bundles hold raw Coingecko data and the blind-audit working files
+/private/
