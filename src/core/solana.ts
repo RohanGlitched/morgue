@@ -111,6 +111,8 @@ export interface TokenAccount {
   delegate: string | null;
   withheld: string | null;
   confidential: boolean;
+  /** Token-2022 mint with the Pausable extension, currently paused: every burn and close fails. */
+  paused?: boolean;
 }
 
 export const BASE58 = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
@@ -146,10 +148,47 @@ export async function scanTokenAccounts(owner: string, cluster: Cluster): Promis
         delegate: info.delegate ?? null,
         withheld: fee?.state?.withheldAmount && fee.state.withheldAmount !== "0" ? String(fee.state.withheldAmount) : null,
         confidential: ext.some((e) => String(e.extension).toLowerCase().includes("confidential")),
-      });
+        pausableAccount: ext.some((e) => e.extension === "pausableAccount"),
+      } as TokenAccount & { pausableAccount?: boolean });
     }
   }
+  await markPaused(rpc, out as any);
   return out;
+}
+
+/** For Token-2022 accounts whose mint has the Pausable extension, read the mint and flag the paused ones. Best effort. */
+async function markPaused(rpc: any, accounts: (TokenAccount & { pausableAccount?: boolean })[]) {
+  const mints = [...new Set(accounts.filter((a) => a.pausableAccount).map((a) => a.mint))];
+  for (let i = 0; i < mints.length; i += 100) {
+    try {
+      const r: any = await rpc.getMultipleAccounts(mints.slice(i, i + 100).map((m) => address(m)), { encoding: "jsonParsed" }).send();
+      r.value.forEach((m: any, k: number) => {
+        const ext: any[] = m?.data?.parsed?.info?.extensions ?? [];
+        const paused = ext.some((e) => e.extension === "pausableConfig" && e.state?.paused === true);
+        if (paused) for (const a of accounts) if (a.mint === mints[i + k]) a.paused = true;
+      });
+    } catch {
+      /* the simulation fallback in buildBurialResilient still catches a paused mint */
+    }
+  }
+  for (const a of accounts) delete (a as any).pausableAccount;
+}
+
+/** Plain-English text for a failed simulation. Never raw InstructionError JSON. */
+export function friendlySimError(err: unknown): { text: string; kind: "fee" | "token" | "other"; code: string | null } {
+  const e: any = err;
+  if (e === "InvalidAccountForFee" || e === "AccountNotFound" || e === "InsufficientFundsForFee" || e === "InsufficientFundsForRent")
+    return { text: "That wallet has no devnet SOL for the network fee. Get some at faucet.solana.com, then try again.", kind: "fee", code: String(e) };
+  const ie = e?.InstructionError;
+  if (Array.isArray(ie)) {
+    const c = ie[1];
+    const custom = typeof c === "object" && c ? Number((c as any).Custom) : NaN;
+    if (custom === 67) return { text: "the token's issuer has paused it", kind: "token", code: "Custom:67" };
+    if (custom === 17) return { text: "the token's issuer has frozen this account", kind: "token", code: "Custom:17" };
+    if (custom === 11) return { text: "the account was changed while Morgue was preparing the burial", kind: "token", code: "Custom:11" };
+    return { text: "the network's test run rejected it", kind: "token", code: Number.isFinite(custom) ? `Custom:${custom}` : typeof c === "string" ? c : "InstructionError" };
+  }
+  return { text: "the network's test run rejected it", kind: "other", code: typeof e === "string" ? e : null };
 }
 
 export interface BurialStep {
@@ -165,7 +204,9 @@ export interface BuiltBurial {
   steps: BurialStep[][];
   lamportsReturned: number;
   feeLamportsEstimate: number;
-  simulation: { ok: boolean; err: string | null; logs: string[] }[];
+  simulation: { ok: boolean; err: string | null; logs: string[]; code?: string | null; kind?: "fee" | "token" | "other" }[];
+  /** Accounts left out because they cannot be burned right now, with a plain reason. */
+  skipped?: { account: string; mint: string; label: string; reason: string }[];
   memo: string[];
 }
 
@@ -178,6 +219,7 @@ export function ineligible(a: TokenAccount, owner: string): string | null {
   if (a.state === "frozen") return "Frozen by the token's freeze authority: cannot be burned";
   if (a.closeAuthority && a.closeAuthority !== owner) return "Another address holds the close authority";
   if (a.confidential) return "Confidential-transfer balance: not supported";
+  if (a.paused) return "Skipped: the token's issuer has paused it, so it cannot be burned right now";
   if (a.mint === WSOL) return "Wrapped SOL: unwrap it instead";
   if (STABLES.has(a.mint)) return "Stablecoin: not eligible";
   return null;
@@ -256,12 +298,47 @@ export async function buildBurial(opts: {
     const tx = compileTransaction(msg);
     const wire = getBase64EncodedWireTransaction(tx);
     const sim: any = await rpc.simulateTransaction(wire, { encoding: "base64", sigVerify: false, replaceRecentBlockhash: true, commitment: "confirmed" }).send();
-    sims.push({ ok: !sim.value.err, err: sim.value.err ? JSON.stringify(sim.value.err, (_, v) => (typeof v === "bigint" ? v.toString() : v)) : null, logs: (sim.value.logs ?? []).slice(-6) });
+    const rawErr = sim.value.err ? JSON.parse(JSON.stringify(sim.value.err, (_, v) => (typeof v === "bigint" ? v.toString() : v))) : null;
+    const fe = rawErr ? friendlySimError(rawErr) : null;
+    sims.push({ ok: !rawErr, err: fe ? fe.text : null, logs: [], code: fe?.code ?? null, kind: fe?.kind });
     txs.push(wire);
     steps.push(st);
   }
   const feeLamportsEstimate = chunks.length * (5000 + Math.ceil((CU_LIMIT * (micro ?? 0)) / 1e6));
   return { cluster: opts.cluster, transactions: txs, steps, lamportsReturned: lamports, feeLamportsEstimate, simulation: sims, memo: memos };
+}
+
+/**
+ * buildBurial that survives a poison-pill account. If a batch fails simulation, each of its accounts is simulated alone;
+ * the ones that fail (paused mint, frozen by the issuer, ...) are dropped with a plain reason and the rest are rebuilt.
+ * If every probe fails the same way for a wallet-level reason (no SOL for the fee) the original result is returned.
+ */
+export async function buildBurialResilient(opts: Parameters<typeof buildBurial>[0]): Promise<BuiltBurial> {
+  let accounts = opts.accounts;
+  let cases = opts.memoCases;
+  const skipped: NonNullable<BuiltBurial["skipped"]> = [];
+  for (let round = 0; round < 3; round++) {
+    const built = accounts.length ? await buildBurial({ ...opts, accounts, memoCases: cases }) : ({ cluster: opts.cluster, transactions: [], steps: [], lamportsReturned: 0, feeLamportsEstimate: 0, simulation: [], memo: [] } as BuiltBurial);
+    const bad = built.simulation.map((s, i) => (s.ok ? -1 : i)).filter((i) => i >= 0);
+    if (!bad.length) return { ...built, skipped };
+    if (built.simulation.some((s) => !s.ok && s.kind === "fee")) return { ...built, skipped };
+    const failing = new Map<string, string>();
+    for (const ci of bad) {
+      for (const a of accounts.slice(ci * ACCOUNTS_PER_TX, ci * ACCOUNTS_PER_TX + ACCOUNTS_PER_TX)) {
+        const one = await buildBurial({ ...opts, accounts: [a], memoCases: undefined });
+        if (!one.simulation[0].ok) failing.set(a.pubkey, one.simulation[0].err ?? "the network's test run rejected it");
+      }
+    }
+    if (!failing.size) return { ...built, skipped }; // the batch fails only together: report it as it is
+    for (const a of accounts) {
+      if (failing.has(a.pubkey)) skipped.push({ account: a.pubkey, mint: a.mint, label: opts.labels?.[a.mint] ?? a.mint.slice(0, 4) + "…", reason: `Skipped: ${failing.get(a.pubkey)}` });
+    }
+    const keep = accounts.map((a) => !failing.has(a.pubkey));
+    cases = cases?.filter((_, i) => keep[i]);
+    accounts = accounts.filter((_, i) => keep[i]);
+  }
+  const last = accounts.length ? await buildBurial({ ...opts, accounts, memoCases: cases }) : ({ cluster: opts.cluster, transactions: [], steps: [], lamportsReturned: 0, feeLamportsEstimate: 0, simulation: [], memo: [] } as BuiltBurial);
+  return { ...last, skipped };
 }
 
 export async function sendSigned(cluster: Cluster, base64: string) {

@@ -26,3 +26,12 @@ test("ineligible: frozen, foreign close authority, confidential, wsol", () => {
   assert.ok(ineligible(acct({ owner: "X" }), "OWN"));
   assert.equal(ineligible(acct(), "OWN"), null);
 });
+
+import { friendlySimError } from "./solana";
+test("simulation errors become plain English, never raw JSON", () => {
+  assert.match(friendlySimError({ InstructionError: [2, { Custom: 67 }] }).text, /paused it/);
+  assert.match(friendlySimError({ InstructionError: [1, { Custom: 17 }] }).text, /frozen/);
+  assert.match(friendlySimError("InvalidAccountForFee").text, /faucet/);
+  assert.equal(friendlySimError("InvalidAccountForFee").kind, "fee");
+  assert.doesNotMatch(friendlySimError({ InstructionError: [1, { Custom: 9999 }] }).text, /[{}]/);
+});
