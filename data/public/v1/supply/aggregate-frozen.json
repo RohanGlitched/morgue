@@ -1,0 +1,53 @@
+{
+ "version": "chain-agg-v1-n255",
+ "frozenAt": 1796379424,
+ "note": "Frozen copy of the aggregate at this coverage. index.json is regenerated on every run; this file is not.",
+ "definition": "Realized profit of covered top wallets (top 6 to 10 per case, ranked by profit) that first acquired supply in the launch slot or by wallet-to-wallet transfer, divided by the case's top-50 realized profit. A lower bound: the other 40+ wallets are not read.",
+ "n": 255,
+ "shareOfTop50Profit": 0.2187,
+ "ci95Bootstrap": {
+  "lo": 0.1711,
+  "hi": 0.2671
+ },
+ "shareOfCoveredTopWalletsProfit": 0.4524,
+ "ci95BootstrapCoveredWallets": {
+  "lo": 0.3686,
+  "hi": 0.528
+ },
+ "bootstrap": "2,000 resamples of cases, ratio of sums",
+ "coverage": {
+  "tokens": 255,
+  "ofCohort": 1879,
+  "top50ProfitCoveredUsd": 131967630
+ },
+ "coverageOfCohort": {
+  "tokens": 255,
+  "share": 0.1357,
+  "top50ProfitShareCovered": 0.4019,
+  "casesWith250kPlusProfit": 307,
+  "of250kPlusCovered": 185
+ },
+ "developerMismatchRate": {
+  "mismatch": 46,
+  "readable": 211,
+  "rate": 0.218,
+  "strongBasisOnly": {
+   "mismatch": 45,
+   "readable": 210,
+   "rate": 0.2143
+  },
+  "note": "readable = the listed developer and an on-chain creator were both available. strong = creator read from the pump.fun bonding-curve account; weak = pool-creation fee payer for other launch paths."
+ },
+ "chainCheck": {
+  "agrees": 135,
+  "disagrees": 85,
+  "notChecked": 35,
+  "note": "see chainCheck in each file; disagreement means the chain read points to launch-slot concentration, outside-pool transfer or a non-exchange funder cluster where the label assumes broad buying"
+ },
+ "bundledLaunch": {
+  "flagged": 94,
+  "readable": 249,
+  "multiSigner": 75,
+  "equalSlice": 49
+ }
+}

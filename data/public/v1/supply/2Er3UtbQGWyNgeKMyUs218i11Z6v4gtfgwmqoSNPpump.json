@@ -249,7 +249,7 @@
  "botFlags": {
   "recurringWallets": 6,
   "share": 0.8969,
-  "threshold": "recurring = appears in 10 or more of the 1,921 cases; heavy = 100 or more"
+  "threshold": "recurring = appears in 10 or more cases of the cohort; heavy = 100 or more"
  },
  "summary": {
   "bundleShareCreation": null,

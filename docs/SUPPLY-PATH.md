@@ -38,6 +38,14 @@ Other keys you may want:
 Suggested use. **Method agent, cause P** ("pre-held supply sold"): replace "zero buys recorded" with "acquired outside the pool". Candidate rule: `outsidePoolShareOfTopProfit >= 0.5`, or `bundleShareCreation >= 0.2`, or `largestFunderCluster >= 3` covering at least a third of the top wallets. Use `null` as "unknown", not as a counter-indication. Discount wallets with `bot != "none"` when computing early-wallet shares. For D, prefer `developerCheck.onChain` over the Coingecko address when `strength` is `strong`, and treat `mismatch` as "listed developer not confirmed".
 **UI agent, "Supply path" card**: three rows (launch bundle, graduation bundle, outside the pool) each with the share and a Solscan link built as `https://solscan.io/tx/<tx>`; a funder line ("N of the top wallets were first funded by `<funder>`" linking the `txs`); the developer check as match / mismatch / not readable; and a footer from `coverage` ("read 6 of 8 wallets; the rest could not be read: <reason>"). Use behaviour words: "bought in the launch block", "received by transfer", "funded by the same address". Do not use intent words.
 
+## Added after the first judge rounds
+
+- `chainCheck {agreesWithLabel: true | false | null, reason, labelCode, signals[], bundleShare, outsidePoolShare}`: the supply path read against Morgue's label. `false` means the chain points to launch-slot concentration (50% or more of supply), a majority of top-wallet profit by transfer, or a non-exchange funder cluster of 3+ wallets holding 50%+ of top-wallet profit, where the label assumes broad buying (S, F, E), or where the label is D (developer address matches but the developer sits inside such a bundle or cluster) or W1/W2 (removal itself is not read here, only the launch concentration). D with a mismatching creator is `false`. P agrees when a signal is present. U and unreadable tokens are `null`.
+- `bundledLaunch {flag, slotShare, buyers, signers, multiSignerBuyTxs, equalSliceBuyers, evidenceTx, window}`: `flag` is true at 50% or more of supply in one slot, or 20% or more with a multi-signer buy transaction or three or more buyers of near-equal size (within 20% of the median).
+- Funders: exchange hot wallets (a short list from Solscan public labels: Binance 2, KuCoin Hot Wallet, Bybit Wallet 10) and any funder seen across 3 or more tokens are marked `funder.hub = "exchange" | "hub"` and excluded from `funderClusters` and `summary.largestFunderCluster`. The unfiltered list is `funderClustersWithExchangesAndHubs`.
+- `topWallets[].acquiredInLaunchSlot` and `acquiredOutsidePool`; `summary.launchSlotOrTransferShareOfTopWalletProfit`.
+- `index.json`: `launchSlotOrTransferProfit` (the headline: share of top-50 profit held by covered wallets that took supply in the launch slot or by transfer, with n, a 95% bootstrap interval and a version id), `developerMismatchRate`, `chainCheck` counts, `bundledLaunch` counts, `coverageOfCohort`.
+
 ## What is measured, and how
 
 | Item | Source | Method |
@@ -48,7 +56,7 @@ Suggested use. **Method agent, cause P** ("pre-held supply sold"): replace "zero
 | First inbound transfer | wallet's associated token account | The standard token account (token program read from the mint's owner) is derived and its oldest transactions read. The first transaction in which the wallet's balance rose gives the kind: the sender is the curve or pool (`curve_buy`, `pool_buy`), a non-signing vault (`pool_buy`), or a signing wallet (`transfer`, source recorded). If the sender cannot be seen, `mint_or_unknown`. |
 | Funder | wallet's own ledger | Oldest transactions of the wallet; the first system transfer (or balance rise) of SOL into it. Wallets are clustered by funder address. |
 | Developer check | bonding-curve account / creation tx | Bonding-curve account data, bytes 49 to 81 (creator). If the account cannot be read, the creation transaction's fee payer. Non-pump launches use the pool-creation transaction's fee payer and are marked `weak`. |
-| Recurring wallets | the published 1,921 case files | A wallet in the top-wallet list of 10 or more cases is `recurring`; 100 or more is `heavy` (funding is not traced for heavy ones). |
+| Recurring wallets | the published case files of the cohort | A wallet in the top-wallet list of 10 or more cases is `recurring`; 100 or more is `heavy` (funding is not traced for heavy ones). |
 
 ## Endpoints, limits, honesty
 
@@ -59,7 +67,7 @@ Suggested use. **Method agent, cause P** ("pre-held supply sold"): replace "zero
 - "Outside the pool" says how the first tokens reached a wallet. A transfer can be an exchange withdrawal, a wallet migration, a gift or a distribution; the data cannot tell which.
 - Shares use the current supply. If tokens were burned since launch, shares are slightly overstated.
 - Funders shared by many tokens may be hubs (exchanges, relayers): see `sharedFunders` in the index before reading a cluster as one operator.
-- The run is a time-boxed sample: the audit sample, the featured and named cases first, then newest deaths first. `index.json` states exactly how many of the 1,921 are covered.
+- The run is a time-boxed sample: the named and featured cases first, then every case with top-50 profit of $250k or more (about 49% of all profit, biggest first), then the audit sample, then newest deaths first. `index.json` states exactly how many cohort cases are covered (`tokensCovered`, `tokensInCohort`, `coverageOfCohort`).
 
 ## Re-running
 
@@ -69,6 +77,12 @@ npx tsx worker/chain-supply.ts --mint=<mint> --force
 npx tsx worker/chain-supply.ts --index-only
 ```
 
-## Results
 
-See the end of this file, filled from `index.json` after the run.
+## Results (frozen as `chain-agg-v1-n255`, 4 December 2026; see `data/public/v1/supply/aggregate-frozen.json`)
+
+- Coverage: 255 of 1,879 cohort tokens (13.6%), holding 40.2% of the cohort's top-50 profit. 185 of the 307 cases with $250k or more of top-50 profit are covered. 90 files read in full, 165 partly (some window or wallet unreadable, each with its reason).
+- Headline: covered wallets that first took supply in the launch slot or by wallet-to-wallet transfer realized at least 21.9% of the top-50 profit of the tokens read (95% bootstrap interval 17.1% to 26.7%, n = 255). It is a lower bound (only the top 6 to 10 wallets per token are read) and the sample is not random (high-profit cases first). Counting only the profit of the wallets read, the share is 45.2% (36.9% to 52.8%).
+- Chain check: 85 labels disagree with the supply path, 135 agree, 35 not checkable. 94 of 249 readable tokens carry a bundled-launch flag (75 with a multi-signer buy transaction, 49 with near-equal-size buyers).
+- Developer check: the Coingecko developer address differs from the on-chain creator in 46 of 211 readable cases (21.8%); 45 of 210 on the strong (bonding-curve account) basis.
+- Funder clusters of 3 or more wallets: 58 tokens before excluding exchange and hub funders, 39 after.
+- The strict-death comparison (stopped versus collapsed-but-trading) showed no difference in creation-slot bundle share (Fisher p 0.75 by the method agent); this pass makes no claim that bundles predict death.

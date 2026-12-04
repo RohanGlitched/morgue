@@ -1,0 +1,447 @@
+{
+ "schema": 1,
+ "mint": "BrUimx7KncgRNTggAdZdaX2s5XUqQyR6XMRmEg4mpump",
+ "caseNo": "26-1314",
+ "symbol": "MINTRO",
+ "origin": "pumpfun",
+ "dex": "pumpswap",
+ "pool": "8t34p7n94man8wcmFdHedYkJaWEhA9nKGJMLZyZUzbn",
+ "generatedAt": 1796378265,
+ "source": "Solana public RPC (api.mainnet-beta.solana.com) and Coingecko on-chain trades where RPC is unreadable",
+ "supply": {
+  "ui": 991865264,
+  "decimals": 6,
+  "program": "token-2022"
+ },
+ "creation": {
+  "readable": true,
+  "slot": 453661614,
+  "tx": "4keHufcmVEB3Z7KUft89G1hdrvDRQziGutb9uqzUwg3Nj55GLmt7Y1w8QfTrgtMXTRZ8N6oDJdZZp8p7h4U3Kc3L",
+  "t": 1791225432,
+  "sameSlot": {
+   "buyers": 3,
+   "share": 0.7961,
+   "list": [
+    {
+     "owner": "54m8CiJCHqDSkh4DwMCJrJzA3DYnvEDLBYFutyph89ah",
+     "tokens": 423765857,
+     "share": 0.4272,
+     "tx": "8se1Pk8Lx9rgN1cPoSg2Q4VuugGUgQviWck6iFXJbuxsQ8EMRApJtzg9fNBDEoMRYH3kD6ucK4PS8dLZpYdi2hD",
+     "slot": 453661614
+    },
+    {
+     "owner": "GoSddySDKK7Hbbpk32Uy83LKS3n6yzYc4ENKCw2Au2Sc",
+     "tokens": 240713224,
+     "share": 0.2427,
+     "tx": "8se1Pk8Lx9rgN1cPoSg2Q4VuugGUgQviWck6iFXJbuxsQ8EMRApJtzg9fNBDEoMRYH3kD6ucK4PS8dLZpYdi2hD",
+     "slot": 453661614
+    },
+    {
+     "owner": "E4c9HacMB3uU1RzagzaYFcFdLaGLprC8PeC4UXtuPvX7",
+     "tokens": 125100000,
+     "share": 0.1261,
+     "tx": "2NVu52LEqmMmjZ7gnFVGzRJnx9XcMrgQAjQmntjnQvee4WCTXcnNxVHMi1mKWR1bKQYNWFSbtRRwXABCt3zA6jU5",
+     "slot": 453661614
+    }
+   ]
+  },
+  "within3Slots": {
+   "buyers": 3,
+   "share": 0.7961
+  },
+  "txsRead": 4,
+  "txsUnreadable": 0,
+  "capped": false
+ },
+ "graduation": {
+  "readable": true,
+  "slot": 453661614,
+  "tx": "dLxvBmvmxxqo7V8GfCdKLehUS7nrsCdEMLyYuM4vXHvzEe8abdwiyCxK98uUiGSB8nygcZyduUs5gmfcLqCJ8Zx",
+  "t": 1791225432,
+  "sameSlot": {
+   "buyers": 0,
+   "share": 0,
+   "list": []
+  },
+  "within3Slots": {
+   "buyers": 3,
+   "share": 0.7961
+  },
+  "txsRead": 4,
+  "txsUnreadable": 0,
+  "capped": false,
+  "note": "slots from 3 before the migration slot up to it",
+  "lastTwoSlots": {
+   "buyers": 3,
+   "share": 0.7961
+  }
+ },
+ "poolOpen": {
+  "readable": true,
+  "source": "coingecko trades/range (RPC unreadable)",
+  "slot": 453662453,
+  "tx": "7BZZUAAU1TuBLhPiQLbkonGoQFyfTd3BiXNUJJtzuvUC66VweWgxVzmcXHdLDe7DAmT9kVchTJ1KADN2DZER19f",
+  "t": null,
+  "sameSlot": {
+   "buyers": 5,
+   "share": 0.0012,
+   "list": [
+    {
+     "owner": "z5e3bArK49yVF9awQ8yAL231X1ogkZ7yZ2RC28YAP67",
+     "tokens": 2667,
+     "share": 0,
+     "tx": "7BZZUAAU1TuBLhPiQLbkonGoQFyfTd3BiXNUJJtzuvUC66VweWgxVzmcXHdLDe7DAmT9kVchTJ1KADN2DZER19f",
+     "slot": 453662453
+    },
+    {
+     "owner": "AGzUYLYuBYFkWBP5jxEFRn72j3Q99Nq1UHZM5XT72SPt",
+     "tokens": 1004,
+     "share": 0,
+     "tx": "c6Q3M7AfEsREk2JachBafVFgoUJQEBMEeLai4ZVbPDhxQRHXve9WirTh92znd5TqW1PiGiskwsxFu8tZT8gbhu7",
+     "slot": 453662453
+    },
+    {
+     "owner": "CSyaKZXQrdkYxB19Qw8HYCyx8AZ8aNdpWx7VuMn5Uzf9",
+     "tokens": 1208775,
+     "share": 0.0012,
+     "tx": "349jZ1WS4nTWMSsF5bBJ1HmoaKsAAncNJZPAyjqKwDXufMkpCgVg21fwjRt8m9ubQQJnD8XNi9rfoxCSCDJNECEK",
+     "slot": 453662453
+    },
+    {
+     "owner": "AZmx82mnEh7nz6qLHb6ff7Xwe2mKLYLmgu2SdNYC4CwE",
+     "tokens": 3223,
+     "share": 0,
+     "tx": "FQxPH7sqhhK8VyLnSB4jGrBYphXCCgnADEnJ4ZBPwq46jwn1EYL4mQyn7dNaGUD88RhE93DP8i3yBuSWRcCLQDJ",
+     "slot": 453662453
+    },
+    {
+     "owner": "ERLpic8dtGkdyMytaH9YLoSGEZ1z6s1JVxwxchKopHLH",
+     "tokens": 556,
+     "share": 0,
+     "tx": "36U5Z6hQw17FfLFMiC9jsJMDpYB6RTdk42fXQWaYgSn6u6RNc2sXtbCk168gWqJCRUNqfg9aVBpokg3PKjk2pBNK",
+     "slot": 453662453
+    }
+   ]
+  },
+  "within3Slots": {
+   "buyers": 5,
+   "share": 0.0012
+  }
+ },
+ "developerCheck": {
+  "status": "match",
+  "listed": "3CxkxNpC6Ys4JngaP94hiCGmipBBU8VzRys8sM7cU7HC",
+  "onChain": "3CxkxNpC6Ys4JngaP94hiCGmipBBU8VzRys8sM7cU7HC",
+  "basis": "creator field of the bonding-curve account",
+  "strength": "strong",
+  "tx": "4keHufcmVEB3Z7KUft89G1hdrvDRQziGutb9uqzUwg3Nj55GLmt7Y1w8QfTrgtMXTRZ8N6oDJdZZp8p7h4U3Kc3L"
+ },
+ "topWallets": [
+  {
+   "address": "54m8CiJCHqDSkh4DwMCJrJzA3DYnvEDLBYFutyph89ah",
+   "realizedUsd": 111499,
+   "noBuyRecorded": false,
+   "buys": 2,
+   "sells": 193,
+   "recurringCases": 1,
+   "bot": "none",
+   "isListedDeveloper": false,
+   "isOnChainCreator": false,
+   "firstInbound": {
+    "kind": "curve_buy",
+    "source": "EkMDXAgHD2hn3bxDykUKjUi82D5nyixrDjBco9MZFUyF",
+    "tx": "8se1Pk8Lx9rgN1cPoSg2Q4VuugGUgQviWck6iFXJbuxsQ8EMRApJtzg9fNBDEoMRYH3kD6ucK4PS8dLZpYdi2hD",
+    "t": 1791225432,
+    "tokens": 423765857,
+    "shareOfSupply": 0.4272,
+    "secondsAfterPoolOpen": 0
+   },
+   "funder": {
+    "status": "traced",
+    "address": "2PRFRkSr63EFpcuu6YegoQcEj9rWAXLGj2bLX1UMM1Sq",
+    "tx": "3U91zP1NmVRy3FBtHNC7hSsJmgHisUJcyaiYKa2sEtTYEW3m8ZMSKQHX7gEoTPPoeoVg2497zZUJzeK4QT4FwTQ1",
+    "sol": 20.302,
+    "t": 1791225432,
+    "hub": null
+   },
+   "acquiredInLaunchSlot": true,
+   "acquiredOutsidePool": false
+  },
+  {
+   "address": "GoSddySDKK7Hbbpk32Uy83LKS3n6yzYc4ENKCw2Au2Sc",
+   "realizedUsd": 61083,
+   "noBuyRecorded": true,
+   "buys": 0,
+   "sells": 103,
+   "recurringCases": 1,
+   "bot": "none",
+   "isListedDeveloper": false,
+   "isOnChainCreator": false,
+   "firstInbound": {
+    "kind": "curve_buy",
+    "source": "EkMDXAgHD2hn3bxDykUKjUi82D5nyixrDjBco9MZFUyF",
+    "tx": "8se1Pk8Lx9rgN1cPoSg2Q4VuugGUgQviWck6iFXJbuxsQ8EMRApJtzg9fNBDEoMRYH3kD6ucK4PS8dLZpYdi2hD",
+    "t": 1791225432,
+    "tokens": 240713224,
+    "shareOfSupply": 0.2427,
+    "secondsAfterPoolOpen": 0
+   },
+   "funder": {
+    "status": "traced",
+    "address": "2PRFRkSr63EFpcuu6YegoQcEj9rWAXLGj2bLX1UMM1Sq",
+    "tx": "2BihKScRA76uV3BpksyggY9yNSxnVLTgyzC5nyqYFzSy786rSnFhWMHscSqo5WQNf4GnBQ1jRbtSDGgcsqjkPm7P",
+    "sol": 30.402,
+    "t": 1791225432,
+    "hub": null
+   },
+   "acquiredInLaunchSlot": true,
+   "acquiredOutsidePool": false
+  },
+  {
+   "address": "E4c9HacMB3uU1RzagzaYFcFdLaGLprC8PeC4UXtuPvX7",
+   "realizedUsd": 26647,
+   "noBuyRecorded": false,
+   "buys": 1,
+   "sells": 53,
+   "recurringCases": 1,
+   "bot": "none",
+   "isListedDeveloper": false,
+   "isOnChainCreator": false,
+   "firstInbound": {
+    "kind": "curve_buy",
+    "source": "EkMDXAgHD2hn3bxDykUKjUi82D5nyixrDjBco9MZFUyF",
+    "tx": "2NVu52LEqmMmjZ7gnFVGzRJnx9XcMrgQAjQmntjnQvee4WCTXcnNxVHMi1mKWR1bKQYNWFSbtRRwXABCt3zA6jU5",
+    "t": 1791225432,
+    "tokens": 125100000,
+    "shareOfSupply": 0.1261,
+    "secondsAfterPoolOpen": 0
+   },
+   "funder": {
+    "status": "traced",
+    "address": "2PRFRkSr63EFpcuu6YegoQcEj9rWAXLGj2bLX1UMM1Sq",
+    "tx": "3xyYsEHFC3LXFrpCGacWe5cWi6CaiH2G3YMLytzUWu7winNrVxBbdum9vN51UmNeYY18xznheXBGveoAc5HJuJud",
+    "sol": 40.502,
+    "t": 1791225432,
+    "hub": null
+   },
+   "acquiredInLaunchSlot": true,
+   "acquiredOutsidePool": false
+  },
+  {
+   "address": "5EKVF5Vf8CukdextcT6iG4Ji3MRfbyLwKdfYYezpeqF7",
+   "realizedUsd": 23027,
+   "noBuyRecorded": false,
+   "buys": 3,
+   "sells": 23,
+   "recurringCases": 1,
+   "bot": "none",
+   "isListedDeveloper": false,
+   "isOnChainCreator": false,
+   "firstInbound": {
+    "kind": "pool_buy",
+    "source": "8t34p7n94man8wcmFdHedYkJaWEhA9nKGJMLZyZUzbn",
+    "tx": "4Z7QeivRtwqDobsX6h21BzhvT9FANDXdN3Uavg3kyT9Divvha8tMnGY9iUXhBn4j2tpXPb49n6UMckAjkou48WKW",
+    "t": 1791232434,
+    "tokens": 16748132,
+    "shareOfSupply": 0.0169,
+    "secondsAfterPoolOpen": 7002
+   },
+   "funder": {
+    "status": "traced",
+    "address": "2PRFRkSr63EFpcuu6YegoQcEj9rWAXLGj2bLX1UMM1Sq",
+    "tx": "4HbBXGuHQ3ejDMxCEUZQtLf259A2ig8u1gZ9wgYv2PxLSCCTSGsV6EL3465mv7DorfmZrFjj8EGFLFiZR8sSQrXn",
+    "sol": 70,
+    "t": 1791232246,
+    "hub": null
+   },
+   "acquiredInLaunchSlot": false,
+   "acquiredOutsidePool": false
+  },
+  {
+   "address": "FFeUEjbvuNS2Aa3onYZC44VnfKiVcUkWXRvV64nyTz8m",
+   "realizedUsd": 15148,
+   "noBuyRecorded": false,
+   "buys": 1,
+   "sells": 52,
+   "recurringCases": 1,
+   "bot": "none",
+   "isListedDeveloper": false,
+   "isOnChainCreator": false,
+   "firstInbound": {
+    "kind": "pool_buy",
+    "source": "8t34p7n94man8wcmFdHedYkJaWEhA9nKGJMLZyZUzbn",
+    "tx": "4nDVBe3HdeT4WGwKSonATRp8cDngQRw2V3nEDUPpSbS5qr1JV8cEhqEWrBbrpVAQpqu2SYPhtfxPm7epTbhkARcT",
+    "t": 1791225432,
+    "tokens": 124935072,
+    "shareOfSupply": 0.126,
+    "secondsAfterPoolOpen": 0
+   },
+   "funder": {
+    "status": "traced",
+    "address": "2PRFRkSr63EFpcuu6YegoQcEj9rWAXLGj2bLX1UMM1Sq",
+    "tx": "3gTUNcwdwvJF7tLM1D7QhER7mQfMwr7avJfkMuwpF4br9iD1YGcAfh3NwB1HjjYiLkACFfGcU5GeuwZPX4PFkeHT",
+    "sol": 131.422,
+    "t": 1791225432,
+    "hub": null
+   },
+   "acquiredInLaunchSlot": false,
+   "acquiredOutsidePool": false
+  },
+  {
+   "address": "H6EtpNNizCppByyt5Jj5bmpm1GN9MMpBoycBzDhiWrQS",
+   "realizedUsd": 4633,
+   "noBuyRecorded": false,
+   "buys": 20,
+   "sells": 13,
+   "recurringCases": 14,
+   "bot": "recurring",
+   "isListedDeveloper": false,
+   "isOnChainCreator": false,
+   "firstInbound": {
+    "kind": "unreadable",
+    "reason": "no history found for this wallet's standard token account (it may have held the token in another account)"
+   },
+   "funder": {
+    "status": "unreadable",
+    "reason": "wallet history longer than 2,000 transactions"
+   },
+   "acquiredInLaunchSlot": false,
+   "acquiredOutsidePool": false
+  }
+ ],
+ "outsidePool": {
+  "walletsChecked": 6,
+  "readable": 5,
+  "transfers": 0,
+  "shareOfReadableWallets": 0,
+  "shareOfTopRealizedProfit": 0,
+  "tokensShareOfSupply": 0,
+  "sources": [],
+  "note": "First inbound token movement for each top-profit wallet. 'transfer' means the tokens arrived from another wallet that signed, not from the curve or pool. It describes how the tokens arrived, not why."
+ },
+ "funderClusters": [
+  {
+   "funder": "2PRFRkSr63EFpcuu6YegoQcEj9rWAXLGj2bLX1UMM1Sq",
+   "wallets": [
+    "54m8CiJCHqDSkh4DwMCJrJzA3DYnvEDLBYFutyph89ah",
+    "GoSddySDKK7Hbbpk32Uy83LKS3n6yzYc4ENKCw2Au2Sc",
+    "E4c9HacMB3uU1RzagzaYFcFdLaGLprC8PeC4UXtuPvX7",
+    "5EKVF5Vf8CukdextcT6iG4Ji3MRfbyLwKdfYYezpeqF7",
+    "FFeUEjbvuNS2Aa3onYZC44VnfKiVcUkWXRvV64nyTz8m"
+   ],
+   "size": 5,
+   "realizedUsd": 237404,
+   "txs": [
+    "3U91zP1NmVRy3FBtHNC7hSsJmgHisUJcyaiYKa2sEtTYEW3m8ZMSKQHX7gEoTPPoeoVg2497zZUJzeK4QT4FwTQ1",
+    "2BihKScRA76uV3BpksyggY9yNSxnVLTgyzC5nyqYFzSy786rSnFhWMHscSqo5WQNf4GnBQ1jRbtSDGgcsqjkPm7P",
+    "3xyYsEHFC3LXFrpCGacWe5cWi6CaiH2G3YMLytzUWu7winNrVxBbdum9vN51UmNeYY18xznheXBGveoAc5HJuJud",
+    "4HbBXGuHQ3ejDMxCEUZQtLf259A2ig8u1gZ9wgYv2PxLSCCTSGsV6EL3465mv7DorfmZrFjj8EGFLFiZR8sSQrXn",
+    "3gTUNcwdwvJF7tLM1D7QhER7mQfMwr7avJfkMuwpF4br9iD1YGcAfh3NwB1HjjYiLkACFfGcU5GeuwZPX4PFkeHT"
+   ]
+  }
+ ],
+ "sameTransactionAcquisitions": [
+  {
+   "tx": "8se1Pk8Lx9rgN1cPoSg2Q4VuugGUgQviWck6iFXJbuxsQ8EMRApJtzg9fNBDEoMRYH3kD6ucK4PS8dLZpYdi2hD",
+   "wallets": [
+    "54m8CiJCHqDSkh4DwMCJrJzA3DYnvEDLBYFutyph89ah",
+    "GoSddySDKK7Hbbpk32Uy83LKS3n6yzYc4ENKCw2Au2Sc"
+   ]
+  }
+ ],
+ "botFlags": {
+  "recurringWallets": 1,
+  "share": 0.0191,
+  "threshold": "recurring = appears in 10 or more cases of the cohort; heavy = 100 or more"
+ },
+ "summary": {
+  "bundleShareCreation": 0.7961,
+  "bundleShareCreationWithin3Slots": 0.7961,
+  "bundleShareGraduation": 0.7961,
+  "bundleShareGraduationLastTwoSlots": 0.7961,
+  "bundleSharePoolOpen": 0.0012,
+  "outsidePoolShareOfTopProfit": 0,
+  "outsidePoolShareOfWallets": 0,
+  "largestFunderCluster": 5,
+  "largestFunderClusterProfitUsd": 237404,
+  "developerCheck": "match",
+  "recurringShareOfTopProfit": 0.0191,
+  "largestFunderClusterNonHub": 5,
+  "largestFunderClusterNonHubProfitUsd": 237404,
+  "largestFunderClusterNonHubProfitShare": 0.9809,
+  "launchSlotOrTransferShareOfTopWalletProfit": 0.8231
+ },
+ "coverage": {
+  "status": "partial",
+  "windowsReadable": "3/3",
+  "walletsInboundReadable": "5/6",
+  "walletsFunderTraced": "5/6",
+  "notes": [
+   "1 of 6 top wallets: first inbound token movement unreadable (see each wallet's reason)"
+  ]
+ },
+ "funderClustersNonHub": [
+  {
+   "funder": "2PRFRkSr63EFpcuu6YegoQcEj9rWAXLGj2bLX1UMM1Sq",
+   "wallets": [
+    "54m8CiJCHqDSkh4DwMCJrJzA3DYnvEDLBYFutyph89ah",
+    "GoSddySDKK7Hbbpk32Uy83LKS3n6yzYc4ENKCw2Au2Sc",
+    "E4c9HacMB3uU1RzagzaYFcFdLaGLprC8PeC4UXtuPvX7",
+    "5EKVF5Vf8CukdextcT6iG4Ji3MRfbyLwKdfYYezpeqF7",
+    "FFeUEjbvuNS2Aa3onYZC44VnfKiVcUkWXRvV64nyTz8m"
+   ],
+   "size": 5,
+   "realizedUsd": 237404,
+   "txs": [
+    "3U91zP1NmVRy3FBtHNC7hSsJmgHisUJcyaiYKa2sEtTYEW3m8ZMSKQHX7gEoTPPoeoVg2497zZUJzeK4QT4FwTQ1",
+    "2BihKScRA76uV3BpksyggY9yNSxnVLTgyzC5nyqYFzSy786rSnFhWMHscSqo5WQNf4GnBQ1jRbtSDGgcsqjkPm7P",
+    "3xyYsEHFC3LXFrpCGacWe5cWi6CaiH2G3YMLytzUWu7winNrVxBbdum9vN51UmNeYY18xznheXBGveoAc5HJuJud",
+    "4HbBXGuHQ3ejDMxCEUZQtLf259A2ig8u1gZ9wgYv2PxLSCCTSGsV6EL3465mv7DorfmZrFjj8EGFLFiZR8sSQrXn",
+    "3gTUNcwdwvJF7tLM1D7QhER7mQfMwr7avJfkMuwpF4br9iD1YGcAfh3NwB1HjjYiLkACFfGcU5GeuwZPX4PFkeHT"
+   ]
+  }
+ ],
+ "funderClustersExcluded": {
+  "rule": "exchange hot wallets (known list) and any funder seen across 3 or more tokens in this dataset",
+  "funders": []
+ },
+ "chainCheck": {
+  "agreesWithLabel": false,
+  "reason": "label is E, but 80% of supply was bought in the launch slot; 5 top wallets first funded by one non-exchange address hold 98% of the top wallets' profit: it reads as a bundled launch",
+  "labelCode": "E",
+  "labelStatus": "probable",
+  "signals": [
+   "80% of supply was bought in the launch slot",
+   "5 top wallets first funded by one non-exchange address hold 98% of the top wallets' profit"
+  ],
+  "bundleShare": 0.7961,
+  "outsidePoolShare": 0
+ },
+ "rulesVersion": "1.2",
+ "inCohort": true,
+ "funderClustersWithExchangesAndHubs": [
+  {
+   "funder": "2PRFRkSr63EFpcuu6YegoQcEj9rWAXLGj2bLX1UMM1Sq",
+   "wallets": [
+    "54m8CiJCHqDSkh4DwMCJrJzA3DYnvEDLBYFutyph89ah",
+    "GoSddySDKK7Hbbpk32Uy83LKS3n6yzYc4ENKCw2Au2Sc",
+    "E4c9HacMB3uU1RzagzaYFcFdLaGLprC8PeC4UXtuPvX7",
+    "5EKVF5Vf8CukdextcT6iG4Ji3MRfbyLwKdfYYezpeqF7",
+    "FFeUEjbvuNS2Aa3onYZC44VnfKiVcUkWXRvV64nyTz8m"
+   ],
+   "size": 5,
+   "realizedUsd": 237404,
+   "kind": "other"
+  }
+ ],
+ "bundledLaunch": {
+  "flag": true,
+  "slotShare": 0.7961,
+  "buyers": 3,
+  "signers": 2,
+  "multiSignerBuyTxs": 1,
+  "equalSliceBuyers": false,
+  "evidenceTx": "8se1Pk8Lx9rgN1cPoSg2Q4VuugGUgQviWck6iFXJbuxsQ8EMRApJtzg9fNBDEoMRYH3kD6ucK4PS8dLZpYdi2hD",
+  "window": "launch slot (bonding curve)"
+ }
+}

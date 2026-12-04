@@ -154,7 +154,7 @@
     "sol": 0.055,
     "t": 1776916973,
     "hub": "hub",
-    "tokensSeenIn": 5
+    "tokensSeenIn": 6
    },
    "acquiredInLaunchSlot": false,
    "acquiredOutsidePool": true
@@ -186,7 +186,7 @@
     "sol": 0.055,
     "t": 1776916990,
     "hub": "hub",
-    "tokensSeenIn": 5
+    "tokensSeenIn": 6
    },
    "acquiredInLaunchSlot": false,
    "acquiredOutsidePool": true
@@ -218,7 +218,7 @@
     "sol": 0.0569,
     "t": 1776915511,
     "hub": "hub",
-    "tokensSeenIn": 5
+    "tokensSeenIn": 6
    },
    "acquiredInLaunchSlot": false,
    "acquiredOutsidePool": true
@@ -250,7 +250,7 @@
     "sol": 0.0567,
     "t": 1776915708,
     "hub": "hub",
-    "tokensSeenIn": 5
+    "tokensSeenIn": 6
    },
    "acquiredInLaunchSlot": false,
    "acquiredOutsidePool": true
@@ -308,7 +308,7 @@
     "sol": 0.0567,
     "t": 1776915650,
     "hub": "hub",
-    "tokensSeenIn": 5
+    "tokensSeenIn": 6
    },
    "acquiredInLaunchSlot": false,
    "acquiredOutsidePool": true
@@ -340,7 +340,7 @@
     "sol": 0.0569,
     "t": 1776915468,
     "hub": "hub",
-    "tokensSeenIn": 5
+    "tokensSeenIn": 6
    },
    "acquiredInLaunchSlot": false,
    "acquiredOutsidePool": true
@@ -371,7 +371,7 @@
  "botFlags": {
   "recurringWallets": 0,
   "share": 0,
-  "threshold": "recurring = appears in 10 or more of the 1,921 cases; heavy = 100 or more"
+  "threshold": "recurring = appears in 10 or more cases of the cohort; heavy = 100 or more"
  },
  "summary": {
   "bundleShareCreation": 0.0353,

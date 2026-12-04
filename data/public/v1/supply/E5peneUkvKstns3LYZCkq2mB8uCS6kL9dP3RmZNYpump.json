@@ -398,7 +398,7 @@
     "sol": 3.1899,
     "t": 1787247454,
     "hub": "hub",
-    "tokensSeenIn": 3
+    "tokensSeenIn": 4
    },
    "acquiredInLaunchSlot": true,
    "acquiredOutsidePool": false
@@ -474,7 +474,7 @@
  "botFlags": {
   "recurringWallets": 0,
   "share": 0,
-  "threshold": "recurring = appears in 10 or more of the 1,921 cases; heavy = 100 or more"
+  "threshold": "recurring = appears in 10 or more cases of the cohort; heavy = 100 or more"
  },
  "summary": {
   "bundleShareCreation": 0.897,

@@ -549,7 +549,7 @@ async function processToken(s: Subject, K: number): Promise<any> {
   const botW = wallets.filter((w) => w.bot !== "none");
   const tracedF = wallets.filter((w) => w.funder.status === "traced").length;
   const allRealized = sumReal(wallets) || 1;
-  out.botFlags = { recurringWallets: botW.length, share: r4(sumReal(botW) / allRealized), threshold: "recurring = appears in 10 or more of the 1,921 cases; heavy = 100 or more" };
+  out.botFlags = { recurringWallets: botW.length, share: r4(sumReal(botW) / allRealized), threshold: "recurring = appears in 10 or more cases of the cohort; heavy = 100 or more" };
   out.summary = {
     bundleShareCreation: out.creation?.readable ? out.creation.sameSlot.share : null,
     bundleShareCreationWithin3Slots: out.creation?.readable ? out.creation.within3Slots.share : null,
@@ -739,6 +739,7 @@ function finalize(): { rows: any[]; aggregate: any; hubs: any[] } {
     pairsK.push([fp, topReal]);
     r.chainCheck = chainCheck(r, c ? { code: c.verdict?.code, status: c.verdict?.status } : null);
     r.rulesVersion = c?.rules ?? null;
+    if (r.botFlags) r.botFlags.threshold = "recurring = appears in 10 or more cases of the cohort; heavy = 100 or more";
     writeFileSync(path.join(OUT, `${r.mint}.json`), JSON.stringify(r, null, 1));
   }
   const sum = (p: [number, number][], i: number) => p.reduce((a, x) => a + x[i], 0);
