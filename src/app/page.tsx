@@ -73,7 +73,7 @@ export default async function Home() {
               <div className="sub-links sl-d"><Link className="u" href="/report">Read the report</Link><Link className="u" href={`/case/${star.mint}`}>See a case file</Link></div>
             </div>
             <div>
-              <p className="lede">Morgue records the most likely cause of death, the date, and which wallets took the profit, for each of {int(live.length)} notable Solana tokens that stopped trading. Paste a token or a wallet to look it up.</p>
+              <p className="lede">Morgue records the most likely cause of death, the date, and which wallets took the profit, for each of {int(live.length)} notable Solana tokens that collapsed (pool under $5k, trading far below their own peak). Paste a token or a wallet to look it up.</p>
               <Lookup size="md" chips={[{ label: `${withhold(star.symbol)}, case ${star.caseNo}`, q: star.mint }, { label: "A case number", q: examples[1]?.caseNo ?? star.caseNo }]} />
               <div className="sub-links sl-m"><Link className="u" href="/report">Read the report</Link><Link className="u" href={`/case/${star.mint}`}>See a case file</Link></div>
             </div>
@@ -89,7 +89,7 @@ export default async function Home() {
             <p className="sb-note"><b>The other {int(slowN)} ({pct(slowN / (fastN + slowN), 0)}) were slow</b>: no 90% fall within {V?.speed?.cutHours ?? 24} hours of the peak. They carry the faded pattern by definition and no cause is assigned to them, so they are not drawn as a bar.</p>
             <p className="sb-note">The bar is drawn to scale: each segment is its exact share of the fast collapses. Stampede and faded are patterns of selling, not proven causes. {V?.deathDefinition?.short}  The report&rsquo;s shares weight every token by probability, so they differ by a point or two. <Link className="u" href="/report#causes">How causes are scored</Link>.</p>
           </div>
-          <Atlas cases={cases} rows={rows} title={`${int(live.length)} notable tokens that stopped trading, placed by date of death and cause`} calloutMint={repP?.mint}
+          <Atlas cases={cases} rows={rows} title={`${int(live.length)} notable tokens that collapsed, placed by date of collapse and cause`} calloutMint={repP?.mint}
             foot={`${r.preliminary ? "Preliminary cohort. " : ""}Tokens created ${born[0]} to ${born[1]}; deaths ${first} to ${last}. Hollow dots are undetermined.`} />
           <Attribution>Pool, price and trader data</Attribution>
         </div>
