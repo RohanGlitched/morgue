@@ -78,7 +78,98 @@ Only 2 tokens with a verifiable mint and a cited cause were found; 1 could be sc
 
 60 tokens that were clearly alive (reserve at least $50,000, 24h volume at least $5,000, pool at least 21 days old at the snapshot), chosen by seeded hash. The death test called 0 of them dead: false positive rate 0% (95% CI 0 to 6%, n=60). This tests the death test only, not the cause classification.
 
-## Blind audit
+## Blind audit by three AI agents
 
-Not yet complete.
+**The auditors are AI agents reading raw evidence bundles, not humans.** Each of 140 cases (120 dead, 20 alive controls) was audited independently by three agents that saw the raw facts and the rule text and no classifier label. The sample was frozen and hashed first (`docs/audit-manifest.json`, commit 8329d0e) and is stratified by the classifier's cause, so overall agreement is not a cohort-wide accuracy.
+
+
+### Disagreements first (39)
+
+- 2Er3UtbQ...: classifier W2, auditors U/U/U, majority U
+- 38Yai6pC...: classifier W1, auditors S/S/S, majority S
+- 3BAXtVzS...: classifier E, auditors U/U/U, majority U
+- 3wrwK9Cc...: classifier U, auditors E/E/E, majority E
+- 4C8xh6tW...: classifier W1, auditors S/W1/S, majority S
+- 4EKDKWJD...: classifier W1, auditors U/F/W1, majority NO_MAJORITY
+- 4z74i8Jo...: classifier P, auditors S/U/U, majority U
+- 5EAUpz8F...: classifier U, auditors S/S/U, majority S
+- 5uyemNHM...: classifier P, auditors U/P/S, majority NO_MAJORITY
+- 7gmxQoGq...: classifier E, auditors U/E/U, majority U
+- 8VxPcu3K...: classifier E, auditors S/U/U, majority U
+- 97jCC4dL...: classifier U, auditors E/E/E, majority E
+- 9xJtKxAc...: classifier W2, auditors S/S/P, majority S
+- AoRPrSYK...: classifier E, auditors U/U/U, majority U
+- CAMJCW5o...: classifier W2, auditors F/U/U, majority U
+- CsUuToUB...: classifier E, auditors S/S/S, majority S
+- D4dpAsrR...: classifier W2, auditors F/F/F, majority F
+- DNYRJmZu...: classifier W2, auditors U/U/F, majority U
+- Db3Fyrbo...: classifier U, auditors E/E/E, majority E
+- DsAt1Hyn...: classifier U, auditors S/U/S, majority S
+- EFYdWBh6...: classifier W2, auditors F/F/F, majority F
+- F6Z7G4WH...: classifier U, auditors E/E/E, majority E
+- FLowDnsi...: classifier W1, auditors F/F/F, majority F
+- FdKdpz11...: classifier S, auditors S/P/P, majority P
+- FiyPnPU7...: classifier W2, auditors P/U/U, majority U
+- GYHPVwni...: classifier E, auditors E/S/S, majority S
+- GgN3jfbg...: classifier W2, auditors F/S/W2, majority NO_MAJORITY
+- GorDnf8X...: classifier W1, auditors P/P/P, majority P
+- NtDaaTE8...: classifier E, auditors U/U/U, majority U
+- pumpgrWR...: classifier U, auditors S/S/S, majority S
+- usns9Fif...: classifier E, auditors U/U/U, majority U
+- 5dvXTZ5q...: classifier ALIVE, auditors U/F/ALIVE, majority NO_MAJORITY
+- BPxxfRCX...: classifier ALIVE, auditors W2/ALIVE/U, majority NO_MAJORITY
+- Hg5Ja55T...: classifier ALIVE, auditors F/F/F, majority F
+- HmjCoarL...: classifier ALIVE, auditors F/ALIVE/F, majority F
+- LLYuwZ33...: classifier ALIVE, auditors ALIVE/F/F, majority F
+- NKEda5nH...: classifier ALIVE, auditors ALIVE/W1/F, majority NO_MAJORITY
+- Xsc9qvGR...: classifier ALIVE, auditors ALIVE/W2/W2, majority W2
+- pumpCmXq...: classifier ALIVE, auditors U/ALIVE/W2, majority NO_MAJORITY
+- Agreement of the auditors' majority with the classifier, dead cases: 74% (95% CI 66 to 81%, n=120). No majority: 3. Dead cases the auditors called alive: 0.
+- Alive controls the auditors' majority called dead: 8 of 20 (40% (95% CI 22 to 61%, n=20)). The death test called none of the 60 controls dead, so on these the AI auditors are stricter than the death test. The controls were chosen from vitals (reserve at least $50,000, 24h volume at least $5,000); auditors who disagreed read the day candles and trader totals, which for several of these tokens show near-zero volume beside a large pool, or contradict each other. That is a data-quality finding about those tokens, not evidence they are dead.
+- Audit history: the first pass lost about 107 auditor files when the working disk filled. Those pairs (auditor 2 on 97 cases, auditor 3 on 10) were re-run by fresh auditor agents under the same rules and the same independence instructions. Each auditor saw only the README and the bundles.
+- Fleiss' kappa between auditors (all labels): 0.79 (95% CI 0.72 to 0.85).
+- Fleiss' kappa, dead causes only: 0.82 (95% CI 0.75 to 0.88).
+
+### By classifier cause
+
+| Cause | n | Majority agrees | Agreement |
+|---|---|---|---|
+| D | 8 | 8 | 100% (95% CI 68 to 100%, n=8) |
+| E | 9 | 1 | 11% (95% CI 2 to 43%, n=9) |
+| F | 30 | 30 | 100% (95% CI 89 to 100%, n=30) |
+| P | 11 | 9 | 82% (95% CI 52 to 95%, n=11) |
+| S | 36 | 35 | 97% (95% CI 86 to 100%, n=36) |
+| U | 9 | 2 | 22% (95% CI 6 to 55%, n=9) |
+| W1 | 9 | 4 | 44% (95% CI 19 to 73%, n=9) |
+| W2 | 8 | 0 | 0% (95% CI 0 to 32%, n=8) |
+
+### Confusion pairs (classifier to auditor majority), largest first
+
+- S -> S: 35
+- F -> F: 30
+- ALIVE -> ALIVE: 12
+- P -> P: 9
+- D -> D: 8
+- E -> U: 6
+- W2 -> U: 4
+- U -> E: 4
+- ALIVE -> NO_MAJORITY: 4
+- W1 -> W1: 4
+- U -> S: 3
+- ALIVE -> F: 3
+- W1 -> S: 2
+- U -> U: 2
+- E -> S: 2
+- W2 -> F: 2
+- W1 -> NO_MAJORITY: 1
+- P -> U: 1
+- P -> NO_MAJORITY: 1
+- E -> E: 1
+- W2 -> S: 1
+- W1 -> F: 1
+- S -> P: 1
+- W2 -> NO_MAJORITY: 1
+- W1 -> P: 1
+
+Full rows with each auditor's one-line reason are in `data/public/v1/audit.json`.
 <!-- extras:end -->

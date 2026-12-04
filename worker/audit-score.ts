@@ -89,7 +89,7 @@ const out = {
   deadCasesScored: dead.length,
   controlsScored: ctl.length,
   overall: { majorityAgreement: wilson(agreeAll, dead.length), agreeingCases: agreeAll, auditorsCalledAliveOnDeadCase: deadCalledAlive, noMajority: dead.filter((r) => r.majority === "NO_MAJORITY").length },
-  controls: { n: ctl.length, majorityCalledDead: ctlCalledDead, falseAliveRate: wilson(ctlCalledDead, ctl.length) },
+  controls: { n: ctl.length, majorityCalledDead: ctlCalledDead, calledDeadRate: wilson(ctlCalledDead, ctl.length), calledDeadList: ctl.filter((r) => r.majority !== "ALIVE").map((r) => ({ mint: r.mint, auditors: r.auditors, reasons: r.reasons })) },
   perCause,
   fleissKappaAllLabels: fleissCI(rows.map((r) => r.auditors)),
   fleissKappaDeadCauseOnly: fleissCI(dead.filter((r) => r.auditors.every((x) => x !== "ALIVE")).map((r) => r.auditors)),

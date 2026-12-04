@@ -736,5 +736,5266 @@
    },
    "note": "Controls test the death test only (does it call a clearly alive token dead). They say nothing about cause classification."
   }
+ },
+ "blindAudit": {
+  "label": "Blind audit by three independent AI agents (not humans) reading raw evidence bundles with no classifier label",
+  "generatedAt": "2026-12-04T06:47:27.103Z",
+  "casesScored": 140,
+  "deadCasesScored": 120,
+  "controlsScored": 20,
+  "overall": {
+   "majorityAgreement": {
+    "value": 0.7416666666666667,
+    "lo": 0.656714698705421,
+    "hi": 0.8116260372963563,
+    "n": 120
+   },
+   "agreeingCases": 89,
+   "auditorsCalledAliveOnDeadCase": 0,
+   "noMajority": 3
+  },
+  "controls": {
+   "n": 20,
+   "majorityCalledDead": 8,
+   "calledDeadRate": {
+    "value": 0.4,
+    "lo": 0.21880653127178018,
+    "hi": 0.6134185007652458,
+    "n": 20
+   },
+   "calledDeadList": [
+    {
+     "mint": "5dvXTZ5qwgafnHtwu3Ls3QrWx1U4LQsFeCuJgkk4QEC6",
+     "auditors": [
+      "U",
+      "F",
+      "ALIVE"
+     ],
+     "reasons": [
+      {
+       "confidence": "low",
+       "reason": "Daily volume under $5 and price -98% from peak but no candles for 2 months, volume units contradict traders' $22M in; fits F and S equally; no sizable liquidity removal."
+      },
+      {
+       "confidence": "low",
+       "reason": "Slow fade from Sep 11 peak, daily volume about $1 since; profit spread (top wallet 28%), liquidity removal $7; trader totals oddly large vs candles."
+      },
+      {
+       "confidence": "medium",
+       "reason": "Still trades: last trade minutes before snapshot, reserve ~$158k, volume rising in last 2 days; price down ~98% from peak but 18k holders and liquidity intact."
+      }
+     ]
+    },
+    {
+     "mint": "BPxxfRCXkUVhig4HS1Lh7kZqV6SPJhzfEk4x6fVBjPCy",
+     "auditors": [
+      "W2",
+      "ALIVE",
+      "U"
+     ],
+     "reasons": [
+      {
+       "confidence": "low",
+       "reason": "Pool quote side drained to 0.001 SOL; one non-first-provider wallet removed 81% of remaining liquidity, volume now cents a day; huge trader totals conflict with pool size"
+      },
+      {
+       "confidence": "low",
+       "reason": "Still trading at snapshot, price steady near 0.74, reserve about 1.7M USD, 31k holders; volume is very low and one tiny removal of about 1 USD changed nothing."
+      },
+      {
+       "confidence": "low",
+       "reason": "Pool quote balance 0.001 SOL and daily volume under $1, one removal of 81% by another wallet (W2), yet reserve shows $1.7M and trades continue; contradictory."
+      }
+     ]
+    },
+    {
+     "mint": "Hg5Ja55T5wESq4vyFoiVCMeHXtGyVA69X2UHq8hgpump",
+     "auditors": [
+      "F",
+      "F",
+      "F"
+     ],
+     "reasons": [
+      {
+       "confidence": "low",
+       "reason": "Daily volume fell from hundreds of dollars to under $1 within days of peak; price down about 70% only, no large removal; pool still $262k and holders 20k, so alive is arguable."
+      },
+      {
+       "confidence": "medium",
+       "reason": "Peak day $630 volume on Sep 12, no real-volume day after Sep 14, under $1/day since; no sizeable removal, profits spread over wallets (top 8%), price down ~78%."
+      },
+      {
+       "confidence": "low",
+       "reason": "No 90% collapse; volume fell from ~$600/day to under $1/day over weeks, profits spread (top 7.8%), no large removal; pool still holds $262k so alive is arguable."
+      }
+     ]
+    },
+    {
+     "mint": "HmjCoarLh5duURfJ333DwfFiPyTCgFT35pRSAoP8pump",
+     "auditors": [
+      "F",
+      "ALIVE",
+      "F"
+     ],
+     "reasons": [
+      {
+       "confidence": "low",
+       "reason": "Price fell 95% over months, daily volume under $12 since day 3 though pool still holds $67k; no removals, top profit share 8%, no dev sells. Could be read as alive."
+      },
+      {
+       "confidence": "low",
+       "reason": "Pool holds about $67k with fresh liquidity adds in December and a trade minutes before snapshot; price down about 95% from peak over months but still trades; candle volume tiny."
+      },
+      {
+       "confidence": "low",
+       "reason": "Price fell slowly from 0.041 to 0.002 over months, daily volume near $0-11 though pool holds $67k; no removals, top profit share 8 percent. Volume data thin; could be alive."
+      }
+     ]
+    },
+    {
+     "mint": "LLYuwZ33keFihgwoxXsBawy31AiRFLFSva32TYq5TvD",
+     "auditors": [
+      "ALIVE",
+      "F",
+      "F"
+     ],
+     "reasons": [
+      {
+       "confidence": "medium",
+       "reason": "Price steady near 1,400 since launch, $123k reserve, holders rose to 5.9k, trades today; daily volume under $1 but no collapse or liquidity exit."
+      },
+      {
+       "confidence": "medium",
+       "reason": "Volume near zero since early Sept (peak day $4k, recent 14d about $1); decline slow, profit spread (top 9%); removals only $2.8k; $123k reserve remains untraded."
+      },
+      {
+       "confidence": "low",
+       "reason": "Volume thinned from ~$4k peak day to ~$0.1/day with price flat; pool reserve still ~$123k and tiny trades continue; no shock or removals. Could count as alive."
+      }
+     ]
+    },
+    {
+     "mint": "NKEda5nHhNGgjrE9nDdMvaEmkmJ96qqxzBVZEcKmjSg",
+     "auditors": [
+      "ALIVE",
+      "W1",
+      "F"
+     ],
+     "reasons": [
+      {
+       "confidence": "medium",
+       "reason": "Price steady near 36 since launch, $166k reserve, about 10k holders, trade today; daily volume tiny but no collapse; only $4k LP removed over time."
+      },
+      {
+       "confidence": "low",
+       "reason": "Volume ended Sep 15; first provider removed ~$1.9k of ~$1.9k re-added liquidity Sep 16; since then ~$0.02/day trades. Reserve figure ($166k) conflicts with pool quote balance; W1 vs F"
+      },
+      {
+       "confidence": "low",
+       "reason": "No real volume since Sep 15, no 90% price collapse recorded, profits spread (top wallet 11%); small removals $4k; reserve still ~$166k. Alternative U"
+      }
+     ]
+    },
+    {
+     "mint": "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh",
+     "auditors": [
+      "ALIVE",
+      "W2",
+      "W2"
+     ],
+     "reasons": [
+      {
+       "confidence": "low",
+       "reason": "Pool reserve ~$4.3M, last trade under a minute before snapshot, price moving ~150, 235k holders; one $9.8k early liquidity removal but volume is near zero."
+      },
+      {
+       "confidence": "medium",
+       "reason": "Other wallet (not first provider) removed ~100% of pool ($9.8k) Oct 27; price froze, volume near zero since. Reported reserve is inconsistent; first-provider vs remover differ."
+      },
+      {
+       "confidence": "medium",
+       "reason": "Pool volume dried to cents/day; one non-first-provider wallet removed ~all remaining liquidity on Oct 27 (quote balance now ~0.08); price frozen; reserve USD figure is stale."
+      }
+     ]
+    },
+    {
+     "mint": "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn",
+     "auditors": [
+      "U",
+      "ALIVE",
+      "W2"
+     ],
+     "reasons": [
+      {
+       "confidence": "low",
+       "reason": "Pool shows 99.99% liquidity removed by non-dev wallet (W2) and near-zero volume, but reserve reads $14.9M and a trade minutes ago; contradictory, W2 vs alive."
+      },
+      {
+       "confidence": "medium",
+       "reason": "Last trade 2 minutes before snapshot, reserve ~$14.9M, 461k holders, price steady around $0.003; only removal was $221 at pool creation, so still trading"
+      },
+      {
+       "confidence": "low",
+       "reason": "One removal of ~100% of pool liquidity by a non-dev wallet 3 min after creation; volumes dust-level; reserve and holder figures contradict this, so evidence is shaky (W2 vs alive)."
+      }
+     ]
+    }
+   ]
+  },
+  "perCause": [
+   {
+    "cause": "D",
+    "n": 8,
+    "majorityAgrees": 8,
+    "majorityAgreement": {
+     "value": 1,
+     "lo": 0.6755924316585924,
+     "hi": 1,
+     "n": 8
+    },
+    "atLeastOneAuditorAgrees": 8
+   },
+   {
+    "cause": "E",
+    "n": 9,
+    "majorityAgrees": 1,
+    "majorityAgreement": {
+     "value": 0.1111111111111111,
+     "lo": 0.01989088741690992,
+     "hi": 0.4349997083707909,
+     "n": 9
+    },
+    "atLeastOneAuditorAgrees": 3
+   },
+   {
+    "cause": "F",
+    "n": 30,
+    "majorityAgrees": 30,
+    "majorityAgreement": {
+     "value": 1,
+     "lo": 0.886486605238548,
+     "hi": 1,
+     "n": 30
+    },
+    "atLeastOneAuditorAgrees": 30
+   },
+   {
+    "cause": "P",
+    "n": 11,
+    "majorityAgrees": 9,
+    "majorityAgreement": {
+     "value": 0.8181818181818182,
+     "lo": 0.5230194356457672,
+     "hi": 0.9486323107214162,
+     "n": 11
+    },
+    "atLeastOneAuditorAgrees": 10
+   },
+   {
+    "cause": "S",
+    "n": 36,
+    "majorityAgrees": 35,
+    "majorityAgreement": {
+     "value": 0.9722222222222222,
+     "lo": 0.8583028121147521,
+     "hi": 0.9950795929146393,
+     "n": 36
+    },
+    "atLeastOneAuditorAgrees": 36
+   },
+   {
+    "cause": "U",
+    "n": 9,
+    "majorityAgrees": 2,
+    "majorityAgreement": {
+     "value": 0.2222222222222222,
+     "lo": 0.06322510654056959,
+     "hi": 0.5474110333077882,
+     "n": 9
+    },
+    "atLeastOneAuditorAgrees": 4
+   },
+   {
+    "cause": "W1",
+    "n": 9,
+    "majorityAgrees": 4,
+    "majorityAgreement": {
+     "value": 0.4444444444444444,
+     "lo": 0.18877851977054566,
+     "hi": 0.7333487081991259,
+     "n": 9
+    },
+    "atLeastOneAuditorAgrees": 6
+   },
+   {
+    "cause": "W2",
+    "n": 8,
+    "majorityAgrees": 0,
+    "majorityAgreement": {
+     "value": 0,
+     "lo": 0,
+     "hi": 0.3244075683414076,
+     "n": 8
+    },
+    "atLeastOneAuditorAgrees": 1
+   }
+  ],
+  "fleissKappaAllLabels": {
+   "kappa": 0.7897008420429056,
+   "lo": 0.7169733476359432,
+   "hi": 0.8540632534392283
+  },
+  "fleissKappaDeadCauseOnly": {
+   "kappa": 0.8224065721649482,
+   "lo": 0.7544438336082095,
+   "hi": 0.8832448210159317
+  },
+  "confusionClassifierToAuditorMajority": [
+   {
+    "pair": "S -> S",
+    "n": 35
+   },
+   {
+    "pair": "F -> F",
+    "n": 30
+   },
+   {
+    "pair": "ALIVE -> ALIVE",
+    "n": 12
+   },
+   {
+    "pair": "P -> P",
+    "n": 9
+   },
+   {
+    "pair": "D -> D",
+    "n": 8
+   },
+   {
+    "pair": "E -> U",
+    "n": 6
+   },
+   {
+    "pair": "W2 -> U",
+    "n": 4
+   },
+   {
+    "pair": "U -> E",
+    "n": 4
+   },
+   {
+    "pair": "ALIVE -> NO_MAJORITY",
+    "n": 4
+   },
+   {
+    "pair": "W1 -> W1",
+    "n": 4
+   },
+   {
+    "pair": "U -> S",
+    "n": 3
+   },
+   {
+    "pair": "ALIVE -> F",
+    "n": 3
+   },
+   {
+    "pair": "W1 -> S",
+    "n": 2
+   },
+   {
+    "pair": "U -> U",
+    "n": 2
+   },
+   {
+    "pair": "E -> S",
+    "n": 2
+   },
+   {
+    "pair": "W2 -> F",
+    "n": 2
+   },
+   {
+    "pair": "W1 -> NO_MAJORITY",
+    "n": 1
+   },
+   {
+    "pair": "P -> U",
+    "n": 1
+   },
+   {
+    "pair": "P -> NO_MAJORITY",
+    "n": 1
+   },
+   {
+    "pair": "E -> E",
+    "n": 1
+   },
+   {
+    "pair": "W2 -> S",
+    "n": 1
+   },
+   {
+    "pair": "W1 -> F",
+    "n": 1
+   },
+   {
+    "pair": "S -> P",
+    "n": 1
+   },
+   {
+    "pair": "W2 -> NO_MAJORITY",
+    "n": 1
+   },
+   {
+    "pair": "W1 -> P",
+    "n": 1
+   },
+   {
+    "pair": "ALIVE -> W2",
+    "n": 1
+   }
+  ],
+  "missesFirst": [
+   {
+    "mint": "2Er3UtbQGWyNgeKMyUs218i11Z6v4gtfgwmqoSNPpump",
+    "classifier": "W2",
+    "control": false,
+    "auditors": [
+     "U",
+     "U",
+     "U"
+    ],
+    "majority": "U",
+    "agreeMajority": false,
+    "agreeCount": 0,
+    "reasons": [
+     {
+      "confidence": "low",
+      "reason": "Liquidity removals (W2-like) are tiny ($184) and one wallet added then removed within 100s; volume data tiny vs $174k money in; price faded 96% over days (F). Fits W2 and F."
+     },
+     {
+      "confidence": "low",
+      "reason": "Fits W2 (one wallet removed 98% of listed liquidity, but only ~$147 right after adding same amount) and F (slow ~90% fade over 2 days, tiny volume); evidence contradictory."
+     },
+     {
+      "confidence": "low",
+      "reason": "Tiny pool: peak day volume $10, removals only about $184 across wallets yet $4.7k reserve remains; price faded over days. Fits F and W2 (other remover) equally; data inconsistent."
+     }
+    ]
+   },
+   {
+    "mint": "38Yai6pCdeXkixtHUxFutsWK2vKNLZfPa8tW2HAhpump",
+    "classifier": "W1",
+    "control": false,
+    "auditors": [
+     "S",
+     "S",
+     "S"
+    ],
+    "majority": "S",
+    "agreeMajority": false,
+    "agreeCount": 0,
+    "reasons": [
+     {
+      "confidence": "low",
+      "reason": "Price fell 90% in 12 minutes after peak; 15 big sellers, top 17.5%, early share 34%; no liquidity removal. Near S threshold of 20 sellers; S vs E."
+     },
+     {
+      "confidence": "low",
+      "reason": "Rapid 90% fall in 12 min; 15 sellers in window, top 17%, profit spread (top 16%); liquidity removal negligible. Fewer than 20 sellers, so S vs U."
+     },
+     {
+      "confidence": "low",
+      "reason": "90% fall within ~6h of peak; 15 sellers $500+ in sampled window, top 17.5%; early share 34%, no-buy profit 6%; one $0.008 liquidity removal is trivial; fits S, weakly E."
+     }
+    ]
+   },
+   {
+    "mint": "3BAXtVzSRVnFHbdgJgBKQZaVvJpa6pLksAbBbXFppump",
+    "classifier": "E",
+    "control": false,
+    "auditors": [
+     "U",
+     "U",
+     "U"
+    ],
+    "majority": "U",
+    "agreeMajority": false,
+    "agreeCount": 0,
+    "reasons": [
+     {
+      "confidence": "low",
+      "reason": "Rapid 90% fall in 15 min, only 8 big sellers (top 27%), no-buy wallets 32% of profit, early share 0.5%, no liquidity events; fits S and P about equally."
+     },
+     {
+      "confidence": "low",
+      "reason": "Fell 90% in 15 minutes; only 8 window sellers (S needs 20), 20 no-buy wallets but top profit share 17%, no removal; fits P and S about equally."
+     },
+     {
+      "confidence": "low",
+      "reason": "Rapid 90% fall in 15 min; only 8 window sellers (S needs 20), no-buy wallets 24% of profit (P needs most), early share ~25%, no removals; S vs P unclear."
+     }
+    ]
+   },
+   {
+    "mint": "3wrwK9CctFXYedMVBGYD6sWSTfXgbh2DGQAL3z2epump",
+    "classifier": "U",
+    "control": false,
+    "auditors": [
+     "E",
+     "E",
+     "E"
+    ],
+    "majority": "E",
+    "agreeMajority": false,
+    "agreeCount": 0,
+    "reasons": [
+     {
+      "confidence": "low",
+      "reason": "Price fell 90% in about 2 hours; early buyers hold 59% of profit, only 4 sellers in the window; no removals; could also fit F or U."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Price hit 10% of peak 122 min after peak; early buyers (avg buy about a tenth of peak) took 59% of profit; only 4 window sellers, no removals, no dev share."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Fell 90% in about 2h; wallets with avg buy near a tenth of peak took 59% of profit; only 4 sellers in window; volume now near zero."
+     }
+    ]
+   },
+   {
+    "mint": "4C8xh6tW9wbeG7vX2DwmPJasXL7fQ6dUiNMCneu8pump",
+    "classifier": "W1",
+    "control": false,
+    "auditors": [
+     "S",
+     "W1",
+     "S"
+    ],
+    "majority": "S",
+    "agreeMajority": false,
+    "agreeCount": 1,
+    "reasons": [
+     {
+      "confidence": "medium",
+      "reason": "Price fell 90% in 7 min with 169 sellers (157k USD sold), top seller 5%; developer pulled 4k USD of liquidity 10 min later, price then frozen. Fits W1 less by money."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Developer address removed 71% of remaining pool after sudden fall; price froze. 169 window sellers also fit S, but removal by dev fits W1."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Sudden 90% fall in 7 min with 169 sellers of $500+ ($157k), top 5%; dev removed pool liquidity afterwards but only $4k, so S over W1; volume near zero since."
+     }
+    ]
+   },
+   {
+    "mint": "4EKDKWJDrqrCQtAD6j9sM5diTeZiKBepkEB8GLP9Dark",
+    "classifier": "W1",
+    "control": false,
+    "auditors": [
+     "U",
+     "F",
+     "W1"
+    ],
+    "majority": "NO_MAJORITY",
+    "agreeMajority": false,
+    "agreeCount": 1,
+    "reasons": [
+     {
+      "confidence": "low",
+      "reason": "Dust volume since day one; first-day candles and trades missing; first LP removed 54% of pool (33 USD) vs early sellers profit, early collapse unseen. Fits W1 and F."
+     },
+     {
+      "confidence": "low",
+      "reason": "Daily volume under $1 since Oct 4; one small removal ($33) was re-added and price kept drifting down slowly; profits spread across wallets (top 20%). Ties with W1 weakly."
+     },
+     {
+      "confidence": "low",
+      "reason": "First liquidity provider removed 54% of pool in one event, price froze; tiny volume since ($4 peak day); thin evidence, same wallet later re-added small liquidity."
+     }
+    ]
+   },
+   {
+    "mint": "4z74i8Jo5zTWkFyyrx5zuusLasgKu6JtREVKgKVSpump",
+    "classifier": "P",
+    "control": false,
+    "auditors": [
+     "S",
+     "U",
+     "U"
+    ],
+    "majority": "U",
+    "agreeMajority": false,
+    "agreeCount": 0,
+    "reasons": [
+     {
+      "confidence": "low",
+      "reason": "Price fell 98% in one minute 70 min after pool start; no liquidity removal, no dev share, profit spread (top wallet 19%, no zero-buy wallets); window sample thin, S vs U."
+     },
+     {
+      "confidence": "low",
+      "reason": "Price fell 98% in one minute after peak but window shows only 2 trades and 1 seller despite 9.8k minute volume; no removals, no dominant wallet; fits S or unseen sale; thin data."
+     },
+     {
+      "confidence": "low",
+      "reason": "Fell 90% in 3 minutes, no liquidity removal; profit spread (early 24%, top 19%), only 1 window seller seen; fits S and E about equally."
+     }
+    ]
+   },
+   {
+    "mint": "5EAUpz8FMcHdpoYNitCzGY9tSAq2kbTJ1bPqBJABpump",
+    "classifier": "U",
+    "control": false,
+    "auditors": [
+     "S",
+     "S",
+     "U"
+    ],
+    "majority": "S",
+    "agreeMajority": false,
+    "agreeCount": 1,
+    "reasons": [
+     {
+      "confidence": "low",
+      "reason": "Price fell 90% within about 11h of peak then went flat; profit spread widely (top 10%, early 1%), no liquidity removal or dev sells; volume near zero since late Aug; S vs F."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Fell 90% within about a day of the Aug 11 peak; 46 of 50 top wallets sold over $500, top profit share 10%, no liquidity removal; volume under $30/day since late August"
+     },
+     {
+      "confidence": "low",
+      "reason": "Price fell 90% in about a day but only 2 window sellers, profit spread (top 10%), no removals or dev sales; fits S and F equally, neither clearly"
+     }
+    ]
+   },
+   {
+    "mint": "5uyemNHMGBaXxZW7SomVrnY2sfWLmiQ38W6PybNypump",
+    "classifier": "P",
+    "control": false,
+    "auditors": [
+     "U",
+     "P",
+     "S"
+    ],
+    "majority": "NO_MAJORITY",
+    "agreeMajority": false,
+    "agreeCount": 1,
+    "reasons": [
+     {
+      "confidence": "low",
+      "reason": "Price -96% in 1 min with 161 sellers; zero-buy wallets took 51% of profit and five LP wallets pulled liquidity after; fits P and S equally."
+     },
+     {
+      "confidence": "low",
+      "reason": "Rapid fall; no-buy wallets took about half of profit; 161 window sellers; five removals (28% of pool) by different wallets. Fits P, S and W2."
+     },
+     {
+      "confidence": "low",
+      "reason": "Price fell 90% within a day right after graduation; 161 window sellers, top 5%; five wallets removed about 28% of pool minutes later; sell-only wallets about half of profit; fits S or W2."
+     }
+    ]
+   },
+   {
+    "mint": "7gmxQoGqCNK9BJSaD5NNSPgCjpLV8eTSsStnhQuGArDM",
+    "classifier": "E",
+    "control": false,
+    "auditors": [
+     "U",
+     "E",
+     "U"
+    ],
+    "majority": "U",
+    "agreeMajority": false,
+    "agreeCount": 1,
+    "reasons": [
+     {
+      "confidence": "low",
+      "reason": "One wallet with 413 buys sold $38k in one swap (88% of window sells), price -90% in minutes; other wallet removed ~$1.1k LP. Fits W2 and S about equally; volume ~$77/day."
+     },
+     {
+      "confidence": "low",
+      "reason": "Fell 90% in 26 min; 4 sellers in window, one early wallet (avg buy ~2% of peak) 88% of it but only 18% of profit; fits E or S; removals $1.3k."
+     },
+     {
+      "confidence": "low",
+      "reason": "Fell 99% in 26 min after one wallet sold $38k (88% of window sells, 4 sellers, no stampede); removals only $1.3k; fits neither S nor P cleanly; volume ~$25/day, reserve $154."
+     }
+    ]
+   },
+   {
+    "mint": "8VxPcu3K5gVK7VzZu3XsA87ZahyF6GP4UaTs54bApump",
+    "classifier": "E",
+    "control": false,
+    "auditors": [
+     "S",
+     "U",
+     "U"
+    ],
+    "majority": "U",
+    "agreeMajority": false,
+    "agreeCount": 0,
+    "reasons": [
+     {
+      "confidence": "medium",
+      "reason": "Price fell 90% in 75 min after graduation; 30 of top 50 wallets sold $500+, top profit share 29%, no liquidity removed; volume near zero after day one."
+     },
+     {
+      "confidence": "low",
+      "reason": "Price fell 94% in one minute on two ~$500 sells; no removal event; no-buy wallets took 30% of profit, no wallet dominates; fits P and W2 about equally."
+     },
+     {
+      "confidence": "low",
+      "reason": "Price dropped 94% in one minute ($8k volume), no liquidity removal; no-buy wallet took 29% of profit and an early buyer 23%; fits P and E equally; volume near zero since."
+     }
+    ]
+   },
+   {
+    "mint": "97jCC4dL3ceKFqovn3gPKApKQ8hUYwJmCUV3m9d1pump",
+    "classifier": "U",
+    "control": false,
+    "auditors": [
+     "E",
+     "E",
+     "E"
+    ],
+    "majority": "E",
+    "agreeMajority": false,
+    "agreeCount": 0,
+    "reasons": [
+     {
+      "confidence": "low",
+      "reason": "Price fell 90% in 47 min; early-buyer wallets hold 52% of profit, zero-buy wallets 38%, only 11 sellers; no liquidity removal. Fits E and P; E slightly more."
+     },
+     {
+      "confidence": "low",
+      "reason": "Price fell 90% in 47 min, 1.7h after pool start; wallets buying under a tenth of peak took 52% of profit, no-buy sellers 38%; 11 window sellers, no removals; E vs P close."
+     },
+     {
+      "confidence": "medium",
+      "reason": "90% fall within 47 min of peak on a curve-graduated pool; very early buyers hold 52% of profit; only 11 sellers in window, no removals; volume near zero since"
+     }
+    ]
+   },
+   {
+    "mint": "9xJtKxAcipy5K11nDgEAokNQ3AgGMGNT36zXebNipump",
+    "classifier": "W2",
+    "control": false,
+    "auditors": [
+     "S",
+     "S",
+     "P"
+    ],
+    "majority": "S",
+    "agreeMajority": false,
+    "agreeCount": 0,
+    "reasons": [
+     {
+      "confidence": "low",
+      "reason": "Fall in 2 min with 106 sellers ($75k) vs six LP removals ($4k, 52% of pool, other wallets); sells larger so S; W2 close second."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Price fell 90% within 2 minutes of graduation with 106 sellers over 500 USD and top seller 2%; liquidity removals (52% of pool) came after the drop. Close to W2."
+     },
+     {
+      "confidence": "low",
+      "reason": "Fell in 2 min; 75% of profit by sell-only wallets ($59k) vs $4k liquidity removed by mostly other wallets (W2 fits too); P took more money."
+     }
+    ]
+   },
+   {
+    "mint": "AoRPrSYKamhkuQzuPQv8gz2gzPmESyqzLvwnzUhBabdF",
+    "classifier": "E",
+    "control": false,
+    "auditors": [
+     "U",
+     "U",
+     "U"
+    ],
+    "majority": "U",
+    "agreeMajority": false,
+    "agreeCount": 0,
+    "reasons": [
+     {
+      "confidence": "low",
+      "reason": "Price fell 90% in ~16h after peak; one wallet with 2000+ buys took 78% of profit, 4 window sellers, liquidity removal $37 only; fits P or S poorly, no clean cause"
+     },
+     {
+      "confidence": "low",
+      "reason": "Rapid fall (90% in ~16h) after peak; one wallet with 2000+ buys took 78% of profit and 82% of window sells; no dev, tiny removal. Fits S and P/D poorly; U between S and single-wallet."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Price fell 90% within ~16h; one wallet took 78% of profit and 82% of window sells with real buys (not zero-buy, not early, no dev given); fits S and P weakly."
+     }
+    ]
+   },
+   {
+    "mint": "CAMJCW5oNwSKtVbaS3GSqjwZ75MXKmgYgs7Bemui4dVq",
+    "classifier": "W2",
+    "control": false,
+    "auditors": [
+     "F",
+     "U",
+     "U"
+    ],
+    "majority": "U",
+    "agreeMajority": false,
+    "agreeCount": 0,
+    "reasons": [
+     {
+      "confidence": "low",
+      "reason": "Tiny pool (peak day $37); price slid ~90% over 3 days to near zero volume; one wallet removed 78% of ~$112 liquidity but before the peak and price did not freeze; W2 vs F."
+     },
+     {
+      "confidence": "low",
+      "reason": "Volume never above 37 dollars a day yet trader totals ~118k; many small removals (78% by other wallets) but also re-adds; fits W2 and F equally."
+     },
+     {
+      "confidence": "low",
+      "reason": "Fell 90% in about 2.3 days then bled; small liquidity removals ($88 of pool), profit spread (top 20%), no window seller data; fits S and F equally. Volume now ~1/day."
+     }
+    ]
+   },
+   {
+    "mint": "CsUuToUBCnJcsvExCuu3ACMHr7JuMcujQiEwQqmvpump",
+    "classifier": "E",
+    "control": false,
+    "auditors": [
+     "S",
+     "S",
+     "S"
+    ],
+    "majority": "S",
+    "agreeMajority": false,
+    "agreeCount": 0,
+    "reasons": [
+     {
+      "confidence": "low",
+      "reason": "Fall of 90% within a day of peak; profit spread (top wallet 15%, early share 16%), 13 window sellers (below 20) and no liquidity removal; closest to S, F gated out"
+     },
+     {
+      "confidence": "low",
+      "reason": "Price at 10% of peak within 18 hours, volume under 2k a day since; no removals, dev nil, top profit share 15%; only 13 window sellers so S vs F fit unevenly."
+     },
+     {
+      "confidence": "low",
+      "reason": "90% fall in ~18h with ~13 wallets selling $500+, no wallet dominant (top 29%); fewer than 20 sellers so S is borderline, F or U also plausible."
+     }
+    ]
+   },
+   {
+    "mint": "D4dpAsrR4BDtMoHFxZV7SMJ49HPLhupsDa4cww1Jpump",
+    "classifier": "W2",
+    "control": false,
+    "auditors": [
+     "F",
+     "F",
+     "F"
+    ],
+    "majority": "F",
+    "agreeMajority": false,
+    "agreeCount": 0,
+    "reasons": [
+     {
+      "confidence": "low",
+      "reason": "Peak Nov 10, 90% down by next day, volume then under $25/day; profit spread (top 7%, early 6%); liquidity removal only about $228 so pool not drained"
+     },
+     {
+      "confidence": "low",
+      "reason": "Tiny pool (peak day $1.5k) thinned over days; profits spread (top 7%); only liquidity removal was a wallet pulling back its own 0.72 SOL add; could be W2 too."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Slow multi-day decline, profit spread (top 7%), early share 6%; removals total only $228 while $2.5k stays in pool, so not a pool drain. Volume near 1/day."
+     }
+    ]
+   },
+   {
+    "mint": "DNYRJmZuD7cx3rXjaoosQyDx5QBV8ZS3eBWWnUFbpump",
+    "classifier": "W2",
+    "control": false,
+    "auditors": [
+     "U",
+     "U",
+     "F"
+    ],
+    "majority": "U",
+    "agreeMajority": false,
+    "agreeCount": 0,
+    "reasons": [
+     {
+      "confidence": "low",
+      "reason": "Daily volume under $60 and price down 99% over days (fits F), but trader table shows $488k profit versus ~$100 candle volume; small removals only ($249). F vs P unclear."
+     },
+     {
+      "confidence": "low",
+      "reason": "Price fell 90% over ~6 days, volume near zero; many small liquidity events (removed $249 total, price not frozen); no-buy wallets 38%, top profit 25%. Fits F and W2 equally."
+     },
+     {
+      "confidence": "low",
+      "reason": "Tiny pool (peak day $57); price slid over days to under 1% of peak with near-zero volume; small removals ($249) mixed with adds; W2 fits less than F."
+     }
+    ]
+   },
+   {
+    "mint": "Db3FyrbovdsJWXaCBvE24P31uheKQH58cfpqWsXcpump",
+    "classifier": "U",
+    "control": false,
+    "auditors": [
+     "E",
+     "E",
+     "E"
+    ],
+    "majority": "E",
+    "agreeMajority": false,
+    "agreeCount": 0,
+    "reasons": [
+     {
+      "confidence": "medium",
+      "reason": "Rapid 90% fall in 23h; wallets with avg buy near 1/10 of peak took about half of profit (top wallet 48%, 36k); only 7 sellers over $500; no removals; trades stopped Jul 10."
+     },
+     {
+      "confidence": "low",
+      "reason": "Price fell 90% within 47 minutes of peak; top profit wallet (48%) bought at under a tenth of peak; no liquidity removal, 7 window sellers; early share 51%. Fits E, S not met."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Price fell 90% in 47 minutes; one early buyer (avg buy ~5% of peak) took 48% of profit, early wallets 51%; no liquidity removal, dev 0; trading near zero since July."
+     }
+    ]
+   },
+   {
+    "mint": "DsAt1Hyn5T4u34rSbPHgSysGBYUF4qV5oPRxtrACHyHW",
+    "classifier": "U",
+    "control": false,
+    "auditors": [
+     "S",
+     "U",
+     "S"
+    ],
+    "majority": "S",
+    "agreeMajority": false,
+    "agreeCount": 1,
+    "reasons": [
+     {
+      "confidence": "low",
+      "reason": "Fall to 10% within ~day; 48 sellers over $500, but one trading wallet made 47% of window sells (with many buys); liquidity removals tiny (~$800), no dev data; volume dust since Sep 4."
+     },
+     {
+      "confidence": "low",
+      "reason": "90% fall in about 19 hours; 48 sellers but one wallet took 47% of window sells and 34% of profit with very low avg buy; fits S and E equally; small removals only."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Price fell 90% in ~5h after peak; 48 wallets sold ~$226k, top seller 47%, no liquidity pull (removals ~$800); volume now ~$20 per 14 days."
+     }
+    ]
+   },
+   {
+    "mint": "EFYdWBh6hQJLduR4QYnLNKLMq93PLqjjU5WwhNPgpump",
+    "classifier": "W2",
+    "control": false,
+    "auditors": [
+     "F",
+     "F",
+     "F"
+    ],
+    "majority": "F",
+    "agreeMajority": false,
+    "agreeCount": 0,
+    "reasons": [
+     {
+      "confidence": "low",
+      "reason": "Price eased from 8e-5 to 1e-5 over about a week with under $120 daily volume at peak; many small liquidity add/removes by different wallets (~$195), reserve still ~$4k; no shock."
+     },
+     {
+      "confidence": "low",
+      "reason": "Daily volume fell from ~$117 to ~$1 over days while price declined gradually; profits spread (top wallet 12%); liquidity events tiny (~$194) vs $3.9k pool still present."
+     },
+     {
+      "confidence": "low",
+      "reason": "Price decayed over 3 weeks with trivial volume; removals only $194 vs $3.9k pool left; profit spread (top 12%). Possible W2 (other wallet removals) but small."
+     }
+    ]
+   },
+   {
+    "mint": "F6Z7G4WHKgMuWfXbzzs4UjoTSddc2nQsr5iHvqHwpump",
+    "classifier": "U",
+    "control": false,
+    "auditors": [
+     "E",
+     "E",
+     "E"
+    ],
+    "majority": "E",
+    "agreeMajority": false,
+    "agreeCount": 0,
+    "reasons": [
+     {
+      "confidence": "low",
+      "reason": "Fell 90% within 18 min of peak; wallets with avg buy under a tenth of peak took 56% of profit, no-buy wallets 33% (P is the other fit); no removals."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Fell 90% in 18 min after graduation; early buyers (avg buy under a tenth of peak) took 56% of profit, top wallet 40%, dev 0.4%; no liquidity removals; E over P (zero-buy 33%)."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Fell 90% in 18 minutes; wallets with avg buy under a tenth of peak took 56% of profit; 6 window sellers, none dominant; volume near zero since."
+     }
+    ]
+   },
+   {
+    "mint": "FLowDnsiwYzFQRziTbg4ojLEPWiFXqB9TXu8GVGuChyg",
+    "classifier": "W1",
+    "control": false,
+    "auditors": [
+     "F",
+     "F",
+     "F"
+    ],
+    "majority": "F",
+    "agreeMajority": false,
+    "agreeCount": 0,
+    "reasons": [
+     {
+      "confidence": "low",
+      "reason": "Peak-day volume under $900, thinned to under $100/day since Aug 31; many small liquidity changes, pool about $210, price not frozen; could also read as W1."
+     },
+     {
+      "confidence": "low",
+      "reason": "Pool down to about $210, volume a few dollars a day; small liquidity adds and removes spread over months, no single short removal window; fits F, W1 not clear."
+     },
+     {
+      "confidence": "low",
+      "reason": "Volume fell from hundreds of USD/day in Aug to $3-40/day since Oct, $210 liquidity; slow price decay; small removals spread over months, no single shock. Alive is borderline."
+     }
+    ]
+   },
+   {
+    "mint": "FdKdpz11GsTofLaNiddrhxrsE4APZYSSfLFqQ9YKpump",
+    "classifier": "S",
+    "control": false,
+    "auditors": [
+     "S",
+     "P",
+     "P"
+    ],
+    "majority": "P",
+    "agreeMajority": false,
+    "agreeCount": 1,
+    "reasons": [
+     {
+      "confidence": "medium",
+      "reason": "Fell 90% within a day; 200 sellers of $257k, top 1.4%, no liquidity removal, no dev sells; 14d volume $1.1k vs $11k threshold, thin trades continue, so counted dead."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Rapid 90% fall; 200 sellers none above 1.4%, but 18 no-buy wallets hold 74% of realized profit; fits P and S, no-buy profit share tips to P."
+     },
+     {
+      "confidence": "medium",
+      "reason": "18 wallets with sells but no recorded buys took ~74% of profit; price fell 90% within ~10h; also 200 sellers, no one dominant (S close); no liquidity removed."
+     }
+    ]
+   },
+   {
+    "mint": "FiyPnPU7nPgx73A94pntqUPhyfBPhMM54u25DWMzTwkH",
+    "classifier": "W2",
+    "control": false,
+    "auditors": [
+     "P",
+     "U",
+     "U"
+    ],
+    "majority": "U",
+    "agreeMajority": false,
+    "agreeCount": 0,
+    "reasons": [
+     {
+      "confidence": "medium",
+      "reason": "Price fell 90% in about 11h; wallets with sells and no buys took 55% of profit ($198k); pool removals tiny (~$255) and early in life, spread over wallets."
+     },
+     {
+      "confidence": "low",
+      "reason": "Tiny pool: 17 removals, largest remover other wallet 96% of removed but only ~$256 total, price frozen; volume under $200 peak; fits W2 and F"
+     },
+     {
+      "confidence": "low",
+      "reason": "Fell 90% in 11h with 72 window sellers, none above 9% (S); but zero-buy wallets took 55% of profit (P). Tiny liquidity removals ($256) came before the peak. Fits P and S."
+     }
+    ]
+   },
+   {
+    "mint": "GYHPVwni3ucwizy9BM4TzTMw3PtSgxm5RRYvL8Ecpump",
+    "classifier": "E",
+    "control": false,
+    "auditors": [
+     "E",
+     "S",
+     "S"
+    ],
+    "majority": "S",
+    "agreeMajority": false,
+    "agreeCount": 1,
+    "reasons": [
+     {
+      "confidence": "low",
+      "reason": "Rapid fall with 250 sellers (S) but 62% of profit went to very early low-cost wallets (e.g. top wallet avg buy 0.2% of peak); fits E and S, E taking more."
+     },
+     {
+      "confidence": "high",
+      "reason": "Rapid fall within hours of peak; 250 sellers ~$201k in window, top seller under 1%; no removals, no dev sales; trading stopped after."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Rapid 90% fall; 250 wallets sold in window, top seller 0.9%, no removals, dev share 0; five wallets held much of profit but sells were broad"
+     }
+    ]
+   },
+   {
+    "mint": "GgN3jfbg75SiW4qJKmak4VJrnWQvQdnUmN4NLHW5pump",
+    "classifier": "W2",
+    "control": false,
+    "auditors": [
+     "F",
+     "S",
+     "W2"
+    ],
+    "majority": "NO_MAJORITY",
+    "agreeMajority": false,
+    "agreeCount": 1,
+    "reasons": [
+     {
+      "confidence": "medium",
+      "reason": "Peak day volume $854 then near zero (14d volume about $1); price slid to 4.6e-6 over weeks; no sudden fall; largest removal only $26; profits spread, top wallet 12%."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Price fell about 87% within hours of launch day; 45 of top 50 wallets sold over $500, top profit share 12%, no dev share; liquidity removals tiny ($45). Volume near zero since."
+     },
+     {
+      "confidence": "low",
+      "reason": "Price fell ~86% in 9h on day one, then a non-developer wallet removed pool liquidity at 12:00 and trading froze; volume ~0 since. Tiny pool; P or F also possible."
+     }
+    ]
+   },
+   {
+    "mint": "GorDnf8Xfp9bWm9XCuzi7NXy7i5x5MRYZecrVbrWxVoA",
+    "classifier": "W1",
+    "control": false,
+    "auditors": [
+     "P",
+     "P",
+     "P"
+    ],
+    "majority": "P",
+    "agreeMajority": false,
+    "agreeCount": 0,
+    "reasons": [
+     {
+      "confidence": "medium",
+      "reason": "Price fell 99% in 3 minutes on heavy selling (163 sellers, $140k); zero-buy wallets took about 57% of profit; developer removed $4.7k two minutes after the drop (W1 also fits)."
+     },
+     {
+      "confidence": "medium",
+      "reason": "90% fall in one minute from sells ($40k) before a dev-address removal of $4.7k; sell-only wallets took ~57% of profit. Also fits W1; sells larger."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Price fell ~99% in minutes (20 min to 10%) as no-buy wallets sold ~57% of profit; developer address then removed 73% of pool, but that was $4.7k vs $79k profit taken; volume under $5/day since."
+     }
+    ]
+   },
+   {
+    "mint": "NtDaaTE8nPf2jJKC8qxkSykskrq9FDeSustuTfzu6GC",
+    "classifier": "E",
+    "control": false,
+    "auditors": [
+     "U",
+     "U",
+     "U"
+    ],
+    "majority": "U",
+    "agreeMajority": false,
+    "agreeCount": 0,
+    "reasons": [
+     {
+      "confidence": "low",
+      "reason": "Price fell 90% in 77 min; one wallet with both buys and sells took 88% of profit and made the $35k collapse sell; developer unknown, so D vs S/P unresolved."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Price fell 99% in a day; one wallet (many buys and sells, not sell-only, not the developer) took 88% of profit; fits neither P nor D nor S cleanly."
+     },
+     {
+      "confidence": "low",
+      "reason": "Fall in 77 min with one wallet taking 88% of profit and the only window seller, but it has buys; no developer given, no real removal. Fits P and D/W2 equally."
+     }
+    ]
+   },
+   {
+    "mint": "pumpgrWRAztPTe9HpqUUj23hWDcz1qvkbMRiDM6wint",
+    "classifier": "U",
+    "control": false,
+    "auditors": [
+     "S",
+     "S",
+     "S"
+    ],
+    "majority": "S",
+    "agreeMajority": false,
+    "agreeCount": 0,
+    "reasons": [
+     {
+      "confidence": "medium",
+      "reason": "Price fell 90% in 41 min after graduation; 52 wallets sold, top seller 29% of sells, top profit wallet 36%, no dev sales; volume dust since Jul 10"
+     },
+     {
+      "confidence": "medium",
+      "reason": "Fell 90% within 41 min of graduation; 52 wallets sold $500+ each (top 29% of $80k window sells), no removals, volume now under $1/day."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Fell 90% in 41 minutes after graduation with 52 sellers; no wallet over 29% of window sells, no liquidity events, dev share 0; volume now under 3 USD a day."
+     }
+    ]
+   },
+   {
+    "mint": "usns9FifkVUgxSx5K8PDnGQfceB7YkT6mBCg415zByD",
+    "classifier": "E",
+    "control": false,
+    "auditors": [
+     "U",
+     "U",
+     "U"
+    ],
+    "majority": "U",
+    "agreeMajority": false,
+    "agreeCount": 0,
+    "reasons": [
+     {
+      "confidence": "low",
+      "reason": "90% fall in 251 min; only 16 sellers, one wallet 52% of window sells (22% of profit) but it bought near peak; developer unknown; fits S and D weakly"
+     },
+     {
+      "confidence": "low",
+      "reason": "Rapid fall; one wallet made 52% of window sells and 22% of profit, only 16 sellers, developer unknown; fits S and a single-seller pattern equally."
+     },
+     {
+      "confidence": "low",
+      "reason": "Price fell 99.8% in about 4h; only 16 window sellers, one wallet 52% of window sells but it also bought; no removals, dev unknown. Fits S and P partly, neither fully."
+     }
+    ]
+   },
+   {
+    "mint": "5dvXTZ5qwgafnHtwu3Ls3QrWx1U4LQsFeCuJgkk4QEC6",
+    "classifier": "ALIVE",
+    "control": true,
+    "auditors": [
+     "U",
+     "F",
+     "ALIVE"
+    ],
+    "majority": "NO_MAJORITY",
+    "agreeMajority": false,
+    "agreeCount": 1,
+    "reasons": [
+     {
+      "confidence": "low",
+      "reason": "Daily volume under $5 and price -98% from peak but no candles for 2 months, volume units contradict traders' $22M in; fits F and S equally; no sizable liquidity removal."
+     },
+     {
+      "confidence": "low",
+      "reason": "Slow fade from Sep 11 peak, daily volume about $1 since; profit spread (top wallet 28%), liquidity removal $7; trader totals oddly large vs candles."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Still trades: last trade minutes before snapshot, reserve ~$158k, volume rising in last 2 days; price down ~98% from peak but 18k holders and liquidity intact."
+     }
+    ]
+   },
+   {
+    "mint": "BPxxfRCXkUVhig4HS1Lh7kZqV6SPJhzfEk4x6fVBjPCy",
+    "classifier": "ALIVE",
+    "control": true,
+    "auditors": [
+     "W2",
+     "ALIVE",
+     "U"
+    ],
+    "majority": "NO_MAJORITY",
+    "agreeMajority": false,
+    "agreeCount": 1,
+    "reasons": [
+     {
+      "confidence": "low",
+      "reason": "Pool quote side drained to 0.001 SOL; one non-first-provider wallet removed 81% of remaining liquidity, volume now cents a day; huge trader totals conflict with pool size"
+     },
+     {
+      "confidence": "low",
+      "reason": "Still trading at snapshot, price steady near 0.74, reserve about 1.7M USD, 31k holders; volume is very low and one tiny removal of about 1 USD changed nothing."
+     },
+     {
+      "confidence": "low",
+      "reason": "Pool quote balance 0.001 SOL and daily volume under $1, one removal of 81% by another wallet (W2), yet reserve shows $1.7M and trades continue; contradictory."
+     }
+    ]
+   },
+   {
+    "mint": "Hg5Ja55T5wESq4vyFoiVCMeHXtGyVA69X2UHq8hgpump",
+    "classifier": "ALIVE",
+    "control": true,
+    "auditors": [
+     "F",
+     "F",
+     "F"
+    ],
+    "majority": "F",
+    "agreeMajority": false,
+    "agreeCount": 0,
+    "reasons": [
+     {
+      "confidence": "low",
+      "reason": "Daily volume fell from hundreds of dollars to under $1 within days of peak; price down about 70% only, no large removal; pool still $262k and holders 20k, so alive is arguable."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Peak day $630 volume on Sep 12, no real-volume day after Sep 14, under $1/day since; no sizeable removal, profits spread over wallets (top 8%), price down ~78%."
+     },
+     {
+      "confidence": "low",
+      "reason": "No 90% collapse; volume fell from ~$600/day to under $1/day over weeks, profits spread (top 7.8%), no large removal; pool still holds $262k so alive is arguable."
+     }
+    ]
+   },
+   {
+    "mint": "HmjCoarLh5duURfJ333DwfFiPyTCgFT35pRSAoP8pump",
+    "classifier": "ALIVE",
+    "control": true,
+    "auditors": [
+     "F",
+     "ALIVE",
+     "F"
+    ],
+    "majority": "F",
+    "agreeMajority": false,
+    "agreeCount": 1,
+    "reasons": [
+     {
+      "confidence": "low",
+      "reason": "Price fell 95% over months, daily volume under $12 since day 3 though pool still holds $67k; no removals, top profit share 8%, no dev sells. Could be read as alive."
+     },
+     {
+      "confidence": "low",
+      "reason": "Pool holds about $67k with fresh liquidity adds in December and a trade minutes before snapshot; price down about 95% from peak over months but still trades; candle volume tiny."
+     },
+     {
+      "confidence": "low",
+      "reason": "Price fell slowly from 0.041 to 0.002 over months, daily volume near $0-11 though pool holds $67k; no removals, top profit share 8 percent. Volume data thin; could be alive."
+     }
+    ]
+   },
+   {
+    "mint": "LLYuwZ33keFihgwoxXsBawy31AiRFLFSva32TYq5TvD",
+    "classifier": "ALIVE",
+    "control": true,
+    "auditors": [
+     "ALIVE",
+     "F",
+     "F"
+    ],
+    "majority": "F",
+    "agreeMajority": false,
+    "agreeCount": 1,
+    "reasons": [
+     {
+      "confidence": "medium",
+      "reason": "Price steady near 1,400 since launch, $123k reserve, holders rose to 5.9k, trades today; daily volume under $1 but no collapse or liquidity exit."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Volume near zero since early Sept (peak day $4k, recent 14d about $1); decline slow, profit spread (top 9%); removals only $2.8k; $123k reserve remains untraded."
+     },
+     {
+      "confidence": "low",
+      "reason": "Volume thinned from ~$4k peak day to ~$0.1/day with price flat; pool reserve still ~$123k and tiny trades continue; no shock or removals. Could count as alive."
+     }
+    ]
+   },
+   {
+    "mint": "NKEda5nHhNGgjrE9nDdMvaEmkmJ96qqxzBVZEcKmjSg",
+    "classifier": "ALIVE",
+    "control": true,
+    "auditors": [
+     "ALIVE",
+     "W1",
+     "F"
+    ],
+    "majority": "NO_MAJORITY",
+    "agreeMajority": false,
+    "agreeCount": 1,
+    "reasons": [
+     {
+      "confidence": "medium",
+      "reason": "Price steady near 36 since launch, $166k reserve, about 10k holders, trade today; daily volume tiny but no collapse; only $4k LP removed over time."
+     },
+     {
+      "confidence": "low",
+      "reason": "Volume ended Sep 15; first provider removed ~$1.9k of ~$1.9k re-added liquidity Sep 16; since then ~$0.02/day trades. Reserve figure ($166k) conflicts with pool quote balance; W1 vs F"
+     },
+     {
+      "confidence": "low",
+      "reason": "No real volume since Sep 15, no 90% price collapse recorded, profits spread (top wallet 11%); small removals $4k; reserve still ~$166k. Alternative U"
+     }
+    ]
+   },
+   {
+    "mint": "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh",
+    "classifier": "ALIVE",
+    "control": true,
+    "auditors": [
+     "ALIVE",
+     "W2",
+     "W2"
+    ],
+    "majority": "W2",
+    "agreeMajority": false,
+    "agreeCount": 1,
+    "reasons": [
+     {
+      "confidence": "low",
+      "reason": "Pool reserve ~$4.3M, last trade under a minute before snapshot, price moving ~150, 235k holders; one $9.8k early liquidity removal but volume is near zero."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Other wallet (not first provider) removed ~100% of pool ($9.8k) Oct 27; price froze, volume near zero since. Reported reserve is inconsistent; first-provider vs remover differ."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Pool volume dried to cents/day; one non-first-provider wallet removed ~all remaining liquidity on Oct 27 (quote balance now ~0.08); price frozen; reserve USD figure is stale."
+     }
+    ]
+   },
+   {
+    "mint": "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn",
+    "classifier": "ALIVE",
+    "control": true,
+    "auditors": [
+     "U",
+     "ALIVE",
+     "W2"
+    ],
+    "majority": "NO_MAJORITY",
+    "agreeMajority": false,
+    "agreeCount": 1,
+    "reasons": [
+     {
+      "confidence": "low",
+      "reason": "Pool shows 99.99% liquidity removed by non-dev wallet (W2) and near-zero volume, but reserve reads $14.9M and a trade minutes ago; contradictory, W2 vs alive."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Last trade 2 minutes before snapshot, reserve ~$14.9M, 461k holders, price steady around $0.003; only removal was $221 at pool creation, so still trading"
+     },
+     {
+      "confidence": "low",
+      "reason": "One removal of ~100% of pool liquidity by a non-dev wallet 3 min after creation; volumes dust-level; reserve and holder figures contradict this, so evidence is shaky (W2 vs alive)."
+     }
+    ]
+   }
+  ],
+  "allCases": [
+   {
+    "mint": "25oGA8CokVomEHQy4dvBhNafVKpp5qDdCRYAupsapump",
+    "classifier": "P",
+    "control": false,
+    "auditors": [
+     "P",
+     "P",
+     "P"
+    ],
+    "majority": "P",
+    "agreeMajority": true,
+    "agreeCount": 3,
+    "reasons": [
+     {
+      "confidence": "medium",
+      "reason": "Price fell 90% in 2 minutes after a 6-minute life; 6 sell-only wallets took 86% of profit; 64 window sellers, top 19%; no liquidity removals."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Price fell 98% in 2 min from peak; 64 sellers, but 86% of profit went to 6 wallets with sells and no buys (top one 41%); no liquidity removal; volume ~0 since. S also fits."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Price fell 90% within 2 minutes of peak; 4 wallets with sells and no buys took 86% of realized profit; no liquidity removal; 64 sellers also fit S, but concentrated."
+     }
+    ]
+   },
+   {
+    "mint": "27b3yPhPVJQzCSDtML8XTNVYQcNa2urnMZXgzGhfpump",
+    "classifier": "F",
+    "control": false,
+    "auditors": [
+     "F",
+     "F",
+     "F"
+    ],
+    "majority": "F",
+    "agreeMajority": true,
+    "agreeCount": 3,
+    "reasons": [
+     {
+      "confidence": "medium",
+      "reason": "Price slid over weeks to 1% of peak; daily volume under $50 since Nov 1; no shock, top profit share 10%, tiny $137 removal; pool has $2.3k left."
+     },
+     {
+      "confidence": "high",
+      "reason": "Price fell over about 7 weeks to under 10% of peak with no shock; volume under $300 in last 14 days, tiny liquidity removal ($137), profits spread (top wallet 10%), dev 0%."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Price fell about 99% over 2 months with daily volume fading from $188k to under $50; no single wallet dominates profit (top 10%); tiny liquidity removal ($137)."
+     }
+    ]
+   },
+   {
+    "mint": "28aewpMQ8xzDeVbEWVDP2qx8Ft44hR1gFsEAqY8tpump",
+    "classifier": "S",
+    "control": false,
+    "auditors": [
+     "S",
+     "S",
+     "S"
+    ],
+    "majority": "S",
+    "agreeMajority": true,
+    "agreeCount": 3,
+    "reasons": [
+     {
+      "confidence": "medium",
+      "reason": "90% fall in 37 min on day one; 54 sellers of $500 or more, top seller 7%, no removals, top profit share 27%; volume near zero afterwards."
+     },
+     {
+      "confidence": "medium",
+      "reason": "90% fall within 37 min of peak; 54 sellers in window, top 7%, top profit wallet 27%; no removals; 14-day volume ~$28."
+     },
+     {
+      "confidence": "medium",
+      "reason": "90% fall within ~1h of peak; 54 wallets sold $500+ in window, top 7%; no-buy wallets held 43% of profit (one 27%), not most; no liquidity removal; near zero volume after."
+     }
+    ]
+   },
+   {
+    "mint": "2Er3UtbQGWyNgeKMyUs218i11Z6v4gtfgwmqoSNPpump",
+    "classifier": "W2",
+    "control": false,
+    "auditors": [
+     "U",
+     "U",
+     "U"
+    ],
+    "majority": "U",
+    "agreeMajority": false,
+    "agreeCount": 0,
+    "reasons": [
+     {
+      "confidence": "low",
+      "reason": "Liquidity removals (W2-like) are tiny ($184) and one wallet added then removed within 100s; volume data tiny vs $174k money in; price faded 96% over days (F). Fits W2 and F."
+     },
+     {
+      "confidence": "low",
+      "reason": "Fits W2 (one wallet removed 98% of listed liquidity, but only ~$147 right after adding same amount) and F (slow ~90% fade over 2 days, tiny volume); evidence contradictory."
+     },
+     {
+      "confidence": "low",
+      "reason": "Tiny pool: peak day volume $10, removals only about $184 across wallets yet $4.7k reserve remains; price faded over days. Fits F and W2 (other remover) equally; data inconsistent."
+     }
+    ]
+   },
+   {
+    "mint": "2T6Wg3urxPQHaoGh4gqNHyYL6FAfyWA5BaH6Lo37pump",
+    "classifier": "F",
+    "control": false,
+    "auditors": [
+     "F",
+     "F",
+     "F"
+    ],
+    "majority": "F",
+    "agreeMajority": true,
+    "agreeCount": 3,
+    "reasons": [
+     {
+      "confidence": "high",
+      "reason": "Price and volume fell step by step over about 5 days, 90% down by Oct 12, near zero since; profit spread over many wallets (top 9%), no removals, dev 2%."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Slow multi-day decline (~3.4 days to 90% fall), no liquidity removals, profit spread (top 9%), dev 1.8%; volume faded to dust."
+     },
+     {
+      "confidence": "high",
+      "reason": "Daily closes decayed from the peak over about 4 days to 10%; volume now ~$20/day, no liquidity events, dev share 2%, profits spread (top wallet 9%)."
+     }
+    ]
+   },
+   {
+    "mint": "2hXHY3DnN7HUGySZEmBsLFKSqLB8nj3aE8wwq44wpump",
+    "classifier": "F",
+    "control": false,
+    "auditors": [
+     "F",
+     "F",
+     "F"
+    ],
+    "majority": "F",
+    "agreeMajority": true,
+    "agreeCount": 3,
+    "reasons": [
+     {
+      "confidence": "medium",
+      "reason": "Price slid over days to under 1% of peak, ~$30/day volume now; profits spread (top wallet 9%); only a small early add/remove by developer, no drain."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Price fell 99% over about 5 days from a $1.4M volume peak to ~$30/day; profits spread across 50 wallets, top 9%; the only removal was at launch, not in the collapse"
+     },
+     {
+      "confidence": "medium",
+      "reason": "Slow multi-day decline (90% over ~4 days), profits spread (top 9%); developer add/remove pair within seconds not a drain. Still trades ~25/day, far below peak."
+     }
+    ]
+   },
+   {
+    "mint": "2jz9E5JrEbxLg1RhU68aaSikDvpQurCEZz9BBF9rpump",
+    "classifier": "F",
+    "control": false,
+    "auditors": [
+     "F",
+     "F",
+     "F"
+    ],
+    "majority": "F",
+    "agreeMajority": true,
+    "agreeCount": 3,
+    "reasons": [
+     {
+      "confidence": "medium",
+      "reason": "Price fell over about 4 days from peak, volume thinned to near zero; top profit wallet 8%, no liquidity removal of note ($450); gradual decline."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Price fell over about 3 days from peak 0.00203 to under 10%, volume thinned to near zero for months; profit spread over many wallets (top 8%); pool liquidity removal only $450."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Price fell over days to 10% of peak; 14d volume $1.2k vs $3.6k threshold; profit spread (top wallet 8%), dev 3.6%, only a $450 liquidity removal."
+     }
+    ]
+   },
+   {
+    "mint": "2vBS6D5mTPbQHChbZevmJ3Ck4uyrmdhbt1LkbyLopump",
+    "classifier": "S",
+    "control": false,
+    "auditors": [
+     "S",
+     "S",
+     "S"
+    ],
+    "majority": "S",
+    "agreeMajority": true,
+    "agreeCount": 3,
+    "reasons": [
+     {
+      "confidence": "high",
+      "reason": "Rapid fall to 10% within a day with 109 sellers moving ~$160k, top seller 6%; liquidity untouched except $203; volume gone."
+     },
+     {
+      "confidence": "high",
+      "reason": "Rapid 90% fall in ~39h; 109 wallets sold $500+ in window, top seller 6%; liquidity removal only $203; volume near zero since."
+     },
+     {
+      "confidence": "low",
+      "reason": "Price fell 90% within about a day with 109 sellers of $500+ and top seller 6%; early-buy wallets took 64% of profit (fits E too); liquidity removal only $203; last trade Jul 26."
+     }
+    ]
+   },
+   {
+    "mint": "38Yai6pCdeXkixtHUxFutsWK2vKNLZfPa8tW2HAhpump",
+    "classifier": "W1",
+    "control": false,
+    "auditors": [
+     "S",
+     "S",
+     "S"
+    ],
+    "majority": "S",
+    "agreeMajority": false,
+    "agreeCount": 0,
+    "reasons": [
+     {
+      "confidence": "low",
+      "reason": "Price fell 90% in 12 minutes after peak; 15 big sellers, top 17.5%, early share 34%; no liquidity removal. Near S threshold of 20 sellers; S vs E."
+     },
+     {
+      "confidence": "low",
+      "reason": "Rapid 90% fall in 12 min; 15 sellers in window, top 17%, profit spread (top 16%); liquidity removal negligible. Fewer than 20 sellers, so S vs U."
+     },
+     {
+      "confidence": "low",
+      "reason": "90% fall within ~6h of peak; 15 sellers $500+ in sampled window, top 17.5%; early share 34%, no-buy profit 6%; one $0.008 liquidity removal is trivial; fits S, weakly E."
+     }
+    ]
+   },
+   {
+    "mint": "3BAXtVzSRVnFHbdgJgBKQZaVvJpa6pLksAbBbXFppump",
+    "classifier": "E",
+    "control": false,
+    "auditors": [
+     "U",
+     "U",
+     "U"
+    ],
+    "majority": "U",
+    "agreeMajority": false,
+    "agreeCount": 0,
+    "reasons": [
+     {
+      "confidence": "low",
+      "reason": "Rapid 90% fall in 15 min, only 8 big sellers (top 27%), no-buy wallets 32% of profit, early share 0.5%, no liquidity events; fits S and P about equally."
+     },
+     {
+      "confidence": "low",
+      "reason": "Fell 90% in 15 minutes; only 8 window sellers (S needs 20), 20 no-buy wallets but top profit share 17%, no removal; fits P and S about equally."
+     },
+     {
+      "confidence": "low",
+      "reason": "Rapid 90% fall in 15 min; only 8 window sellers (S needs 20), no-buy wallets 24% of profit (P needs most), early share ~25%, no removals; S vs P unclear."
+     }
+    ]
+   },
+   {
+    "mint": "3ZAnpeVBHAvZsySNMXp4g9nYaE1jsx6khgh29VYKpump",
+    "classifier": "F",
+    "control": false,
+    "auditors": [
+     "F",
+     "F",
+     "F"
+    ],
+    "majority": "F",
+    "agreeMajority": true,
+    "agreeCount": 3,
+    "reasons": [
+     {
+      "confidence": "medium",
+      "reason": "Price fell 99% over about 3 days after graduation; volume thinned, no removals, no dominant seller (top profit share 11%), little trading since."
+     },
+     {
+      "confidence": "low",
+      "reason": "Slow fall to under 10% of peak over ~3 days, no removals, profit spread (top 11%), no dominant seller; still small trades ($400/day) but far below peak volume."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Decline over about 3-4 days on daily closes, no liquidity removal, dev share 0, early share 29%, top profit 11%; volume now a few hundred dollars/day at ~99% below peak."
+     }
+    ]
+   },
+   {
+    "mint": "3cpBM7xJUcJ4tBndzq2GmyZY8xh6qhDRpkDu34ybTxLH",
+    "classifier": "S",
+    "control": false,
+    "auditors": [
+     "S",
+     "S",
+     "S"
+    ],
+    "majority": "S",
+    "agreeMajority": true,
+    "agreeCount": 3,
+    "reasons": [
+     {
+      "confidence": "high",
+      "reason": "Price fell 90% in 26 minutes; 62 sellers in the window, largest 12% of sells; no removals, no developer share; volume near zero since."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Price fell 90% within 26 min of peak (age 1.4h); 62 wallets sold in window, top seller 12%, top profit wallet 27% had 240 buys; no liquidity removal; dev 0%."
+     },
+     {
+      "confidence": "high",
+      "reason": "Price fell 90% in 26 min after peak; 62 wallets sold $500+ in the window, top seller 12%, no liquidity removal, dev 0%; volume near zero since."
+     }
+    ]
+   },
+   {
+    "mint": "3dejiWxvpL6QH63rBE38fSrVbna8pVrKbmbPPDke7wuH",
+    "classifier": "F",
+    "control": false,
+    "auditors": [
+     "F",
+     "F",
+     "F"
+    ],
+    "majority": "F",
+    "agreeMajority": true,
+    "agreeCount": 3,
+    "reasons": [
+     {
+      "confidence": "medium",
+      "reason": "Slow fall over about 2 days with continued thinning; top profit share 6%, no removals; early-buyer share high but gated by slow mechanism."
+     },
+     {
+      "confidence": "low",
+      "reason": "Price decayed over 2 days to 10% and ~1% of peak since; volume fell from 15k to hundreds/day, below death threshold; profit spread (top 6%); no removals. Spiky trades continue."
+     },
+     {
+      "confidence": "low",
+      "reason": "Slow two-day fall to 10% of peak, no removals, profit spread (top 6%), dev 0; 14d volume $10.9k below $14.6k threshold, small trades persist."
+     }
+    ]
+   },
+   {
+    "mint": "3eRHgBg8cXRPVzxoGojnGvpApUFB9HQBJK5r6vG1pump",
+    "classifier": "D",
+    "control": false,
+    "auditors": [
+     "D",
+     "D",
+     "D"
+    ],
+    "majority": "D",
+    "agreeMajority": true,
+    "agreeCount": 3,
+    "reasons": [
+     {
+      "confidence": "high",
+      "reason": "Developer address sold 99% of the window sells and took 99% of profit; price fell 90% in 4 minutes; no liquidity removals; volume near zero after."
+     },
+     {
+      "confidence": "high",
+      "reason": "Developer address holds 99% of realized profit and sold about $423k in the collapse minutes; price fell 90% within a minute; no liquidity removal; pool reserve now $457."
+     },
+     {
+      "confidence": "high",
+      "reason": "Developer address took 99% of profit ($213k), sold 438k in 649 sells and was the only seller in the 4-minute collapse; price fell 90% at once; volume gone since."
+     }
+    ]
+   },
+   {
+    "mint": "3wrwK9CctFXYedMVBGYD6sWSTfXgbh2DGQAL3z2epump",
+    "classifier": "U",
+    "control": false,
+    "auditors": [
+     "E",
+     "E",
+     "E"
+    ],
+    "majority": "E",
+    "agreeMajority": false,
+    "agreeCount": 0,
+    "reasons": [
+     {
+      "confidence": "low",
+      "reason": "Price fell 90% in about 2 hours; early buyers hold 59% of profit, only 4 sellers in the window; no removals; could also fit F or U."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Price hit 10% of peak 122 min after peak; early buyers (avg buy about a tenth of peak) took 59% of profit; only 4 window sellers, no removals, no dev share."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Fell 90% in about 2h; wallets with avg buy near a tenth of peak took 59% of profit; only 4 sellers in window; volume now near zero."
+     }
+    ]
+   },
+   {
+    "mint": "417EQe5y94JAcFNRsi6BLPd1kCFzDM98TsWoBKmZpump",
+    "classifier": "S",
+    "control": false,
+    "auditors": [
+     "S",
+     "S",
+     "S"
+    ],
+    "majority": "S",
+    "agreeMajority": true,
+    "agreeCount": 3,
+    "reasons": [
+     {
+      "confidence": "high",
+      "reason": "Price fell to 10% of peak within about 54 min; 45 wallets sold, largest 5.7% of sells; no liquidity removals; developer share 1%; volume near zero since."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Fell 90% within about an hour of the peak on launch day; 49 of 50 top wallets sold over $500, top profit share 10%, no liquidity removal; volume near zero since"
+     },
+     {
+      "confidence": "medium",
+      "reason": "Rapid 90% fall within an hour of pool creation; 45 sellers, top 5.7%, early share 41%, no removals; 14-day volume about $3."
+     }
+    ]
+   },
+   {
+    "mint": "42cXQvAAr7hcPBPWAS4ocVtDyeJ4Fa6gRR2uG4gppump",
+    "classifier": "ALIVE",
+    "control": true,
+    "auditors": [
+     "ALIVE",
+     "ALIVE",
+     "ALIVE"
+    ],
+    "majority": "ALIVE",
+    "agreeMajority": true,
+    "agreeCount": 3,
+    "reasons": [
+     {
+      "confidence": "medium",
+      "reason": "Still trading: 14-day volume about 115k USD, pool 70k USD, thousands of holders, daily trades through snapshot; price far below its July peak but active."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Price down ~96% from peak but still $70k liquidity, $115k volume in last 14 days and trades today; removals tiny."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Trades at snapshot (last trade minutes before), pool reserve about $70k, daily volume thousands USD, 3.8k holders; price far below peak but market active."
+     }
+    ]
+   },
+   {
+    "mint": "4C8xh6tW9wbeG7vX2DwmPJasXL7fQ6dUiNMCneu8pump",
+    "classifier": "W1",
+    "control": false,
+    "auditors": [
+     "S",
+     "W1",
+     "S"
+    ],
+    "majority": "S",
+    "agreeMajority": false,
+    "agreeCount": 1,
+    "reasons": [
+     {
+      "confidence": "medium",
+      "reason": "Price fell 90% in 7 min with 169 sellers (157k USD sold), top seller 5%; developer pulled 4k USD of liquidity 10 min later, price then frozen. Fits W1 less by money."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Developer address removed 71% of remaining pool after sudden fall; price froze. 169 window sellers also fit S, but removal by dev fits W1."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Sudden 90% fall in 7 min with 169 sellers of $500+ ($157k), top 5%; dev removed pool liquidity afterwards but only $4k, so S over W1; volume near zero since."
+     }
+    ]
+   },
+   {
+    "mint": "4EKDKWJDrqrCQtAD6j9sM5diTeZiKBepkEB8GLP9Dark",
+    "classifier": "W1",
+    "control": false,
+    "auditors": [
+     "U",
+     "F",
+     "W1"
+    ],
+    "majority": "NO_MAJORITY",
+    "agreeMajority": false,
+    "agreeCount": 1,
+    "reasons": [
+     {
+      "confidence": "low",
+      "reason": "Dust volume since day one; first-day candles and trades missing; first LP removed 54% of pool (33 USD) vs early sellers profit, early collapse unseen. Fits W1 and F."
+     },
+     {
+      "confidence": "low",
+      "reason": "Daily volume under $1 since Oct 4; one small removal ($33) was re-added and price kept drifting down slowly; profits spread across wallets (top 20%). Ties with W1 weakly."
+     },
+     {
+      "confidence": "low",
+      "reason": "First liquidity provider removed 54% of pool in one event, price froze; tiny volume since ($4 peak day); thin evidence, same wallet later re-added small liquidity."
+     }
+    ]
+   },
+   {
+    "mint": "4FMSyEXUnXPJq7wKBVScRrCaYWPdDUNcqeuJuhC7pump",
+    "classifier": "S",
+    "control": false,
+    "auditors": [
+     "S",
+     "S",
+     "S"
+    ],
+    "majority": "S",
+    "agreeMajority": true,
+    "agreeCount": 3,
+    "reasons": [
+     {
+      "confidence": "high",
+      "reason": "Price fell to 10% of peak in 126 min; 82 sellers sold 104k USD, top seller 12%; no liquidity removals, developer no sells; volume near zero afterwards."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Fell 90% within about 2h of launch day peak; 82 sellers in window, top seller 12%, zero-buy share 12%, early share 14%; no removals, dev 0%; volume near zero after."
+     },
+     {
+      "confidence": "high",
+      "reason": "Price fell 90% within 2h of peak; 82 wallets sold ~$104k, largest 12%, dev sold nothing, no liquidity removed; trading dust since."
+     }
+    ]
+   },
+   {
+    "mint": "4z74i8Jo5zTWkFyyrx5zuusLasgKu6JtREVKgKVSpump",
+    "classifier": "P",
+    "control": false,
+    "auditors": [
+     "S",
+     "U",
+     "U"
+    ],
+    "majority": "U",
+    "agreeMajority": false,
+    "agreeCount": 0,
+    "reasons": [
+     {
+      "confidence": "low",
+      "reason": "Price fell 98% in one minute 70 min after pool start; no liquidity removal, no dev share, profit spread (top wallet 19%, no zero-buy wallets); window sample thin, S vs U."
+     },
+     {
+      "confidence": "low",
+      "reason": "Price fell 98% in one minute after peak but window shows only 2 trades and 1 seller despite 9.8k minute volume; no removals, no dominant wallet; fits S or unseen sale; thin data."
+     },
+     {
+      "confidence": "low",
+      "reason": "Fell 90% in 3 minutes, no liquidity removal; profit spread (early 24%, top 19%), only 1 window seller seen; fits S and E about equally."
+     }
+    ]
+   },
+   {
+    "mint": "51rmodatSFEcZgzVohX97YXPnX5dh7RH5JXyxSoepump",
+    "classifier": "P",
+    "control": false,
+    "auditors": [
+     "P",
+     "P",
+     "P"
+    ],
+    "majority": "P",
+    "agreeMajority": true,
+    "agreeCount": 3,
+    "reasons": [
+     {
+      "confidence": "medium",
+      "reason": "Price fell 90% in one minute at peak; one wallet with $240 bought and 1 sell of $526k took 87% of profit, 41 sell-only wallets; no liquidity removal, dev not among sellers."
+     },
+     {
+      "confidence": "medium",
+      "reason": "One non-developer wallet with only $240 of dust buys sold $526k in a single sell (87% of profit, 96% of window sells); sudden 90% drop in one minute; no liquidity removal."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Price fell to 10% in 1 minute; one wallet with $240 of buys against 668 buys-count sold $526k in one sale (87% of profit); no liquidity removal; developer share 0."
+     }
+    ]
+   },
+   {
+    "mint": "55Y5KxC1h3mPbhsiByRfrqxnQFyA8N6RuZnEcimv9ump",
+    "classifier": "S",
+    "control": false,
+    "auditors": [
+     "S",
+     "S",
+     "U"
+    ],
+    "majority": "S",
+    "agreeMajority": true,
+    "agreeCount": 2,
+    "reasons": [
+     {
+      "confidence": "low",
+      "reason": "Price fell 90% within an hour of peak; profit spread over many wallets (top 14%, early 15%), no dev or liquidity removal at collapse; only 7 window sellers sampled; S vs F."
+     },
+     {
+      "confidence": "low",
+      "reason": "Price fell to 10% of peak within 1 hour; profits spread (top wallet 14%), no developer or liquidity removal; one wallet sold 79% of sampled window sells (could fit E); 7 sellers sampled."
+     },
+     {
+      "confidence": "low",
+      "reason": "Price fell to ~0 in one minute with one wallet about 79% of window sells (7 sellers), only small liquidity removals; dev unknown; fits S or P, volume now trivial."
+     }
+    ]
+   },
+   {
+    "mint": "58QyXQ1UDgHh64EiTsCeevVM9cLPqBDNf3qZE6EdfUhZ",
+    "classifier": "ALIVE",
+    "control": true,
+    "auditors": [
+     "ALIVE",
+     "ALIVE",
+     "ALIVE"
+    ],
+    "majority": "ALIVE",
+    "agreeMajority": true,
+    "agreeCount": 3,
+    "reasons": [
+     {
+      "confidence": "medium",
+      "reason": "Still trades Dec 3 with spike volume, price back near 0.83, pool reserve $167k, holders rising to 8.7k; early small liquidity removals were dust."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Trades through the snapshot, reserve about 167k USD, 8k holders, price near 0.83 after a 0.37 dip; daily volume is small but a 70 volume day just printed."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Trades through snapshot, $167k reserve, 8.2k holders, price recovered to ~0.83 of peak; logged removals total only ~$530 on a tiny early pool; volume thin (~$70/day)."
+     }
+    ]
+   },
+   {
+    "mint": "5EAUpz8FMcHdpoYNitCzGY9tSAq2kbTJ1bPqBJABpump",
+    "classifier": "U",
+    "control": false,
+    "auditors": [
+     "S",
+     "S",
+     "U"
+    ],
+    "majority": "S",
+    "agreeMajority": false,
+    "agreeCount": 1,
+    "reasons": [
+     {
+      "confidence": "low",
+      "reason": "Price fell 90% within about 11h of peak then went flat; profit spread widely (top 10%, early 1%), no liquidity removal or dev sells; volume near zero since late Aug; S vs F."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Fell 90% within about a day of the Aug 11 peak; 46 of 50 top wallets sold over $500, top profit share 10%, no liquidity removal; volume under $30/day since late August"
+     },
+     {
+      "confidence": "low",
+      "reason": "Price fell 90% in about a day but only 2 window sellers, profit spread (top 10%), no removals or dev sales; fits S and F equally, neither clearly"
+     }
+    ]
+   },
+   {
+    "mint": "5Fmdr7JUw2Rz7SJLaRw5gtGMcD5AbbpH6XbNSvMApump",
+    "classifier": "D",
+    "control": false,
+    "auditors": [
+     "D",
+     "D",
+     "D"
+    ],
+    "majority": "D",
+    "agreeMajority": true,
+    "agreeCount": 3,
+    "reasons": [
+     {
+      "confidence": "high",
+      "reason": "Price fell 90% in 6 min after a 4-day run; developer address was the only big seller in the window ($21.3k, 14.7% of profit); no liquidity events; volume near zero since July."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Fell 90% within 2h of peak; developer address was the only seller in collapse window (about $21k, 14.7% of profit); no liquidity events; volume gone after."
+     },
+     {
+      "confidence": "high",
+      "reason": "Developer address sold ~$21k in one swap at 23:15, the only large sell in the collapse window; price fell ~97% in a minute; dev took ~15% of profit; volume since ~nil."
+     }
+    ]
+   },
+   {
+    "mint": "5dvXTZ5qwgafnHtwu3Ls3QrWx1U4LQsFeCuJgkk4QEC6",
+    "classifier": "ALIVE",
+    "control": true,
+    "auditors": [
+     "U",
+     "F",
+     "ALIVE"
+    ],
+    "majority": "NO_MAJORITY",
+    "agreeMajority": false,
+    "agreeCount": 1,
+    "reasons": [
+     {
+      "confidence": "low",
+      "reason": "Daily volume under $5 and price -98% from peak but no candles for 2 months, volume units contradict traders' $22M in; fits F and S equally; no sizable liquidity removal."
+     },
+     {
+      "confidence": "low",
+      "reason": "Slow fade from Sep 11 peak, daily volume about $1 since; profit spread (top wallet 28%), liquidity removal $7; trader totals oddly large vs candles."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Still trades: last trade minutes before snapshot, reserve ~$158k, volume rising in last 2 days; price down ~98% from peak but 18k holders and liquidity intact."
+     }
+    ]
+   },
+   {
+    "mint": "5mFZZzyUawGknigAxf3zkQQtSpnYqSGUg5bRz3b3pump",
+    "classifier": "S",
+    "control": false,
+    "auditors": [
+     "S",
+     "S",
+     "S"
+    ],
+    "majority": "S",
+    "agreeMajority": true,
+    "agreeCount": 3,
+    "reasons": [
+     {
+      "confidence": "high",
+      "reason": "Price fell 90% within 2h of peak, 25 wallets each sold $500+ in window, top seller 11.5%, top profit 8.5%; no liquidity removal; volume zero after."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Fell 90% in 107 min with 25 wallets selling 500 USD or more in window; top profit wallet 8.5%, early share 46%, no removals, dev 0."
+     },
+     {
+      "confidence": "high",
+      "reason": "Price fell 90% in about 107 minutes after peak; 25 wallets sold $500+ with the largest only 11.5% of sells; no liquidity removal, developer sold nothing; volume near zero since."
+     }
+    ]
+   },
+   {
+    "mint": "5uyemNHMGBaXxZW7SomVrnY2sfWLmiQ38W6PybNypump",
+    "classifier": "P",
+    "control": false,
+    "auditors": [
+     "U",
+     "P",
+     "S"
+    ],
+    "majority": "NO_MAJORITY",
+    "agreeMajority": false,
+    "agreeCount": 1,
+    "reasons": [
+     {
+      "confidence": "low",
+      "reason": "Price -96% in 1 min with 161 sellers; zero-buy wallets took 51% of profit and five LP wallets pulled liquidity after; fits P and S equally."
+     },
+     {
+      "confidence": "low",
+      "reason": "Rapid fall; no-buy wallets took about half of profit; 161 window sellers; five removals (28% of pool) by different wallets. Fits P, S and W2."
+     },
+     {
+      "confidence": "low",
+      "reason": "Price fell 90% within a day right after graduation; 161 window sellers, top 5%; five wallets removed about 28% of pool minutes later; sell-only wallets about half of profit; fits S or W2."
+     }
+    ]
+   },
+   {
+    "mint": "638pDz2BDc1GA3bCoBjKZoRRzx2PYdSuqPMM1wYpump",
+    "classifier": "P",
+    "control": false,
+    "auditors": [
+     "P",
+     "P",
+     "P"
+    ],
+    "majority": "P",
+    "agreeMajority": true,
+    "agreeCount": 3,
+    "reasons": [
+     {
+      "confidence": "high",
+      "reason": "Price fell 90% in 9 min; wallets with sells but no buys took 95% of profit, one took 58% ($203k from 2 sells); no liquidity removal, developer not selling; volume ~0 since."
+     },
+     {
+      "confidence": "high",
+      "reason": "Price fell 90% in 9 minutes; 41 of 50 top wallets show sells with no buys, top wallets took 58% of profit ($350k); no liquidity removed, dev share 0."
+     },
+     {
+      "confidence": "high",
+      "reason": "Price fell 90% in 9 minutes; ~41 of top 50 wallets show sells but no buys, top one took 58% of profit; 17 window sellers, no removals, dev 0."
+     }
+    ]
+   },
+   {
+    "mint": "6LdjC13zbAxmruKrqsAQ4znUrjNe7gXXVeCHDBMYpump",
+    "classifier": "S",
+    "control": false,
+    "auditors": [
+     "S",
+     "S",
+     "S"
+    ],
+    "majority": "S",
+    "agreeMajority": true,
+    "agreeCount": 3,
+    "reasons": [
+     {
+      "confidence": "medium",
+      "reason": "Price fell 90% in 12 min from peak; 31 sellers in window, top seller 4.5%, no liquidity removal, volume ~0 since"
+     },
+     {
+      "confidence": "medium",
+      "reason": "Fell 90% in 12 minutes after peak; 31 wallets sold $500+ in the window, top seller 4.5%, no liquidity removal, dev share 0.5%; top zero-buy wallet took 36% of profit, under half."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Price fell 90% within 12 minutes; 31 window sellers, top 4.5%; some zero-buy wallets took profit but under half; no removals; leans S over P"
+     }
+    ]
+   },
+   {
+    "mint": "6MJEQQB6wC6wpRrjni15Q7By9DrbdbRFeJU3xqV1pump",
+    "classifier": "S",
+    "control": false,
+    "auditors": [
+     "S",
+     "S",
+     "S"
+    ],
+    "majority": "S",
+    "agreeMajority": true,
+    "agreeCount": 3,
+    "reasons": [
+     {
+      "confidence": "medium",
+      "reason": "Rapid fall (90% within 29h); 63 window sellers, none above 5%, no liquidity removal, developer share 0; volume nil after"
+     },
+     {
+      "confidence": "medium",
+      "reason": "Fell 90% within ~21h of peak; 63 sellers took 53k in the collapse, top seller 5%, top profit share 9%; no removals; dev none; volume under $3/day since mid-July."
+     },
+     {
+      "confidence": "high",
+      "reason": "Price fell 90% in ~29h after graduation day; 63 wallets each sold $500+ (top 4.9%), no liquidity removal, dev 0%; volume near zero since mid-July."
+     }
+    ]
+   },
+   {
+    "mint": "6nrCD4L8GEqgXMa4fMHQjBnv9XWfyPwsHPuyRY8npump",
+    "classifier": "F",
+    "control": false,
+    "auditors": [
+     "F",
+     "F",
+     "S"
+    ],
+    "majority": "F",
+    "agreeMajority": true,
+    "agreeCount": 2,
+    "reasons": [
+     {
+      "confidence": "medium",
+      "reason": "Slow decline over ~5 days to 10% of peak, no removals, profit spread (top 10%), trading thin since"
+     },
+     {
+      "confidence": "medium",
+      "reason": "Slow decline over days to under 1% of peak; top wallet only 10% of profit, spread across many wallets; no liquidity removal; volume now about $30 a day."
+     },
+     {
+      "confidence": "low",
+      "reason": "Price fell ~94% in one day (Sep 4-5) after a pump, no liquidity removal, no wallet dominating (top 10% of profit); fits S, slow-gated F is close."
+     }
+    ]
+   },
+   {
+    "mint": "6sEf597zqUxoJeW1znjtx8MUPsXFFF7zjjH2KSG8zF9y",
+    "classifier": "S",
+    "control": false,
+    "auditors": [
+     "S",
+     "S",
+     "S"
+    ],
+    "majority": "S",
+    "agreeMajority": true,
+    "agreeCount": 3,
+    "reasons": [
+     {
+      "confidence": "medium",
+      "reason": "Rapid fall within 3h of peak; 111 window sellers, top 5.8%, no liquidity removal, no dev selling; volume nil since"
+     },
+     {
+      "confidence": "high",
+      "reason": "Fell to 10% of peak within ~3h of pool creation; 111 sellers in window, largest 5.8%; no liquidity removal, dev share 0; no real volume since."
+     },
+     {
+      "confidence": "high",
+      "reason": "Price fell 90% within 3 hours of peak; 111 wallets sold, largest 5.8% of window sells; developer share 0, no liquidity removal; volume under $100 a day since."
+     }
+    ]
+   },
+   {
+    "mint": "7Gv9ZVoFT8GoJkBnscbokc8iK7B8REzykphcS6u3pump",
+    "classifier": "F",
+    "control": false,
+    "auditors": [
+     "F",
+     "F",
+     "F"
+    ],
+    "majority": "F",
+    "agreeMajority": true,
+    "agreeCount": 3,
+    "reasons": [
+     {
+      "confidence": "medium",
+      "reason": "Slow decline over ~12 days, no removals, profits spread (top 8%), only dust volume afterward"
+     },
+     {
+      "confidence": "medium",
+      "reason": "Price fell to 10% of peak over days, no liquidity removal, no dominant seller (top profit share 8%); volume thinned to dust and last real-volume day was Nov 14."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Price fell 99% over about 10 days with daily volume thinning from $600k to under $100; no liquidity removals, profit spread (top wallet 8%), developer share 0."
+     }
+    ]
+   },
+   {
+    "mint": "7LRpiiDzNVRdxfatA5T1iGvQmPUP46pMkpfGnqYWpump",
+    "classifier": "D",
+    "control": false,
+    "auditors": [
+     "D",
+     "D",
+     "D"
+    ],
+    "majority": "D",
+    "agreeMajority": true,
+    "agreeCount": 3,
+    "reasons": [
+     {
+      "confidence": "high",
+      "reason": "Developer address took 63% of profit via 732 sells after one buy; price fell to 10% in 22h; volume near zero since, no liquidity removals."
+     },
+     {
+      "confidence": "high",
+      "reason": "Developer address has 1 buy and 732 sells, realized ~$180k, 63% of all profit; price fell 90% within ~12h of peak; trading ceased after Jul 26."
+     },
+     {
+      "confidence": "high",
+      "reason": "Developer address realized 63% of all profit (one buy, 732 sells, about $180k); price fell 90% within a day, no liquidity removal; trading stopped."
+     }
+    ]
+   },
+   {
+    "mint": "7QdnFDS77PkKFA4Q4RkMvwokDRXtsaEZqcoNmrXkpump",
+    "classifier": "F",
+    "control": false,
+    "auditors": [
+     "F",
+     "F",
+     "F"
+    ],
+    "majority": "F",
+    "agreeMajority": true,
+    "agreeCount": 3,
+    "reasons": [
+     {
+      "confidence": "medium",
+      "reason": "Slow decline from Aug peak; volume now tens of dollars a day vs $503k peak; top wallet only 8% of profit, no dev share or liquidity removals."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Price fell 90% over about 4 days after peak; no liquidity removals; profit spread over many wallets (top 8%); volume since is under $50 a day."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Peak 0.0005 on ~$500k/day volume, slid over days to under 10 percent, volume now about $30/day on $3.6k liquidity; no liquidity removals, top profit share 8 percent, spread wide."
+     }
+    ]
+   },
+   {
+    "mint": "7gmxQoGqCNK9BJSaD5NNSPgCjpLV8eTSsStnhQuGArDM",
+    "classifier": "E",
+    "control": false,
+    "auditors": [
+     "U",
+     "E",
+     "U"
+    ],
+    "majority": "U",
+    "agreeMajority": false,
+    "agreeCount": 1,
+    "reasons": [
+     {
+      "confidence": "low",
+      "reason": "One wallet with 413 buys sold $38k in one swap (88% of window sells), price -90% in minutes; other wallet removed ~$1.1k LP. Fits W2 and S about equally; volume ~$77/day."
+     },
+     {
+      "confidence": "low",
+      "reason": "Fell 90% in 26 min; 4 sellers in window, one early wallet (avg buy ~2% of peak) 88% of it but only 18% of profit; fits E or S; removals $1.3k."
+     },
+     {
+      "confidence": "low",
+      "reason": "Fell 99% in 26 min after one wallet sold $38k (88% of window sells, 4 sellers, no stampede); removals only $1.3k; fits neither S nor P cleanly; volume ~$25/day, reserve $154."
+     }
+    ]
+   },
+   {
+    "mint": "7kyVgjNyeX6En4UyzVgGzViWQRQQh7VG6qgwMRZfpump",
+    "classifier": "D",
+    "control": false,
+    "auditors": [
+     "D",
+     "D",
+     "D"
+    ],
+    "majority": "D",
+    "agreeMajority": true,
+    "agreeCount": 3,
+    "reasons": [
+     {
+      "confidence": "high",
+      "reason": "Developer address took 75% of profit and 43% of collapse-window sells; price fell 90% within 30 min of pool creation; volume under $1/day since."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Price fell 90% within 18 minutes of graduation; developer address took 75% of profit and 43% of window sell volume; 51 sellers but one wallet dominates; no liquidity removal."
+     },
+     {
+      "confidence": "high",
+      "reason": "Developer address realized ~75% of all profit (~$25k, 67 sells) and ~43% of window sells; price fell 90% in 18 minutes, volume gone after day one."
+     }
+    ]
+   },
+   {
+    "mint": "7szutJHnYxPLxUgJrtXxzAiA5fYU5rmWQ47nT1Epump",
+    "classifier": "F",
+    "control": false,
+    "auditors": [
+     "F",
+     "F",
+     "F"
+    ],
+    "majority": "F",
+    "agreeMajority": true,
+    "agreeCount": 3,
+    "reasons": [
+     {
+      "confidence": "medium",
+      "reason": "Decline over about 4 days after Jul 3 peak, no liquidity removals, no dev share, top wallet 5% of profit; volume now a few dollars a day vs $1.6M peak."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Slow decline over days, 14-day volume about $85, no liquidity events, profits spread over many wallets (top 5%)."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Price slid over 4 days from peak to 10%, then volume faded to near zero; no liquidity removals, top wallet 5% of profit, no dominant seller; under $100/day since July."
+     }
+    ]
+   },
+   {
+    "mint": "84uuSMjPYDEAcsr8FXoBvCK2HwZS94c6BA8kk4jNpump",
+    "classifier": "E",
+    "control": false,
+    "auditors": [
+     "E",
+     "E",
+     "E"
+    ],
+    "majority": "E",
+    "agreeMajority": true,
+    "agreeCount": 3,
+    "reasons": [
+     {
+      "confidence": "medium",
+      "reason": "Fell 90% in about 50 min after peak; one wallet with 1 buy near 1/30 of peak price made 73% of profit (206 sells); 20 window sellers, no removals; volume near zero since."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Fell 90% within 50 minutes of peak; early buyers (avg buy under a tenth of peak) took 79% of profit, top wallet 73% via 206 sells; 20 window sellers, none dominant; dev 7%."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Price fell 99% within minutes at 2.5h age; one early wallet (avg buy under a tenth of peak, 1 buy, 206 sells) took 73% of profit; also fits P, but the wallet has one buy."
+     }
+    ]
+   },
+   {
+    "mint": "886vGtznn6cGAnS5MxZJ1NnCNbrnnYhf12BFobD3pump",
+    "classifier": "S",
+    "control": false,
+    "auditors": [
+     "S",
+     "S",
+     "S"
+    ],
+    "majority": "S",
+    "agreeMajority": true,
+    "agreeCount": 3,
+    "reasons": [
+     {
+      "confidence": "medium",
+      "reason": "Price fell to 10% of peak in 94 min; 52 wallets sold in the window, top seller 4.6%; no liquidity removals, dev no share; volume near zero afterward."
+     },
+     {
+      "confidence": "high",
+      "reason": "Fell 90% in ~94 min; 52 sellers each over $500 in the collapse, top seller 4.6%, top profit 8%; no removals, dev sold nothing; no real volume after Jul 25."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Price fell 90% in 94 min, 52 sellers in window, top seller 4.6%, no liquidity removed, dev 0%; volume ~$83 in last 14 days."
+     }
+    ]
+   },
+   {
+    "mint": "8B3UJbbPWfg2DLF7iWzm9WnXH9y5jhYUUoZaLhqvpump",
+    "classifier": "F",
+    "control": false,
+    "auditors": [
+     "F",
+     "F",
+     "F"
+    ],
+    "majority": "F",
+    "agreeMajority": true,
+    "agreeCount": 3,
+    "reasons": [
+     {
+      "confidence": "medium",
+      "reason": "Price slid 90% over a week with volume thinning daily; profits spread (top wallet 8.8%); dev removals only $300; tiny residual trades of ~$40/day."
+     },
+     {
+      "confidence": "high",
+      "reason": "Slow fade over about a week, volume now about $30 a day; top wallet 9% of profit; liquidity removals total only $300 (2% of pool), too small to explain the fall."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Volume fell from $3M to about $30/day over days; liquidity removals tiny (about $300 total); profits spread, top wallet 9 percent; 7.7k holders remain but price under 5 percent of peak."
+     }
+    ]
+   },
+   {
+    "mint": "8FnBBoqYdVAps3Ekpvhr48sNkxsPVKq8iyzWDrYYpump",
+    "classifier": "W1",
+    "control": false,
+    "auditors": [
+     "W1",
+     "W1",
+     "W1"
+    ],
+    "majority": "W1",
+    "agreeMajority": true,
+    "agreeCount": 3,
+    "reasons": [
+     {
+      "confidence": "high",
+      "reason": "Developer address removed 96% of pool liquidity ($37.9k) within minutes of the peak after add/remove cycles; price froze at about 1% of peak; volume near zero since."
+     },
+     {
+      "confidence": "high",
+      "reason": "Developer address and first liquidity provider removed about 96% of pool value ($33.5k of $37.9k) at the minute price fell 90%; price then flat with dust volume since."
+     },
+     {
+      "confidence": "high",
+      "reason": "Developer address removed 96% of pool (~$34k+$2k) within minutes at the collapse; price frozen; volume near zero afterwards."
+     }
+    ]
+   },
+   {
+    "mint": "8JVtwRnDiDmjV2pSRTmqzPtXZyNdgUkpijrufgYJRARA",
+    "classifier": "F",
+    "control": false,
+    "auditors": [
+     "F",
+     "F",
+     "F"
+    ],
+    "majority": "F",
+    "agreeMajority": true,
+    "agreeCount": 3,
+    "reasons": [
+     {
+      "confidence": "medium",
+      "reason": "Slow decline over about 70 days with volume thinning to near zero; 38 small removals total $7k; profit spread over wallets; P gated out since fall was slow."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Slow bleed over weeks to about 2% of peak, daily volume under 30 USD, small removals spread across many wallets, no developer sell-off; still a few dust trades."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Small pool; volume faded over weeks (91% fall over ~47 days), 14d volume $11; small scattered liquidity removals ($7k total), no dominant seller"
+     }
+    ]
+   },
+   {
+    "mint": "8VxPcu3K5gVK7VzZu3XsA87ZahyF6GP4UaTs54bApump",
+    "classifier": "E",
+    "control": false,
+    "auditors": [
+     "S",
+     "U",
+     "U"
+    ],
+    "majority": "U",
+    "agreeMajority": false,
+    "agreeCount": 0,
+    "reasons": [
+     {
+      "confidence": "medium",
+      "reason": "Price fell 90% in 75 min after graduation; 30 of top 50 wallets sold $500+, top profit share 29%, no liquidity removed; volume near zero after day one."
+     },
+     {
+      "confidence": "low",
+      "reason": "Price fell 94% in one minute on two ~$500 sells; no removal event; no-buy wallets took 30% of profit, no wallet dominates; fits P and W2 about equally."
+     },
+     {
+      "confidence": "low",
+      "reason": "Price dropped 94% in one minute ($8k volume), no liquidity removal; no-buy wallet took 29% of profit and an early buyer 23%; fits P and E equally; volume near zero since."
+     }
+    ]
+   },
+   {
+    "mint": "8cDPjCoxhM4iMGqKbU3CPG8oyTSGtBPRrHwb2Csipump",
+    "classifier": "S",
+    "control": false,
+    "auditors": [
+     "S",
+     "S",
+     "S"
+    ],
+    "majority": "S",
+    "agreeMajority": true,
+    "agreeCount": 3,
+    "reasons": [
+     {
+      "confidence": "medium",
+      "reason": "90% fall in 74 min; 134 sellers in collapse window, top seller 6.5%, no liquidity removal, no dev sales; early-wallet share 71% looks like young-pool artifact (E not chosen)."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Last trade within hours of launch; price fell to 10% of peak in about 74 minutes; 134 sellers in window, top seller 6.5%; no liquidity removals, no dev share."
+     },
+     {
+      "confidence": "low",
+      "reason": "Price fell 90% in ~74 min after peak; 134 wallets sold $500+ in window, top 6.5%, no liquidity removal; early buyers 71% of profit too, so E also fits"
+     }
+    ]
+   },
+   {
+    "mint": "8cp1WhUDxTbfX8nDe1kAB1ogPUyQvUSKgzFz365LbQyZ",
+    "classifier": "S",
+    "control": false,
+    "auditors": [
+     "S",
+     "S",
+     "S"
+    ],
+    "majority": "S",
+    "agreeMajority": true,
+    "agreeCount": 3,
+    "reasons": [
+     {
+      "confidence": "medium",
+      "reason": "Fell to 10% within ~20h; 111 window sellers, top 4.7%, top profit share 17%; only a $13 liquidity removal; volume then a few dollars a day."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Rapid fall with 111 window sellers, top seller 5%, profit spread (top 17%); removal trivial ($13); volume ~nil after Oct 9."
+     },
+     {
+      "confidence": "medium",
+      "reason": "90% fall in ~20h with 111 sellers over $500, top seller 4.7%, no dominant wallet, dev 0%, removal only $13; volume near zero since."
+     }
+    ]
+   },
+   {
+    "mint": "8qsXKEF12KwAnFU5YdRuzopfKj1HJ73D8QK8hYtSPabh",
+    "classifier": "F",
+    "control": false,
+    "auditors": [
+     "F",
+     "F",
+     "F"
+    ],
+    "majority": "F",
+    "agreeMajority": true,
+    "agreeCount": 3,
+    "reasons": [
+     {
+      "confidence": "medium",
+      "reason": "Slow decline over ~9 days to 10% of peak, volume tapered to tiny; profits spread (top 9%), liquidity churn only a few hundred USD, no dev sales."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Slow decay over weeks after day-2 peak; holders 578 to 335; daily volume under $100 for months; profits spread (top 9%); liquidity removals tiny ($734)."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Volume thinned from $340k/day at peak to tens of dollars; small liquidity add/remove churn by several wallets (about $734 removed), no dominant remover; profits spread, top 9 percent."
+     }
+    ]
+   },
+   {
+    "mint": "8vFdgGFWkKS1euogVW4qmMurdnso8CPrfQNpB4qqpump",
+    "classifier": "S",
+    "control": false,
+    "auditors": [
+     "S",
+     "S",
+     "S"
+    ],
+    "majority": "S",
+    "agreeMajority": true,
+    "agreeCount": 3,
+    "reasons": [
+     {
+      "confidence": "medium",
+      "reason": "Fell 90% in about 2.3h; 44 window sellers, top 11.5%, top profit 18%, no liquidity removal; volume dust after day two."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Rapid fall (90% in 2.3h) with 44 window sellers, top seller 12%, top profit share 18%, early share 17%, dev 0, no liquidity removed; volume near zero since."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Price fell 90% within 3h of peak; 44 wallets sold in collapse, largest 12%, developer share 0, no liquidity removals; volume near zero since day 2."
+     }
+    ]
+   },
+   {
+    "mint": "97jCC4dL3ceKFqovn3gPKApKQ8hUYwJmCUV3m9d1pump",
+    "classifier": "U",
+    "control": false,
+    "auditors": [
+     "E",
+     "E",
+     "E"
+    ],
+    "majority": "E",
+    "agreeMajority": false,
+    "agreeCount": 0,
+    "reasons": [
+     {
+      "confidence": "low",
+      "reason": "Price fell 90% in 47 min; early-buyer wallets hold 52% of profit, zero-buy wallets 38%, only 11 sellers; no liquidity removal. Fits E and P; E slightly more."
+     },
+     {
+      "confidence": "low",
+      "reason": "Price fell 90% in 47 min, 1.7h after pool start; wallets buying under a tenth of peak took 52% of profit, no-buy sellers 38%; 11 window sellers, no removals; E vs P close."
+     },
+     {
+      "confidence": "medium",
+      "reason": "90% fall within 47 min of peak on a curve-graduated pool; very early buyers hold 52% of profit; only 11 sellers in window, no removals; volume near zero since"
+     }
+    ]
+   },
+   {
+    "mint": "99UZLCcstv32wmWr1D4BHbYxvTc1LYcFYmGF9UR9pump",
+    "classifier": "D",
+    "control": false,
+    "auditors": [
+     "D",
+     "D",
+     "D"
+    ],
+    "majority": "D",
+    "agreeMajority": true,
+    "agreeCount": 3,
+    "reasons": [
+     {
+      "confidence": "high",
+      "reason": "Developer address took 67% of profit and 64% of collapse-window sell value; price fell 90% in 1 minute; no liquidity removal; volume gone since day 2."
+     },
+     {
+      "confidence": "high",
+      "reason": "Developer address sold ~$869k of ~$1.35M window sells (64%) and took 67% of profit; price fell to 10% in 1 minute from peak; no liquidity removal; volume then ~nil."
+     },
+     {
+      "confidence": "high",
+      "reason": "Developer address took 67% of profit and 64% of window sells; price fell to 10% in 1 minute at peak; volume ended day 2; deployer held 78%."
+     }
+    ]
+   },
+   {
+    "mint": "9rJsqPD1UqeXo1dgPybwTKm7Luga8bXVQ5A3EiYFhfeA",
+    "classifier": "S",
+    "control": false,
+    "auditors": [
+     "S",
+     "S",
+     "S"
+    ],
+    "majority": "S",
+    "agreeMajority": true,
+    "agreeCount": 3,
+    "reasons": [
+     {
+      "confidence": "medium",
+      "reason": "Rapid fall within hours with 111 sellers in the window, top seller 5%, top profit 16%; no liquidity removal; trading near zero since day 2."
+     },
+     {
+      "confidence": "high",
+      "reason": "Rapid fall in under 7 hours with 111 sellers in the window, top seller 5% of sells; developer took none; no liquidity removal; volume near zero since."
+     },
+     {
+      "confidence": "high",
+      "reason": "Rapid 90% fall within hours of graduation peak; 111 wallets sold $500+, top seller 5%, no liquidity removal, dev 0%; volume near zero after"
+     }
+    ]
+   },
+   {
+    "mint": "9xJtKxAcipy5K11nDgEAokNQ3AgGMGNT36zXebNipump",
+    "classifier": "W2",
+    "control": false,
+    "auditors": [
+     "S",
+     "S",
+     "P"
+    ],
+    "majority": "S",
+    "agreeMajority": false,
+    "agreeCount": 0,
+    "reasons": [
+     {
+      "confidence": "low",
+      "reason": "Fall in 2 min with 106 sellers ($75k) vs six LP removals ($4k, 52% of pool, other wallets); sells larger so S; W2 close second."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Price fell 90% within 2 minutes of graduation with 106 sellers over 500 USD and top seller 2%; liquidity removals (52% of pool) came after the drop. Close to W2."
+     },
+     {
+      "confidence": "low",
+      "reason": "Fell in 2 min; 75% of profit by sell-only wallets ($59k) vs $4k liquidity removed by mostly other wallets (W2 fits too); P took more money."
+     }
+    ]
+   },
+   {
+    "mint": "ALdiS7dN9HaRVbFmFaQw4a1evUxUD3r3M8vTc1HngW2u",
+    "classifier": "S",
+    "control": false,
+    "auditors": [
+     "S",
+     "S",
+     "S"
+    ],
+    "majority": "S",
+    "agreeMajority": true,
+    "agreeCount": 3,
+    "reasons": [
+     {
+      "confidence": "high",
+      "reason": "Rapid fall in 3.7h with 111 sellers worth $133k, top seller 8%, top profit 14%, dev 7%; no liquidity removal; no real volume since day 2."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Fast fall within hours of graduation; 111 wallets sold $132k in the collapse window, top seller 7.7%; no removals; developer share of profit 7%."
+     },
+     {
+      "confidence": "high",
+      "reason": "Price fell 90% in about 3.5 hours after graduation; 111 wallets sold ~$132k, top seller 7.7%; no liquidity removals; dev share 7%; volume ended in days."
+     }
+    ]
+   },
+   {
+    "mint": "AMQ8BusAhpwbt3ufSCTi4k3BEQ7AecX9u12Jnk6Spump",
+    "classifier": "F",
+    "control": false,
+    "auditors": [
+     "F",
+     "F",
+     "F"
+    ],
+    "majority": "F",
+    "agreeMajority": true,
+    "agreeCount": 3,
+    "reasons": [
+     {
+      "confidence": "medium",
+      "reason": "Price fell 90% over ~28h from peak, volume thinned to under $800 in last 14 days; top profit share 9%, no liquidity removals, dev 0%."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Volume fell from 1.5M to under 100 dollars a day over weeks; fall to 10% took about 28 hours; top profit share 9%, no removals, dev holds nothing."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Slow decline over days (t90 about 28h); volume fell from $1.5M to under $1k in 14 days; profits spread (top 9%), developer 0, no liquidity removals."
+     }
+    ]
+   },
+   {
+    "mint": "AW1uyuM7hxzwqBoes88BbWKJPF3Sg7Kbu3TqR42spump",
+    "classifier": "P",
+    "control": false,
+    "auditors": [
+     "P",
+     "P",
+     "P"
+    ],
+    "majority": "P",
+    "agreeMajority": true,
+    "agreeCount": 3,
+    "reasons": [
+     {
+      "confidence": "medium",
+      "reason": "Price fell 90% within 82 minutes; 36 top wallets show sells but no buys and took 51% of realized profit; only 9 window sellers, no liquidity removals."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Price fell to 10% of peak within 82 min on day one; 36 wallets with sells but no buys took 51% of profit; no removals, dev 0%, 9 window sellers."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Price fell 90% in 82 min on the first day; 36 wallets with no recorded buys took 51% of the money in and out; no liquidity events, dev share 0, no single wallet over 15%."
+     }
+    ]
+   },
+   {
+    "mint": "AdMJoQiounJbXVZDqtVdjCRcp2NVtovw7426ENZKyK5R",
+    "classifier": "S",
+    "control": false,
+    "auditors": [
+     "S",
+     "S",
+     "S"
+    ],
+    "majority": "S",
+    "agreeMajority": true,
+    "agreeCount": 3,
+    "reasons": [
+     {
+      "confidence": "high",
+      "reason": "Rapid fall: 66 wallets sold in the collapse window ($67.9k), top seller 6.6%, dev 0%, no liquidity removed; volume then ceased."
+     },
+     {
+      "confidence": "high",
+      "reason": "Price fell to 10% within 13h; 66 wallets sold $67.8k in the collapse, top seller 6.6%; no liquidity removal, no dev sells; volume ~0 since."
+     },
+     {
+      "confidence": "high",
+      "reason": "Rapid fall within 13 hours of launch, 66 wallets sold in the window, top seller 6.6%, no developer share, no liquidity removed; volume near zero since."
+     }
+    ]
+   },
+   {
+    "mint": "AhuPBbDHo2B77qehebV6AzsULve7ghpV41tovqhgpump",
+    "classifier": "F",
+    "control": false,
+    "auditors": [
+     "F",
+     "F",
+     "F"
+    ],
+    "majority": "F",
+    "agreeMajority": true,
+    "agreeCount": 3,
+    "reasons": [
+     {
+      "confidence": "medium",
+      "reason": "Price faded over days, daily volume under $1 now; profits spread (top 14%), 23% from no-buy wallets, no liquidity removals, dev 0%."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Slow decline over ~1.5 days to 10% of peak then thinning to dust; profits spread (top wallet 14%), no liquidity removal, dev 0, not a sudden fall."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Slow decline over ~1.5 days to 10% of peak then near-zero volume; no liquidity removal, profit spread across wallets (top 14%), gate blocks E"
+     }
+    ]
+   },
+   {
+    "mint": "Ai66LHZG9MCzg1WKdawwqduVAXpNDUuV8M3uyq5ppump",
+    "classifier": "ALIVE",
+    "control": true,
+    "auditors": [
+     "ALIVE",
+     "ALIVE",
+     "ALIVE"
+    ],
+    "majority": "ALIVE",
+    "agreeMajority": true,
+    "agreeCount": 3,
+    "reasons": [
+     {
+      "confidence": "high",
+      "reason": "Still trading: $9.5M volume in last 14 days, last real-volume day is snapshot day, 144k holders."
+     },
+     {
+      "confidence": "high",
+      "reason": "Still trading with ~$0.4-1.5M daily volume, ~$862k pool reserve, price stable near 0.02, 144k holders; trade at snapshot."
+     },
+     {
+      "confidence": "high",
+      "reason": "Reserve about $862k, daily volume 250k-1.5M through Dec 3, price stable near 0.018-0.02, last trade at snapshot, holders about 144k."
+     }
+    ]
+   },
+   {
+    "mint": "AoRPrSYKamhkuQzuPQv8gz2gzPmESyqzLvwnzUhBabdF",
+    "classifier": "E",
+    "control": false,
+    "auditors": [
+     "U",
+     "U",
+     "U"
+    ],
+    "majority": "U",
+    "agreeMajority": false,
+    "agreeCount": 0,
+    "reasons": [
+     {
+      "confidence": "low",
+      "reason": "Price fell 90% in ~16h after peak; one wallet with 2000+ buys took 78% of profit, 4 window sellers, liquidity removal $37 only; fits P or S poorly, no clean cause"
+     },
+     {
+      "confidence": "low",
+      "reason": "Rapid fall (90% in ~16h) after peak; one wallet with 2000+ buys took 78% of profit and 82% of window sells; no dev, tiny removal. Fits S and P/D poorly; U between S and single-wallet."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Price fell 90% within ~16h; one wallet took 78% of profit and 82% of window sells with real buys (not zero-buy, not early, no dev given); fits S and P weakly."
+     }
+    ]
+   },
+   {
+    "mint": "AvxFBjWydMYWD7C8pHzSkGxNYAFWr7aNBbAKm84bpump",
+    "classifier": "F",
+    "control": false,
+    "auditors": [
+     "F",
+     "F",
+     "F"
+    ],
+    "majority": "F",
+    "agreeMajority": true,
+    "agreeCount": 3,
+    "reasons": [
+     {
+      "confidence": "medium",
+      "reason": "Daily close fell below 10% of peak over about 6 days; volume thinned to tens of dollars a day, profit spread (top wallet 9.5%), no liquidity removal or dev sells"
+     },
+     {
+      "confidence": "high",
+      "reason": "Peak Jun 18, slow decline over days; real volume ended Aug 23; 14d volume ~$323; no liquidity removals; top profit share 9.5%, spread wide."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Peaked Jun 18, fell over days; no liquidity removals; real volume ended Aug 23, 14d volume $323; top profit share 9.5%, spread across many wallets."
+     }
+    ]
+   },
+   {
+    "mint": "BLmaMbYNfErSMboj1mUmT6Ng1uNZ1JKbjMTGvGdKpump",
+    "classifier": "F",
+    "control": false,
+    "auditors": [
+     "F",
+     "F",
+     "F"
+    ],
+    "majority": "F",
+    "agreeMajority": true,
+    "agreeCount": 3,
+    "reasons": [
+     {
+      "confidence": "medium",
+      "reason": "Slow multi-week decline from peak, volume dwindled to dust by late September, top profit share 6.9%, early share under 1%, no liquidity removals or dev share"
+     },
+     {
+      "confidence": "medium",
+      "reason": "Slow decline over about 2 weeks to 10% of peak, no liquidity removal, top wallet only 6.9% of profit, volume near zero since; no single driver."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Slow multi-week decline from 0.0058 to 0.0000015, volume faded to near zero by Sept 22, no liquidity events, profits spread (top share 7%), no sudden shock."
+     }
+    ]
+   },
+   {
+    "mint": "BPxxfRCXkUVhig4HS1Lh7kZqV6SPJhzfEk4x6fVBjPCy",
+    "classifier": "ALIVE",
+    "control": true,
+    "auditors": [
+     "W2",
+     "ALIVE",
+     "U"
+    ],
+    "majority": "NO_MAJORITY",
+    "agreeMajority": false,
+    "agreeCount": 1,
+    "reasons": [
+     {
+      "confidence": "low",
+      "reason": "Pool quote side drained to 0.001 SOL; one non-first-provider wallet removed 81% of remaining liquidity, volume now cents a day; huge trader totals conflict with pool size"
+     },
+     {
+      "confidence": "low",
+      "reason": "Still trading at snapshot, price steady near 0.74, reserve about 1.7M USD, 31k holders; volume is very low and one tiny removal of about 1 USD changed nothing."
+     },
+     {
+      "confidence": "low",
+      "reason": "Pool quote balance 0.001 SOL and daily volume under $1, one removal of 81% by another wallet (W2), yet reserve shows $1.7M and trades continue; contradictory."
+     }
+    ]
+   },
+   {
+    "mint": "BxftAowY2dVa2h9KMqDTPk4oMxzU9k6uVbZuoorXpump",
+    "classifier": "F",
+    "control": false,
+    "auditors": [
+     "F",
+     "F",
+     "F"
+    ],
+    "majority": "F",
+    "agreeMajority": true,
+    "agreeCount": 3,
+    "reasons": [
+     {
+      "confidence": "medium",
+      "reason": "Price fell 99% from peak over weeks, now flat near 1.4e-5 with $25-290 daily volume, 14d volume far under threshold; profits spread (top 7.6%), no liquidity removals"
+     },
+     {
+      "confidence": "medium",
+      "reason": "Slow decline over weeks from peak 2.4M daily volume to about 50 USD per day; profits spread (top 7.6%), no removals, dev 0; early share 56% but fall not sudden."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Peak Sep 25, 90% down only by Oct 4 (slow), then volume decayed to tens of dollars a day; no liquidity removals, profit spread (top wallet 7.6%), 12 zero-buy wallets at 21%."
+     }
+    ]
+   },
+   {
+    "mint": "C8GczBtX3ocrYtFtk6zGKdGhKeu9uiaeAUaR5zpKwZzM",
+    "classifier": "F",
+    "control": false,
+    "auditors": [
+     "F",
+     "F",
+     "F"
+    ],
+    "majority": "F",
+    "agreeMajority": true,
+    "agreeCount": 3,
+    "reasons": [
+     {
+      "confidence": "medium",
+      "reason": "Price fell 90% over ~43h, then volume thinned from 100k+/day to under $100/day; no liquidity events, no dominant seller (top profit share 21%)."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Decline over about 2 days from the peak then thin trading; no removals; top wallet 21% of profit, spread across many; volume now under $600 a day."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Price fell 90% over about 43h then thinned to near-zero volume and a $2.7k reserve; no liquidity removals, dev 0%, top profit share 21%, profits spread over many wallets."
+     }
+    ]
+   },
+   {
+    "mint": "CAMJCW5oNwSKtVbaS3GSqjwZ75MXKmgYgs7Bemui4dVq",
+    "classifier": "W2",
+    "control": false,
+    "auditors": [
+     "F",
+     "U",
+     "U"
+    ],
+    "majority": "U",
+    "agreeMajority": false,
+    "agreeCount": 0,
+    "reasons": [
+     {
+      "confidence": "low",
+      "reason": "Tiny pool (peak day $37); price slid ~90% over 3 days to near zero volume; one wallet removed 78% of ~$112 liquidity but before the peak and price did not freeze; W2 vs F."
+     },
+     {
+      "confidence": "low",
+      "reason": "Volume never above 37 dollars a day yet trader totals ~118k; many small removals (78% by other wallets) but also re-adds; fits W2 and F equally."
+     },
+     {
+      "confidence": "low",
+      "reason": "Fell 90% in about 2.3 days then bled; small liquidity removals ($88 of pool), profit spread (top 20%), no window seller data; fits S and F equally. Volume now ~1/day."
+     }
+    ]
+   },
+   {
+    "mint": "CARDSccUMFKoPRZxt5vt3ksUbxEFEcnZ3H2pd3dKxYjp",
+    "classifier": "ALIVE",
+    "control": true,
+    "auditors": [
+     "ALIVE",
+     "ALIVE",
+     "ALIVE"
+    ],
+    "majority": "ALIVE",
+    "agreeMajority": true,
+    "agreeCount": 3,
+    "reasons": [
+     {
+      "confidence": "low",
+      "reason": "Pool reserve about $4.0M, 63k holders, trades within minutes of snapshot, price steady near 0.15; daily volume only tens of dollars."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Pool holds about $4.0M, trades daily through the snapshot at its usual low $2-40 daily volume, price steady near 0.15; no collapse. Volume tiny versus liquidity."
+     },
+     {
+      "confidence": "low",
+      "reason": "Price ~0.15 vs peak 0.34, no 90% fall; still trades daily (last trade hours before snapshot) with thin volume of $2-35/day; pool still holds liquidity."
+     }
+    ]
+   },
+   {
+    "mint": "CC5D6puFmcsnGaJh7kNXeAcRpL2SZzQfoQezvx45uKjt",
+    "classifier": "F",
+    "control": false,
+    "auditors": [
+     "F",
+     "F",
+     "F"
+    ],
+    "majority": "F",
+    "agreeMajority": true,
+    "agreeCount": 3,
+    "reasons": [
+     {
+      "confidence": "medium",
+      "reason": "Slow 90% fall over ~52h from the peak, volume thinned from 5M to about $30/day; profits spread (top share 6%), no liquidity events."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Fell to 10% over about 3 days (slow), no liquidity removal, no dominant seller (top profit 5.7%); volume now dust ($1.4k over 14 days)."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Price decayed over days to 10% of peak, volume faded from 5M to about 25 USD a day, no liquidity events, profits spread (top 5.7%), no shock."
+     }
+    ]
+   },
+   {
+    "mint": "CNWXKgcbotCfhjSNgKPmqEcpCKZA19mvpmk5PHjRpump",
+    "classifier": "P",
+    "control": false,
+    "auditors": [
+     "U",
+     "P",
+     "P"
+    ],
+    "majority": "P",
+    "agreeMajority": true,
+    "agreeCount": 2,
+    "reasons": [
+     {
+      "confidence": "low",
+      "reason": "Price fell 90% in 60 min after graduation; 193 sellers over $500 with none dominant (S), yet 3 no-buy wallets took 68% of profit (P)."
+     },
+     {
+      "confidence": "low",
+      "reason": "Price fell to 10% of peak within 60 min; 3 sell-only wallets took 68% of profit, yet 193 sellers in window with none above 3%; fits P and S"
+     },
+     {
+      "confidence": "medium",
+      "reason": "Price fell 90% within about 1h of peak; 3 wallets with sells but no buys took 72.5k of 107k realized profit (68%); dev only 3.6%; no liquidity removal."
+     }
+    ]
+   },
+   {
+    "mint": "CNWxmoBSQZo2Sgp5KSAK5m9FwSqDbXQRP4CNMuoe78Gm",
+    "classifier": "S",
+    "control": false,
+    "auditors": [
+     "S",
+     "S",
+     "S"
+    ],
+    "majority": "S",
+    "agreeMajority": true,
+    "agreeCount": 3,
+    "reasons": [
+     {
+      "confidence": "high",
+      "reason": "Price fell 90% in about a day after peak; 115 sellers over $500 in the window, top seller 4.7%; no liquidity removal, dev sold nothing; volume since near zero."
+     },
+     {
+      "confidence": "high",
+      "reason": "Rapid fall to 10% of peak in ~13h; 115 sellers, top 4.7%, top profit share 19%; no liquidity removals, dev 0; volume ceased after one more day."
+     },
+     {
+      "confidence": "high",
+      "reason": "Price fell 90% within hours of peak; 115 wallets sold in the window, top seller 4.7%, dev sold nothing, no liquidity removals, early share 26%; volume near zero for months."
+     }
+    ]
+   },
+   {
+    "mint": "CPoGSmcjprCvzA2MFYLJMpQkGjmgVzKg4RVwMdrzpump",
+    "classifier": "F",
+    "control": false,
+    "auditors": [
+     "F",
+     "F",
+     "F"
+    ],
+    "majority": "F",
+    "agreeMajority": true,
+    "agreeCount": 3,
+    "reasons": [
+     {
+      "confidence": "medium",
+      "reason": "Fell 90% in ~27h (slow by gap); no liquidity removal, dev share 2%, top profit 8% so spread across wallets; volume now dust. Could be S if rapid."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Volume decayed from $3.9M day 1 to ~$100/day within weeks, price down 96%; profits spread (top wallet 8%), no liquidity removal, slow mechanism, small trickle of trades remains."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Price fell 90% from the peak over about 27h then kept sliding; volume now ~$50-100/day, no liquidity removal, no dev selling, profit spread (top wallet 8%)."
+     }
+    ]
+   },
+   {
+    "mint": "CU5e2iqWkXKrEHrg6fgoV6uqptEWL9M98oeU4skpump",
+    "classifier": "S",
+    "control": false,
+    "auditors": [
+     "S",
+     "S",
+     "S"
+    ],
+    "majority": "S",
+    "agreeMajority": true,
+    "agreeCount": 3,
+    "reasons": [
+     {
+      "confidence": "high",
+      "reason": "Rapid collapse within hours of peak; 180 sellers over $500, top seller 3.8%, dev sold nothing, no liquidity removal; volume ~$16 over 14 days."
+     },
+     {
+      "confidence": "high",
+      "reason": "Rapid 90% fall, 180 window sellers, top seller 3.8%, top profit share 5.7%; developer took nothing, no liquidity removal; volume ~dust since Aug 22."
+     },
+     {
+      "confidence": "high",
+      "reason": "Rapid fall (90% in ~6h) with 180 sellers in window, top seller 3.8%, no dev or liquidity removal; no single wallet dominates. Volume now under 1/day."
+     }
+    ]
+   },
+   {
+    "mint": "CYAQyGC9Nc9RV5MiSiJxdE8utWZtdjtt3tKe1Uvjpump",
+    "classifier": "U",
+    "control": false,
+    "auditors": [
+     "U",
+     "U",
+     "E"
+    ],
+    "majority": "U",
+    "agreeMajority": true,
+    "agreeCount": 2,
+    "reasons": [
+     {
+      "confidence": "low",
+      "reason": "Rapid 90% fall in ~17h; top wallet 33% of profit, early buyers 47%, 32% zero-buy share, no window sell data; fits E and S about equally; no liquidity removal."
+     },
+     {
+      "confidence": "low",
+      "reason": "Rapid 90% fall in ~24h; no removals; window trades missing; top wallet 33% of profit, early buyers 47%, no-buy wallets 32%. Fits E, P or S about equally."
+     },
+     {
+      "confidence": "low",
+      "reason": "Fell 90% within ~16h of peak; wallets with avg buy under a tenth of peak took 46% of profit, no-buy wallets 32%; no removals; E vs P close, E plurality."
+     }
+    ]
+   },
+   {
+    "mint": "CYPHuMmCL1GxJWa2tsPhLKykC7GrHJTCHwbXD4g5uawK",
+    "classifier": "ALIVE",
+    "control": true,
+    "auditors": [
+     "F",
+     "ALIVE",
+     "ALIVE"
+    ],
+    "majority": "ALIVE",
+    "agreeMajority": true,
+    "agreeCount": 2,
+    "reasons": [
+     {
+      "confidence": "low",
+      "reason": "Daily volume under $1 since day one with price held near $2 and $141k liquidity; no shock, no removal; contradictory (still trading, trivial volume); fade vs alive."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Pool holds about $142k, last trade minutes before snapshot, about 3,000 holders, price near 60% of peak; candle volume is tiny but trading continues."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Price steady near $2 vs $3.2 peak, $141k pool liquidity, 3,000+ holders, trade 5 minutes before snapshot; daily volume is small (<$1) but trading is ongoing."
+     }
+    ]
+   },
+   {
+    "mint": "Cm6fNnMk7NfzStP9CZpsQA2v3jjzbcYGAxdJySmHpump",
+    "classifier": "ALIVE",
+    "control": true,
+    "auditors": [
+     "ALIVE",
+     "ALIVE",
+     "ALIVE"
+    ],
+    "majority": "ALIVE",
+    "agreeMajority": true,
+    "agreeCount": 3,
+    "reasons": [
+     {
+      "confidence": "medium",
+      "reason": "Still trades daily to snapshot, pool reserve about $463k, 22k holders; daily volume only a few dollars to tens, price drifting down slowly"
+     },
+     {
+      "confidence": "low",
+      "reason": "Still about $463k liquidity and 22k holders; price down about 55% from peak with trades daily, though volume is only tens of dollars a day; no collapse to 10%."
+     },
+     {
+      "confidence": "low",
+      "reason": "Trade seconds before snapshot, pool reserve $463k, 22k holders, price down ~55% from Aug but gradual; only tiny liquidity add/remove events; daily volume dust ($1-30)."
+     }
+    ]
+   },
+   {
+    "mint": "CrBqvprEuNcNWYx8q6MqUhde2n5GeSjwoXVrH9p5i9Dp",
+    "classifier": "S",
+    "control": false,
+    "auditors": [
+     "E",
+     "S",
+     "S"
+    ],
+    "majority": "S",
+    "agreeMajority": true,
+    "agreeCount": 2,
+    "reasons": [
+     {
+      "confidence": "low",
+      "reason": "Peak to 90% fall within minutes of graduation; 63% of profit by very early buyers (avg buy ~1% of peak), also 90 sellers over $500 none dominant (fits S too)"
+     },
+     {
+      "confidence": "medium",
+      "reason": "Price fell 90% within 3 minutes of peak; 90 wallets sold $148k, top seller 5%; no removals; early buyers hold much profit but fall was a mass sell-off."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Price fell 90% in 3 min after graduation; 90 sellers in window, top 5%; no removals, dev 0%; 14-day volume about $7, pool $1.8k."
+     }
+    ]
+   },
+   {
+    "mint": "CsUuToUBCnJcsvExCuu3ACMHr7JuMcujQiEwQqmvpump",
+    "classifier": "E",
+    "control": false,
+    "auditors": [
+     "S",
+     "S",
+     "S"
+    ],
+    "majority": "S",
+    "agreeMajority": false,
+    "agreeCount": 0,
+    "reasons": [
+     {
+      "confidence": "low",
+      "reason": "Fall of 90% within a day of peak; profit spread (top wallet 15%, early share 16%), 13 window sellers (below 20) and no liquidity removal; closest to S, F gated out"
+     },
+     {
+      "confidence": "low",
+      "reason": "Price at 10% of peak within 18 hours, volume under 2k a day since; no removals, dev nil, top profit share 15%; only 13 window sellers so S vs F fit unevenly."
+     },
+     {
+      "confidence": "low",
+      "reason": "90% fall in ~18h with ~13 wallets selling $500+, no wallet dominant (top 29%); fewer than 20 sellers so S is borderline, F or U also plausible."
+     }
+    ]
+   },
+   {
+    "mint": "D4dpAsrR4BDtMoHFxZV7SMJ49HPLhupsDa4cww1Jpump",
+    "classifier": "W2",
+    "control": false,
+    "auditors": [
+     "F",
+     "F",
+     "F"
+    ],
+    "majority": "F",
+    "agreeMajority": false,
+    "agreeCount": 0,
+    "reasons": [
+     {
+      "confidence": "low",
+      "reason": "Peak Nov 10, 90% down by next day, volume then under $25/day; profit spread (top 7%, early 6%); liquidity removal only about $228 so pool not drained"
+     },
+     {
+      "confidence": "low",
+      "reason": "Tiny pool (peak day $1.5k) thinned over days; profits spread (top 7%); only liquidity removal was a wallet pulling back its own 0.72 SOL add; could be W2 too."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Slow multi-day decline, profit spread (top 7%), early share 6%; removals total only $228 while $2.5k stays in pool, so not a pool drain. Volume near 1/day."
+     }
+    ]
+   },
+   {
+    "mint": "DDVhKspGKyjVH7c5XYBB4bQrAxCBoTxSoCpBXUcapump",
+    "classifier": "F",
+    "control": false,
+    "auditors": [
+     "F",
+     "F",
+     "F"
+    ],
+    "majority": "F",
+    "agreeMajority": true,
+    "agreeCount": 3,
+    "reasons": [
+     {
+      "confidence": "medium",
+      "reason": "Slow multi-day fall from graduation peak (collapse over ~3 days), volume near zero since mid-Sept; profits spread (top 12%, dev 10%), no liquidity removal"
+     },
+     {
+      "confidence": "medium",
+      "reason": "Slow decline over ~3 days, volume ended mid-Sept; no liquidity removals, profits spread (top wallet 12%), holders 653 to 363"
+     },
+     {
+      "confidence": "medium",
+      "reason": "Slow decline over days after peak; 14d volume $7; profit spread (top 12%, dev 10%); no liquidity removals; no dominant seller."
+     }
+    ]
+   },
+   {
+    "mint": "DFBXVQ1SodqhNKmmw1BYfyhTVMiZCMzLmksKvwk6pump",
+    "classifier": "P",
+    "control": false,
+    "auditors": [
+     "P",
+     "P",
+     "P"
+    ],
+    "majority": "P",
+    "agreeMajority": true,
+    "agreeCount": 3,
+    "reasons": [
+     {
+      "confidence": "medium",
+      "reason": "Price fell 90% in 4 minutes at pool age 7 min; no liquidity removed; wallets with sells and no buys took 86% of profit, though 80 sellers also exited with none above 2.3%."
+     },
+     {
+      "confidence": "low",
+      "reason": "Price fell 90% in 4 minutes with no liquidity removal; four wallets with sells but no buys took 86% of profit; 80 sellers in window with none dominant, so S also fits."
+     },
+     {
+      "confidence": "low",
+      "reason": "Sudden 90% fall in 4 minutes at age 2h; 4 wallets with sells but no buys took 86% of profit (fits P); collapse window also has 80 small sellers (fits S); dev took none."
+     }
+    ]
+   },
+   {
+    "mint": "DNYRJmZuD7cx3rXjaoosQyDx5QBV8ZS3eBWWnUFbpump",
+    "classifier": "W2",
+    "control": false,
+    "auditors": [
+     "U",
+     "U",
+     "F"
+    ],
+    "majority": "U",
+    "agreeMajority": false,
+    "agreeCount": 0,
+    "reasons": [
+     {
+      "confidence": "low",
+      "reason": "Daily volume under $60 and price down 99% over days (fits F), but trader table shows $488k profit versus ~$100 candle volume; small removals only ($249). F vs P unclear."
+     },
+     {
+      "confidence": "low",
+      "reason": "Price fell 90% over ~6 days, volume near zero; many small liquidity events (removed $249 total, price not frozen); no-buy wallets 38%, top profit 25%. Fits F and W2 equally."
+     },
+     {
+      "confidence": "low",
+      "reason": "Tiny pool (peak day $57); price slid over days to under 1% of peak with near-zero volume; small removals ($249) mixed with adds; W2 fits less than F."
+     }
+    ]
+   },
+   {
+    "mint": "DW6B6DRR4HvrX42rqYA7zdNvgRUAuXhECPrAMgL1pump",
+    "classifier": "S",
+    "control": false,
+    "auditors": [
+     "S",
+     "S",
+     "S"
+    ],
+    "majority": "S",
+    "agreeMajority": true,
+    "agreeCount": 3,
+    "reasons": [
+     {
+      "confidence": "medium",
+      "reason": "Price fell 90% within hours of the 1.6M volume peak; 72 wallets sold $500+ in the window, top seller 6%, no removals, dev 0.8%; no trades since Jul 11."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Rapid fall within hours of peak; 72 wallets sold ~$81k in collapse window; top seller 6%; no removals, dev share under 1%."
+     },
+     {
+      "confidence": "medium",
+      "reason": "90% fall in 8.5 hours, 72 sellers in window, top seller 6%, dev 0.8%, no liquidity removals; volume ~$1.5 in 14 days."
+     }
+    ]
+   },
+   {
+    "mint": "Db3FyrbovdsJWXaCBvE24P31uheKQH58cfpqWsXcpump",
+    "classifier": "U",
+    "control": false,
+    "auditors": [
+     "E",
+     "E",
+     "E"
+    ],
+    "majority": "E",
+    "agreeMajority": false,
+    "agreeCount": 0,
+    "reasons": [
+     {
+      "confidence": "medium",
+      "reason": "Rapid 90% fall in 23h; wallets with avg buy near 1/10 of peak took about half of profit (top wallet 48%, 36k); only 7 sellers over $500; no removals; trades stopped Jul 10."
+     },
+     {
+      "confidence": "low",
+      "reason": "Price fell 90% within 47 minutes of peak; top profit wallet (48%) bought at under a tenth of peak; no liquidity removal, 7 window sellers; early share 51%. Fits E, S not met."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Price fell 90% in 47 minutes; one early buyer (avg buy ~5% of peak) took 48% of profit, early wallets 51%; no liquidity removal, dev 0; trading near zero since July."
+     }
+    ]
+   },
+   {
+    "mint": "DiaXHsNJwvGXEjx1HN7phGL7YfHPtBuvzHoCk28Apump",
+    "classifier": "F",
+    "control": false,
+    "auditors": [
+     "F",
+     "F",
+     "F"
+    ],
+    "majority": "F",
+    "agreeMajority": true,
+    "agreeCount": 3,
+    "reasons": [
+     {
+      "confidence": "medium",
+      "reason": "Volume thinned over days from 498k to under $260 per 14 days; slow decline, top profit share 5%, no removals, many small winners; no shock."
+     },
+     {
+      "confidence": "high",
+      "reason": "Price slid over days after peak, no liquidity removal, profit spread across many wallets (top 5%); volume near zero for months."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Volume fell from $498k peak day to under $300/day over days; price drifted down slowly, no liquidity removals, top wallet 5% of profit, dev 0%; no shock."
+     }
+    ]
+   },
+   {
+    "mint": "DmPFeFWN3eRDN3C2h5ETxFawzd3upKFmnEREy1aVpump",
+    "classifier": "P",
+    "control": false,
+    "auditors": [
+     "P",
+     "P",
+     "P"
+    ],
+    "majority": "P",
+    "agreeMajority": true,
+    "agreeCount": 3,
+    "reasons": [
+     {
+      "confidence": "low",
+      "reason": "Price fell 90% in 10 min; 94% of profit went to wallets with sells and no buys (top one 20%); 62 sellers over $500 fits S equally; no liquidity removal, dev 0%; volume dust since Nov 4."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Fell 90% in 10 min; 45 of top 50 wallets sold with no recorded buys and took most of $574k profit; also 62 sellers (stampede fits), no liquidity removal."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Price fell 90% within 10 minutes; 45 of 50 top traders sold with no buys and took most profit ($574k); 62 window sellers but no single wallet dominates; P over S."
+     }
+    ]
+   },
+   {
+    "mint": "DsAt1Hyn5T4u34rSbPHgSysGBYUF4qV5oPRxtrACHyHW",
+    "classifier": "U",
+    "control": false,
+    "auditors": [
+     "S",
+     "U",
+     "S"
+    ],
+    "majority": "S",
+    "agreeMajority": false,
+    "agreeCount": 1,
+    "reasons": [
+     {
+      "confidence": "low",
+      "reason": "Fall to 10% within ~day; 48 sellers over $500, but one trading wallet made 47% of window sells (with many buys); liquidity removals tiny (~$800), no dev data; volume dust since Sep 4."
+     },
+     {
+      "confidence": "low",
+      "reason": "90% fall in about 19 hours; 48 sellers but one wallet took 47% of window sells and 34% of profit with very low avg buy; fits S and E equally; small removals only."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Price fell 90% in ~5h after peak; 48 wallets sold ~$226k, top seller 47%, no liquidity pull (removals ~$800); volume now ~$20 per 14 days."
+     }
+    ]
+   },
+   {
+    "mint": "E5peneUkvKstns3LYZCkq2mB8uCS6kL9dP3RmZNYpump",
+    "classifier": "S",
+    "control": false,
+    "auditors": [
+     "S",
+     "S",
+     "S"
+    ],
+    "majority": "S",
+    "agreeMajority": true,
+    "agreeCount": 3,
+    "reasons": [
+     {
+      "confidence": "medium",
+      "reason": "Price fell 90% within about an hour of the peak; 47 sellers over $500, top seller 9%, dev 8.7% of window sells; no liquidity removal; volume dust afterwards."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Fell 90% within 1h after peak; 47 wallets sold $60.7k, top seller 9%, dev 8.7% of window sells; zero-buy wallets 48% of profit, no single dominance."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Fell 90% in about 1h with 47 sellers in window, top seller 9%, dev 9% of sells; no removals; daily volume since is near zero."
+     }
+    ]
+   },
+   {
+    "mint": "EFYdWBh6hQJLduR4QYnLNKLMq93PLqjjU5WwhNPgpump",
+    "classifier": "W2",
+    "control": false,
+    "auditors": [
+     "F",
+     "F",
+     "F"
+    ],
+    "majority": "F",
+    "agreeMajority": false,
+    "agreeCount": 0,
+    "reasons": [
+     {
+      "confidence": "low",
+      "reason": "Price eased from 8e-5 to 1e-5 over about a week with under $120 daily volume at peak; many small liquidity add/removes by different wallets (~$195), reserve still ~$4k; no shock."
+     },
+     {
+      "confidence": "low",
+      "reason": "Daily volume fell from ~$117 to ~$1 over days while price declined gradually; profits spread (top wallet 12%); liquidity events tiny (~$194) vs $3.9k pool still present."
+     },
+     {
+      "confidence": "low",
+      "reason": "Price decayed over 3 weeks with trivial volume; removals only $194 vs $3.9k pool left; profit spread (top 12%). Possible W2 (other wallet removals) but small."
+     }
+    ]
+   },
+   {
+    "mint": "EP5k7WwMYXPNzkAEc8wtUm2imx3sg3NDRNxyt9Ktpump",
+    "classifier": "S",
+    "control": false,
+    "auditors": [
+     "S",
+     "S",
+     "S"
+    ],
+    "majority": "S",
+    "agreeMajority": true,
+    "agreeCount": 3,
+    "reasons": [
+     {
+      "confidence": "medium",
+      "reason": "Pool traded 1.3 h then price fell 90% within hours; 41 sellers over $500, top seller 7%, dev 0-1%; no liquidity removal; only dust trades since Aug 18."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Rapid fall within ~2 hours, 41 sellers in collapse window, top seller 7%, dev none, no liquidity removals; trading ended same day"
+     },
+     {
+      "confidence": "medium",
+      "reason": "Last trade Aug 18; price fell 90% within hours of launch; 41 sellers over $500 in window, top seller 7%, no liquidity removal, dev sold nothing."
+     }
+    ]
+   },
+   {
+    "mint": "EThAHDXisQrhvv9MPrv5DgZuRHkjUzNcTwnLzVjCpump",
+    "classifier": "F",
+    "control": false,
+    "auditors": [
+     "F",
+     "F",
+     "F"
+    ],
+    "majority": "F",
+    "agreeMajority": true,
+    "agreeCount": 3,
+    "reasons": [
+     {
+      "confidence": "medium",
+      "reason": "Peak-day volume $1.1M on day 2 after graduation, last real-volume day Oct 1, near zero since; no liquidity removals, top profit share 10%, slow thinning."
+     },
+     {
+      "confidence": "high",
+      "reason": "Volume gone one day after peak, 14-day volume $6.5, slow decline, no liquidity removal, no early-wallet or dev dominance, profits spread (top 10%)."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Volume gone after day 2 (peak $1.1M day), under $20/day since; price drifted down slowly ~88%; no removals, profit spread (top wallet 10%), reserve $1.9k."
+     }
+    ]
+   },
+   {
+    "mint": "EuwTQRtAQQe3FjvVMXepm8vrw3CLpRoQSoEpv6Fomoon",
+    "classifier": "ALIVE",
+    "control": true,
+    "auditors": [
+     "ALIVE",
+     "ALIVE",
+     "ALIVE"
+    ],
+    "majority": "ALIVE",
+    "agreeMajority": true,
+    "agreeCount": 3,
+    "reasons": [
+     {
+      "confidence": "high",
+      "reason": "Trades through Dec 4 with $10-15k daily volume, pool reserve about $123k, 359 holders; price recovering from Nov lows, no removals."
+     },
+     {
+      "confidence": "high",
+      "reason": "Last day volume about $15k, pool reserve about $123k, trades continue to snapshot; price steady near 0.0034, holders 359."
+     },
+     {
+      "confidence": "high",
+      "reason": "Last trade about 1h before snapshot; 14-day volume $102k, pool reserve $123k, 359 holders, no liquidity removals; still trading"
+     }
+    ]
+   },
+   {
+    "mint": "F49ncWoGVf2EYpg4iqbkhuMvyLRgJYSrTMT3jCUSpump",
+    "classifier": "S",
+    "control": false,
+    "auditors": [
+     "S",
+     "S",
+     "S"
+    ],
+    "majority": "S",
+    "agreeMajority": true,
+    "agreeCount": 3,
+    "reasons": [
+     {
+      "confidence": "medium",
+      "reason": "Fell 90% within about a day of peak; 86 wallets sold about $104k in the window, top seller 10%, no removals, no dominant wallet; volume near zero afterward."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Rapid fall about 22h after peak; 86 sellers ~$104k in window, top seller 10%; no removals, no dev sales, profit spread."
+     },
+     {
+      "confidence": "high",
+      "reason": "Price fell 90% within a day of peak; 86 sellers ~$104k, largest 10%, profit spread (top 14%), no liquidity removed, dev sold nothing; dust volume since."
+     }
+    ]
+   },
+   {
+    "mint": "F6Z7G4WHKgMuWfXbzzs4UjoTSddc2nQsr5iHvqHwpump",
+    "classifier": "U",
+    "control": false,
+    "auditors": [
+     "E",
+     "E",
+     "E"
+    ],
+    "majority": "E",
+    "agreeMajority": false,
+    "agreeCount": 0,
+    "reasons": [
+     {
+      "confidence": "low",
+      "reason": "Fell 90% within 18 min of peak; wallets with avg buy under a tenth of peak took 56% of profit, no-buy wallets 33% (P is the other fit); no removals."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Fell 90% in 18 min after graduation; early buyers (avg buy under a tenth of peak) took 56% of profit, top wallet 40%, dev 0.4%; no liquidity removals; E over P (zero-buy 33%)."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Fell 90% in 18 minutes; wallets with avg buy under a tenth of peak took 56% of profit; 6 window sellers, none dominant; volume near zero since."
+     }
+    ]
+   },
+   {
+    "mint": "FLowDnsiwYzFQRziTbg4ojLEPWiFXqB9TXu8GVGuChyg",
+    "classifier": "W1",
+    "control": false,
+    "auditors": [
+     "F",
+     "F",
+     "F"
+    ],
+    "majority": "F",
+    "agreeMajority": false,
+    "agreeCount": 0,
+    "reasons": [
+     {
+      "confidence": "low",
+      "reason": "Peak-day volume under $900, thinned to under $100/day since Aug 31; many small liquidity changes, pool about $210, price not frozen; could also read as W1."
+     },
+     {
+      "confidence": "low",
+      "reason": "Pool down to about $210, volume a few dollars a day; small liquidity adds and removes spread over months, no single short removal window; fits F, W1 not clear."
+     },
+     {
+      "confidence": "low",
+      "reason": "Volume fell from hundreds of USD/day in Aug to $3-40/day since Oct, $210 liquidity; slow price decay; small removals spread over months, no single shock. Alive is borderline."
+     }
+    ]
+   },
+   {
+    "mint": "FV8fzQvgDM2jxL8mzmneFAC24rDhzPR5W8ZFydeXpump",
+    "classifier": "S",
+    "control": false,
+    "auditors": [
+     "S",
+     "S",
+     "S"
+    ],
+    "majority": "S",
+    "agreeMajority": true,
+    "agreeCount": 3,
+    "reasons": [
+     {
+      "confidence": "high",
+      "reason": "Price fell to 10% of peak in about 9 hours; 39 wallets sold, top seller 9%, no liquidity removal, no dev sells; volume near zero since."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Price fell 90% within hours; 39 wallets sold about $39k, top seller 9%; no liquidity removal, no dev sells."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Rapid fall after graduation; 39 window sellers, top 9%, 32 top wallets sold over $500; sell-only wallets about 48% of profit; no liquidity removal; trading ceased."
+     }
+    ]
+   },
+   {
+    "mint": "FWB6zoW7jksVAX43yFy8MRELYawipwuUJXhcoiwPpump",
+    "classifier": "S",
+    "control": false,
+    "auditors": [
+     "S",
+     "S",
+     "S"
+    ],
+    "majority": "S",
+    "agreeMajority": true,
+    "agreeCount": 3,
+    "reasons": [
+     {
+      "confidence": "high",
+      "reason": "Price fell to 10% of peak within 12.5 hours; 103 sellers, top seller 5%, early buyers 43% of profit, no liquidity removal, no dev sells; volume dried up."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Price fell to 10% of peak within about 11 hours of graduation, 103 sellers in the collapse window, top seller 5%, no liquidity removal, no dev share; trading ceased Sep 1."
+     },
+     {
+      "confidence": "high",
+      "reason": "Rapid 90% fall within a day; 103 wallets sold $500+ in the window, top seller 5%, profit spread (top 6%), no liquidity removal, dev 0%; trading ceased."
+     }
+    ]
+   },
+   {
+    "mint": "FbKRne8ZDbDyoeD3b22k8EYLWxp8ksCd8a8mMkx6zsXQ",
+    "classifier": "S",
+    "control": false,
+    "auditors": [
+     "S",
+     "S",
+     "S"
+    ],
+    "majority": "S",
+    "agreeMajority": true,
+    "agreeCount": 3,
+    "reasons": [
+     {
+      "confidence": "medium",
+      "reason": "Fell to 10% of peak in about 2.3 hours; 56 sellers, top seller 14%, early buyers 49% of profit (under majority), no liquidity removal; last trade same day."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Price fell 90% within 2.3h of peak; 56 wallets sold in the window, top seller 14%, top profit share 8%; no liquidity removals; volume now near zero."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Price fell 90% in 140 min after peak; 56 wallets sold $500+ in window, top seller 14%, top profit share 8%, no removals or dev sales"
+     }
+    ]
+   },
+   {
+    "mint": "FdKdpz11GsTofLaNiddrhxrsE4APZYSSfLFqQ9YKpump",
+    "classifier": "S",
+    "control": false,
+    "auditors": [
+     "S",
+     "P",
+     "P"
+    ],
+    "majority": "P",
+    "agreeMajority": false,
+    "agreeCount": 1,
+    "reasons": [
+     {
+      "confidence": "medium",
+      "reason": "Fell 90% within a day; 200 sellers of $257k, top 1.4%, no liquidity removal, no dev sells; 14d volume $1.1k vs $11k threshold, thin trades continue, so counted dead."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Rapid 90% fall; 200 sellers none above 1.4%, but 18 no-buy wallets hold 74% of realized profit; fits P and S, no-buy profit share tips to P."
+     },
+     {
+      "confidence": "medium",
+      "reason": "18 wallets with sells but no recorded buys took ~74% of profit; price fell 90% within ~10h; also 200 sellers, no one dominant (S close); no liquidity removed."
+     }
+    ]
+   },
+   {
+    "mint": "FgoLzGV2nVrghVHCWwAh6388iZkcLZSedykJ5trRpump",
+    "classifier": "W1",
+    "control": false,
+    "auditors": [
+     "W1",
+     "W1",
+     "W1"
+    ],
+    "majority": "W1",
+    "agreeMajority": true,
+    "agreeCount": 3,
+    "reasons": [
+     {
+      "confidence": "high",
+      "reason": "Developer address, which added the liquidity, removed 96.6% of pool liquidity ($20.9k) in one transaction; price froze and fell 90% within 15 minutes."
+     },
+     {
+      "confidence": "high",
+      "reason": "Developer address removed 96.6% of pool liquidity (about $20.9k) at 10:42, price at 10% of peak and frozen; trading since is dust."
+     },
+     {
+      "confidence": "high",
+      "reason": "Developer address removed ~97% of pool liquidity (~$20.9k) at the collapse, 1.5h after pool creation; price froze at ~0 and volume ended."
+     }
+    ]
+   },
+   {
+    "mint": "FiyPnPU7nPgx73A94pntqUPhyfBPhMM54u25DWMzTwkH",
+    "classifier": "W2",
+    "control": false,
+    "auditors": [
+     "P",
+     "U",
+     "U"
+    ],
+    "majority": "U",
+    "agreeMajority": false,
+    "agreeCount": 0,
+    "reasons": [
+     {
+      "confidence": "medium",
+      "reason": "Price fell 90% in about 11h; wallets with sells and no buys took 55% of profit ($198k); pool removals tiny (~$255) and early in life, spread over wallets."
+     },
+     {
+      "confidence": "low",
+      "reason": "Tiny pool: 17 removals, largest remover other wallet 96% of removed but only ~$256 total, price frozen; volume under $200 peak; fits W2 and F"
+     },
+     {
+      "confidence": "low",
+      "reason": "Fell 90% in 11h with 72 window sellers, none above 9% (S); but zero-buy wallets took 55% of profit (P). Tiny liquidity removals ($256) came before the peak. Fits P and S."
+     }
+    ]
+   },
+   {
+    "mint": "Fvyw7sLizn6nsxKEMSipvqaz6s8PrqVrE4hYjGkLpump",
+    "classifier": "S",
+    "control": false,
+    "auditors": [
+     "S",
+     "S",
+     "S"
+    ],
+    "majority": "S",
+    "agreeMajority": true,
+    "agreeCount": 3,
+    "reasons": [
+     {
+      "confidence": "medium",
+      "reason": "Fell 90% in ~11h after peak; 50 sellers in collapse window, top seller 7%, no pool removals, early share 40%; volume about $1/day since."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Fell 90% in ~11h; 50 sellers in window, top seller 6.8%, no single wallet dominant; volume and liquidity gone since, reserve ~$1.2k, no removals."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Price fell 90% in about 11h; 50 wallets each sold $500+ in the window, top seller 7%, no liquidity removals, developer sold nothing; volume near zero since."
+     }
+    ]
+   },
+   {
+    "mint": "G9E8zzhdqCGpGqrHSgL2CKW1MuAbCVTQPFUhFk72pump",
+    "classifier": "S",
+    "control": false,
+    "auditors": [
+     "S",
+     "S",
+     "S"
+    ],
+    "majority": "S",
+    "agreeMajority": true,
+    "agreeCount": 3,
+    "reasons": [
+     {
+      "confidence": "medium",
+      "reason": "Fell 90% within ~4h; 28 sellers in window, top 16%, profits spread over many wallets, no removals; daily volume now far under 0.5% of peak day."
+     },
+     {
+      "confidence": "high",
+      "reason": "Price fell 90% within about 4h of peak; 28 wallets sold in the window, top seller 16%, no liquidity removal, 14-day volume about $1.6k."
+     },
+     {
+      "confidence": "medium",
+      "reason": "90% fall in about 4h after peak; 28 wallets sold $500+ ($42k), top seller 16%, top profit 10%, no removal; only dust volume since (tens of dollars a day)."
+     }
+    ]
+   },
+   {
+    "mint": "GYHPVwni3ucwizy9BM4TzTMw3PtSgxm5RRYvL8Ecpump",
+    "classifier": "E",
+    "control": false,
+    "auditors": [
+     "E",
+     "S",
+     "S"
+    ],
+    "majority": "S",
+    "agreeMajority": false,
+    "agreeCount": 1,
+    "reasons": [
+     {
+      "confidence": "low",
+      "reason": "Rapid fall with 250 sellers (S) but 62% of profit went to very early low-cost wallets (e.g. top wallet avg buy 0.2% of peak); fits E and S, E taking more."
+     },
+     {
+      "confidence": "high",
+      "reason": "Rapid fall within hours of peak; 250 sellers ~$201k in window, top seller under 1%; no removals, no dev sales; trading stopped after."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Rapid 90% fall; 250 wallets sold in window, top seller 0.9%, no removals, dev share 0; five wallets held much of profit but sells were broad"
+     }
+    ]
+   },
+   {
+    "mint": "Gg36bR4gXvN1hqDu6eoFNynhpfxoYg8oe47a2teZpump",
+    "classifier": "W1",
+    "control": false,
+    "auditors": [
+     "W1",
+     "W1",
+     "W1"
+    ],
+    "majority": "W1",
+    "agreeMajority": true,
+    "agreeCount": 3,
+    "reasons": [
+     {
+      "confidence": "high",
+      "reason": "Developer address removed 98% of pool liquidity ($23k of $27k it added) in one removal about 50 min after pool creation; price froze; no volume since."
+     },
+     {
+      "confidence": "high",
+      "reason": "Single removal of 98% of pool ($23k) by the address that added all the liquidity, at the collapse minute; last trade the same second, price frozen after."
+     },
+     {
+      "confidence": "high",
+      "reason": "Developer address removed 98% of pool liquidity (~$23k) in one tx at the minute of collapse; price frozen after, volume near zero since."
+     }
+    ]
+   },
+   {
+    "mint": "GgN3jfbg75SiW4qJKmak4VJrnWQvQdnUmN4NLHW5pump",
+    "classifier": "W2",
+    "control": false,
+    "auditors": [
+     "F",
+     "S",
+     "W2"
+    ],
+    "majority": "NO_MAJORITY",
+    "agreeMajority": false,
+    "agreeCount": 1,
+    "reasons": [
+     {
+      "confidence": "medium",
+      "reason": "Peak day volume $854 then near zero (14d volume about $1); price slid to 4.6e-6 over weeks; no sudden fall; largest removal only $26; profits spread, top wallet 12%."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Price fell about 87% within hours of launch day; 45 of top 50 wallets sold over $500, top profit share 12%, no dev share; liquidity removals tiny ($45). Volume near zero since."
+     },
+     {
+      "confidence": "low",
+      "reason": "Price fell ~86% in 9h on day one, then a non-developer wallet removed pool liquidity at 12:00 and trading froze; volume ~0 since. Tiny pool; P or F also possible."
+     }
+    ]
+   },
+   {
+    "mint": "GorDnf8Xfp9bWm9XCuzi7NXy7i5x5MRYZecrVbrWxVoA",
+    "classifier": "W1",
+    "control": false,
+    "auditors": [
+     "P",
+     "P",
+     "P"
+    ],
+    "majority": "P",
+    "agreeMajority": false,
+    "agreeCount": 0,
+    "reasons": [
+     {
+      "confidence": "medium",
+      "reason": "Price fell 99% in 3 minutes on heavy selling (163 sellers, $140k); zero-buy wallets took about 57% of profit; developer removed $4.7k two minutes after the drop (W1 also fits)."
+     },
+     {
+      "confidence": "medium",
+      "reason": "90% fall in one minute from sells ($40k) before a dev-address removal of $4.7k; sell-only wallets took ~57% of profit. Also fits W1; sells larger."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Price fell ~99% in minutes (20 min to 10%) as no-buy wallets sold ~57% of profit; developer address then removed 73% of pool, but that was $4.7k vs $79k profit taken; volume under $5/day since."
+     }
+    ]
+   },
+   {
+    "mint": "H74CYmXgMkYHYuSRsZt6RJb4NYp2u72Vw8BS5huApump",
+    "classifier": "ALIVE",
+    "control": true,
+    "auditors": [
+     "F",
+     "ALIVE",
+     "ALIVE"
+    ],
+    "majority": "ALIVE",
+    "agreeMajority": true,
+    "agreeCount": 2,
+    "reasons": [
+     {
+      "confidence": "low",
+      "reason": "Price down 90% from peak over weeks, daily volume now under $100-300 vs peak $120k; $143k liquidity remains and trades continue, so could be read as alive; no shock, profits spread."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Trades continue through snapshot; pool reserve ~$144k, 14-day volume ~$3.8k; holders ~16k. Volume lower than peak but still real."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Still trades daily, last trade at snapshot, pool reserve about $144k, 15k holders; price down 90% from peak and volume thin (~$100/day) but not ceased."
+     }
+    ]
+   },
+   {
+    "mint": "HCyP86G8Ytp9mG8MSbrB8UuCvC2bkbaHTiuHcE5Bpump",
+    "classifier": "S",
+    "control": false,
+    "auditors": [
+     "S",
+     "S",
+     "S"
+    ],
+    "majority": "S",
+    "agreeMajority": true,
+    "agreeCount": 3,
+    "reasons": [
+     {
+      "confidence": "medium",
+      "reason": "Price fell 90% in about 2 hours from peak; 143 sellers in window, top seller 5%, top profit wallet 15%; no liquidity removal; volume since about $150/day vs peak $8.5M."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Fell 90% within ~2h of peak, 143 sellers in the window, top seller 5%; sell-only wallets took about 22% of profit; no removals; now about $100/day volume."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Price fell 99.8% from peak within ~2h; 143 wallets sold in the window, top seller 5%, dev 0, no liquidity removal; only ~$150/day and $2.6k reserve remain."
+     }
+    ]
+   },
+   {
+    "mint": "HEhns9R3D8W4Ls12fjECUEnfPntABqvhTQqc7YYxpump",
+    "classifier": "D",
+    "control": false,
+    "auditors": [
+     "D",
+     "D",
+     "D"
+    ],
+    "majority": "D",
+    "agreeMajority": true,
+    "agreeCount": 3,
+    "reasons": [
+     {
+      "confidence": "medium",
+      "reason": "Developer address bought once at 7.8e-6 and sold 125 times for $55k, 70.6% of profit; price fell 90% within 2 hours of peak; no liquidity removal; volume near zero after."
+     },
+     {
+      "confidence": "high",
+      "reason": "Developer address took 70.6% of profit (1 buy, 125 sells, ~$50k); 90% fall within ~2h of peak; trading and liquidity negligible since."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Fell 90 percent within 2 hours of launch day; developer address took 71 percent of profit via 125 sells; no liquidity removal; volume zero since. Early-buyer share is the same wallet."
+     }
+    ]
+   },
+   {
+    "mint": "HMSEBM5uL74NHVLDkEt7fq2FLKVCzZkXkpnBf7eNpump",
+    "classifier": "W1",
+    "control": false,
+    "auditors": [
+     "W1",
+     "W1",
+     "W1"
+    ],
+    "majority": "W1",
+    "agreeMajority": true,
+    "agreeCount": 3,
+    "reasons": [
+     {
+      "confidence": "high",
+      "reason": "Developer address, also the one that added all the liquidity, removed 95% of the pool 34 min after graduation; price froze, no trades after."
+     },
+     {
+      "confidence": "high",
+      "reason": "Developer/first-provider wallet removed 95% of pool liquidity ($20.8k) 34 min after launch; price froze, last trade 9s later."
+     },
+     {
+      "confidence": "high",
+      "reason": "Developer address removed 95% of pool (~$20.8k) in one tx at the last minute of trading; price frozen; later volume only dust."
+     }
+    ]
+   },
+   {
+    "mint": "HVRtNeFPrDcAA9Yu3WrTEdCsTLGJiYDiQbqjg3efpump",
+    "classifier": "F",
+    "control": false,
+    "auditors": [
+     "F",
+     "F",
+     "F"
+    ],
+    "majority": "F",
+    "agreeMajority": true,
+    "agreeCount": 3,
+    "reasons": [
+     {
+      "confidence": "medium",
+      "reason": "Price fell over ~3 days to 10% of peak, no liquidity removal, profit spread across wallets (top 3%); 14-day volume about $330, pool about $3k."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Price fell over ~3 days, volume ended Jul 25; no liquidity removals, no dominant seller (top 3%), holders 4058 to 925; slow thinning"
+     },
+     {
+      "confidence": "medium",
+      "reason": "Peak Jul 21, 90% fall over ~57h, volume thinned to $330 in last 14d; profits spread (top wallet 3%), no liquidity removals"
+     }
+    ]
+   },
+   {
+    "mint": "HVg4fTkoC3tCqPLU7DtrqxhqDNda2m7G7gMEXUEypump",
+    "classifier": "S",
+    "control": false,
+    "auditors": [
+     "S",
+     "S",
+     "E"
+    ],
+    "majority": "S",
+    "agreeMajority": true,
+    "agreeCount": 2,
+    "reasons": [
+     {
+      "confidence": "medium",
+      "reason": "Rapid 90% fall within 87 min of peak with 48 sellers, top seller 11%, no liquidity removal, dev sold nothing; volume since is a few hundred dollars a day."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Fell 90% within 90 minutes of graduation; 48 sellers, top seller 11%, dev 0%, no liquidity removal; early wallets hold 56% of profit but spread across many (E is the alternative)."
+     },
+     {
+      "confidence": "low",
+      "reason": "Fell to 10% in 87 min; early-priced wallets took 56% of profit, but 48 wallets each sold over $500 with top seller 11% (also fits S); no liquidity removal; volume near zero after."
+     }
+    ]
+   },
+   {
+    "mint": "HXRsjvuqkEwoAMjmjmwvnC2SDTV8Rs6jYwUGBorapump",
+    "classifier": "P",
+    "control": false,
+    "auditors": [
+     "P",
+     "P",
+     "P"
+    ],
+    "majority": "P",
+    "agreeMajority": true,
+    "agreeCount": 3,
+    "reasons": [
+     {
+      "confidence": "low",
+      "reason": "90% fall in 5 min; 190 sellers but 4 sell-only wallets took 70% of profit; also fits S (stampede, top seller 11%). No liquidity removal; volume gone since."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Sudden 90% fall in 5 min; 4 sell-only wallets hold 70% of profit (top 34%), but 190 sellers in window also fit S; no removals, 14-day volume ~$1."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Price fell 99% within minutes of graduation; wallets with sells and no buys took about 70% of realized profit; 190 sellers also fits S, but no stampede dominance."
+     }
+    ]
+   },
+   {
+    "mint": "Hg5Ja55T5wESq4vyFoiVCMeHXtGyVA69X2UHq8hgpump",
+    "classifier": "ALIVE",
+    "control": true,
+    "auditors": [
+     "F",
+     "F",
+     "F"
+    ],
+    "majority": "F",
+    "agreeMajority": false,
+    "agreeCount": 0,
+    "reasons": [
+     {
+      "confidence": "low",
+      "reason": "Daily volume fell from hundreds of dollars to under $1 within days of peak; price down about 70% only, no large removal; pool still $262k and holders 20k, so alive is arguable."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Peak day $630 volume on Sep 12, no real-volume day after Sep 14, under $1/day since; no sizeable removal, profits spread over wallets (top 8%), price down ~78%."
+     },
+     {
+      "confidence": "low",
+      "reason": "No 90% collapse; volume fell from ~$600/day to under $1/day over weeks, profits spread (top 7.8%), no large removal; pool still holds $262k so alive is arguable."
+     }
+    ]
+   },
+   {
+    "mint": "HmjCoarLh5duURfJ333DwfFiPyTCgFT35pRSAoP8pump",
+    "classifier": "ALIVE",
+    "control": true,
+    "auditors": [
+     "F",
+     "ALIVE",
+     "F"
+    ],
+    "majority": "F",
+    "agreeMajority": false,
+    "agreeCount": 1,
+    "reasons": [
+     {
+      "confidence": "low",
+      "reason": "Price fell 95% over months, daily volume under $12 since day 3 though pool still holds $67k; no removals, top profit share 8%, no dev sells. Could be read as alive."
+     },
+     {
+      "confidence": "low",
+      "reason": "Pool holds about $67k with fresh liquidity adds in December and a trade minutes before snapshot; price down about 95% from peak over months but still trades; candle volume tiny."
+     },
+     {
+      "confidence": "low",
+      "reason": "Price fell slowly from 0.041 to 0.002 over months, daily volume near $0-11 though pool holds $67k; no removals, top profit share 8 percent. Volume data thin; could be alive."
+     }
+    ]
+   },
+   {
+    "mint": "J2wFmjjKyiFZUDXn5JtCAPSRt2sDZLH1kqX9RE38pump",
+    "classifier": "S",
+    "control": false,
+    "auditors": [
+     "S",
+     "S",
+     "S"
+    ],
+    "majority": "S",
+    "agreeMajority": true,
+    "agreeCount": 3,
+    "reasons": [
+     {
+      "confidence": "medium",
+      "reason": "Price fell 90% within 58 min of graduation; 24 sellers in the window, top 19%, no single wallet dominant; dev 4.5%; no liquidity removals; volume near zero after."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Price fell 90% within an hour of peak; 24 wallets sold about $25k, top seller 19%; no liquidity removal; volume gone after day one."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Price fell 90% within 2h of peak after graduation; 24 wallets sold, largest 19%, no developer sells, no liquidity removals; volume ~$13 in last 14 days."
+     }
+    ]
+   },
+   {
+    "mint": "J6pQQ3FAcJQeWPPGppWRb4nM8jU3wLyYbRrLh7feMfvd",
+    "classifier": "ALIVE",
+    "control": true,
+    "auditors": [
+     "ALIVE",
+     "ALIVE",
+     "ALIVE"
+    ],
+    "majority": "ALIVE",
+    "agreeMajority": true,
+    "agreeCount": 3,
+    "reasons": [
+     {
+      "confidence": "high",
+      "reason": "Pool holds $766k, daily volume $2k-47k through the snapshot, 9.7k holders, last trade minutes before snapshot; price down about 80% from peak but active."
+     },
+     {
+      "confidence": "high",
+      "reason": "Trades at snapshot, reserve about $766k, 14-day volume about $189k, 10k+ holders, no collapse measured."
+     },
+     {
+      "confidence": "high",
+      "reason": "Trading today, 14d volume $189k, peak day $283k, pool reserve about $766k, 10k holders; no collapse"
+     }
+    ]
+   },
+   {
+    "mint": "J7ePNotqozFqwxWXmsHezWyQUnHBnqtriRgrX76fpump",
+    "classifier": "F",
+    "control": false,
+    "auditors": [
+     "F",
+     "F",
+     "F"
+    ],
+    "majority": "F",
+    "agreeMajority": true,
+    "agreeCount": 3,
+    "reasons": [
+     {
+      "confidence": "medium",
+      "reason": "Price fell 98% over about a month with no shock; volume under $130/day since September, $4.4k pool; profit spread over many wallets (top 5.6%); removals tiny ($209)."
+     },
+     {
+      "confidence": "low",
+      "reason": "Price fell over weeks to under 10% of peak, no liquidity shock, profits spread (top 5.6%); only ~$30-130/day remains vs $336k peak day. Could count as alive."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Slow decline over weeks from peak with no shock; only two tiny liquidity removals ($208); profits spread (top wallet 5.6%); volume now about $30-130/day, last real-volume day Sep 29."
+     }
+    ]
+   },
+   {
+    "mint": "JB1diNdtXQgY6qPVUdim22nJrXe7LBAYPFKDYVKwpump",
+    "classifier": "F",
+    "control": false,
+    "auditors": [
+     "F",
+     "F",
+     "F"
+    ],
+    "majority": "F",
+    "agreeMajority": true,
+    "agreeCount": 3,
+    "reasons": [
+     {
+      "confidence": "medium",
+      "reason": "Slow decline over weeks to 10% of peak, volume under $500/day since mid-October, $3.2k pool; profit spread (top 12%), no removals, no dev holdings."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Peak Aug 29 ($826k day), thinned over weeks; no liquidity removals, profits spread (top 12%); last real volume Oct 15, now ~$100-400/day at 6% of peak."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Volume 826k peak day decayed over weeks to ~$100-400/day; slow 90% fall, no liquidity removal, profit spread (top 12%), no dev sells"
+     }
+    ]
+   },
+   {
+    "mint": "KGMfrA944duVjg77eWUTkJpJX1ZGAmodJ236RP2pump",
+    "classifier": "P",
+    "control": false,
+    "auditors": [
+     "P",
+     "P",
+     "P"
+    ],
+    "majority": "P",
+    "agreeMajority": true,
+    "agreeCount": 3,
+    "reasons": [
+     {
+      "confidence": "medium",
+      "reason": "Price fell 90% in about 3h after graduation; 48 of 50 top wallets show sells with no buys, 77% of profit; 45 sellers, none above 22%; no liquidity removed. Also fits S."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Rapid 90% fall in 2.3h; 48 sell-only wallets took 77% of profit; developer address took 22.5% (also fits D); no removals, volume dead since day one."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Rapid fall; 77% of profit by wallets with sells and no buys; dev address took 22.5% of profit (near D) but 0% of window sells; no removals."
+     }
+    ]
+   },
+   {
+    "mint": "L8VV5THQCh7oN37TwgVRRSVqb5FuPydXS9Roy1tpump",
+    "classifier": "F",
+    "control": false,
+    "auditors": [
+     "F",
+     "F",
+     "F"
+    ],
+    "majority": "F",
+    "agreeMajority": true,
+    "agreeCount": 3,
+    "reasons": [
+     {
+      "confidence": "medium",
+      "reason": "Price fell 99% from peak over about 10 days, volume faded to roughly $30/day; no liquidity removal, no developer sells, top profit share 6%, profits spread across wallets."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Fell to 10% of peak over ~10 days, last real-volume day Aug 8, now ~$30/day with $2.8k reserve; no removals, no dominant wallet (top 6% of profit), holders halved."
+     },
+     {
+      "confidence": "high",
+      "reason": "Price fell 98% over ~10 days from the peak; volume thinned from $538k to ~$30/day; no liquidity removals; profits spread (top wallet 6%); no sudden shock."
+     }
+    ]
+   },
+   {
+    "mint": "LLYuwZ33keFihgwoxXsBawy31AiRFLFSva32TYq5TvD",
+    "classifier": "ALIVE",
+    "control": true,
+    "auditors": [
+     "ALIVE",
+     "F",
+     "F"
+    ],
+    "majority": "F",
+    "agreeMajority": false,
+    "agreeCount": 1,
+    "reasons": [
+     {
+      "confidence": "medium",
+      "reason": "Price steady near 1,400 since launch, $123k reserve, holders rose to 5.9k, trades today; daily volume under $1 but no collapse or liquidity exit."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Volume near zero since early Sept (peak day $4k, recent 14d about $1); decline slow, profit spread (top 9%); removals only $2.8k; $123k reserve remains untraded."
+     },
+     {
+      "confidence": "low",
+      "reason": "Volume thinned from ~$4k peak day to ~$0.1/day with price flat; pool reserve still ~$123k and tiny trades continue; no shock or removals. Could count as alive."
+     }
+    ]
+   },
+   {
+    "mint": "NKEda5nHhNGgjrE9nDdMvaEmkmJ96qqxzBVZEcKmjSg",
+    "classifier": "ALIVE",
+    "control": true,
+    "auditors": [
+     "ALIVE",
+     "W1",
+     "F"
+    ],
+    "majority": "NO_MAJORITY",
+    "agreeMajority": false,
+    "agreeCount": 1,
+    "reasons": [
+     {
+      "confidence": "medium",
+      "reason": "Price steady near 36 since launch, $166k reserve, about 10k holders, trade today; daily volume tiny but no collapse; only $4k LP removed over time."
+     },
+     {
+      "confidence": "low",
+      "reason": "Volume ended Sep 15; first provider removed ~$1.9k of ~$1.9k re-added liquidity Sep 16; since then ~$0.02/day trades. Reserve figure ($166k) conflicts with pool quote balance; W1 vs F"
+     },
+     {
+      "confidence": "low",
+      "reason": "No real volume since Sep 15, no 90% price collapse recorded, profits spread (top wallet 11%); small removals $4k; reserve still ~$166k. Alternative U"
+     }
+    ]
+   },
+   {
+    "mint": "NtDaaTE8nPf2jJKC8qxkSykskrq9FDeSustuTfzu6GC",
+    "classifier": "E",
+    "control": false,
+    "auditors": [
+     "U",
+     "U",
+     "U"
+    ],
+    "majority": "U",
+    "agreeMajority": false,
+    "agreeCount": 0,
+    "reasons": [
+     {
+      "confidence": "low",
+      "reason": "Price fell 90% in 77 min; one wallet with both buys and sells took 88% of profit and made the $35k collapse sell; developer unknown, so D vs S/P unresolved."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Price fell 99% in a day; one wallet (many buys and sells, not sell-only, not the developer) took 88% of profit; fits neither P nor D nor S cleanly."
+     },
+     {
+      "confidence": "low",
+      "reason": "Fall in 77 min with one wallet taking 88% of profit and the only window seller, but it has buys; no developer given, no real removal. Fits P and D/W2 equally."
+     }
+    ]
+   },
+   {
+    "mint": "PreANxuXjsy2pvisWWMNB6YaJNzr7681wJJr2rHsfTh",
+    "classifier": "ALIVE",
+    "control": true,
+    "auditors": [
+     "ALIVE",
+     "ALIVE",
+     "ALIVE"
+    ],
+    "majority": "ALIVE",
+    "agreeMajority": true,
+    "agreeCount": 3,
+    "reasons": [
+     {
+      "confidence": "low",
+      "reason": "Trades 15 min before snapshot, pool reserve ~$295k, price steady ~$570, 9.3k holders; daily volume under $1 but liquidity removals tiny ($24) and no collapse."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Price steady near $540-570 (peak 638), pool reserve ~$295k, trades continue to snapshot, 9.3k holders; daily volume tiny but no collapse or liquidity removal."
+     },
+     {
+      "confidence": "low",
+      "reason": "Price steady ~$550-600 for months, pool reserve ~$295k, trades up to snapshot; daily volume near zero though and tiny liquidity removals only"
+     }
+    ]
+   },
+   {
+    "mint": "T4zBzW6R2o5izt1CBBwSWUuBEgkJA5Mu5ZDNiYSpump",
+    "classifier": "U",
+    "control": false,
+    "auditors": [
+     "S",
+     "U",
+     "U"
+    ],
+    "majority": "U",
+    "agreeMajority": true,
+    "agreeCount": 2,
+    "reasons": [
+     {
+      "confidence": "low",
+      "reason": "Graduated pool fell 90% within 84 min of peak; many wallets sold, top profit share under 5%, no liquidity removal, dev 0%; but only 2 window sellers over $500 in sample."
+     },
+     {
+      "confidence": "low",
+      "reason": "Rapid fall but only 2 sellers in the window (so not S), profit spread thin (top 5%), early share 1%, no removals; fits S or F about equally."
+     },
+     {
+      "confidence": "low",
+      "reason": "Price fell 90% in about 20 min, ~3h after pool start; no removals, dev 0%, top profit 4.9%, only 2 sellers in window, so S needs 20 not met and F gated out; S vs F unclear."
+     }
+    ]
+   },
+   {
+    "mint": "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh",
+    "classifier": "ALIVE",
+    "control": true,
+    "auditors": [
+     "ALIVE",
+     "W2",
+     "W2"
+    ],
+    "majority": "W2",
+    "agreeMajority": false,
+    "agreeCount": 1,
+    "reasons": [
+     {
+      "confidence": "low",
+      "reason": "Pool reserve ~$4.3M, last trade under a minute before snapshot, price moving ~150, 235k holders; one $9.8k early liquidity removal but volume is near zero."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Other wallet (not first provider) removed ~100% of pool ($9.8k) Oct 27; price froze, volume near zero since. Reported reserve is inconsistent; first-provider vs remover differ."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Pool volume dried to cents/day; one non-first-provider wallet removed ~all remaining liquidity on Oct 27 (quote balance now ~0.08); price frozen; reserve USD figure is stale."
+     }
+    ]
+   },
+   {
+    "mint": "f1ippXecgRpYmsZt6uVRwJJKiBKjN579sVRHsAg2RR3",
+    "classifier": "D",
+    "control": false,
+    "auditors": [
+     "D",
+     "D",
+     "D"
+    ],
+    "majority": "D",
+    "agreeMajority": true,
+    "agreeCount": 3,
+    "reasons": [
+     {
+      "confidence": "low",
+      "reason": "Fell 90% in 33 min; developer address took 30.5% of profit (top share), but 54 sellers in window with none dominating, fits S too; no liquidity removal."
+     },
+     {
+      "confidence": "high",
+      "reason": "Price fell 90% in 33 min after peak; developer address took 30.5% of profit and was top realized wallet; pool volume near zero since."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Rapid 90% fall in 33 min; developer address took 30.5% of realized profit (largest single share), 54 sellers none dominant; no liquidity removals; volume near zero after."
+     }
+    ]
+   },
+   {
+    "mint": "fvHLJUwsynVHJrssbZ8MLNyku9jt2izUspbBD4Spump",
+    "classifier": "F",
+    "control": false,
+    "auditors": [
+     "F",
+     "F",
+     "F"
+    ],
+    "majority": "F",
+    "agreeMajority": true,
+    "agreeCount": 3,
+    "reasons": [
+     {
+      "confidence": "medium",
+      "reason": "Price fell 90% over ~4 days (slow), volume thinned to ~$100-300/day, no liquidity removal, top profit share 7.8% spread across wallets; early-wallet share gated out by slow fall."
+     },
+     {
+      "confidence": "low",
+      "reason": "Fell over ~3 days to 10% of peak (slow by 90% gate), no liquidity removals, top wallet 8% of profit; volume ~$200/day now. Could fit E (early share 64%)."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Daily volume fell from 8.5M to about 200 USD over weeks, price down 99.8% from peak by slow decline; no liquidity events, top profit share 8%; trickle of trades remains."
+     }
+    ]
+   },
+   {
+    "mint": "gU7M21FfexApjWHB5zHASoqnwYHD9Ct7h6kVo18pump",
+    "classifier": "F",
+    "control": false,
+    "auditors": [
+     "F",
+     "F",
+     "F"
+    ],
+    "majority": "F",
+    "agreeMajority": true,
+    "agreeCount": 3,
+    "reasons": [
+     {
+      "confidence": "medium",
+      "reason": "Volume thinned over weeks to under $1 a day, last real-volume day Oct 7, no liquidity events, top profit share 12%, no single dominant wallet."
+     },
+     {
+      "confidence": "high",
+      "reason": "Volume thinned over months from peak to dust (14d volume about 2.8 USD); no removals, no early-wallet profit, top wallet 12%; no sudden collapse."
+     },
+     {
+      "confidence": "high",
+      "reason": "Slow decline over about 10 weeks with no shock; top wallet 12% of profit spread across many; no liquidity events; last real volume day in October."
+     }
+    ]
+   },
+   {
+    "mint": "ifX4kLhhH4NexknGN6qpcuC7XXDRjJNSAJ3dbwCpump",
+    "classifier": "S",
+    "control": false,
+    "auditors": [
+     "S",
+     "E",
+     "S"
+    ],
+    "majority": "S",
+    "agreeMajority": true,
+    "agreeCount": 2,
+    "reasons": [
+     {
+      "confidence": "medium",
+      "reason": "Price fell 90% within hours of peak, 27 wallets sold in the window, top seller 24%, no liquidity removal, dev no share; volume now near zero."
+     },
+     {
+      "confidence": "low",
+      "reason": "Rapid fall in 3h; early buyers (avg buy under tenth of peak) hold 71% of profit; 27 sellers, top 24% also fits S; no removals, 14-day volume ~$3."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Price fell 90% in about 3h after peak; 27 wallets sold in the window, top seller 24%, no removals, dev sold nothing. Early buyers hold 71% of profit (E fits too); volume ~0 since day 2."
+     }
+    ]
+   },
+   {
+    "mint": "j9mzYU58xFCyqLQKbjMBghpg9E66HKEbC92e9SV3A2i",
+    "classifier": "ALIVE",
+    "control": true,
+    "auditors": [
+     "ALIVE",
+     "ALIVE",
+     "ALIVE"
+    ],
+    "majority": "ALIVE",
+    "agreeMajority": true,
+    "agreeCount": 3,
+    "reasons": [
+     {
+      "confidence": "high",
+      "reason": "About $71k volume over last 14 days, $186k liquidity, trade minutes before snapshot, price near peak, 26k holders."
+     },
+     {
+      "confidence": "high",
+      "reason": "Trades through snapshot, $71k volume in last 14 days, $186k reserve, price near 92% of peak, 26k holders, no liquidity removals."
+     },
+     {
+      "confidence": "high",
+      "reason": "Reserve about $186k, daily volume thousands of USD through Dec 3, price steady near peak 0.028, no liquidity removals, 26k holders."
+     }
+    ]
+   },
+   {
+    "mint": "oreoU2P8bN6jkk3jbaiVxYnG1dCXcYxwhwyK9jSybcp",
+    "classifier": "ALIVE",
+    "control": true,
+    "auditors": [
+     "ALIVE",
+     "ALIVE",
+     "ALIVE"
+    ],
+    "majority": "ALIVE",
+    "agreeMajority": true,
+    "agreeCount": 3,
+    "reasons": [
+     {
+      "confidence": "high",
+      "reason": "About $18k volume in last 14 days, $1.0M reserve, trade minutes before snapshot, price steady near 70, 33k holders; only tiny liquidity events."
+     },
+     {
+      "confidence": "high",
+      "reason": "Pool holds about $1.0M, trades continue to the snapshot hour with $600-2,600 daily volume, no collapse; only tiny liquidity add/removes."
+     },
+     {
+      "confidence": "high",
+      "reason": "Still trading now with ~$18k volume over 14 days, ~$1.0M reserve, 33.8k holders; price off about 60% from peak but volume and liquidity are live."
+     }
+    ]
+   },
+   {
+    "mint": "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn",
+    "classifier": "ALIVE",
+    "control": true,
+    "auditors": [
+     "U",
+     "ALIVE",
+     "W2"
+    ],
+    "majority": "NO_MAJORITY",
+    "agreeMajority": false,
+    "agreeCount": 1,
+    "reasons": [
+     {
+      "confidence": "low",
+      "reason": "Pool shows 99.99% liquidity removed by non-dev wallet (W2) and near-zero volume, but reserve reads $14.9M and a trade minutes ago; contradictory, W2 vs alive."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Last trade 2 minutes before snapshot, reserve ~$14.9M, 461k holders, price steady around $0.003; only removal was $221 at pool creation, so still trading"
+     },
+     {
+      "confidence": "low",
+      "reason": "One removal of ~100% of pool liquidity by a non-dev wallet 3 min after creation; volumes dust-level; reserve and holder figures contradict this, so evidence is shaky (W2 vs alive)."
+     }
+    ]
+   },
+   {
+    "mint": "pumpgrWRAztPTe9HpqUUj23hWDcz1qvkbMRiDM6wint",
+    "classifier": "U",
+    "control": false,
+    "auditors": [
+     "S",
+     "S",
+     "S"
+    ],
+    "majority": "S",
+    "agreeMajority": false,
+    "agreeCount": 0,
+    "reasons": [
+     {
+      "confidence": "medium",
+      "reason": "Price fell 90% in 41 min after graduation; 52 wallets sold, top seller 29% of sells, top profit wallet 36%, no dev sales; volume dust since Jul 10"
+     },
+     {
+      "confidence": "medium",
+      "reason": "Fell 90% within 41 min of graduation; 52 wallets sold $500+ each (top 29% of $80k window sells), no removals, volume now under $1/day."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Fell 90% in 41 minutes after graduation with 52 sellers; no wallet over 29% of window sells, no liquidity events, dev share 0; volume now under 3 USD a day."
+     }
+    ]
+   },
+   {
+    "mint": "qpyGp4V4WWfVKYGye1ShRnogaRHvbJhqmcJ7gWtpump",
+    "classifier": "S",
+    "control": false,
+    "auditors": [
+     "S",
+     "S",
+     "S"
+    ],
+    "majority": "S",
+    "agreeMajority": true,
+    "agreeCount": 3,
+    "reasons": [
+     {
+      "confidence": "low",
+      "reason": "Rapid 90% fall in 280 min; 62 sellers, top 10%, no liquidity removals, no dev sales; early-buyer profit share 62% spread over many wallets (E close); dust volume since"
+     },
+     {
+      "confidence": "high",
+      "reason": "Price fell to 10% of peak in ~280 min; 62 wallets sold in collapse window, top seller 9.7%; no liquidity removals, dev 0%; volume gone since day after."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Price fell 90% within hours of peak; 62 wallets sold $500+ in the window, top seller 9.7%; no liquidity removal; early-buyer share 62% but young pool; volume ~0 since."
+     }
+    ]
+   },
+   {
+    "mint": "usns9FifkVUgxSx5K8PDnGQfceB7YkT6mBCg415zByD",
+    "classifier": "E",
+    "control": false,
+    "auditors": [
+     "U",
+     "U",
+     "U"
+    ],
+    "majority": "U",
+    "agreeMajority": false,
+    "agreeCount": 0,
+    "reasons": [
+     {
+      "confidence": "low",
+      "reason": "90% fall in 251 min; only 16 sellers, one wallet 52% of window sells (22% of profit) but it bought near peak; developer unknown; fits S and D weakly"
+     },
+     {
+      "confidence": "low",
+      "reason": "Rapid fall; one wallet made 52% of window sells and 22% of profit, only 16 sellers, developer unknown; fits S and a single-seller pattern equally."
+     },
+     {
+      "confidence": "low",
+      "reason": "Price fell 99.8% in about 4h; only 16 window sellers, one wallet 52% of window sells but it also bought; no removals, dev unknown. Fits S and P partly, neither fully."
+     }
+    ]
+   },
+   {
+    "mint": "v2sv5awjgCV1jgMDz15u8Z7Gk5rwpNpqgrsfJxYpump",
+    "classifier": "S",
+    "control": false,
+    "auditors": [
+     "S",
+     "S",
+     "S"
+    ],
+    "majority": "S",
+    "agreeMajority": true,
+    "agreeCount": 3,
+    "reasons": [
+     {
+      "confidence": "medium",
+      "reason": "Rapid fall to 10% within ~22h; 57 sellers, top 9%, top profit share 3%, no removals, no dev sales; volume dust after Nov 8"
+     },
+     {
+      "confidence": "medium",
+      "reason": "Rapid fall a day after peak, 57 window sellers, top 9%, top profit share 3%; no liquidity removal, no developer sales; volume now ~dust, 14d volume $234."
+     },
+     {
+      "confidence": "medium",
+      "reason": "Price fell 90% within about a day from peak; 57 window sellers, largest 9% of sell volume, top profit share 3%, no liquidity removals, dev 0%; volume near zero since."
+     }
+    ]
+   },
+   {
+    "mint": "v3DNinEcVoHw9xawuGTQJDZtE6qo35cbdiSrVTrpump",
+    "classifier": "D",
+    "control": false,
+    "auditors": [
+     "D",
+     "D",
+     "D"
+    ],
+    "majority": "D",
+    "agreeMajority": true,
+    "agreeCount": 3,
+    "reasons": [
+     {
+      "confidence": "high",
+      "reason": "Developer address sold $1.17M in 2 sells in the 5 min collapse, 96% of profit, from one buy; no liquidity removal events; volume dust since Nov 9"
+     },
+     {
+      "confidence": "medium",
+      "reason": "Price fell 90% in 5 minutes on Nov 9; developer address held 96% of profit and was the only seller in the window; early-buyer share also 96% (same wallet)."
+     },
+     {
+      "confidence": "high",
+      "reason": "Developer address sold $1.17M, 96% of profit and 100% of window sells; price fell 90% in 5 minutes at peak. Volume now near zero."
+     }
+    ]
+   }
+  ],
+  "caveats": [
+   "The auditors are AI agents, not humans. Their agreement with the classifier shows the rules are readable and consistent, not that they match ground truth.",
+   "The sample is stratified by the classifier's cause, so overall agreement is not a cohort-wide accuracy figure."
+  ]
  }
 }
