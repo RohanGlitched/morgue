@@ -1,10 +1,10 @@
 # Morgue
 
-**Live: https://morgue-pi.vercel.app**
+**Live: https://morgue-pi.vercel.app** · **Demo video (2:53): https://youtu.be/V1IA3Tb5kK4**
 
 ![Morgue home page](docs/cover.png)
 
-**How Solana memecoins collapse, and who was paid when they did.** A cause-of-death study of 1,880 notable Solana memecoins (PumpSwap and Meteora DAMM v2 pools created 16 May to 15 Nov 2026), each with a case file, a probable cause, who took the profit, and a wallet check that shows the rent locked in dead token accounts.
+**How Solana memecoins collapse, and who was paid when they did.** A cause-of-death study of about 1,900 notable Solana memecoins (the count grows with each daily refresh until 13 Dec; the live report has today's) (PumpSwap and Meteora DAMM v2 pools created 16 May to 15 Nov 2026), each with a case file, a probable cause, who took the profit, and a wallet check that shows the rent locked in dead token accounts.
 
 Built for the Long Tail hackathon (Analytics, Data and Media track), on Coingecko's onchain API.
 
@@ -27,6 +27,12 @@ Built for the Long Tail hackathon (Analytics, Data and Media track), on Coingeck
 - **Method.** Every threshold, indicator and limit.
 
 Morgue reports mechanisms, never intent. It does not name or accuse anyone.
+
+## Screens
+
+| Report | Validation | A case file |
+|---|---|---|
+| ![Report: causes of death with intervals](docs/screens/report.png) | ![Validation: where the verdicts are wrong](docs/screens/validation.png) | ![Case file with the most likely cause and timeline](docs/screens/case.png) |
 
 ## How the Coingecko API is used
 
